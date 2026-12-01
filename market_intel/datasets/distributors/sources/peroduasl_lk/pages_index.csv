@@ -1,16 +1,34 @@
 source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
-peroduasl_lk,https://peroduasl.lk/,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Choose The Best Car That Suits Your Needs,e639b160620a3448c0d3b3b48013b178d53dc29e5f2b1fd7fb808fff17ae2a96,1
-peroduasl_lk,https://peroduasl.lk/about,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,About Us,5393702dcee604da949d825398d645f6358ddf8a505ae778bc796b7dfa29ba36,1
-peroduasl_lk,https://peroduasl.lk/after-sales,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,After Sales,fc210d466f65b9f56fb6b4c8f7d51c27abf8ee8564c76213a8c280e4f6141afe,1
-peroduasl_lk,https://peroduasl.lk/aruz,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Aruz,d910bc8bd900d651a373243bb8798863f8178cdac3875c63d3c7a9e9805134fc,1
-peroduasl_lk,https://peroduasl.lk/ativa,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Ativa,35466e68e7e915b27a331c63b295c05a06c49e2be7e05e987af1a7637fb030da,1
-peroduasl_lk,https://peroduasl.lk/axia-g,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Axia G,8a8f975696e1e286110a65caee8eb1d4ba530214eb37253703316ee5e90af4d5,1
-peroduasl_lk,https://peroduasl.lk/axia-se,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Axia SE,de78ebef56902bf4995c448c4c36e938c443fbbf2e59c2842e2f91ceed1fdd17,1
-peroduasl_lk,https://peroduasl.lk/axia-x,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Axia X,72fb1a6e4afde8f339880349bb0cc5970d0d1339fdc525b9ac9c8dc9f0045cba,1
-peroduasl_lk,https://peroduasl.lk/bezza-g,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Bezza G,6bce7ae21dc08c21562253e5f7eb739c573de4dd19b2cdd17cacb45cde9029f8,1
-peroduasl_lk,https://peroduasl.lk/bezza-x,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Bezza X,83f19c9ac56ef0e43b7ffb13fab259d393707038ce688eef23d5a257f8425767,1
-peroduasl_lk,https://peroduasl.lk/blog,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Our Blog,bcc76b1f08ff306bfe8bab8af1177f9352231cbe4a6b3745bdd70df1b590321e,1
-peroduasl_lk,https://peroduasl.lk/book-your-test-drive,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Perodua Sri Lanka | Book a test drive,e56355cb1f8f2b4c9ff486bc1b49ea8b65742a6cc29102cbb3e2c6349cf31e05,1
-peroduasl_lk,https://peroduasl.lk/contact,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Contact Us,8ee775f684902b56cb40add7e69e582e460145f4ad50eefcc35c1ae322428d87,1
-peroduasl_lk,https://peroduasl.lk/myvi-g,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-11-11T10:44:36,Discover Perodua Myvi G,c3c0a6976a9b81602e763d459e3456b3a844d9fe72677f2d8fbe3c80fbe39059,1
+peroduasl_lk,https://peroduasl.lk/,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Choose The Best Car That Suits Your Needs,e639b160620a3448c0d3b3b48013b178d53dc29e5f2b1fd7fb808fff17ae2a96,1
+peroduasl_lk,https://peroduasl.lk/about,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,About Us,5393702dcee604da949d825398d645f6358ddf8a505ae778bc796b7dfa29ba36,1
+peroduasl_lk,https://peroduasl.lk/after-sales,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,After Sales,fc210d466f65b9f56fb6b4c8f7d51c27abf8ee8564c76213a8c280e4f6141afe,1
+peroduasl_lk,https://peroduasl.lk/aruz,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Aruz,d910bc8bd900d651a373243bb8798863f8178cdac3875c63d3c7a9e9805134fc,1
+peroduasl_lk,https://peroduasl.lk/ativa,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Ativa,35466e68e7e915b27a331c63b295c05a06c49e2be7e05e987af1a7637fb030da,1
+peroduasl_lk,https://peroduasl.lk/axia-g,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Axia G,8a8f975696e1e286110a65caee8eb1d4ba530214eb37253703316ee5e90af4d5,1
+peroduasl_lk,https://peroduasl.lk/axia-se,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Axia SE,de78ebef56902bf4995c448c4c36e938c443fbbf2e59c2842e2f91ceed1fdd17,1
+peroduasl_lk,https://peroduasl.lk/axia-x,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Axia X,72fb1a6e4afde8f339880349bb0cc5970d0d1339fdc525b9ac9c8dc9f0045cba,1
+peroduasl_lk,https://peroduasl.lk/bezza-g,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Bezza G,6bce7ae21dc08c21562253e5f7eb739c573de4dd19b2cdd17cacb45cde9029f8,1
+peroduasl_lk,https://peroduasl.lk/bezza-x,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Bezza X,83f19c9ac56ef0e43b7ffb13fab259d393707038ce688eef23d5a257f8425767,1
+peroduasl_lk,https://peroduasl.lk/blog,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Our Blog,bcc76b1f08ff306bfe8bab8af1177f9352231cbe4a6b3745bdd70df1b590321e,1
+peroduasl_lk,https://peroduasl.lk/book-your-test-drive,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Perodua Sri Lanka | Book a test drive,e56355cb1f8f2b4c9ff486bc1b49ea8b65742a6cc29102cbb3e2c6349cf31e05,1
+peroduasl_lk,https://peroduasl.lk/contact,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Contact Us,8ee775f684902b56cb40add7e69e582e460145f4ad50eefcc35c1ae322428d87,1
+peroduasl_lk,https://peroduasl.lk/myvi-g,sitemap_index.xml,general,active,,sitemap,2026-12-01T06:56:53Z,2026-12-01T08:41:26,Discover Perodua Myvi G,c3c0a6976a9b81602e763d459e3456b3a844d9fe72677f2d8fbe3c80fbe39059,1
 peroduasl_lk,https://www.peroduasl.lk/,,general,active,,seeds,2026-12-01T06:56:53Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/about,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/after-sales,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/alza,,general,active,,links,2026-12-01T11:26:12Z,,Discover Perodua Alza,1bc5132fd61653457244f77374c189de94aaf74374c90bd077c049062c42484f,1
+peroduasl_lk,https://www.peroduasl.lk/aruz,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/ativa,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/axia-g,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/axia-se,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/axia-x,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/bezza-g,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/bezza-x,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/blog,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/book-your-test-drive,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/contact,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/myvi-g,,general,active,,links,2026-12-01T11:26:12Z,,,,0
+peroduasl_lk,https://www.peroduasl.lk/myvi-h,,general,active,,links,2026-12-01T11:26:12Z,,Discover Perodua Myvi H,be0cfb47f54304525291844508b1609ee07dc0abc10e3ddc518a20e89ba9f970,1
+peroduasl_lk,https://www.peroduasl.lk/privacy-policy,,general,active,,links,2026-12-01T11:26:12Z,,PRIVACY POLICY,d3ded768ad968e20ce5591a1617af9b3ef28361724633badfbf2e9d1adf57d82,1
+peroduasl_lk,https://www.peroduasl.lk/sitemap-info,,general,active,,links,2026-12-01T11:26:12Z,,Sitemap,d25c6048bdb31c0767a9435c8cf1d3ea8310796dbad0c2a178b7bd39e8be84bd,1
+peroduasl_lk,https://www.peroduasl.lk/traz,,general,active,,links,2026-12-01T11:26:12Z,,Discover Perodua Traz,794e08bf9fd37b07f81f82914dfa8b29e0094cea11f27b46ca268edb35eb5e1e,1

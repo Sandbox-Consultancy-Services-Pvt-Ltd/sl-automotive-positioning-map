@@ -1,12 +1,12 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 16,
-      "sha256": "ec31ed9635caa951b1993dda5d4219c34a9d5405ae18c1b93e2c607fb62b4160"
+      "rows": 17,
+      "sha256": "ef686da11b46e0e217d2bfeb7c3acaa1c21d4d28c2faf6c15b05d81433e607c1"
     },
     "pages_index.csv": {
-      "rows": 122,
-      "sha256": "c12c87afc60d7f1adfd0b844662c4f79ff1af94712461c9fe7ff2bc046ff167e"
+      "rows": 160,
+      "sha256": "4f7ce176e5dbecb20d9e28357a251487e081145337a7aa91491b296107ae4c86"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -25,7 +25,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-01T09:00:23Z",
+  "generated_at": "2026-12-01T11:41:11Z",
   "kind": "official_company",
   "name": "Browns EV",
   "schema_version": 5,

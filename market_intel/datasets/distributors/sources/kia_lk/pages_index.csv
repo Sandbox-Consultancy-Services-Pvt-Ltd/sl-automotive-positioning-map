@@ -1,14 +1,503 @@
 source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
-kia_lk,https://www.kia.lk/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/2023-ev6-gt/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/carnival/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/clavis/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/ev-3/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/ev5/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/ev9/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/picanto-2026/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/seltos-2026/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/sonet/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/sorento-2025/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/sportage/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-kia_lk,https://www.kia.lk/product/tasman/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
+kia_lk,https://www.kia.lk/,page,general,active,,"seeds,sitemap,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:55:38 GMT",Discover the Power of Movement,839e40169f3be46c1cf34729a740b08b68e9445c297492b47b678243dd289dd6,1
+kia_lk,https://www.kia.lk/2013/10/29/cerato-launch-2013/,post,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:38:00 GMT",Cerato launch 2013,17a1ddc805f2f5a45de60b996634a4c4d85bdeea90fc8a1d9e1f31589863fe68,1
+kia_lk,https://www.kia.lk/2013/10/29/kia-unveils-2013-sorento-in-colombo/,post,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:38:04 GMT",Kia unveils 2013 Sorento in Colombo,19500423f180ad33d993afdb3f3acc5b2ec3fbd5348e6a57baebdf1b25417b14,1
+kia_lk,https://www.kia.lk/2013/10/30/sri-lanka-wins-kias-distributor-of-distinction-award-for-asia/,post,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:57 GMT",Sri Lanka wins Kia’s ‘Distributor of Distinction’ award for Asia,f86ba6b50697b4323c1b9b999b4b8b7fa417b82543482deaa0799523a0527897,1
+kia_lk,https://www.kia.lk/2013/10/31/youtube-music-awards/,post,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:54 GMT",YouTube music awards,4783ffa1359e5fb31b72438aa24a7e2d0c7d37423cc0a18a8cfba03ba73bd175,1
+kia_lk,https://www.kia.lk/2013/11/01/the-voice/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:51 GMT",The voice,d8626f54ca4382247d78bcc9c1d0e374f22b38b30ba2a5539680b6d6c9e5b36c,1
+kia_lk,https://www.kia.lk/2014/02/14/kia-launches-new-website-for-sri-lanka/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:49 GMT",Kia launches new website for Sri Lanka,634034510095adc5da8b3b5e38732c29b625b9a450c7fdeec783c60824650b06,1
+kia_lk,https://www.kia.lk/2015/02/26/kia-opens-elegant-showroom-and-service-center-in-kurunegala/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:47 GMT",Kia opens elegant showroom and service center in Kurunegala,2a94b62f9bc6f004fbdaa8ed3cd1fa6ed6c5cddef2847e58cbabfb2c69e762b7,1
+kia_lk,https://www.kia.lk/2015/06/09/kia-motors-lanka-partners-with-aitken-spence-to-deploy-oracle-solution-to-automate-processes/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:44 GMT",Kia Motors (Lanka) partners with Aitken Spence to deploy Oracle Solution to automate processes,457d7276d8b11210b4b062995f93ef9acc0dde47ff54f53e2aae432517776a64,1
+kia_lk,https://www.kia.lk/2015/08/10/kia-redefines-space-with-launch-of-all-new-grand-carnival-mpv-in-sri-lanka/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:39 GMT",Kia redefines space with launch of all-new Grand Carnival MPV in Sri Lanka,ff1c77bddd08edb7f6821e2f2cb8fd946a4c2e6bf309279bd2cef5b14e461bff,1
+kia_lk,https://www.kia.lk/2015/08/10/kia-unveils-its-all-new-2016-sorento-in-sri-lanka/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:41 GMT",Kia unveils its all-new 2016 Sorento in Sri Lanka,0929391576953e1f22080b3df3daf89f4392ec325bfd36828e8afa2e39465e9e,1
+kia_lk,https://www.kia.lk/2015/11/02/kia-powers-up-its-support-for-royal-rugbykia-powers-up-its-support-for-royal-rugby/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:36 GMT",Kia powers-up its support for Royal Rugby,ec789dc6c6e81b478320e2d96a45ee6c105feaf483a904534684acc16fd65b41,1
+kia_lk,https://www.kia.lk/2016/01/29/kia-out-to-boost-royal-rugby-further/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:34 GMT",Kia out to boost Royal rugby further,76a6c77f21135a156eef4d35c182dbd16f095e42e415cf256631e1148725eedf,1
+kia_lk,https://www.kia.lk/2016/02/09/kia-motors-lanka-supports-training-at-technical-colleges/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:32 GMT",Kia Motors (Lanka) supports training at Technical Colleges,ff5bf236390dc77a9fa6b0064c265e6a750c96cf25a8b606ab4ccb05ea222cd5,1
+kia_lk,https://www.kia.lk/2016/04/28/kias-4th-generation-sportage-unveiled-at-exclusive-media-preview-in-colombo/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:29 GMT",Kia’s 4th generation Sportage unveiled at exclusive media preview in Colombo,5f62c0d23b756be936f37170fed3e503a080d1ad185fcb88617ccad5162fe4e3,1
+kia_lk,https://www.kia.lk/2016/07/27/kia-rises-in-the-east-with-smart-new-sales-centre-in-batticaloa/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:27 GMT",Kia rises in the East with smart new Sales Centre in Batticaloa,e1209ab3676afaed3ba5a2e03706e96b11706a1f7020a5410e5bb244511e5440,1
+kia_lk,https://www.kia.lk/2016/09/01/kia-bares-its-soul-in-sri-lanka-with-latest-addition-to-iconic-range/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:24 GMT",Kia bares its Soul in Sri Lanka with latest addition to iconic range,dd28f610cc0de646d9822622c12c4ffa58508cd40e7c6a6423ecc44e7720e212,1
+kia_lk,https://www.kia.lk/2016/10/04/kia-announces-new-5-year-warranty-on-its-picanto-compact-car/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:21 GMT",Kia announces new 5-year warranty on its Picanto compact car,45684378a57c4efcb55c7152ab26e65c2b491e7c2fb56ff053a214b6c0e017e5,1
+kia_lk,https://www.kia.lk/2017/06/15/kias-class-champion-the-2017-picanto-revealed-in-colombo/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:19 GMT","Kia’s ‘Class Champion’, The 2017 Picanto Revealed in Colombo",bd1b854bbc2b535dd77139c2c811156dc88ef35694efb6631f8b0adee2da1535,1
+kia_lk,https://www.kia.lk/2017/07/21/kia-donates-rs-15-million-to-build-preschool-in-sri-lanka/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:16 GMT",Kia donates Rs 15 Million to build preschool in Sri Lanka,dd1c29ca1ae0602d471e08e59fec75455d689fce220e96dffdcdbc697ddaf816,1
+kia_lk,https://www.kia.lk/2017/08/21/kia-ranked-no-1-automobile-brand-for-quality-in-usa-ranking/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:14 GMT",Kia ranked No 1 automobile brand for quality in USA ranking,17bd27b795a2577d6a980c94a6c515984c46c62121a30f1a75f2f709abeb56a0,1
+kia_lk,https://www.kia.lk/2018/03/06/kia-motors-revs-up-for-growth-with-rs-800-mn-malabe-complex-as-nucleus/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:11 GMT",Kia Motors revs up for growth with Rs 800 mn. Malabe complex as nucleus,cce5086cc4040596d7796bcfa19cc044dee531d03b3d0bd26c63183a89e2f292,1
+kia_lk,https://www.kia.lk/2018/08/06/kia-opens-car-care-centre-at-kirula-road-colombo-5/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:09 GMT","Kia opens car care centre at Kirula Road, Colombo 5",ec9fd1df140414ca4496747a5f2abc62d0ba127d4bf92952edb52d1c2d635d18,1
+kia_lk,https://www.kia.lk/2018/08/13/kia-opens-a-showroom-in-kandy/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:06 GMT",Kia opens a showroom in Kandy,5564bd1a3e1bab2f5987291b802a6891994b43f2725afcbe7dc3a6b6ee8da742,1
+kia_lk,https://www.kia.lk/2019/11/06/kia-to-revive-the-buzz-of-motoring-with-sri-lanka-debut-of-stonic-seltos-and-niro/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:03 GMT","Kia to revive the buzz of motoring with Sri Lanka debut of Stonic, Seltos and Niro",f3285bfe5beea060f5c6fb0941c40f0135171ca52317c2225088ca12e442b1bf,1
+kia_lk,https://www.kia.lk/2020/12/14/kias-2020-sorento-beats-aston-martin-bmw-to-win-golden-steering-wheel-in-germany-2/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:37:00 GMT",Kia’s 2020 Sorento beats Aston Martin & BMW to win ‘Golden Steering Wheel’ in Germany,c9204572ba13d72348322dc3ed5aa09990c3e768878562a6a427f5f8335eba70,1
+kia_lk,https://www.kia.lk/2021/11/09/kia-motors-lanka-appoints-coo-andrew-perera-as-managing-director/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:06:55 GMT",Kia Motors (Lanka) appoints COO Andrew Perera as Managing Director,e0b56201ef1c817fb5bf80dd1e604e5303c72505c914f5b42527799b0aa05544,1
+kia_lk,https://www.kia.lk/2021/11/11/autopoint-expands-into-multi-brand-vehicle-service-and-repairs/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:56 GMT",Autopoint expands into multi-brand vehicle service and repairs,d1ddb8aa19d0175613d897b9740836624a0860e97253946eeb8eedb7bb39f935,1
+kia_lk,https://www.kia.lk/2021/12/15/kia-motors-lanka-launches-customer-mobile-app-for-instant-access-to-kia-services/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:00Z,"Tue, 01 Dec 2026 10:36:29 GMT",Kia Motors (Lanka) launches customer mobile app for instant access to Kia services,d6cee631b597c7b52f616e98fa2dd92d8c77ae45681527c89bc0e51a7991c385,1
+kia_lk,https://www.kia.lk/2023/02/08/its-no-myth-kia-surprises-again-with-confident-and-hip-seltos/,post,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:53 GMT",It’s no myth: KIA surprises again with confident and hip Seltos,bda1c2c39e977359201adc804963626f321c0f46a0c2df0f8dbc25604628b411,1
+kia_lk,https://www.kia.lk/2023/02/08/its-raining-suvs-at-kia-enter-the-all-new-sporty-and-confident-stonic/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:49 GMT",It’s raining SUVs at Kia: enter the all new sporty and confident ‘Stonic’,74b8899339b2952852afb124a0efa37087c02e144017913e660fdc2bd06036d3,1
+kia_lk,https://www.kia.lk/2023/02/08/sri-lanka-distributor-begins-adoption-of-kias-bold-new-logo-and-brand-persona/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:51 GMT",Sri Lanka distributor begins adoption of Kia’s bold new logo and brand persona,33fc881727667a158c2f4ac60245d036021b9fa0ab0bf86b320fcf50a9c5b0a9,1
+kia_lk,https://www.kia.lk/2023/02/08/the-magic-of-pure-hybrid-kias-all-new-2020-niro-debuts-in-sri-lanka/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:46 GMT",The magic of Pure Hybrid: Kia’s all-new 2020 Niro debuts in Sri Lanka,fdfafcf9bb945360be7054b51308db0b9efc27b3dd5787477bcbbd541b6e171a,1
+kia_lk,https://www.kia.lk/2023/03/23/kia-invests-in-new-car-care-centre-in-narahenpita-colombo-5/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:43 GMT","Kia Invests in New Car Care Centre in Narahenpita, Colombo 5",5cb68ad5f79c437dff5d5237ceaaada4c776f401be81af2bfdc391de8a9609b6,1
+kia_lk,https://www.kia.lk/2023/08/14/kia-motors-lanka-wins-bronze-at-2023-bestweb-lk-awards/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:39 GMT",Kia Motors (Lanka) wins Bronze at 2023 BestWeb.lk awards,505e71f094ebbcef0d97dad181e26ee80f947a98e071f16f675d7ec7d88b44d6,1
+kia_lk,https://www.kia.lk/2023/08/14/kia-storms-back-into-sri-lanka-with-the-sonet-smart-urban-suv/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:41 GMT",KIA storms back into Sri Lanka with the ‘Sonet’ smart urban SUV,821bbb75dba84130a83a36bc4e0e5b4fdbffefe487c2a127932838f85da9362e,1
+kia_lk,https://www.kia.lk/2025/07/25/kia-storms-back-into-sri-lanka-with-the-sonet-smart-urban/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:36 GMT",Kia unveils the all-new 2026 Sportage and Carnival Hybrids in Sri Lanka,84b15c0239ccb53539a86edabbf42e03c2351b6cf83bb9e67f701b7a2359e3bc,1
+kia_lk,https://www.kia.lk/2025/10/27/kia-redefines-sri-lankas-automotive-landscape-with-all-new-2026-sorento-hybrid-exciting-ev5/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:34 GMT",Kia redefines Sri Lanka’s automotive landscape with all-new 2026 Sorento Hybrid & exciting EV5,ce463a31ed9d870cf2fd84e06251455524914b6ca37204fada2cc40616cf578c,1
+kia_lk,https://www.kia.lk/2026/04/08/kia-drives-into-colombos-skyline-with-landmark-showroom-at-altair/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:36:32 GMT",Kia drives into Colombo’s skyline with landmark showroom at Altair,372b0ffbbf11bb1025a043d8b0ea969203858d89f58a1543b8c560cca69daf99,1
+kia_lk,https://www.kia.lk/2026/08/13/kia-motors-lanka-secures-corporate-fleet-order-from-cbl-group-for-kia-sonet-suvs/,post,general,active,,"links,rss,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:38:06 GMT",Kia Motors (Lanka) secures corporate fleet order from CBL Group for Kia Sonet SUVs,fa904ddd9e64c5ee6e491dedea4beca74e7dc505e7c4cb65a1303ea54dc2cf14,1
+kia_lk,https://www.kia.lk/404-2/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:27 GMT",404 | KIA,f5ba012e591055febb6416a9e150dad9981165bf28363551fba52cef4c8d9711,1
+kia_lk,https://www.kia.lk/?cms_block=360-slider-new-template-multiple-pictures-ev6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-18T05:31:33,,,0
+kia_lk,https://www.kia.lk/?cms_block=about-brand,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-26T14:14:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-exterior-colors,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-15T10:54:58,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-interior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T19:28:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-interior-duplicate-20246,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-23T03:58:22,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-interior-duplicate-20246-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-23T05:15:20,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-interior-duplicate-20246-duplicate-20265,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T07:13:24,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-23T08:36:53,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T17:15:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-22T14:58:19,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-22T15:02:00,,,0
+kia_lk,https://www.kia.lk/?cms_block=carnival-safety-2-duplicate-19557,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-11T09:42:54,,,0
+kia_lk,https://www.kia.lk/?cms_block=category-banner,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:42:38,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T17:35:53,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T11:53:38,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T03:56:36,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-31T03:14:42,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T04:00:37,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T04:05:40,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T05:23:51,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T06:11:20,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-safety-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T06:19:07,,,0
+kia_lk,https://www.kia.lk/?cms_block=clavis-safety-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T06:37:19,,,0
+kia_lk,https://www.kia.lk/?cms_block=contact-us-infobox,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-10-12T16:31:20,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-22T04:53:09,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-exterior-color-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T17:37:10,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T13:49:06,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-18T14:40:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-18T14:42:58,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T18:52:05,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T19:00:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev3-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T19:09:54,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev5-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-29T19:54:40,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev5-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-07T07:25:13,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev5-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T13:52:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev5-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T13:47:51,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:59:02,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:37:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:58:10,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:36:22,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:57:45,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:35:18,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:57:13,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:33:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:56:49,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-performance-5-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:32:45,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T18:04:21,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:02:47,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T18:05:45,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:03:15,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T18:06:14,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:03:47,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T18:06:37,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:24:35,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T18:07:09,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-5-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:28:07,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-06T12:03:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-gt-safety-6-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:26:05,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-30T04:11:15,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-interior-color-duplicate-21605,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T13:32:56,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev6-interior-color-duplicate-21605-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T06:40:33,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-18T04:19:34,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-07T06:44:49,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T19:20:51,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-21T18:10:18,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-21T18:12:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-performance-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-21T18:15:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-21T18:20:20,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T19:23:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=ev9-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-21T19:46:46,,,0
+kia_lk,https://www.kia.lk/?cms_block=footer-1-column-darck,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-31T13:41:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=footer-1-column-light,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-09-01T13:44:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:10:54,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-performance-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:43:55,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:10:44,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-performance-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:43:06,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:38:34,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-safety-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:16:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:38:04,,,0
+kia_lk,https://www.kia.lk/?cms_block=k2500-safety-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:17:27,,,0
+kia_lk,https://www.kia.lk/?cms_block=lamp-extra-content,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-27T12:22:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-blog,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-11-03T14:38:47,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-category,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:25:02,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-category-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:32:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-category-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:33:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-category-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:33:16,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-category-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:33:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-category-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:33:41,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-category-7,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:33:49,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-home,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:43:37,,,0
+kia_lk,https://www.kia.lk/?cms_block=menu-shop,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-11-03T14:23:59,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:02:41,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-performance-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:40:17,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:02:15,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-performance-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:39:24,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:01:53,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-performance-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:38:59,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T14:55:05,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:39:23,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T14:55:49,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:39:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T14:57:38,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:40:14,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T14:56:37,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:40:41,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T14:59:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-5-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:41:09,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T14:58:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-ev-safety-6-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:41:41,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-ev-interior-duplicate-15650,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-08-11T11:50:58,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-interior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-05-08T08:03:10,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:05:22,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-performance-1-duplicate-14080,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:45:06,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:04:00,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-performance-2-duplicate-14082,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:44:46,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:03:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-performance-3-duplicate-14083,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:44:18,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T18:04:19,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-safety-1-duplicate-14084,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:03:25,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T18:04:05,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-safety-2-duplicate-14088,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:02:54,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T18:03:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=niro-hybrid-safety-3-duplicate-14089,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T13:03:32,,,0
+kia_lk,https://www.kia.lk/?cms_block=open-pop-up,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-31T13:30:58,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-29T19:27:59,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T19:24:24,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T17:42:02,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T10:15:43,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T17:44:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:55:34,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T17:46:59,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-3-mobille,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:54:59,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T17:48:55,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-performance-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:54:50,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:20:09,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-1-26,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-03T11:34:57,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T11:46:46,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:22:24,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-2-26,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T18:08:06,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T11:47:31,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:22:46,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-3-26,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-03T12:03:57,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T11:49:14,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:21:25,,,0
+kia_lk,https://www.kia.lk/?cms_block=picanto-safety-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T11:49:50,,,0
+kia_lk,https://www.kia.lk/?cms_block=pop-up,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-02-15T07:46:55,,,0
+kia_lk,https://www.kia.lk/?cms_block=pre-owned-diesel,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-06-19T15:19:49,,,0
+kia_lk,https://www.kia.lk/?cms_block=pre-owned-petrol,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-06-19T15:10:38,,,0
+kia_lk,https://www.kia.lk/?cms_block=prefooter,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:41:57,,,0
+kia_lk,https://www.kia.lk/?cms_block=product-tab1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-30T10:56:04,,,0
+kia_lk,https://www.kia.lk/?cms_block=product-tab2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-30T10:57:45,,,0
+kia_lk,https://www.kia.lk/?cms_block=product-tab3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-31T06:19:53,,,0
+kia_lk,https://www.kia.lk/?cms_block=product-tab4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-30T10:58:53,,,0
+kia_lk,https://www.kia.lk/?cms_block=promo-popup,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:39:28,,,0
+kia_lk,https://www.kia.lk/?cms_block=promo-popup-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-09-10T13:43:12,,,0
+kia_lk,https://www.kia.lk/?cms_block=responsive-360-slider-niro-hybrid-new,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-05-08T07:52:07,,,0
+kia_lk,https://www.kia.lk/?cms_block=responsive-360-slider-picanto-new-duplicate-14322,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-05-18T09:27:36,,,0
+kia_lk,https://www.kia.lk/?cms_block=responsive-360-slider-seltos-new,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-05-12T10:21:14,,,0
+kia_lk,https://www.kia.lk/?cms_block=responsive-360-slider-seltos-new-duplicate-15339,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-12-18T05:05:50,,,0
+kia_lk,https://www.kia.lk/?cms_block=responsive-360-slider-test,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-05-14T08:32:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-exterior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-23T08:53:59,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:08:45,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:31:17,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:08:04,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:30:17,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:07:28,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:29:41,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:06:56,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:28:10,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:06:22,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-performance-5-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-24T14:00:35,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:49:38,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-safety-1-26,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T03:27:32,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-safety-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:36:34,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-09T16:49:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-safety-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:37:03,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-16T14:39:41,,,0
+kia_lk,https://www.kia.lk/?cms_block=seltos-safety-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:37:31,,,0
+kia_lk,https://www.kia.lk/?cms_block=shipping-delivery,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-30T15:40:09,,,0
+kia_lk,https://www.kia.lk/?cms_block=size-and-packaging-guidelines,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-31T13:49:09,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-carnival-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-09T05:00:36,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-ev9-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-09T05:57:27,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-ev9-new-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T12:08:57,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-picanto,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-17T08:49:40,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-picanto-26,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T17:32:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-seltos-exterior-color-duplicate-22144,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T17:34:07,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-sonet-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-07T09:59:32,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-sonet-duplicate-20065,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-17T07:16:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-sorento-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T17:30:22,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-sorento-exterior-color-duplicate-21706,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-07T03:04:06,,,0
+kia_lk,https://www.kia.lk/?cms_block=slider-sportage-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-06T17:29:25,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-accessories-interior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-09T06:20:43,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-accessories-intterior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-11-25T06:20:10,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-exterior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T10:45:53,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-interior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-03T03:13:22,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T07:21:03,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T10:41:05,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T07:25:03,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T07:30:06,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T07:31:45,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T07:35:44,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T07:37:14,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-safety-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T07:38:42,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-safety-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T14:24:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-safety-7,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-24T18:20:46,,,0
+kia_lk,https://www.kia.lk/?cms_block=sonet-slider-new,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-12-18T05:14:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-26-safety-1-duplicate-19634,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-03T14:18:00,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-hybrid-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-22T08:16:18,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-08T10:04:23,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T17:00:44,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T16:43:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T16:56:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T12:11:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T11:45:00,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-safety-2-duplicate-19644,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-03T15:51:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T16:18:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T11:53:49,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-safety-4-duplicate-19662,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-03T15:57:42,,,0
+kia_lk,https://www.kia.lk/?cms_block=sorento-safety-5-duplicate-19786-duplicate-22557,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-09T07:44:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:01:21,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-24T13:53:57,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:00:54,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-24T13:53:17,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T10:00:27,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-24T13:52:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-25T09:59:39,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-performance-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-24T13:52:21,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T16:24:35,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-1-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:48:56,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T16:25:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-2-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:49:23,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T16:26:05,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-3-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:50:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T16:26:31,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-4-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:51:23,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-14T16:26:54,,,0
+kia_lk,https://www.kia.lk/?cms_block=soul-ev-safety-5-mobile,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T14:50:56,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:01:50,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-26T17:01:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-26T16:31:11,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:05:48,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:06:57,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T15:45:51,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-7,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-10-07T16:04:29,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-performance-8,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-09T08:05:39,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:10:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:11:56,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:13:14,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:14:23,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-safety-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-06-23T15:15:54,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-safety-5-duplicate-19786,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-09T07:40:40,,,0
+kia_lk,https://www.kia.lk/?cms_block=sportage-specs-dimensions-duplicate-20368,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-07-17T07:31:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-360-slider-new,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-05-12T07:51:51,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-interior,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-08-11T10:47:24,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-08T17:36:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-performance-1-duplicate-13325,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T12:31:22,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-08T17:38:37,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-performance-2-duplicate-13339,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T12:32:00,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-08T17:39:20,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-performance-3-duplicate-13340,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T12:32:31,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-08T17:40:15,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-1-duplicate-13355,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T12:33:05,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-08T17:42:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-2-duplicate-13356,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T12:33:36,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-08T17:42:49,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-3-duplicate-13357,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T12:34:26,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-03-08T17:43:19,,,0
+kia_lk,https://www.kia.lk/?cms_block=stonic-safety-4-duplicate-13358,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-04-11T12:35:17,,,0
+kia_lk,https://www.kia.lk/?cms_block=stool-extra-content,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2021-08-27T12:16:19,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-exterior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-09T04:53:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-interior-color,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-07T06:42:28,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-performance-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-27T16:29:52,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-performance-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-27T16:31:51,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-performance-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T09:32:27,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-safety-1,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T09:39:08,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-safety-2,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T09:42:40,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-safety-3,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T09:47:44,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-safety-4,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T09:49:27,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-safety-5,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T09:50:12,,,0
+kia_lk,https://www.kia.lk/?cms_block=tasman-safety-6,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-02T09:50:53,,,0
+kia_lk,https://www.kia.lk/?cms_block=test-pre-owned-slider,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-06-22T15:44:42,,,0
+kia_lk,https://www.kia.lk/?cms_block=test-pre-owned-slider-duplicate-18487,cms_block,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-06-22T15:45:30,,,0
+kia_lk,https://www.kia.lk/?p=21795&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T09:47:18,,,0
+kia_lk,https://www.kia.lk/?p=21848&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-09T05:02:58,,,0
+kia_lk,https://www.kia.lk/?p=21851&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:03:15,,,0
+kia_lk,https://www.kia.lk/?p=21856&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:59:27,,,0
+kia_lk,https://www.kia.lk/?p=21858&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T11:01:29,,,0
+kia_lk,https://www.kia.lk/?p=21860&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T11:05:29,,,0
+kia_lk,https://www.kia.lk/?p=21862&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T11:07:50,,,0
+kia_lk,https://www.kia.lk/?p=21864&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T11:10:52,,,0
+kia_lk,https://www.kia.lk/?p=21866&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:51:12,,,0
+kia_lk,https://www.kia.lk/?p=21868&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-07-14T16:56:15,,,0
+kia_lk,https://www.kia.lk/?p=21870&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:00:07,,,0
+kia_lk,https://www.kia.lk/?p=21872&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-08T12:24:51,,,0
+kia_lk,https://www.kia.lk/?p=21878&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-08T12:24:29,,,0
+kia_lk,https://www.kia.lk/?p=21881&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-02-19T14:34:10,,,0
+kia_lk,https://www.kia.lk/?p=21884&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T09:34:55,,,0
+kia_lk,https://www.kia.lk/?p=21887&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:53:03,,,0
+kia_lk,https://www.kia.lk/?p=21890&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-11-17T07:09:28,,,0
+kia_lk,https://www.kia.lk/?p=21893&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:54:16,,,0
+kia_lk,https://www.kia.lk/?p=21896&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-02-19T14:36:25,,,0
+kia_lk,https://www.kia.lk/?p=21899&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:48:12,,,0
+kia_lk,https://www.kia.lk/?p=21902&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:47:11,,,0
+kia_lk,https://www.kia.lk/?p=21905&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:46:19,,,0
+kia_lk,https://www.kia.lk/?p=21908&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T09:33:22,,,0
+kia_lk,https://www.kia.lk/?p=21911&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:45:24,,,0
+kia_lk,https://www.kia.lk/?p=21917&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:44:27,,,0
+kia_lk,https://www.kia.lk/?p=21920&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:40:45,,,0
+kia_lk,https://www.kia.lk/?p=21923&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:23:49,,,0
+kia_lk,https://www.kia.lk/?p=21936&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:42:24,,,0
+kia_lk,https://www.kia.lk/?p=21939&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:21:18,,,0
+kia_lk,https://www.kia.lk/?p=21942&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:26:07,,,0
+kia_lk,https://www.kia.lk/?p=21948&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:28:02,,,0
+kia_lk,https://www.kia.lk/?p=21951&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:28:52,,,0
+kia_lk,https://www.kia.lk/?p=21954&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:22:38,,,0
+kia_lk,https://www.kia.lk/?p=21957&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:29:58,,,0
+kia_lk,https://www.kia.lk/?p=21960&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:30:54,,,0
+kia_lk,https://www.kia.lk/?p=21963&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:31:47,,,0
+kia_lk,https://www.kia.lk/?p=21966&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:32:46,,,0
+kia_lk,https://www.kia.lk/?p=21969&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T09:48:21,,,0
+kia_lk,https://www.kia.lk/?p=21972&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-02-19T14:35:39,,,0
+kia_lk,https://www.kia.lk/?p=21975&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-02-19T14:33:01,,,0
+kia_lk,https://www.kia.lk/?p=21978&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:34:43,,,0
+kia_lk,https://www.kia.lk/?p=21981&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:37:47,,,0
+kia_lk,https://www.kia.lk/?p=21984&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-08T12:12:32,,,0
+kia_lk,https://www.kia.lk/?p=21987&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:38:16,,,0
+kia_lk,https://www.kia.lk/?p=22089&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:39:06,,,0
+kia_lk,https://www.kia.lk/?p=22282&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-09-08T12:10:30,,,0
+kia_lk,https://www.kia.lk/?p=22283&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T12:01:36,,,0
+kia_lk,https://www.kia.lk/?p=22284&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T12:01:37,,,0
+kia_lk,https://www.kia.lk/?p=22285&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T12:01:37,,,0
+kia_lk,https://www.kia.lk/?p=22286&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T12:01:37,,,0
+kia_lk,https://www.kia.lk/?p=22287&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T12:01:37,,,0
+kia_lk,https://www.kia.lk/?p=22288&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T12:01:37,,,0
+kia_lk,https://www.kia.lk/?p=22289&post_type=popup_theme,popup_theme,general,active,,wp_rest,2026-12-01T10:36:01Z,2025-08-21T12:28:04,,,0
+kia_lk,https://www.kia.lk/?p=22536&post_type=popup,popup,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-09-07T10:20:13,,,0
+kia_lk,https://www.kia.lk/?woodmart_size_guide=size-and-packaging-guidelines,woodmart_size_guide,general,active,,wp_rest,2026-12-01T10:36:01Z,2023-01-11T13:56:30,,,0
+kia_lk,https://www.kia.lk/?wpsl_stores=kia-motors-lanka-head-office,wpsl_stores,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-25T12:45:40,,,0
+kia_lk,https://www.kia.lk/?wpsl_stores=kia-showroom-altair-colombo,wpsl_stores,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-04-09T04:57:40,,,0
+kia_lk,https://www.kia.lk/?wpsl_stores=kurunegala,wpsl_stores,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-03-25T12:46:41,,,0
+kia_lk,https://www.kia.lk/author/3csa/,author,general,active,,sitemap,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:06 GMT","3CSA, Author at KIA",7cbd0e22a564eeb68204ee36e98e9eebea4d53cf9e8b00b7f836b81cea3595f8,1
+kia_lk,https://www.kia.lk/author/kiaitkialanka-lk/,author,general,active,,sitemap,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:01 GMT","Kia, Author at KIA",6c2053097ee2890b9114014eaf6d16aa90bfa151b2c9af36578bb4bb2f16cdf1,1
+kia_lk,https://www.kia.lk/blog/,post,general,active,,"sitemap,wp_rest",2026-12-01T10:36:00Z,"Tue, 01 Dec 2026 10:36:27 GMT",Blog | KIA,d3ff9716bfeebbd56de12d60fa0b1b3bb01b720dad7820e60317d860f7d2ce0c,1
+kia_lk,https://www.kia.lk/bod/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:06:55 GMT",CEO & Board of Directors,20ab6f982d91b2b3f177c3e88a2154166f306ff3c85d7d5913e3d6dbef1da270,1
+kia_lk,https://www.kia.lk/branch-locator,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:28:19 GMT",,,0
+kia_lk,https://www.kia.lk/branch-locator/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:28:19 GMT",Find a dealer near you,1c03303e69755fc7c7fa3e61139415f9571db0aa7d0a7dcd3d040aa61b5fb821,1
+kia_lk,https://www.kia.lk/brand-new-cars-suvs/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:57:51 GMT",,,0
+kia_lk,https://www.kia.lk/brand-new/,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:57:51 GMT",,,0
+kia_lk,https://www.kia.lk/careers,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:58:48 GMT",,,0
+kia_lk,https://www.kia.lk/careers/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:58:48 GMT",Careers,9f02601c8d59beae20c5c8d1ac196255ebc1bcd321962c7f741b55833f611d24,1
+kia_lk,https://www.kia.lk/carnival/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:13:03 GMT",,,0
+kia_lk,https://www.kia.lk/category/local-media-center/,category,general,active,,"links,sitemap",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:32:29 GMT",Local Media Centre,3add8cd352e99f8e2806fb0b1d95c7afaceddba3f9618dcd804c9eaef141737b,1
+kia_lk,https://www.kia.lk/cdn-cgi/l/email-protection,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/certified-pre-owned-contact-us/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:38:11 GMT",Purchase a Pre-Owned Vehicle.,69b206139abc774c05898e9f1f40d86f7ebe8656a1e603d994236277866a04b4,1
+kia_lk,https://www.kia.lk/clavis/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:04:46 GMT",,,0
+kia_lk,https://www.kia.lk/contact-us,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:05:41 GMT",,,0
+kia_lk,https://www.kia.lk/contact-us/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:05:41 GMT",Contact Us,a64fa155fef6475855263be64ec303a1b7b4228ab664ee811b295ae6b27bca44,1
+kia_lk,https://www.kia.lk/cookie-policy,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:14 GMT",,,0
+kia_lk,https://www.kia.lk/cookie-policy/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:14 GMT",Cookies Policy,c11ac8fed236243b1a9c99b7fb9297e8691745137e115773db2157df790d98e6,1
+kia_lk,https://www.kia.lk/disclaimer/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:23 GMT",Disclaimer,cb7bf4ac03185e448aea4fa86bb6da9ca1cc289042584b36bf992b29ab7352bb,1
+kia_lk,https://www.kia.lk/ev-3/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:58:20 GMT",,,0
+kia_lk,https://www.kia.lk/ev5/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:58:17 GMT",,,0
+kia_lk,https://www.kia.lk/ev6-2023/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:57:51 GMT",,,0
+kia_lk,https://www.kia.lk/ev9/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:01:02 GMT",,,0
+kia_lk,https://www.kia.lk/faq/,page,general,active,,"links,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:59:51 GMT",FAQ | KIA,f21786308b28c5e2e78c6f57649f566e8db19397c383a77812c213007c6776bb,1
+kia_lk,https://www.kia.lk/home-kia-2-2/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:48 GMT",Discover the Power of Movement,10b95d4233ca49d886ce35b9c444bab52376d1b1e38dc265e57d75749a8b257d,1
+kia_lk,https://www.kia.lk/inquire-now/,page,general,active,,"links,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:05:41 GMT",,,0
+kia_lk,https://www.kia.lk/kia-genuine-accessories-2/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:17 GMT",,,0
+kia_lk,https://www.kia.lk/kia-genuine-accessories/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:57:30 GMT",Kia Genuine Accessories,b90feaa0bad9c2a2b4af137b7c9786a90a4ae707c9dd220f9bea5dd72ffba77d,1
+kia_lk,https://www.kia.lk/local-media-centre-test/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:31 GMT",,,0
+kia_lk,https://www.kia.lk/local-media-centre/,page,general,active,,"links,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:32:29 GMT",,,0
+kia_lk,https://www.kia.lk/my-account/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,2026-08-01T14:18:35,My account | KIA,2139551a21cb6d2ec6cb0fce214aadc551cc85ccecdc820981c8dd8448cfe245,1
+kia_lk,https://www.kia.lk/offers,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:38:23 GMT",,,0
+kia_lk,https://www.kia.lk/offers/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:38:23 GMT",Latest Offers,9400593df48c2b3cfc0f4d70c6201377b3b18beba2c77549ccccb6fcb9f17e84,1
+kia_lk,https://www.kia.lk/picanto-2026/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:56:45 GMT",,,0
+kia_lk,https://www.kia.lk/pre-owned,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:17:45 GMT",,,0
+kia_lk,https://www.kia.lk/pre-owned-cars-suvs-old/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:36 GMT",Certified Pre-owned (CPO),5e54ea39b5233caa195f0999bb7aa3249b888bbb2cc4369f0a3ffba8db749764,1
+kia_lk,https://www.kia.lk/pre-owned-cars-suvs/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:17:45 GMT",Certified Pre-owned (CPO),efbe259c198934e929fa4834573976726ef2ffd7eb832f9610a6ed04d27e9da0,1
+kia_lk,https://www.kia.lk/privacy-policy,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:12 GMT",,,0
+kia_lk,https://www.kia.lk/privacy-policy/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:12 GMT",Privacy Policy,40bac64a07631498944116bc0ab562e4a0b333f60c233705fbbf7394f889f9b5,1
+kia_lk,https://www.kia.lk/product-category/double-cabs/,product_cat,general,active,,"links,sitemap",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:34:46 GMT",Double Cabs,12ca6a793529b96481cbbf5d5ab60d2d3317862a1dfb1ad02ea661d647ad47b8,1
+kia_lk,https://www.kia.lk/product-category/double-cabs/?per_page=12,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/double-cabs/?per_page=18,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/double-cabs/?per_page=24,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/double-cabs/?per_page=9,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/double-cabs/?per_row=2&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/double-cabs/?per_row=3&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/double-cabs/?per_row=4&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/double-cabs/?shop_view=list,,general,active,,links,2026-12-01T10:36:01Z,,Double Cabs,3cd52092d576b42eec235b5e5dd0994b84b5f8b2d31cc7d78cc9d9cb0dcc2ef2,1
+kia_lk,https://www.kia.lk/product-category/electric/,product_cat,general,active,,"links,sitemap",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:56:57 GMT",Electric Vehicles,be79b4e49259d482fef8cae3607ce7601914ece27d8280bb5cb7a0e280d3c46c,1
+kia_lk,https://www.kia.lk/product-category/electric/?per_page=12,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/electric/?per_page=18,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/electric/?per_page=24,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/electric/?per_page=9,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/electric/?per_row=2&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/electric/?per_row=3&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/electric/?per_row=4&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/electric/?shop_view=list,,general,active,,links,2026-12-01T10:36:01Z,,Electric Vehicles,5e403adad38224934f6584f80bf11e7dbae75e8070d9ba06fb37ff95f400703a,1
+kia_lk,https://www.kia.lk/product-category/hybrid/,product_cat,general,active,,"links,sitemap",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:13:02 GMT",Hybrid Vehicles,e64cbf8d89221d50c752a2ba8205679eb21aa80dcfc3dd0fa6dd33678b2c1357,1
+kia_lk,https://www.kia.lk/product-category/hybrid/?per_page=12,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/hybrid/?per_page=18,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/hybrid/?per_page=24,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/hybrid/?per_page=9,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/hybrid/?per_row=2&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/hybrid/?per_row=3&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/hybrid/?per_row=4&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/hybrid/?shop_view=list,,general,active,,links,2026-12-01T10:36:01Z,,Hybrid Vehicles,cc7a4f97b4481f5366d5126c6bd6fc49765caa5b8d6c0ecc613bca097e211e20,1
+kia_lk,https://www.kia.lk/product-category/ice/,product_cat,general,active,,"links,sitemap",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:57:50 GMT",ICE Vehicles,0c31f5bdbd6e62b2505e772d4c8702b096242d5f4740d4dfba784ec450e24836,1
+kia_lk,https://www.kia.lk/product-category/ice/?per_page=12,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/ice/?per_page=18,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/ice/?per_page=24,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/ice/?per_page=9,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/ice/?per_row=2&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/ice/?per_row=3&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/ice/?per_row=4&shop_view=grid,,general,active,,links,2026-12-01T10:36:01Z,,,,0
+kia_lk,https://www.kia.lk/product-category/ice/?shop_view=list,,general,active,,links,2026-12-01T10:36:01Z,,ICE Vehicles,11b52451d1de6990048cc3dc73b1c8d42fb0e03653ed6969564299cd72c1305d,1
+kia_lk,https://www.kia.lk/product/2023-ev6-gt/,,general,active,,"links,seeds",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:57:51 GMT",Explore our lineup,bad424b6a75abf5bedf7dc12710d32aedf59259d81d431498cd6d2755e22330b,1
+kia_lk,https://www.kia.lk/product/carnival/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 10:13:03 GMT",KIA Carnival 1.6L TURBO HYBRID,b291741b62f28b658a0d2948f2871966332cda0126ddff008b3ac3dd9709f04b,1
+kia_lk,https://www.kia.lk/product/clavis/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 10:04:46 GMT",Clavis,9602dd327c1299d010a2bcea815b786194aed7fc5e7b463c7c1fc303bc8c466d,1
+kia_lk,https://www.kia.lk/product/ev-3/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:58:20 GMT",EV3,9cbc8daa711e299915a5e0730f18cdebcc65773835fef60b409a3c0c1c069006,1
+kia_lk,https://www.kia.lk/product/ev5/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:58:17 GMT",EV5,26cedc70664d61f8048c66c4c5f396f656cd5916fcb95214d5a4443df8dee653,1
+kia_lk,https://www.kia.lk/product/ev9/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 10:01:02 GMT",EV9,df1ac9657cd8b7193f818388ce85ff0300beaa82b065690f76617432d278550c,1
+kia_lk,https://www.kia.lk/product/picanto-2026/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:56:45 GMT",Picanto,304211e0bd65c19315df000f5700d609cdfe298240c57e0e0d7591bf548695c5,1
+kia_lk,https://www.kia.lk/product/seltos-2026/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 10:35:15 GMT",Seltos,813ee7dcd2276fc9e6bb1574ea6024f10f63ca273afbe6777a421a83f2af3f12,1
+kia_lk,https://www.kia.lk/product/sonet/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:56:05 GMT",Sonet,e69501fffad020d5c7c66f0feaeb2b53703ab4cf1385e4d63ae128c539885438,1
+kia_lk,https://www.kia.lk/product/sorento-2025,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:58:04 GMT",,,0
+kia_lk,https://www.kia.lk/product/sorento-2025/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:58:04 GMT",Sorento Hybrid,e6f4187cdec3978010b034869469b1dd621680453b8c38d3c8a205ece866d2c8,1
+kia_lk,https://www.kia.lk/product/sportage/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:58:17 GMT",Sportage,6f59dce157a2cc11ddc87bc42066a101a6e6cee7a463fad210d46d458be4d571,1
+kia_lk,https://www.kia.lk/product/tasman/,product,general,active,,"links,seeds,wp_rest",2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 10:35:23 GMT",Tasman,6e6657f1c17642af53627247055827230b99a7f4d420ee72b3e767e8186963cf,1
+kia_lk,https://www.kia.lk/request-a-qoute/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:28:19 GMT",Request a Quote | Kia Sri Lanka,b1dc1bab1650a0f49515134159d93289c101ec20f8d8dab13375b05abef6974c,1
+kia_lk,https://www.kia.lk/seltos-2026/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:35:15 GMT",,,0
+kia_lk,https://www.kia.lk/services,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:18:26 GMT",,,0
+kia_lk,https://www.kia.lk/services/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:18:26 GMT",After Sales Services,29e23877e4d19c2eaeb3f766635b67f1b9513789bcf5a816e745668ba2fcc0f0,1
+kia_lk,https://www.kia.lk/shop/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:17:45 GMT",,,0
+kia_lk,https://www.kia.lk/sitemap/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:59:00 GMT",Sitemap | KIA,56218a18abebd45eee3e0074560c569e780ca77ccb215497b481e0c8b0438e32,1
+kia_lk,https://www.kia.lk/sitemap1/,page,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:39:20 GMT",,,0
+kia_lk,https://www.kia.lk/sonet/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:56:05 GMT",,,0
+kia_lk,https://www.kia.lk/sorento-2025/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:58:04 GMT",,,0
+kia_lk,https://www.kia.lk/sportage/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:58:17 GMT",,,0
+kia_lk,https://www.kia.lk/tasman/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:35:23 GMT",,,0
+kia_lk,https://www.kia.lk/test-drive/,page,general,active,,"links,sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:38:15 GMT",Test Drive Kia Vehicles | Kia Sri Lanka,fd2ff8056c9ba4733171bf7925f877b1691f22871f74dd12f500a0b51ba5e63a,1
+kia_lk,https://www.kia.lk/warranty,,general,active,,links,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:06:21 GMT",,,0
+kia_lk,https://www.kia.lk/warranty/,page,general,active,,"sitemap,wp_rest",2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 10:06:21 GMT",5 Year Warranty,2fcfc70387e5f67c591dd0cd49d8c2c35625e3bcbc7119bc9ab5a6b604986f03,1
+kia_lk,https://www.kia.lk/woodmart_layout/2022-k2700/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2023-ev6-gt/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2023-niro-ev/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2023-picanto/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2023-seltos/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2023-soul-ev/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2023-stonic/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2026-picanto/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/2026-seltos/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/carnival/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/ev3/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/ev5/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/ev9/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/niro-hybrid/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/product-archive-layout/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/sonet/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/sorento/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0
+kia_lk,https://www.kia.lk/woodmart_layout/sportage/,woodmart_layout,general,active,,wp_rest,2026-12-01T10:36:01Z,"Tue, 01 Dec 2026 09:55:38 GMT",,,0

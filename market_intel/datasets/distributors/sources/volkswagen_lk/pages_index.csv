@@ -1,0 +1,3 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+volkswagen_lk,https://www.volkswagen.lk/en/models/taigun.html,,general,active,,seeds,2026-12-01T11:37:19Z,"Tue, 01 Dec 2026 11:37:23 GMT",The Taigun,7554321c25234b96d8719d0e4f4131379478dbeaf0c593dabd4c4da350d55077,1
+volkswagen_lk,https://www.volkswagen.lk/en/models/virtus-chrome.html,,general,active,,seeds,2026-12-01T11:37:19Z,"Tue, 01 Dec 2026 11:37:21 GMT",Virtus Chrome,85bc01a09c9ea73f30a0c64b0a75276aa860ac02c155c4a717669c83682697d3,1

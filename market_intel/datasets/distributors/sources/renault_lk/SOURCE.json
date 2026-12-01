@@ -6,7 +6,7 @@
     },
     "pages_index.csv": {
       "rows": 36,
-      "sha256": "3fb950260b2eb60b024373205e3abd02cc72360bf4ef3fe446e9420b7f8111a4"
+      "sha256": "4e970f69d37e85bfbc4b397934d9631b49375cac095b2f7b11648212a0c3e141"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -17,15 +17,15 @@
       "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 44,
+      "sha256": "0867496ef6d4608876e91fd0b4f5d2877f9394fa4c1336c887169f6f6f705971"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 4,
+      "sha256": "37b78581886be795d8d753d0994364d13c97ce981fb0b5f385d66f124e3dc05f"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:14Z",
   "kind": "official_company",
   "name": "Renault",
   "schema_version": 5,

@@ -1,31 +1,31 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 82,
+      "sha256": "d443abaa5dd960e33c7199f97053ba69bcf7332241fe86231dbf18123240d5f6"
     },
     "pages_index.csv": {
-      "rows": 7,
-      "sha256": "8499652f7583d761ac022b7f32b68b273d5e51eb306c34ba2ae5d49fc0a9ee6d"
+      "rows": 71,
+      "sha256": "066fe366a1855c4afc1508b30daa2eaf793fe85e0d375fe9fc01fc6e04a84186"
     },
     "price_evidence.csv": {
       "rows": 0,
       "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+      "rows": 1,
+      "sha256": "5f33d4784065d3a27153a91ef09185482ba61bb211010bbb0cdc481df45977ea"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 77,
+      "sha256": "19fe4f2fca73f402d54ddf5f890317c589e5865acfaf6a56e1bfd26526218ee9"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 26,
+      "sha256": "64fe289385fa32e0733961d2f18cfd2e642a5d528b74d62aba5d4f83909813a4"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:12Z",
   "kind": "official_company",
   "name": "John Keells CG Auto",
   "schema_version": 5,

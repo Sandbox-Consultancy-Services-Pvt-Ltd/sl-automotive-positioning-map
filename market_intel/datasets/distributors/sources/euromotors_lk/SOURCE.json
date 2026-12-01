@@ -1,31 +1,31 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 5,
+      "sha256": "2a828ec49b57b90174100f2da8119bced6adc263c6600b469854d2897bd85446"
     },
     "pages_index.csv": {
-      "rows": 7,
-      "sha256": "fa42d63cb90f98a40d32eb57a5df74a0c400308dbe33eeb36b9fab56a84a9f3a"
+      "rows": 15,
+      "sha256": "079ba50e5cdd05e134960f21a9add44d926ebbbb4cb307a7ce0fdba34dc5ffe8"
     },
     "price_evidence.csv": {
       "rows": 0,
       "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+      "rows": 1,
+      "sha256": "b766b65494da54ee37b5ae0b862e35a176ac00ef6ac116eba62142b2e11953df"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 45,
+      "sha256": "3be84c06a51abd9bc47b1ad23f34bb0b7b6ae88e98e84d9a0c601d590a6a8df0"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 7,
+      "sha256": "9eedb11a9c97f7eb7d37ce8a765862224cc40067c3e438734dfe1f79e9b9476a"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:12Z",
   "kind": "official_company",
   "name": "Euro Motors",
   "schema_version": 5,

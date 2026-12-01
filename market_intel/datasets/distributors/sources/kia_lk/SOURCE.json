@@ -1,31 +1,31 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 22,
+      "sha256": "cae9ebe21190385b9709ee25ad68cc9122eab9221f6d593f9b552d74cbf0d086"
     },
     "pages_index.csv": {
-      "rows": 13,
-      "sha256": "0c3fe0b3bfcc259e6afdc2740c3ab684480015560a51eac102dd4f02e37b31da"
+      "rows": 502,
+      "sha256": "e19c66e75162228c1cbef3af67bac409666e4dafc5093eb799662841f919fd9e"
     },
     "price_evidence.csv": {
       "rows": 0,
       "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+      "rows": 3,
+      "sha256": "e9844df9ee6294935f8c24396af47ac872384ef6c2386f905f228c7cab481ba6"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 142,
+      "sha256": "07f14f622d41b0cb9ab9676131c75772655904df37f59c3e9138f6b333568269"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 12,
+      "sha256": "811c55cfc3e280771fdbc2583f54ab4512ada8d81b3eb02e4c814d8f23b94cf2"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:13Z",
   "kind": "official_company",
   "name": "Kia Motors Lanka",
   "schema_version": 5,

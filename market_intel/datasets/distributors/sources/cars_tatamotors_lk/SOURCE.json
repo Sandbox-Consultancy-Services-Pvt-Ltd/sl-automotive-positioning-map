@@ -1,31 +1,31 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 18,
+      "sha256": "260bc5dfeb408c3c92092ba5b05cba02a501043b9391492918be9b6a056f76ea"
     },
     "pages_index.csv": {
-      "rows": 8,
-      "sha256": "8359b1c9f2080449e6820634b619283b27fa3911c877538426229563f886f574"
+      "rows": 116,
+      "sha256": "416d31b8af17db72c721ddc14ba54973e978b7e40137d84df556b42a9cd8e8a3"
     },
     "price_evidence.csv": {
       "rows": 0,
       "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+      "rows": 3,
+      "sha256": "a66923f770b5c6944a26ae1badcec63adc9b2b3990a39fe5ac89e8535bac5005"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 95,
+      "sha256": "769a344e820658e1376f8a0a4f8c7fe0adb8bf53c375aeb8ecd20c28732a07d1"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 42,
+      "sha256": "e89483780ea18824c61f3d57a80f60d41b29d62c71153cafb57ef118584cf5cb"
     }
   },
-  "generated_at": "2026-12-01T09:00:23Z",
+  "generated_at": "2026-12-01T11:41:11Z",
   "kind": "official_company",
   "name": "Tatamotors",
   "schema_version": 5,

@@ -1,31 +1,31 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 24,
+      "sha256": "86b5abbb34a3f25ce42b895744bed001c87a2a11aa92e821e703b987f2027f59"
     },
     "pages_index.csv": {
-      "rows": 6,
-      "sha256": "eb39c70c815064688f7c43161d5869aeb73036a1f7b60b6b611528efde4d023b"
+      "rows": 51,
+      "sha256": "c0e3a234af4542c067155329c0e2900db8a2cac3a83bbbff8211bd74ab08e299"
     },
     "price_evidence.csv": {
       "rows": 0,
       "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+      "rows": 7,
+      "sha256": "c03965bff0a737bfb1648ac0b2bb01b72bbe72e65f75aa2bd0aef43c78cf7b48"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 77,
+      "sha256": "650d0c5728f5d1241f03318c752a2ba116302bea86647d579129dc1a83b93815"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 5,
+      "sha256": "f4857becd524270f624278e024ceb7f862f86778ffe54ac7ad8a632b6150cef8"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:14Z",
   "kind": "official_company",
   "name": "Suzuki",
   "schema_version": 5,

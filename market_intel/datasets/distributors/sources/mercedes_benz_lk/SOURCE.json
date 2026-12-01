@@ -5,8 +5,8 @@
       "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
     },
     "pages_index.csv": {
-      "rows": 12,
-      "sha256": "087170bde1a8039d4d19b74b8f57d4cf9525797c85d572a07f0f1031ec346edf"
+      "rows": 152,
+      "sha256": "c701a49fc8679a1a675fec4f00637dbf4623f5ff1971dab1754b3d5bffa83b59"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -21,11 +21,11 @@
       "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 11,
+      "sha256": "e2f651a2a0eb36c59d1645e149e2a302f6b7df61629edca56e64fe57679184f6"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:13Z",
   "kind": "official_company",
   "name": "Mercedes Benz",
   "schema_version": 5,

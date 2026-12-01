@@ -1,12 +1,12 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 233,
+      "sha256": "2ca41c24205118ec67d62a06cf1c33c044c4044282d9a5cbb1dcf4f3f7cdf736"
     },
     "pages_index.csv": {
-      "rows": 2,
-      "sha256": "807a500de597a5062da2a81bc559bb64b9aaeed5984916adb01a26d44adb49b6"
+      "rows": 841,
+      "sha256": "0336d5f3f55edeb9233bdba201fd41d31e8195cf9798d98fbd81fda64930092d"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -25,7 +25,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-01T09:00:23Z",
+  "generated_at": "2026-12-01T11:41:11Z",
   "kind": "official_company",
   "name": "DIMO",
   "schema_version": 5,

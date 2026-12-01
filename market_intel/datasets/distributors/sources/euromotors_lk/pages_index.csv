@@ -1,8 +1,16 @@
 source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
-euromotors_lk,https://euromotors.lk/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-euromotors_lk,https://euromotors.lk/dongfeng-007.html,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-euromotors_lk,https://euromotors.lk/dongfeng-box.html,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-euromotors_lk,https://euromotors.lk/dongfeng-vigo.html,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-euromotors_lk,https://euromotors.lk/jac-t9.html,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-euromotors_lk,https://euromotors.lk/jetour-t1.html,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-euromotors_lk,https://euromotors.lk/jetour-t2.html,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
+euromotors_lk,https://euromotors.lk/,,general,active,,seeds,2026-12-01T06:47:03Z,"Wed, 11 Nov 2026 09:57:47 GMT",Jetour T2,45397bc843129c6834c7ee28d246b27642ee88a709145a0c089a8cd388a4705d,1
+euromotors_lk,https://euromotors.lk/about.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 08:49:00 GMT",EURO MOTORS,625e8af70c7fb50def917d23fe80513a0b14cae191b39690110acc85256f80f3,1
+euromotors_lk,https://euromotors.lk/after-sales.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 08:49:16 GMT",AFTER‐SALES SERVICE,cbb32bc6a4fa31053625b3a85d179d98efd3a7827c5923c60483cb8893030b8b,1
+euromotors_lk,https://euromotors.lk/contact.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 08:49:18 GMT",CONTACT US,1c5b362b53d7b62f2cc0fbc3426d647f4fc1d92602a80357933d95697e5b5865,1
+euromotors_lk,https://euromotors.lk/dongfeng-007.html,,general,active,,"links,seeds",2026-12-01T06:47:03Z,"Wed, 11 Nov 2026 08:49:16 GMT",Dongfeng 007,dab4971cbbf8513203f2990f5d816bfef49f5c3acd58db4e5e0d4801a853629c,1
+euromotors_lk,https://euromotors.lk/dongfeng-box.html,,general,active,,"links,seeds",2026-12-01T06:47:03Z,"Wed, 11 Nov 2026 09:54:56 GMT",Dongfeng Box,2c211e3f0a4eb7099d09a100a776339d7497791a7d9639d63b7243b4132584fd,1
+euromotors_lk,https://euromotors.lk/dongfeng-passenger.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 08:49:13 GMT",Dongfeng,c303823891fb1b03efc4c2c4bd152c6da17c20b54b22522f920c7b63786717ff,1
+euromotors_lk,https://euromotors.lk/dongfeng-vigo.html,,general,active,,"links,seeds",2026-12-01T06:47:03Z,"Wed, 11 Nov 2026 09:59:48 GMT",Dongfeng Vigo,4a39ae5087f20565311cf226c8ab0d7425ff3fc5f32459cd0b5a877c78fa1d06,1
+euromotors_lk,https://euromotors.lk/index.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 09:57:47 GMT",,,0
+euromotors_lk,https://euromotors.lk/jac-passenger.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 08:49:08 GMT",JAC,6d446f504328e5b3351520063a8752b70b791509b44d653d0972c6b2653c12ba,1
+euromotors_lk,https://euromotors.lk/jac-t9.html,,general,active,,"links,seeds",2026-12-01T06:47:03Z,"Mon, 23 Nov 2026 07:04:04 GMT",JAC T9,f9c885cefdb1abd466fe70d61c3d8f3669faacfb95cef1189fc8c990f3e91a40,1
+euromotors_lk,https://euromotors.lk/jetour-passenger.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 08:49:06 GMT",Jetour,7334dec3dd36b857bf952aab7e1387cae2e8760668516ed211836fe7bc31aec7,1
+euromotors_lk,https://euromotors.lk/jetour-t1.html,,general,active,,"links,seeds",2026-12-01T06:47:03Z,"Thu, 12 Nov 2026 09:53:35 GMT",Jetour T1,8ca08d20326980df821b714480cf2c4768893e58fda74da57f2403025b172454,1
+euromotors_lk,https://euromotors.lk/jetour-t2.html,,general,active,,"links,seeds",2026-12-01T06:47:03Z,"Thu, 12 Nov 2026 09:53:35 GMT",Jetour T2,8e570025274f9e00cb0a08be7d8e9d783e5f65447bdc2e79b7a510b5cb48199f,1
+euromotors_lk,https://euromotors.lk/passenger-vehicles.html,,general,active,,links,2026-12-01T10:32:56Z,"Wed, 11 Nov 2026 08:49:02 GMT",Passenger Vehicles,6f209f6c9f1c01b9ab85721766785a0a0335c3b304ea8594cfeb5b8cdb47c3a0,1

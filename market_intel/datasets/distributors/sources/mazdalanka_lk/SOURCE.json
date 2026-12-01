@@ -5,8 +5,8 @@
       "sha256": "45e92706a873d9d25f9e6aadd467b049df1cad47454a00221af98c880c6fe427"
     },
     "pages_index.csv": {
-      "rows": 3,
-      "sha256": "dd079d67f00f8aaa486c59bab21121d84124c70e1343db82e74bfbc98ee85e5e"
+      "rows": 9,
+      "sha256": "6e836b310490fd2ab345e2cea8c8817bedfffa6b72c3e3728477b256ffead5a6"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -25,7 +25,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:13Z",
   "kind": "official_company",
   "name": "Colonial Motors",
   "schema_version": 5,

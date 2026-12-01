@@ -1,0 +1,34 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 2,
+      "sha256": "8a9bb8e540d4524e5cd6e0d3a40cd82771e98233b0e93d512383ba507c047a70"
+    },
+    "pages_index.csv": {
+      "rows": 4,
+      "sha256": "37f32cced93025b8cee7c06d82f786967e1a0f948dd68f6b8807044ac8a62e3d"
+    },
+    "price_evidence.csv": {
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+    },
+    "qa_rejects.csv": {
+      "rows": 0,
+      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 8,
+      "sha256": "47c35260d01ac6598621189716fcdc51e340e7fa15a391c76bb6077b48bc44ae"
+    },
+    "vehicles.csv": {
+      "rows": 4,
+      "sha256": "87f2b3f9271208fcda3e553d576c0cbde6afa5c63f4932bf9f888ee2fcc375ca"
+    }
+  },
+  "generated_at": "2026-12-01T11:41:12Z",
+  "kind": "official_company",
+  "name": "GS Evo",
+  "schema_version": 5,
+  "source_id": "gsevo_com",
+  "website": "https://gsevo.com/vehicles/jmev-eveasy/"
+}

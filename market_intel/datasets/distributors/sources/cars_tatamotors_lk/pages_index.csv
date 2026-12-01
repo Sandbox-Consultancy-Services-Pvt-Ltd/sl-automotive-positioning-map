@@ -1,9 +1,117 @@
 source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
-cars_tatamotors_lk,https://cars.tatamotors.lk/,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
-cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv.php,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
-cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch.php,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
-cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/curvv-ev.php,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
-cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
-cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon.php,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
-cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch-ev.php,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
-cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php,,general,error,,seeds,2026-12-01T06:47:02Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/,,general,error,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/curvv-/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/curvv.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/curvv/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/curvv/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/curvv/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/curvv/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/curvv/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/dealer-locator.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/punch-/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/punch.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/punch/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/punch/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/punch/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/punch/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/ice/punch/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/index.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/privacy-policy.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/terms-of-use.html,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/terms-of-use.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/,,general,error,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/curvv-ev.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/curvv-ev/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/curvv-ev/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/curvv-ev/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/curvv-ev/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/curvv-ev/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/dealer-locator.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon-ev.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon-ev/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon-ev/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon-ev/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon-ev/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon-ev/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/nexon/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/punch-ev.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/punch-ev/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/punch-ev/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/punch-ev/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/punch-ev/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/punch-ev/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/tiago-ev.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/tiago-ev/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/tiago-ev/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/tiago-ev/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/tiago-ev/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,http://cars.tatamotors.lk/utility-vehicles/tiago-ev/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/,sitemap_index.xml,general,active,,"seeds,sitemap",2026-12-01T06:47:02Z,2023-02-20T11:19:03,Top Ev & Suv Cars for sale in Sri Lanka - Tata Motors Sri Lanka,610012f880089198a548c38e92d5427eebc856018c5591efc5641a004225a8a4,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/cars/tiago.php,sitemap_index.xml,general,active,,sitemap,2026-12-01T10:21:01Z,2023-02-20T11:19:03,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/cars/tiago/colors.php,sitemap_index.xml,general,active,,sitemap,2026-12-01T10:21:01Z,2023-02-20T11:19:03,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/cars/tiago/features.php,sitemap_index.xml,general,active,,sitemap,2026-12-01T10:21:01Z,2023-02-20T11:19:03,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/cars/tiago/gallery.php,sitemap_index.xml,general,active,,sitemap,2026-12-01T10:21:01Z,2023-02-20T11:19:03,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/cars/tiago/specifications.php,sitemap_index.xml,general,active,,sitemap,2026-12-01T10:21:01Z,2023-02-20T11:19:03,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/cars/tiago/variants.php,sitemap_index.xml,general,active,,sitemap,2026-12-01T10:21:01Z,2023-02-20T11:19:03,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/cdn-cgi/l/email-protection,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/dealer-locator.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,Find Out TATA Motors Car Dealers in Sri Lanka,d0d853f61b70b4afdbb32790798dca6a13c370157c85030da6d43159d50297a9,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/,,general,error,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv-/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv.php,,general,active,,"links,seeds",2026-12-01T06:47:02Z,,"Presenting Tata CURVV, the no-compromise SUV",836c7303b88605fee92f143209e29ea25d82ed07dae8a6ab00d656fbe0acce16,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,Tata Curvv Colours Available in Sri Lanka,a21bea3f30369792c3f05f6b488cb1744a83393a48322f13a582bc22aa669932,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv/features.php,,general,active,,links,2026-12-01T10:21:01Z,,FEATURES,becb71e384a498c097909ac02d693753872d99c16341512b46fb2cb309cf8242,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,GALLERY,e28ea4ca258c3b8a4e7bf1825b745af7498ef9477fb22ab4e1265a4a77c9747f,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,SPECIFICATIONS,ff5bdcb9bf62403b348e644a3534f279387076b450c45742381f9b074062affc,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/curvv/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,VARIANTS,e0a47827dfba0b9c981c3fccbc16fdf6b7c0d242fe6acfd9378a8546757db985,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/dealer-locator.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch-/features.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch.php,,general,active,,"links,seeds",2026-12-01T06:47:02Z,,"Presenting Tata PUNCH, the no-compromise SUV",abb9b0649dadb239af97c2e5e78b8dd989c867ad9d90aa5647ade29d341d85b2,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,Punch Colours,41728db5d68a6a58a8e56c65add106db6c6d35d1062a0c459b40b4ea70afa120,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch/features.php,,general,active,,links,2026-12-01T10:21:01Z,,FEATURES,f3d0017d8cd2da898fc3715a927cffeb1b4a32f91e69b8e37e15ed56ea7f1a98,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,GALLERY,f7efbc35a95dfa5d8dc68f1bb13ee9f312cb6bc03219a18e2325acabe4354844,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,SPECIFICATIONS,d17992ed6be81e4b82d721a05a072470ec311f17330e5fdbcb51be84e48777c8,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/ice/punch/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,VARIANTS,08d138570920d417c03fee2329e55c46675f65b764a9137b56efa20580b7e67d,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/index.html,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/index.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/privacy-policy.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,PRIVACY POLICY,d0ed4a505dadf46ec3674b87b4d2ba7342c42533abb929b3090d52b68b1d4d2e,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/terms-of-use.html,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/terms-of-use.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,Terms & Conditions,56b0f1d635346cd5b7f478e6cb01e8ab61cdc5fb96058e127af6d74f9aad73d7,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/,,general,error,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/Curvv.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/curvv-ev.php,,general,active,,"links,seeds",2026-12-01T06:47:02Z,,Tata Curvv.ev - Electric Car,a9b189f641315f36e692a0efab66e954c67c2cdd5cf4d1dc72e9c2d4d0cc5e48,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/curvv-ev/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,Tata Curvv.ev Colours Available in Sri Lanka (3 Colours),369f0f0b00c7659431c5ad9a37b76ed6577efbb1d3c88e7b879109a1c0fd155c,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/curvv-ev/features.php,,general,active,,links,2026-12-01T10:21:01Z,,FEATURES,f93242f1c2beef8a5f0666d08a950deb9dd1d236c3d81c57e50ef5f2f0b013ec,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/curvv-ev/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,GALLERY,2cdaa12f65571487fe2872ea16fc32235e2b47b1cfe7d19aaec60e3b506ec297,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/curvv-ev/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,SPECIFICATIONS,1a8fae7f6e45360ff998b110c9e7c8d7a3de56d33845383a0d1be6f1d25d8869,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/curvv-ev/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,VARIANTS,8cd9678720e04da63debe7d5d8f57d80cd8898039825f62fab735d5294eefcb7,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/dealer-locator.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php,sitemap_index.xml,general,active,,"links,seeds,sitemap",2026-12-01T06:47:02Z,2023-02-20T11:19:03,Tata Nexon.ev - Electric Car,fe25c907341a5cf6ce231ac551508048590057e79ff545452e55b84c8dba2b51,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon-ev/colors.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,Tata Nexon.ev Colours Available in Sri Lanka (3 Colours),90b620eb2fb1c1981ec16c4153104089b3f50c4df232973c6f4ea46239b95146,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon-ev/features.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,FEATURES,b40f3b8a2cd2abc88c348ef9edf372029a98be3b8a9ed88756662263b4fdff46,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon-ev/gallery.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,GALLERY,4848ab045a5e8c52820e4bef5d0423c727fd318d22b96aedc2379d86a1f19782,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon-ev/specifications.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,SPECIFICATIONS,d3dceb03a3b2860fdc302f083b1f9cc22f68107fcb7b4e330a436851f019be97,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon-ev/variants.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,VARIANTS,cb0c5166f9423d47957cb6a1354ef1cab15e89e4d68fdbbb5726129c87017839,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon.php,sitemap_index.xml,general,active,,"links,seeds,sitemap",2026-12-01T06:47:02Z,2023-02-20T11:19:03,Tata Nexon Car,085977d94e0ee6fa6bbf57665fa5e69b0eef2e83958dfee491c540549094d10a,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon/colors.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,Tata Nexon Colours – Five Colours of Tata Nexon,c3e6a6d5eda489ad77fd51b164da094ded8a60bdba53035fad53ce045d5a6b57,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon/features.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,FEATURES,47d088221ad679a57a58090bcad217b824fbfa4e54c73209b90b8fcf204b6656,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon/gallery.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,GALLERY,6dd4fb91ab280d600274f46a69109e447dac09eda3e2bedd751313bff2337d46,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon/specifications.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,SPECIFICATIONS,8b93b4ec222a3e5f7647d67b769d62f9abfb4555e84a86015decb6dc16805b48,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/nexon/variants.php,sitemap_index.xml,general,active,,"links,sitemap",2026-12-01T10:21:01Z,2023-02-20T11:19:03,VARIANTS,b4d98c50ee55f9348510e972b8d068eaea88e4435217f38897ac715c0a9d9192,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch-ev.php,,general,active,,"links,seeds",2026-12-01T06:47:02Z,,Tata Punch.ev - Best Electric Compact SUV,44f5e300294563c90affb49c3fe9eecf57946c9753b02c60a2c36060e642e77d,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch-ev/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,Punch.ev Colours,c934ac745f90054fd3d25c06036748b2f725d9ad0667373ce4a77156bcacd648,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch-ev/features.php,,general,active,,links,2026-12-01T10:21:01Z,,FEATURES,f16a3c350e2eb395432658d107fbbde078bf38cc9294a182a410618c75d195f1,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch-ev/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,GALLERY,d8fb5bcc92066efaa99ae5c476fff771e553b92d4c304a35c3eb6ef0c16cdb15,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch-ev/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,SPECIFICATIONS,5df1812d1abcbff93a1681f53baf487c408e14abcdc8301924bef49fdc25490d,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch-ev/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,VARIANTS,b1e0294e4c3a0db601b5f8ba91f0c3c3d04dee2a2e340884cee06439b5d50a9f,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/punch.php,,general,active,,links,2026-12-01T10:21:01Z,,,,0
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php,,general,active,,"links,seeds",2026-12-01T06:47:02Z,,Tata Tigor EV: Top Sedan Car Prices in Sri Lanka. Check out now!,db1253ec2d528e51e31f38df9b778a4c650df3d63bba7536cce8cb4e6ee5a46e,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/tiago-ev/colors.php,,general,active,,links,2026-12-01T10:21:01Z,,Tata Tiago.ev: Vibrant Colors & Specs | Reserve Yours,7445d251edcf470ce344872f2314da2555654a57b1b16cdf65c9684d38ae08e6,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/tiago-ev/features.php,,general,active,,links,2026-12-01T10:21:01Z,,FEATURES,af92cc960b59c4d126a4667656c08e73eff8b36f69185dcf15c311410332b23f,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/tiago-ev/gallery.php,,general,active,,links,2026-12-01T10:21:01Z,,GALLERY,9563ef7a8d41455343a5bde153e7ffa8da79ea9de52fef0766393164294b4e9a,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/tiago-ev/specifications.php,,general,active,,links,2026-12-01T10:21:01Z,,SPECIFICATIONS,3c0fe3cf129902e83273955b0adaa40ed130acfc9466c9707f25b0d3acc85c4f,1
+cars_tatamotors_lk,https://cars.tatamotors.lk/utility-vehicles/tiago-ev/variants.php,,general,active,,links,2026-12-01T10:21:01Z,,VARIANTS,2c59c724ec109f0e1c4be1764d23a9483d727c1edb73f4d58883a2f837ee0a4f,1

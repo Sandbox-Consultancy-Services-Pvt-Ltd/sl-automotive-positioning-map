@@ -1,0 +1,5 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+gsevo_com,https://gsevo.com/vehicles/jmev-ev-2/,,general,active,,seeds,2026-12-01T11:39:27Z,,JMEV EV 2 - GSEVO MOTORS,f5aa3bee262544c4fa29b53758a813b969cd92750aa80fb0bb00c4e8f6d315fd,1
+gsevo_com,https://gsevo.com/vehicles/jmev-ev3/,,general,active,,seeds,2026-12-01T11:39:27Z,,JMEV EV3,30fcd799308514df23326a9a907e5d926d3ae24e72dd312661e0cd3872e8652d,1
+gsevo_com,https://gsevo.com/vehicles/jmev-eveasy/,,general,active,,seeds,2026-12-01T11:39:27Z,,JMEV EVEASY,24b41baa7484d2da1ef03d686214072589b35066042de24d92271ae177b2b97d,1
+gsevo_com,https://gsevo.com/vehicles/jmev-ewind/,,general,active,,seeds,2026-12-01T11:39:27Z,,JMEV Ewind,8e71cb86e1a11f890394594c55c820e00003a7337aa1a4aeac59c5540a457747,1

@@ -5,8 +5,8 @@
       "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
     },
     "pages_index.csv": {
-      "rows": 1,
-      "sha256": "5d8906210190df985b01ae7040a161e1c73bfeb6eea295dd72b42ccfc063fbaf"
+      "rows": 4,
+      "sha256": "403068724a436fca959f62d454a4ecd3d24028e2bf7b5922851e3d10cf77f299"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -21,11 +21,11 @@
       "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 1,
+      "sha256": "0f24e7cf62b98e3fcfb6defce324fe2f45f54f2d55e53e6503c4c89cae55cf36"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:13Z",
   "kind": "official_company",
   "name": "Leapmotor",
   "schema_version": 5,

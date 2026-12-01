@@ -1,31 +1,31 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 52,
+      "sha256": "853ec3468704f093842fb9c2d44151ffd7db056325803a268c513aab19a074ff"
     },
     "pages_index.csv": {
-      "rows": 3,
-      "sha256": "a483089a754ebcd0ef5f50437c9ef410b01b64bd160eb97efc62e57b836e4bad"
+      "rows": 118,
+      "sha256": "88a4c2cc23a0d62073344560650b103b64e68e1ec758b0042f6034e8972b580e"
     },
     "price_evidence.csv": {
       "rows": 0,
       "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+      "rows": 4,
+      "sha256": "95cfae7b190d246b4947bac958fe337842a71e6b49ffe47e06177071abb28a95"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 162,
+      "sha256": "512c9b032b4c0aa92fe3cc448f0d77092cc1a06b29631e4aa4bed6aad5574027"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 14,
+      "sha256": "3942a42e354e5bc60ef2beb0cffaee8ce39fcddc4022af6156399031b59460d1"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:12Z",
   "kind": "official_company",
   "name": "Hayleys Mobility",
   "schema_version": 5,

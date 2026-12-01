@@ -1,0 +1,26 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+lal_lk,https://lal.lk/bus/lynx-ac-2/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Lynx Non-AC Bus Sri Lanka,6f46e1c0e5169da8739c4a08247db99fa0ffe583a6a79c599da1827c1682df1e,1
+lal_lk,https://lal.lk/bus/lynx-ac/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Lynx AC Bus Sri Lanka,6d81f57dc8f6e6173d491f678926b9d14fa0e87ff37a1e575bc1e6d3525c6cd9,1
+lal_lk,https://lal.lk/bus/mitr-ac/,,general,active,,seeds,2026-12-01T11:40:22Z,,Ashok Leyland MiTR AC Bus Sri Lanka,8e6098450bf7029bc45cb17b049b0237872e5f1bee0a383e53febb9d01003bc6,1
+lal_lk,https://lal.lk/bus/mitr-non-ac/,,general,active,,seeds,2026-12-01T11:40:22Z,,Ashok Leyland MiTR Non-AC Bus Sri Lanka,0015804f33f604b577d2bb3b011698c0091a3f8836ca79e30a1cc5824ebd7eda,1
+lal_lk,https://lal.lk/buses-2/double-decker/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Double Decker Bus Sri Lanka,f27cd4c6afc421e4ff88a31b819b7c6f14890fbd43823f4f193bea2826ed2968,1
+lal_lk,https://lal.lk/buses-2/luxura/,,general,active,,seeds,2026-12-01T11:40:22Z,,Ashok Leyland Luxura Bus Sri Lanka | Luxury Coach,4c5554a18a76ffe90c7468c696f06cf8a9fba574830666c620aac2a32ca4331d,1
+lal_lk,https://lal.lk/buses-2/lynx-35/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Lynx 35 Bus Price Sri Lanka,fa1a181571a7fad55f64c345c6e21ac5630eed79f4f1554b3068d566c15ec3e3,1
+lal_lk,https://lal.lk/buses-2/re-ule/,,general,active,,seeds,2026-12-01T11:40:22Z,,Ashok Leyland RE-ULE Bus Sri Lanka,cf22f7e5ad6643044416ecc6eb23bf8834ad580cd561ad2a6c7ad8bdebe3be51,1
+lal_lk,https://lal.lk/buses-2/viking/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Viking Bus Price Sri Lanka,bea59cc67346e0152ca0f020fc7120cd9cb5c0af53cedd3d9d9d58291823fce8,1
+lal_lk,https://lal.lk/evs/switch-eiv12/,,general,active,,seeds,2026-12-01T11:40:22Z,,Switch Eiv12 Electric Bus Sri Lanka | Ashok Leyland,501172a2afe1a67179c2e75358a4fdc90014ad39e4e901cd6220b8b72901bc83,1
+lal_lk,https://lal.lk/evs/switch-eiv22/,,general,active,,seeds,2026-12-01T11:40:22Z,,Switch Eiv22 Electric Bus Sri Lanka | Ashok Leyland,ab16f6e24194724cc74a0892d11dd1bbd0de1129450eb44c7676d4318ffd632a,1
+lal_lk,https://lal.lk/evs/switch-iev3/,,general,active,,seeds,2026-12-01T11:40:22Z,,Switch IeV3 Electric Truck Sri Lanka | Ashok Leyland,ae638385d9884d67227fc97d6023e59afd343d3286ce45be93042ad7115d513f,1
+lal_lk,https://lal.lk/evs/switch-iev4/,,general,active,,seeds,2026-12-01T11:40:22Z,,Switch IeV4 Electric Truck Sri Lanka | Ashok Leyland,1b72c40aa5cace35bc5bb2e6369e9eddb69bd3de450400a73da6a77418c29163,1
+lal_lk,https://lal.lk/trucks/bada-dost/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Bada Dost Mini Truck Sri Lanka,549c10c643b4ff3c1622845599016319eedbd0256592913c0fbd74d7aa6e3f53,1
+lal_lk,https://lal.lk/trucks/ct1618/,,general,active,,seeds,2026-12-01T11:40:22Z,,CT1618 | Lanka Ashok Leyland,02c6ce92e2ade9bc9fd2c8f893f2266c5b08bc231fc8e23e2b563eef8ca0b04e,1
+lal_lk,https://lal.lk/trucks/dost-plus/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Dost Plus Mini Truck Sri Lanka,0d6aeefd8d0e83451c1929c2c27bccedea0e67f19347b9aceb35a0c2ff05017d,1
+lal_lk,https://lal.lk/trucks/dost/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Dost Mini Truck Sri Lanka,917f556ffb419c2c4b86d928c75c103c86b4f8bbde77d96dfdd6aaf65425d1b3,1
+lal_lk,https://lal.lk/trucks/ecomet-1012/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Ecomet 1012 Truck Sri Lanka,ec275091c07c3d1eabbc16fd59529f53a952f6e1c699e7a832766c9eb5126ab0,1
+lal_lk,https://lal.lk/trucks/ecomet-1212/,,general,active,,seeds,2026-12-01T11:40:22Z,,Ecomet 1212 | Lanka Ashok Leyland,f0e08a71219013c78cd4335357f2667f50dc56973525c89dd5efae18e802cf12,1
+lal_lk,https://lal.lk/trucks/partner/,,general,active,,seeds,2026-12-01T11:40:22Z,,Lanka Ashok Leyland Partner Truck Sri Lanka,7cf48e4977f61d0fdc4c62f6c3a3eb6c54ec685b7ac6a3a74b24ca35f7181b3d,1
+lal_lk,https://lal.lk/trucks/taurus-2518/,,general,active,,seeds,2026-12-01T11:40:22Z,,Taurus 2518 | Lanka Ashok Leyland,bf3a2ed0bdd1660b62f0a4836e116ba52daabce299fd2dbe7a42720c7624050d,1
+lal_lk,https://lal.lk/trucks/tipper-2518/,,general,active,,seeds,2026-12-01T11:40:22Z,,Tipper 2518 | Lanka Ashok Leyland,7ebf7182948715035e503e6c03927a3997869015cf408b9fe47459ea5c07c90a,1
+lal_lk,https://lal.lk/trucks/tusker-super/,,general,active,,seeds,2026-12-01T11:40:22Z,,Tusker Super 1618 | Lanka Ashok Leyland,7339c2dd1f875b080db4f0788df0b4c2ec6affeee49951a404348dfe763df561,1
+lal_lk,https://lal.lk/trucks/u-4819/,,general,active,,seeds,2026-12-01T11:40:22Z,,U 4819 | Lanka Ashok Leyland,2f59b024daefcf03498fcb0227ed5a16e540c101dae3787c7da974fe8200b6b4,1
+lal_lk,https://lal.lk/trucks/u-4923/,,general,active,,seeds,2026-12-01T11:40:22Z,,U 4923 | Lanka Ashok Leyland,4ea97a13684ba928d72f1da7240532b11e0d06281ab2e58fa6c1261a77007dbe,1

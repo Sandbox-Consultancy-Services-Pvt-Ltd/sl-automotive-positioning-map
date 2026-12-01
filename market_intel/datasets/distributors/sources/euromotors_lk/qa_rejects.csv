@@ -1,1 +1,2 @@
 source_id,dataset,model_key,spec_key,value,reason,source_url,snippet
+euromotors_lk,vehicle_specs,jetour-t2,transmission_speeds,3,"transmission_speeds=3.0 outside (4, 10)",https://euromotors.lk/resources/brochures/Jetour-T2-Brochure.pdf,"hybrid combines electric innovation with petrol performance. Using a dual-motor drive and 3-speed DHT transmission, it delivers smooth, powerful acceleration and up to 92 km of pure elect"

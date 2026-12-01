@@ -5,8 +5,8 @@
       "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
     },
     "pages_index.csv": {
-      "rows": 1,
-      "sha256": "1ab758fee60b60cb68982b464e1d93bd02c0e508d55be2d8b3831507de95b28c"
+      "rows": 46,
+      "sha256": "83f36cc5b4f4053cab446a3976594c89e04ae5386e1249c4082634ca80f97831"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -25,7 +25,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-01T09:00:23Z",
+  "generated_at": "2026-12-01T11:41:11Z",
   "kind": "official_company",
   "name": "AMW",
   "schema_version": 5,

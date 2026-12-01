@@ -6,26 +6,26 @@
     },
     "pages_index.csv": {
       "rows": 232,
-      "sha256": "23b4bb61d9ce910c75a976ca31128a39763f20ed8ea9a10a5316c0c50fa597e3"
+      "sha256": "32595014a58bd20750601b544b038b65a0d30d3abcac6b60b139e47f93753186"
     },
     "price_evidence.csv": {
-      "rows": 25,
-      "sha256": "c66a9b86d241f7b83fde6b5fbfdb61d964f97439a1e9b512600a9c3808e3748f"
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 3,
-      "sha256": "23d465d7e949806e03264010ce4a9c9b63254c3c3c967fcab90b58ddf1c50e9f"
+      "rows": 1,
+      "sha256": "79fea120462097f8b918542a052c265cf6012f0dc13f500e50f0cfe01cbc0b14"
     },
     "vehicle_specs.csv": {
       "rows": 175,
-      "sha256": "7fc87e4da051d706bfefea9c641524bcd186d7962ac44db530e5cd8db39dea21"
+      "sha256": "38f940a1571031f83c5632aeb0fa8ca700e6ff5be8d4e2365737968b08b23292"
     },
     "vehicles.csv": {
       "rows": 19,
-      "sha256": "5ad00365438400d0c2652f6355e2e197e521bcb5ab93cb84158b511d6a4f60e0"
+      "sha256": "17e5453235770e63212054ffb05821eecf6964278eab371583a0444f76b1d024"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:14Z",
   "kind": "official_company",
   "name": "Toyota Lanka",
   "schema_version": 5,

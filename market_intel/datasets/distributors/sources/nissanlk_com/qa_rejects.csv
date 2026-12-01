@@ -1,1 +1,2 @@
 source_id,dataset,model_key,spec_key,value,reason,source_url,snippet
+nissanlk_com,vehicle_specs,nissan-magnite,transmission_speeds,0,"transmission_speeds=0.0 outside (4, 10)",https://www.nissanlk.com/wp-content/uploads/Magnite-Reference-Guide-12.pdf,or some time until the engine RPM reached to 800RPM. Always change the gear mode once the 0 speed appears on the cluster. Don’ts Always apply gradual acceleration when driving or moving t

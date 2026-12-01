@@ -1,0 +1,10 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-4-electric,,general,active,,seeds,2026-12-01T11:39:41Z,,MG 4 Electric,b12a9c90b96d42723ba8c74f42dcae456a3d2b10fe8cc84b3d5d3ddf7c4e6f50,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-hs-hybrid,,general,active,,seeds,2026-12-01T11:39:41Z,,MG HS Hybrid+,175a73d833c18e6313c015ca1e091d79a395b63135709b661c896fca9fe3cd93,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-hs-plug-in-hybrid,,general,active,,seeds,2026-12-01T11:39:41Z,,MG HS Plug-In Hybrid,bcc23605d20189077f3e4c722b342d553279e6eaca8d36c409222a9c6e0b7acd,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-s5-ev,,general,active,,seeds,2026-12-01T11:39:41Z,,MG S5 EV,fe7cf39f4b9610f2078702c63cf934ae2b952521ec58d24500760180f55ae4ad,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-s9-phev/,,general,active,,seeds,2026-12-01T11:39:41Z,,MG S9 PHEV,3bc07d1c1859a6414e70885fb6075a3b9b7f86d742c6b9da3ef638d58d4c47db,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-u9,,general,active,,seeds,2026-12-01T11:39:41Z,,MG U9,c652fb7e94cf7cfff785fca6a0885b638725c9e64feed1ade7b75e23d6011feb,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-zs-hybrid,,general,active,,seeds,2026-12-01T11:39:41Z,,MG ZS Hybrid+,826825c8c61a8381bfb7471538c7ca34dd8a6ef9c620b149983ad0405e0884b8,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg-zs-mce,,general,active,,seeds,2026-12-01T11:39:41Z,,MG ZS MCE,2dbacb96e402e03eee015c7ab586dbad46d3c54cb172299161aee312df3252b4,1
+mgsrilanka_lk,https://mgsrilanka.lk/models/mg4-urban-ev,,general,active,,seeds,2026-12-01T11:39:41Z,,MG4 URBAN EV,2761712d686da72780d70453a628e70915a85b3c746af352801823883fbda602,1

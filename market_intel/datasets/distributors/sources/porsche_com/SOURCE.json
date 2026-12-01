@@ -5,8 +5,8 @@
       "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
     },
     "pages_index.csv": {
-      "rows": 7,
-      "sha256": "e33d57d6158958b3ccfbc90c4afc4a009aebddbcf024c65eab3a7ea0f5db94b8"
+      "rows": 8,
+      "sha256": "c72dbd9c16fbfe0d8d194e03d2209fa505cdf58a32e81ce4a31523da279721d5"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -21,11 +21,11 @@
       "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 6,
+      "sha256": "abb1cc78aac1b2e706d08214c2a8f3c267337eda3c08489d8db18ad2ff9e804d"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:13Z",
   "kind": "official_company",
   "name": "Eurocars",
   "schema_version": 5,

@@ -1,0 +1,7 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+gwmsrilanka_lk,https://www.gwmsrilanka.lk/vehicles/haval-h6,,general,active,,seeds,2026-12-01T11:37:09Z,,Haval H6,c95aa83ed8f4786bd3e3f10054f5e8b8c4ddddf9831e1aa5140e8c40b7dfb395,1
+gwmsrilanka_lk,https://www.gwmsrilanka.lk/vehicles/haval-h6-gt,,general,active,,seeds,2026-12-01T11:37:09Z,,Haval H6 GT,e03faf85414cd46bd4eab2ea01cc5d824514757642e9ba7f221024e893a3f83a,1
+gwmsrilanka_lk,https://www.gwmsrilanka.lk/vehicles/haval-jolion-max,,general,active,,seeds,2026-12-01T11:37:09Z,,Haval Jolion Max,2baa813e17acbf909101449fb3c905d27aa66978f34193802309609e5a60b5c2,1
+gwmsrilanka_lk,https://www.gwmsrilanka.lk/vehicles/ora-5,,general,active,,seeds,2026-12-01T11:37:09Z,,Ora 5,fc6c0b5d452536062d65c035f8e1ef6f4f51348152e9a890e927041e3fa4d7c6,1
+gwmsrilanka_lk,https://www.gwmsrilanka.lk/vehicles/tank-300,,general,active,,seeds,2026-12-01T11:37:09Z,,Tank 300,b9491a8cafe3b43886f39d21c7a5c452bea48ec5405f6b5355779a8cf71510da,1
+gwmsrilanka_lk,https://www.gwmsrilanka.lk/vehicles/tank-500,,general,active,,seeds,2026-12-01T11:37:09Z,,Tank 500,362e734b64e1f643df353cadece3adb0d80ca5a31e17874a7482fc9b1ca738a8,1

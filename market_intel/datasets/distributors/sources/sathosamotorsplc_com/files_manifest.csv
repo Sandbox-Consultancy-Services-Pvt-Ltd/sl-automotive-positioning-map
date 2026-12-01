@@ -1,0 +1,4 @@
+source_id,source_url,file_name,doc_type,title,published_at,reporting_period,size,sha256,extraction_status,duplicate_of
+sathosamotorsplc_com,https://www.sathosamotorsplc.com/docs/isuzu-d-max-catalogue.pdf,isuzu-d-max-catalogue.pdf,brochure,,,,2665486,da0d6cb39c8f5bbfafc8d85da67930c85797c12024e85ff5a38c2a4b4fb496f3,no_text_layer,
+sathosamotorsplc_com,https://www.sathosamotorsplc.com/docs/isuzu-mu-x-catalogue.pdf,isuzu-mu-x-catalogue.pdf,brochure,,,,2939102,529b28015966eebd3708b8a060bf04231c4938fab3ad89088178207a8a4eb1f3,ok,
+sathosamotorsplc_com,https://www.sathosamotorsplc.com/docs/sml-trucks-brochure.pdf,sml-trucks-brochure.pdf,brochure,,,,1693102,5eae44467386a6b2949cd493e371814bb89078cff0121b5073a420871471e9d2,ok,

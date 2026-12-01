@@ -1,2 +1,5 @@
 source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
 leapmotor_lk,https://leapmotor.lk/,,general,active,,seeds,2026-12-01T07:02:02Z,,Electric mobility without limits,c3570cd2bcbde0b9b2393306342be16ba94c4a4427fe956ec5fb5103471041b4,1
+leapmotor_lk,https://leapmotor.lk/about/,,general,active,,links,2026-12-01T11:34:13Z,,About Us | Leapmotor Sri Lanka,72084f3d22c4fd3a5e53970707bd15201981d053cc2ea2e9e824eb5da913d305,1
+leapmotor_lk,https://leapmotor.lk/privacy/,,general,active,,links,2026-12-01T11:34:13Z,,Privacy Policy | Leapmotor Sri Lanka,4124ece054d1287f1f075128c931d1ddfb9ee098d2b5d8e2d0e7c879f38ba25a,1
+leapmotor_lk,https://leapmotor.lk/terms/,,general,active,,links,2026-12-01T11:34:13Z,,Terms & Conditions | Leapmotor Sri Lanka,f6763a3b7fd8d3b301fe9d5e0e71b9b478001e2354371c0ee3581f59dc0d2ed1,1

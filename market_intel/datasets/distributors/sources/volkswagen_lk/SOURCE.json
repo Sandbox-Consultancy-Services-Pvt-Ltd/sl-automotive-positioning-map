@@ -1,0 +1,34 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 0,
+      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+    },
+    "pages_index.csv": {
+      "rows": 2,
+      "sha256": "1f950fee0099b67083f8b9d5240422cd6b117a7d3132f3b44a9a95071fbc8726"
+    },
+    "price_evidence.csv": {
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+    },
+    "qa_rejects.csv": {
+      "rows": 0,
+      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 0,
+      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+    },
+    "vehicles.csv": {
+      "rows": 2,
+      "sha256": "df16f3df660f749380fe44e5d483804221ed8a6e12f862b82b88b874eddbf556"
+    }
+  },
+  "generated_at": "2026-12-01T11:41:14Z",
+  "kind": "official_company",
+  "name": "Volkswagen Sri Lanka",
+  "schema_version": 5,
+  "source_id": "volkswagen_lk",
+  "website": "https://www.volkswagen.lk/en/models/taigun.html"
+}

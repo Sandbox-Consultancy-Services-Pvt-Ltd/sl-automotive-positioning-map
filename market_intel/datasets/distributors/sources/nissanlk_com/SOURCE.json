@@ -1,31 +1,31 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 0,
-      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+      "rows": 15,
+      "sha256": "3b31783d93ab89fb459f46bb036bb074a2756c4472f82b210bd238ffbd4c7f70"
     },
     "pages_index.csv": {
-      "rows": 7,
-      "sha256": "d1582dd8ca167628867714f4542fe5fa67a6fb07a70b054fe21730b0b5a40c7e"
+      "rows": 47,
+      "sha256": "cd8e8fe195b4e5ce66718c2b203f9d163bcdfde7e3c86a1793266b1ba354d4d5"
     },
     "price_evidence.csv": {
       "rows": 0,
       "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+      "rows": 1,
+      "sha256": "2feb097aaa0ac928b6bf47d8fcfdac880ca7268fe4134415f8f85df0710a7606"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 66,
+      "sha256": "3a4cb0a5e8cfd13cd14c5d94372775c50a0f46e89224de6e15f079dc172eccd7"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 5,
+      "sha256": "2e931b508860fc0a12fea98b7fc81c0057a8bb86d55d7286977441e66695a929"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:13Z",
   "kind": "official_company",
   "name": "Nissanlk",
   "schema_version": 5,

@@ -5,8 +5,8 @@
       "sha256": "c33d0beefae9d7ac22ba3847efa2b121fc9e2773d895a086bc617875c496a0c9"
     },
     "pages_index.csv": {
-      "rows": 166,
-      "sha256": "7f70773efe020d4333f40bcac572591247e0b4f982419543d70a4ff19d715cd6"
+      "rows": 171,
+      "sha256": "a3d8121b8bd96adbe927365ae6850f88738899fe770b9eb2eef8d69f600d0d5a"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -25,7 +25,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:14Z",
   "kind": "official_company",
   "name": "United Motors Lanka",
   "schema_version": 5,

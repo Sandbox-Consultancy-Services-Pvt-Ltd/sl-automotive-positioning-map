@@ -1,12 +1,12 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 5,
-      "sha256": "8cbf00fc7ac29eabb1ecad8877f95fc507e9cea69e6632dcd91e7d10592b4bfd"
+      "rows": 12,
+      "sha256": "5ea3b4dfcdca0fd202a64fbcfdd52caf2fd8e76a38b5fed098ac8b8a7728e331"
     },
     "pages_index.csv": {
-      "rows": 15,
-      "sha256": "dd4ec9e7ed751e28f2c9144fcdda8428e8e9f6f7a4d05c1892b4c3862bd9e33d"
+      "rows": 33,
+      "sha256": "502108dd7274e78c2cabdb96df3a2d6091594d3819eecdc0cd897d2e780da91c"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -17,15 +17,15 @@
       "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 22,
+      "sha256": "cc90aa0b88e6867288a5a4d0d97efd1be435ea1e37f661fd7e730af3c999f385"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 8,
+      "sha256": "28e67acb5ffdf5c11f52a38aed86eb78563b9a3155d9160d62e441633f8d4d42"
     }
   },
-  "generated_at": "2026-12-01T09:00:24Z",
+  "generated_at": "2026-12-01T11:41:13Z",
   "kind": "official_company",
   "name": "Peroduasl",
   "schema_version": 5,

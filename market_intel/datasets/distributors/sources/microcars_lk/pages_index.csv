@@ -1,0 +1,8 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+microcars_lk,https://microcars.lk/coaches/higer-klq6126bqr/,,general,active,,seeds,2026-12-01T11:40:11Z,,HIGER KLQ6126BQR,10127d5c604fba6743b5acb091fa887fcfad2514d4dd6c2f69b39d9b934a72e6,1
+microcars_lk,https://microcars.lk/electrified/torrex-evx/,,general,active,,seeds,2026-12-01T11:40:11Z,,TORREX EVX,39ba6521631da827ace8dff20f02ba4294caa440505595ea230d78bffe5014a1,1
+microcars_lk,https://microcars.lk/sedans-hatchbacks/mg-5-2023/,,general,active,,seeds,2026-12-01T11:40:11Z,,MG 5 2023,e2ec0c34cc07b97641c98123e0cc7c73a5785c9808792c3452f18576519519ea,1
+microcars_lk,https://microcars.lk/sedans-hatchbacks/mg-5-2026/,,general,active,,seeds,2026-12-01T11:40:11Z,,MG 5 2026,6191931411afd558bd7841b9fb8754b9086ba79a0f30a402deac82d0c7a18ee4,1
+microcars_lk,https://microcars.lk/sedans-hatchbacks/mg6-xline/,,general,active,,seeds,2026-12-01T11:40:11Z,,MG 6 XLINE,053021c1041cea3bc1b86e030f994830eefadeceb0f15957d7e701d77b2586ef,1
+microcars_lk,https://microcars.lk/sedans-hatchbacks/mg7/,,general,active,,seeds,2026-12-01T11:40:11Z,,MG 7,1358f8d9a75cd6e27032a760d210e5171e41acd7fe8153bea72311ee77d950dd,1
+microcars_lk,https://microcars.lk/sports-cars/mg-cyberster/,,general,active,,seeds,2026-12-01T11:40:11Z,,MG Cyberster,256f057a28ce17d068551f8cf3bc251add9066a7372ad68ee37e2102d18b77c2,1

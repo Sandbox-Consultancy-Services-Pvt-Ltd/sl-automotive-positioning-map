@@ -1,8 +1,9 @@
 source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
-porsche_com,https://www.porsche.com/pap/_sri-lanka_/,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
+porsche_com,https://www.porsche.com/pap/_sri-lanka_/,,general,active,,seeds,2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 09:28:42 GMT",Porsche Sri Lanka | Official Website,68935ad4efc2c17430e7c0052f2cca8bcf074509f04d2e468f770a4fa98d3654,1
 porsche_com,https://www.porsche.com/pap/_sri-lanka_/aboutporsche/importers,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/911/configure,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/macan/configure,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/panamera/configure,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
-porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure,,general,error,,seeds,2026-12-01T06:47:03Z,,,,0
+porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/911/configure,,general,active,,seeds,2026-12-01T06:47:03Z,"Mon, 30 Nov 2026 22:18:21 GMT",Model overview,c2123896e986885b758475a23abd730711154294f473a7ece65ac3faaed59dd6,1
+porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/cayenne/cayenne-coupe-electric-models/cayenne-turbo-coupe-electric/,,general,active,,seeds,2026-12-01T10:33:29Z,"Tue, 01 Dec 2026 01:38:32 GMT",Cayenne Turbo Coupé Electric,f0478d135d48f1e6f05fdd049d5330b499b90873385437f863e63311575086a1,1
+porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure,,general,active,,seeds,2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 02:12:46 GMT",Model overview,e91b858c13d9217b76ded12033bdb8664368770242aca8255c6fb5ce20384c61,1
+porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/macan/configure,,general,active,,seeds,2026-12-01T06:47:03Z,"Mon, 30 Nov 2026 22:08:46 GMT",Model overview,3c31348542c0410c0dcc5d4614c654abef27aa80d7b98f1745f947f4a94331c5,1
+porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/panamera/configure,,general,active,,seeds,2026-12-01T06:47:03Z,"Mon, 30 Nov 2026 22:18:19 GMT",Model overview,97eba51a1c2589737aa00205f088e1d38b0d7e36c0202eb9a981a5924177d0e7,1
+porsche_com,https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure,,general,active,,seeds,2026-12-01T06:47:03Z,"Tue, 01 Dec 2026 10:19:26 GMT",Model overview,4786f6358ca330c4e6bfd745c8ddccd8aa0f195178dbb8b429086de28453e0a8,1
