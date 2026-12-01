@@ -1,7 +1,6 @@
 """datasets/CATALOG.md: a generated, deterministic map of ALL published data (every track), so nobody has to guess what is where.
 
-Built only from what is already published (each track's MANIFEST.json and sources.csv); it contains no timestamps of its own, so it
-changes only when the data changes."""
+Built from each track's generated combined/ view (MANIFEST.json and sources.csv); it is git-ignored, generated locally by `mi combine`/`go`."""
 import csv
 import json
 from pathlib import Path
@@ -33,14 +32,14 @@ def build_catalog(root: Path) -> str:
            "so the data never mixes. Column meanings: [README.md](README.md).", ""]
     for t in tracks.TRACKS.values():
         folder = root / Path(t.out).name
-        mp = folder / "MANIFEST.json"
+        mp = folder / "combined" / "MANIFEST.json"
         out += [f"## {t.name} - {t.label}", ""]
         if not mp.exists():
             out += [f"_Nothing published yet._ Add entries to `{t.inbox}` and run `python -m mi go --track {t.name}`.", ""]
             continue
         m = json.loads(mp.read_text(encoding="utf-8"))
-        src = _read(folder / "sources.csv")
-        out += [f"Folder: `datasets/{folder.name}/` | list: `{t.inbox}` | registry: `{t.registry}` | last data change: {m.get('generated_at', '?')} | sources: {len(src)}", "",
+        src = _read(folder / "combined" / "sources.csv")
+        out += [f"Committed: `datasets/{folder.name}/sources/<id>/` (one folder per source) | generated here: `datasets/{folder.name}/combined/` | list: `{t.inbox}` | registry: `{t.registry}` | last data change: {m.get('generated_at', '?')} | sources: {len(src)}", "",
                 "| file | rows | what it holds |", "|---|---|---|"]
         for f in sorted(m["files"], key=lambda k: ORDER.index(k) if k in ORDER else 99):
             out.append(f"| `{f}` | {m['files'][f]['rows']} | {WHAT.get(f, '')} |")

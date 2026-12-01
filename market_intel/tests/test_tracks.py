@@ -176,7 +176,7 @@ def test_two_tracks_store_and_publish_completely_separately(site, tmp_path):
     mfr_db, mfr_out = root / "data" / "manufacturers" / "mi.sqlite", root / "datasets" / "manufacturers"
     run_sources([a], dist_db, dist_out, Console(out=io.StringIO()), fetcher_factory=lambda c: site.fetcher(), registry=[a])
     run_sources([b], mfr_db, mfr_out, Console(out=io.StringIO()), fetcher_factory=lambda c: site.fetcher(), registry=[b])
-    rd = lambda out, n: list(csv.DictReader(open(out / f"{n}.csv", encoding="utf-8")))
+    rd = lambda out, n: list(csv.DictReader(open(out / "combined" / f"{n}.csv", encoding="utf-8")))
     assert {r["source_id"] for r in rd(dist_out, "pages_index")} == {"dealer_lk"} and {r["source_id"] for r in rd(mfr_out, "pages_index")} == {"maker_com"}
     assert [r["source_id"] for r in rd(mfr_out, "vehicles")] == ["maker_com"] and [r["source_id"] for r in rd(dist_out, "vehicles")] == ["dealer_lk"]
     assert dist_db.exists() and mfr_db.exists() and dist_db != mfr_db
@@ -205,6 +205,6 @@ def test_sources_table_shows_registered_sources_that_have_no_data_yet(con, tmp_p
     meta = [{"id": "a_lk", "name": "A", "source_type": "official_company", "base_url": "https://a.lk/", "enabled": True},
             {"id": "b_lk", "name": "B", "source_type": "official_company", "base_url": "https://b.lk/", "enabled": False}]
     build(con, tmp_path, sources_meta=meta)
-    rows = list(csv.DictReader(open(tmp_path / "sources.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(tmp_path / "combined" / "sources.csv", encoding="utf-8")))
     assert [(r["source_id"], r["enabled"], r["pages"], r["vehicles"]) for r in rows] == [("a_lk", "true", "0", "0"), ("b_lk", "false", "0", "0")]
-    assert json.loads((tmp_path / "MANIFEST.json").read_text())["files"]["sources.csv"]["rows"] == 2
+    assert json.loads((tmp_path / "combined" / "MANIFEST.json").read_text())["files"]["sources.csv"]["rows"] == 2

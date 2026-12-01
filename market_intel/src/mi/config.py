@@ -14,14 +14,10 @@ DEFAULTS = {
     "discovery": ["sitemap", "wp_rest", "rss", "links"],
     "link_depth": 2,                # "links" discovery: follow the home page navigation this many levels...
     "link_cap": 30,                 # ...fetching at most this many pages
-<<<<<<< HEAD
     "tavily_map_limit": 50,         # pages per Tavily map call (live: about 1 credit per 5 pages at depth 2)
     "tavily_map_depth": 2,          # how deep Tavily explores (default of the API is 1, which finds very little on app-style sites)
     "tavily_map_days": 30,          # a site is mapped at most once per this many days (credits!)
     "max_pages": None,              # crawl budget: fetch at most this many pages per run (never-fetched, shallow pages first); the rest wait for the next run
-=======
-    "tavily_map_limit": 100,        # pages per Tavily map call (about 1 credit per 10 pages)
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     "limit": None,                  # test mode: process at most N pages and N files per source (python -m mi run --limit N)
     "min_delay": 1.5,
     "timeout": 20,
@@ -97,18 +93,14 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
     for k in ("brand", "company"):
         if entry.get(k):
             cfg[k] = entry[k]
-<<<<<<< HEAD
     for k in ("country", "group"):                          # optional master data, shown in sources.csv
         cfg[k] = str(entry[k]) if entry.get(k) else cfg.get(k, "")
     cfg["brands"] = [str(b) for b in (entry.get("brands") or [])]
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     wanted = entry.get("extract")                         # None = not stated in sources.yaml
     if prof:
         cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (wanted or [])}}
     else:   # auto mode: every page is examined and becomes a vehicle record only if it really is a vehicle page. `extract: []` turns it off.
         cfg["extractors"] = {"*": "vehicle"} if (wanted is None or "vehicle" in wanted) else {}
-<<<<<<< HEAD
     if not prof:
         if kind == "manufacturer":
             # global sites are huge: follow the navigation and let Tavily map them instead of downloading whole sitemaps,
@@ -122,10 +114,6 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
     for k in ("max_pages", "link_depth", "link_cap", "tavily_map_limit", "tavily_map_depth", "tavily_map_days"):
         if entry.get(k) is not None:
             cfg[k] = int(entry[k])
-=======
-    if not prof:   # auto mode: also let Tavily map the site (uses free credits; skipped without a key or when the monthly cap is reached)
-        cfg["discovery"] = list(cfg["discovery"]) + ["tavily_map"]
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     # explicit URLs are fetched as "seeds". With a profile (hand-tuned site) only the extras are seeded, so existing behaviour is unchanged;
     # without one the start URLs are seeded too, which makes a site with no sitemap/REST/RSS still work.
     cfg["seed_urls"] = extra + (urls[1:] if prof else urls)
@@ -157,7 +145,13 @@ def load_registry(path=None, profile_dir=PROFILE_DIR) -> list:
             raise RegistryError(f"sources[{i}] must be a mapping")
         cfg = build_source_cfg(entry, profile_dir)
         if cfg["id"] in seen:
-            raise RegistryError(f"duplicate source id '{cfg['id']}'")
+            first = next(c for c in out if c["id"] == cfg["id"])
+            if first["base_url"] != cfg["base_url"]:
+                raise RegistryError(f"duplicate source id '{cfg['id']}' with different websites ({first['base_url']} vs {cfg['base_url']})")
+            # the same site registered twice (typically two people ran `go`, and Git kept both appended entries): merge, never fail
+            for k in ("extra_urls", "seed_urls"):
+                first[k] = first[k] + [u for u in cfg[k] if u not in first[k]]
+            continue
         seen.add(cfg["id"])
         if cfg["name"] in names:   # the database identifies a source by NAME: two entries sharing one would overwrite each other's pages
             raise RegistryError(f"sources '{names[cfg['name']]}' and '{cfg['id']}' have the same name '{cfg['name']}'; names must be unique")

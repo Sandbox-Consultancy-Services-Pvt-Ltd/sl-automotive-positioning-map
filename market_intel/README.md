@@ -3,7 +3,8 @@
 > **New here? Read [GUIDE.md](GUIDE.md)**: setup, every command, how to read the report, troubleshooting.
 >
 > Two separate tracks: **distributors** (local dealers; `inbox.txt`, `python -m mi go`) and **manufacturers** (global makers; `inbox_manufacturers.txt`, `python -m mi go --track manufacturers`).
-> Published data lives in `datasets/distributors/` and `datasets/manufacturers/`; `datasets/CATALOG.md` is the map of all of it.
+> Published data is one folder per source (`datasets/distributors/sources/<id>/`, `datasets/manufacturers/sources/<id>/`), so two people collecting different sources never get a Git conflict.
+> After every `git pull` run `python -m mi combine` to rebuild the all-sources view (`combined/`, `CATALOG.md`: generated, git-ignored).
 
 Collects accurate, versioned data from websites into SQLite (`data/mi.sqlite`, git-ignored). First source: Toyota Lanka.
 **What is shared in git:** only the small cleaned snapshot in [`datasets/`](datasets/README.md) (~150 KB, with a data dictionary). The raw DB and the ~250 MB of PDFs stay local and are regenerable.

@@ -61,7 +61,7 @@ def default_source():
 
 def data_cmd(a):
     """Commands on the shared datasets/ folder (all sources): qa, publish, check, fetch-files."""
-    from mi.datasets.publish import build, check, collected_here
+    from mi.datasets.publish import build, check, collected_here, combine, migrate_legacy
     from mi.datasets.qa import run_qa
     from mi.datasets.restore import fetch_files
     reg = load_registry()
@@ -72,26 +72,31 @@ def data_cmd(a):
         print("qa:", run_qa(con))
         ids_by_name = {c["name"]: c["id"] for c in reg}
         print("published:", build(con, a.out, source_name=", ".join(c["name"] for c in reg), with_text=a.with_text, ids_by_name=ids_by_name,
-<<<<<<< HEAD
                                   owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}, sources_meta=reg))
+        if Path(a.out).name in tracks.TRACKS:
+            write_catalog(Path(a.out).parent)
+    elif a.cmd == "combine":     # all-sources view from the committed per-source folders: no database needed (run it after `git pull`)
+        meta = {c["id"]: c for c in reg}
+        migrate_legacy(a.out, meta)
+        rows = combine(a.out, reg)
+        print("combined:", rows)
         if Path(a.out).name in tracks.TRACKS:
             write_catalog(Path(a.out).parent)
     elif a.cmd == "catalog":
         print("written:", write_catalog(Path(a.out).parent))
-=======
-                                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}))
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     elif a.cmd == "check":
         problems = check(a.out)
-        print("; ".join(problems) if problems else "datasets/ matches MANIFEST.json")
+        print("; ".join(problems) if problems else "every source folder matches its SOURCE.json")
         return 1 if problems else 0
     elif a.cmd == "fetch-files":  # each source is fetched with ITS OWN domain allowlist; --source limits it to one
         chosen = [get_source(a.source)] if a.source else reg
+        if not (Path(a.out) / "combined" / "files_manifest.csv").exists():
+            combine(a.out, reg)                                   # the manifest lives in the generated combined/ view
         total = {}
         for c in chosen:
             f = make_fetcher(c)
             try:
-                stats = fetch_files(f, Path(a.out) / "files_manifest.csv", Path(a.db).parent / "files", source_id=c["id"])
+                stats = fetch_files(f, Path(a.out) / "combined" / "files_manifest.csv", Path(a.db).parent / "files", source_id=c["id"])
             finally:
                 f.close()
             print(f"{c['id']}: {stats}")
@@ -130,11 +135,7 @@ def go_cmd(a):
     if verdict is False:
         tav.key = ""                                   # rejected or missing: do not waste calls on it this run
     rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind,
-<<<<<<< HEAD
                      no_tavily_reason=vmsg if verdict is False else None, local=a.tr.local, crawl_scoped=a.tr.crawl_scoped)
-=======
-                     no_tavily_reason=vmsg if verdict is False else None)
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     console = make_console(a.quiet, a.verbose, a.plain)
     if not a.quiet:
         console.report(inbox.format_report(rep, path.name))
@@ -203,12 +204,12 @@ def registry_cmd(a):
                 st = json.loads(r["stats_json"] or "{}")
                 print(f"last run {r['name']}: {r['kind']} {r['status']} at {r['started_at']} - "
                       + ", ".join(f"{k} {st[k]}" for k in ("new", "updated", "unchanged", "skipped_dup", "failed", "new_file") if st.get(k)))
-        mp = Path(a.out) / "MANIFEST.json"
+        mp = Path(a.out) / "combined" / "MANIFEST.json"
         if mp.exists():
             m = json.loads(mp.read_text(encoding="utf-8"))
             print(f"datasets ({m['generated_at']}): " + ", ".join(f"{k[:-4]} {v['rows']}" for k, v in m["files"].items()))
         else:
-            print("datasets: not published yet (python -m mi run)")
+            print("datasets: no combined view yet (python -m mi go to collect, or python -m mi combine after a git pull)")
     return 0
 
 
@@ -283,7 +284,7 @@ def _main(argv=None):
     load_env()
     ap = argparse.ArgumentParser(prog="mi")
     ap.add_argument("cmd", choices=["baseline", "monitor", "report", "audit", "schedule", "specs", "prices", "qa", "publish", "check", "fetch-files",
-                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog"])
+                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog", "combine"])
     ap.add_argument("target", nargs="?", help="enable/disable: source id | add: URL or company name | add-url: URL")
     ap.add_argument("--name", help="add: display name")
     ap.add_argument("--track", default=tracks.DEFAULT, help="which pipeline: " + " | ".join(tracks.TRACKS) + " (each has its own list, database and datasets folder)")
@@ -313,7 +314,7 @@ def _main(argv=None):
             return run_cmd(a)
         if a.cmd == "schedule":
             return schedule_cmd(a)
-        if a.cmd in ("qa", "publish", "check", "fetch-files", "catalog"):
+        if a.cmd in ("qa", "publish", "check", "fetch-files", "catalog", "combine"):
             return data_cmd(a)
         if a.cmd in ("add", "add-url"):
             return add_cmd(a)

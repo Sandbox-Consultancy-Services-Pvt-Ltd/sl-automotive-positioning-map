@@ -112,3 +112,19 @@ def test_unresolved_name_explains_why_when_the_key_is_rejected(tmp_path):
     p.write_text("sources:\n  - id: a_lk\n    name: A\n    urls: [https://a.lk/]\n", encoding="utf-8")
     rep = inbox.sync("Some Motors\n", p, tmp_path, tavily=None, no_tavily_reason="Tavily REJECTED the API key (HTTP 401)")
     assert rep["unresolved"] == [("Some Motors", "Tavily REJECTED the API key (HTTP 401)")]
+
+
+def test_rejected_key_that_comes_from_an_environment_variable_says_so(tmp_path, monkeypatch):
+    """A non-empty TAVILY_API_KEY environment variable beats .env, so people edit .env and nothing changes."""
+    from mi import config
+    (tmp_path / ".env").write_text("TAVILY_API_KEY=key-written-in-the-file\n", encoding="utf-8")
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    reject = lambda r: httpx.Response(401, json={"detail": {"error": "Unauthorized: missing or invalid API key."}})
+    shadowed = Tavily(connect(":memory:"), api_key="a-different-key-from-the-environment", transport=httpx.MockTransport(reject))
+    ok, msg = shadowed.verify()
+    assert ok is False and "environment variable" in msg and "NOT from .env" in msg and "SetEnvironmentVariable" in msg
+    assert "key-written-in-the-file" not in msg and "a-different-key" not in msg                       # no key is ever printed
+    same = Tavily(connect(":memory:"), api_key="key-written-in-the-file", transport=httpx.MockTransport(reject))
+    assert "environment variable" not in same.verify()[1]                                              # the file's own key is rejected: plain advice only
+    (tmp_path / ".env").unlink()
+    assert "environment variable" not in shadowed.verify()[1]                                          # no .env at all: nothing to compare with

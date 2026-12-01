@@ -1,0 +1,7 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+carmart_lk,http://carmart.lk/,sitemap_index.xml,general,active,,sitemap,2026-12-01T07:01:44Z,"Tue, 02 Sep 2025 06:01:31 GMT",Home,3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c,1
+carmart_lk,http://carmart.lk/about+us,sitemap_index.xml,general,active,,sitemap,2026-12-01T07:01:44Z,2025-09-02,,,0
+carmart_lk,http://carmart.lk/our+brands,sitemap_index.xml,general,active,,sitemap,2026-12-01T07:01:44Z,2025-09-02,,,0
+carmart_lk,http://carmart.lk/our+services,sitemap_index.xml,general,active,,sitemap,2026-12-01T07:01:44Z,2025-09-02,,,0
+carmart_lk,http://carmart.lk/what-defines-us,sitemap_index.xml,general,active,,sitemap,2026-12-01T07:01:44Z,"Tue, 02 Sep 2025 06:01:35 GMT",What Defines Us,319bb5824357ae5b89f3c244936833bcae24ce87aeb4a9afd16c428bc920fa21,1
+carmart_lk,https://www.carmart.lk/,,general,active,,seeds,2026-12-01T07:01:44Z,"Tue, 02 Sep 2025 06:01:31 GMT",,,0

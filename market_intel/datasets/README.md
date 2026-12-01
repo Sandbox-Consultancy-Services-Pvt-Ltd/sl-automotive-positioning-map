@@ -1,23 +1,19 @@
 # datasets/: published data (committed, generated)
 
 Two independent tracks, each in its own folder, never mixed: `distributors/` (local dealers and brand sites in Sri Lanka) and `manufacturers/` (the global makers).
-**Start with [CATALOG.md](CATALOG.md)**: a generated map of every file, row count and source. Everything below applies to each track folder.
-Do not edit any of it by hand: run `python -m mi go` (distributors) or `python -m mi go --track manufacturers`.
 
-`sources.csv` (one row per registered source): `source_id, name, kind, group, country, brands_declared` (from the registry), `brands_found` (brands of the vehicle pages
-actually found), `website, enabled, pages, files, vehicles, spec_rows, price_rows` (what is published for it, so sources with no data stand out).
+**Conflict-free layout.** What is committed is `datasets/<track>/sources/<source_id>/` (that source's own CSVs + `SOURCE.json`), written only by whoever collected the source,
+so two people never edit the same file. The all-sources view is **generated locally** (`python -m mi combine`, git-ignored) into `datasets/<track>/combined/`, together with
+`vehicle_specs_resolved.csv` and `sources.csv`; `datasets/CATALOG.md` is a generated map of everything. Run `python -m mi combine` after every `git pull`.
+Do not edit any of it by hand: `python -m mi go` (distributors) / `python -m mi go --track manufacturers`; `python -m mi check` flags hand edits.
+
+`sources.csv` (in `combined/`, one row per registered source): `source_id, name, kind, group, country, brands_declared` (from the registry), `brands_found` (brands of the
+vehicle pages actually found), `website, enabled, pages, files, vehicles, spec_rows, price_rows` (what is published for it, so sources with no data stand out).
 
 ---
-# datasets/ — what the collector has found (committed, ~150 KB)
+## Tables (the same columns in a source folder and in `combined/`)
 
-Cleaned, deterministic snapshot of the local collector DB. **Generated — don't edit by hand**; run
-`python -m mi publish` (from `market_intel/`, `PYTHONPATH=src`) and commit the diff. `python -m mi check` verifies the files
-still match `MANIFEST.json`. Not committed (too big / regenerable): `data/mi.sqlite`, the PDFs in `data/files/`
-(restore with `python -m mi fetch-files`), and page text (`publish --with-text` writes `page_text.jsonl`).
-
-Sources: see `../sources.yaml`. Rows carry `source_id` (the registry id, e.g. `toyota_lk`) so several companies can share these files.
-`model_key` (e.g. `toyota-land-cruiser-300`) joins vehicles ↔ specs ↔ prices. `vehicle_specs_resolved.csv` is per `model_key` across sources on purpose,
-so two sources disagreeing about the same model show up as a `conflict`.
+Not committed (too big / regenerable): the databases (`data/`), the PDFs (`python -m mi fetch-files` restores them from each source's `files_manifest.csv`), and page text (`publish --with-text` writes a `page_text.jsonl` into each source folder). Rows carry `source_id` (the registry id, e.g. `toyota_lk`). `model_key` (e.g. `toyota-land-cruiser-300`) joins vehicles, specs and prices. `vehicle_specs_resolved.csv` (combined only) is per `model_key` across sources on purpose, so two sources disagreeing about the same model show up as a `conflict`.
 
 | File | Grain | Use it for |
 |---|---|---|
@@ -28,6 +24,7 @@ so two sources disagreeing about the same model show up as a `conflict`.
 | `qa_rejects.csv` | one row per excluded record | what was dropped and why (kept for review, not deleted) |
 | `pages_index.csv` | one row per URL discovered | coverage: every URL with its status/exclude reason |
 | `files_manifest.csv` | one row per PDF | url + sha256 so PDFs can be re-downloaded and verified |
+| `SOURCE.json` | per source folder | row counts + sha256 of that source's files (hand edits are detected by `python -m mi check`) |
 
 ## Cleaning applied (raw DB is never modified)
 - Whitespace / control characters / Unicode normalised in all text; rows sorted; fixed columns; LF endings (no git noise).

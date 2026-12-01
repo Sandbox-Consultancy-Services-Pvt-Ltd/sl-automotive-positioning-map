@@ -1,8 +1,12 @@
-"""Curated, git-friendly snapshot of what was collected  (DB -> `datasets/`).
+"""Curated, git-friendly snapshot of what was collected  (DB -> `datasets/<track>/`).
 
 The raw SQLite DB is never modified. `build()` derives small, cleaned, deterministic CSVs from it so that
 teammates can read, diff and review the data in git. Heavy/regenerable things (PDFs, DB, page text) stay local;
-`files_manifest.csv` lists every PDF with its sha256 so `mi fetch-files` can restore and verify them.
+each source's `files_manifest.csv` lists its PDFs with their sha256 so `mi fetch-files` can restore and verify them.
+
+CONFLICT-FREE LAYOUT: what is committed is one folder per source (`sources/<id>/`), written only by whoever collected that
+source, so two people publishing different sources change different files and Git never merges them. The all-sources view
+(`combined/`) is generated from the committed shards and is git-ignored.
 
 Determinism rules (so a re-run with unchanged data yields a zero-line git diff):
 fixed column order, rows sorted by natural keys, LF line endings, no run timestamps inside the CSVs,
@@ -19,11 +23,7 @@ from pathlib import Path
 from mi.datasets.specs import slug
 from mi.db import now
 
-<<<<<<< HEAD
-SCHEMA_VERSION = 4   # v2: source_id column; v3: qa_rejects.source_id + merge-safe publish; v4: sources.csv master table, one folder per track
-=======
-SCHEMA_VERSION = 3   # v2: source_id column; v3: qa_rejects.source_id + merge-safe publish (rows of sources not collected here are kept)
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
+SCHEMA_VERSION = 5   # v2: source_id column; v3: qa_rejects.source_id; v4: sources.csv; v5: per-source shards (conflict-free) + generated combined/
 CONF_RANK = {"high": 2, "medium": 1, "low": 0}
 
 COLUMNS = {
@@ -43,11 +43,11 @@ COLUMNS = {
                        "extraction_status", "duplicate_of"],
 }
 # key columns used for sorting (deterministic output)
-SORT_KEYS = {
-    "vehicles": ["source_url"], "vehicle_specs": ["model_key", "spec_key", "value_text", "source_url"],
-    "vehicle_specs_resolved": ["model_key", "spec_key"], "price_evidence": ["model_key", "url", "amount_lkr", "price_type"],
-    "qa_rejects": ["dataset", "model_key", "spec_key", "source_url", "value"], "pages_index": ["url"],
-    "files_manifest": ["source_url"], "sources": ["source_id"],
+SORT_KEYS = {   # total orders (last key = source_id) so concatenating shards is deterministic
+    "vehicles": ["source_url", "source_id"], "vehicle_specs": ["model_key", "spec_key", "value_text", "source_url", "page", "source_id"],
+    "vehicle_specs_resolved": ["model_key", "spec_key"], "price_evidence": ["model_key", "url", "amount_lkr", "price_type", "source_id"],
+    "qa_rejects": ["dataset", "model_key", "spec_key", "source_url", "value", "source_id"], "pages_index": ["url", "source_id"],
+    "files_manifest": ["source_url", "source_id"], "sources": ["source_id"],
 }
 
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​﻿]")
@@ -167,7 +167,8 @@ def curate_prices(con, ids=None):
     return out
 
 
-def curate_vehicles(con, ids=None):
+def curate_vehicles(con, ids=None, only_sid=None):
+    """Vehicle rows. `only_sid` limits them to one source BEFORE boilerplate removal and duplicate-key flags, so those are per source."""
     ids = ids or {}
     recs = []
     for r in con.execute("SELECT payload,source_url,retrieved_at,source_id FROM extracted_records WHERE record_type='vehicle' AND is_current=1"):
@@ -175,6 +176,8 @@ def curate_vehicles(con, ids=None):
         p["source_url"], p["retrieved_at"], p["source_id"] = r["source_url"], r["retrieved_at"], ids.get(r["source_id"], "")
         p["model_key"] = slug(f"{p.get('brand') or ''} {p.get('model') or ''}")
         recs.append(p)
+    if only_sid is not None:
+        recs = [p for p in recs if p["source_id"] == only_sid]
     # a text repeated on most vehicle rows is a site-wide disclaimer, not a description
     common = Counter(clean_text(p.get("description")) for p in recs if p.get("description"))
     boiler = {t for t, n in common.items() if t and len(recs) >= 3 and n / len(recs) > 0.5}
@@ -238,7 +241,9 @@ def curate_files(con, ids=None):
     return out
 
 
-SOURCE_FILES = ("vehicles", "vehicle_specs", "price_evidence", "pages_index", "files_manifest", "qa_rejects")
+SHARD_TABLES = ("vehicles", "vehicle_specs", "price_evidence", "qa_rejects", "pages_index", "files_manifest")
+UNASSIGNED = "_unassigned"      # rows whose source is unknown: only possible in legacy / test mode (owned=None), never from `go`
+LEGACY_ROOT_FILES = tuple(f"{t}.csv" for t in SHARD_TABLES) + ("vehicle_specs_resolved.csv", "sources.csv", "MANIFEST.json", "page_text.jsonl")
 
 
 def collected_here(con, ids_by_name=None) -> set:
@@ -247,21 +252,9 @@ def collected_here(con, ids_by_name=None) -> set:
     return {ids[r["id"]] for r in con.execute("SELECT id FROM sources WHERE last_success_at IS NOT NULL") if r["id"] in ids}
 
 
-def _carried(out: Path, name: str, owned, keep) -> list:
-    """Committed rows of sources that were NOT collected on this machine (kept as they are; sources no longer in the registry are dropped)."""
-    p = out / f"{name}.csv"
-    if not p.exists():
-        return []
-    with open(p, newline="", encoding="utf-8") as fh:
-        return [r for r in csv.DictReader(fh) if r.get("source_id") and r["source_id"] in keep and r["source_id"] not in owned]
-
-
-<<<<<<< HEAD
 def sources_table(meta: list, data: dict) -> list:
-    """Master list of the track's sources: registry facts + what the published tables hold for each (so coverage gaps are visible).
-    Counted from the final, merged tables, hence identical on every machine."""
-    from collections import Counter as C
-    n = {t: C(r.get("source_id") for r in data[t]) for t in ("pages_index", "files_manifest", "vehicles", "vehicle_specs", "price_evidence")}
+    """Master list of the track's sources: registry facts + what the published tables hold for each (so coverage gaps are visible)."""
+    n = {t: Counter(r.get("source_id") for r in data[t]) for t in ("pages_index", "files_manifest", "vehicles", "vehicle_specs", "price_evidence")}
     brands = defaultdict(set)
     for v in data["vehicles"]:
         if v.get("brand"):
@@ -276,8 +269,6 @@ def sources_table(meta: list, data: dict) -> list:
     return out
 
 
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
 def _write_csv(path: Path, name: str, rows: list) -> str:
     cols = COLUMNS[name]
     keys = SORT_KEYS[name]
@@ -286,101 +277,198 @@ def _write_csv(path: Path, name: str, rows: list) -> str:
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return _sha(path)
 
 
-def _write_text_jsonl(con, path: Path) -> str:
-    rows = [{"url": r["url"], "title": clean_text(r["title"]), "content_hash": r["content_hash"], "text": r["cleaned_text"]}
-            for r in con.execute("SELECT p.url,d.title,d.content_hash,d.cleaned_text FROM documents d JOIN source_pages p ON p.id=d.page_id WHERE d.is_current=1")]
-    rows.sort(key=lambda r: r["url"])
-    path.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows), encoding="utf-8", newline="\n")
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def _sha(path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _read_csv(path) -> list:
+    p = Path(path)
+    if not p.exists():
+        return []
+    with open(p, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Layout (conflict-free by construction): everything COMMITTED is one source's own files, so two people who collect different
+# sources change different files and Git never has to merge them.
+#     datasets/<track>/sources/<source_id>/{vehicles,vehicle_specs,price_evidence,qa_rejects,pages_index,files_manifest}.csv + SOURCE.json
+#     datasets/<track>/combined/   all sources together + vehicle_specs_resolved.csv + sources.csv  (GENERATED locally, git-ignored)
+# ---------------------------------------------------------------------------------------------------------------------------
+def write_source_shard(out_dir, sid, tables: dict, meta: dict | None = None, text_rows: list | None = None) -> dict:
+    """Write ONE source's files + SOURCE.json. Rewrites only what changed in content; SOURCE.json keeps its generated_at otherwise."""
+    d = Path(out_dir) / "sources" / sid
+    d.mkdir(parents=True, exist_ok=True)
+    mp = d / "SOURCE.json"
+    old = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+    files = {}
+    for name in SHARD_TABLES:
+        rows = tables.get(name, [])
+        files[f"{name}.csv"] = {"rows": len(rows), "sha256": _write_csv(d / f"{name}.csv", name, rows)}
+    tp = d / "page_text.jsonl"
+    if text_rows is not None:
+        text_rows = sorted(text_rows, key=lambda r: r["url"])
+        tp.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in text_rows), encoding="utf-8", newline="\n")
+        files["page_text.jsonl"] = {"rows": len(text_rows), "sha256": _sha(tp)}
+    elif tp.exists():
+        tp.unlink()   # a stale snapshot must not be mistaken for current data
+    old_hashes = {k: v["sha256"] for k, v in old.get("files", {}).items()}
+    changed = sorted(k for k, v in files.items() if old_hashes.get(k) != v["sha256"]) + sorted(k for k in old_hashes if k not in files)
+    meta = meta or {}
+    manifest = {"schema_version": SCHEMA_VERSION, "source_id": sid, "name": meta.get("name", old.get("name", "")),
+                "kind": meta.get("source_type", old.get("kind", "")), "website": meta.get("base_url", old.get("website", "")), "files": files,
+                "generated_at": now() if changed or "generated_at" not in old else old["generated_at"]}
+    mp.write_text(json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return {"changed": changed, "rows": {k: v["rows"] for k, v in files.items()}, "old_rows": {k: v["rows"] for k, v in old.get("files", {}).items()}}
+
+
+def migrate_legacy(out_dir, meta_by_id: dict | None = None) -> list:
+    """One-time: split the old single-file layout (all sources in vehicles.csv ...) into per-source folders, then delete the old files.
+    Does nothing when sources/ already exists (then leftover root files are only reported by check())."""
+    out = Path(out_dir)
+    if (out / "sources").exists() or not any((out / f"{t}.csv").exists() for t in SHARD_TABLES):
+        return []
+    grouped = defaultdict(lambda: defaultdict(list))
+    for t in SHARD_TABLES:
+        for r in _read_csv(out / f"{t}.csv"):
+            grouped[r.get("source_id") or UNASSIGNED][t].append(r)
+    for sid, tables in sorted(grouped.items()):
+        write_source_shard(out, sid, tables, (meta_by_id or {}).get(sid))
+    for name in LEGACY_ROOT_FILES:
+        (out / name).unlink(missing_ok=True)
+    return sorted(grouped)
+
+
+def _text_rows(con, db_ids) -> list:
+    mark = ",".join("?" * len(db_ids)) or "NULL"
+    return [{"url": r["url"], "title": clean_text(r["title"]), "content_hash": r["content_hash"], "text": r["cleaned_text"]}
+            for r in con.execute(f"SELECT p.url,d.title,d.content_hash,d.cleaned_text FROM documents d JOIN source_pages p ON p.id=d.page_id "
+                                 f"WHERE d.is_current=1 AND p.source_id IN ({mark})", list(db_ids))]
+
+
+def publish_sources(con, out_dir, ids_by_name=None, owned=None, meta_by_id=None, with_text=False, report=None) -> dict:
+    """Write the shards of the sources this machine collected (`owned`; None = every source in the database). Other sources' folders are
+    never touched, so one machine can neither wipe nor conflict with another's data."""
+    out = Path(out_dir)
+    ids = source_ids(con, ids_by_name)
+    known = set(ids.values())
+    specs, _ = curate_specs(con, ids)
+    tables_all = {"vehicle_specs": specs, "price_evidence": curate_prices(con, ids), "qa_rejects": curate_rejects(con, ids),
+                  "pages_index": curate_pages(con, ids), "files_manifest": curate_files(con, ids)}
+    if owned is None:
+        targets = set(known)
+        if any(not r.get("source_id") for rows in tables_all.values() for r in rows) or any(not v["source_id"] for v in curate_vehicles(con, ids)[0]):
+            targets.add(UNASSIGNED)
+    else:
+        targets = set(owned) & known
+    written, changed, shrunk = [], [], []
+    agg = {"specs_out": 0, "prices_out": 0, "price_ranges": 0, "vehicles_flagged": 0, "boiler": set(), "reasons": Counter(), "spec_rej": 0, "price_rej": 0}
+    for sid in sorted(targets):
+        key = "" if sid == UNASSIGNED else sid
+        vehicles, boiler = curate_vehicles(con, ids, only_sid=key)
+        tables = {"vehicles": vehicles}
+        for name, rows in tables_all.items():
+            tables[name] = [r for r in rows if (r.get("source_id") or "") == key]
+        db_ids = [i for i, rid in ids.items() if rid == sid]
+        info = write_source_shard(out, sid, tables, (meta_by_id or {}).get(sid), _text_rows(con, db_ids) if with_text else None)
+        written.append(sid)
+        changed += [f"{sid}/{f}" for f in info["changed"]]
+        shrunk += [(f"{sid}/{f}", info["old_rows"][f], n) for f, n in info["rows"].items() if info["old_rows"].get(f, 0) >= 10 and n < info["old_rows"][f] * 0.5]
+        agg["specs_out"] += len(tables["vehicle_specs"])
+        agg["prices_out"] += len(tables["price_evidence"])
+        agg["price_ranges"] += sum(1 for r in tables["price_evidence"] if r["is_range"] == "true")
+        agg["vehicles_flagged"] += sum(1 for v in vehicles if v["quality_flags"])
+        agg["boiler"] |= set(boiler)
+        for r in tables["qa_rejects"]:
+            agg["reasons"][re.sub(r"[-=]?\d[\d.,]*", "N", r["reason"])] += 1
+            agg["spec_rej" if r["dataset"] == "vehicle_specs" else "price_rej"] += 1
+    if report is not None:
+        mine = [i for i, rid in ids.items() if rid in targets] or [-1]
+        mark = ",".join("?" * len(mine))
+        extra = " OR source_id IS NULL" if UNASSIGNED in targets else ""
+        q = lambda sql: con.execute(sql, mine).fetchone()[0]
+        report.update({"specs_raw": q(f"SELECT COUNT(*) FROM vehicle_specs WHERE is_current=1 AND (source_id IN ({mark}){extra})"),
+                       "prices_raw": q(f"SELECT COUNT(*) FROM price_evidence WHERE (source_id IN ({mark}){extra})"),
+                       "specs_rejected": agg["spec_rej"], "prices_rejected": agg["price_rej"], "specs_out": agg["specs_out"], "prices_out": agg["prices_out"],
+                       "price_ranges": agg["price_ranges"], "reject_reasons": dict(agg["reasons"]), "boilerplate_blanked": len(agg["boiler"]),
+                       "vehicles_flagged": agg["vehicles_flagged"], "written": written, "changed_files": changed, "shrunk": sorted(shrunk),
+                       "collected_here": sorted(owned) if owned is not None else None})
+    return {"written": written, "changed": changed, "shrunk": shrunk}
+
+
+def combine(out_dir, meta: list | None = None, only_ids=None, report: dict | None = None) -> dict:
+    """Build `combined/` (all sources together, plus vehicle_specs_resolved.csv and sources.csv) from the COMMITTED shards only: it needs no
+    database, so it works on a fresh clone after `git pull`. `meta` (registry cfgs) limits it to registered sources and adds sources.csv."""
+    out = Path(out_dir)
+    shards = out / "sources"
+    on_disk = sorted(p.name for p in shards.iterdir() if p.is_dir()) if shards.exists() else []
+    wanted = [m["id"] for m in meta] if meta is not None else on_disk
+    if only_ids is not None:
+        wanted = [s for s in wanted if s in set(only_ids)]
+    data = {t: [] for t in SHARD_TABLES}
+    for sid in wanted:
+        for t in SHARD_TABLES:
+            data[t] += _read_csv(shards / sid / f"{t}.csv")
+    data["vehicle_specs_resolved"] = resolve_specs(data["vehicle_specs"])
+    if meta is not None:
+        data["sources"] = sources_table(meta, data)
+    comb = out / "combined"
+    comb.mkdir(parents=True, exist_ok=True)
+    mpath = comb / "MANIFEST.json"
+    old = json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else {}
+    files = {f"{name}.csv": {"rows": len(rows), "sha256": _write_csv(comb / f"{name}.csv", name, rows)} for name, rows in data.items()}
+    for stale in comb.glob("*.csv"):
+        if stale.name not in files:
+            stale.unlink()
+    changed = {k: v["sha256"] for k, v in old.get("files", {}).items()} != {k: v["sha256"] for k, v in files.items()}
+    manifest = {"schema_version": SCHEMA_VERSION, "generated_from": wanted, "files": files,
+                "generated_at": now() if changed or "generated_at" not in old else old["generated_at"],
+                "specs_status": "agreed=one value; resolved=unique best by confidence then #sources; conflict=tie, value left blank, see alternatives"}
+    mpath.write_text(json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    rows = {k: v["rows"] for k, v in files.items()}
+    if report is not None:
+        report.update({"rows": rows, "spec_status": dict(Counter(r["status"] for r in data["vehicle_specs_resolved"])), "carried": {},
+                       "untouched": [s for s in wanted if s not in set(report.get("written") or [])]})
+        report.setdefault("changed_files", [])
+        report.setdefault("shrunk", [])
+    return rows
 
 
 def build(con, out_dir, source_name: str = "", with_text: bool = False, report: dict | None = None, ids_by_name: dict | None = None,
-<<<<<<< HEAD
           owned: set | None = None, keep_ids: set | None = None, sources_meta: list | None = None) -> dict:
-=======
-          owned: set | None = None, keep_ids: set | None = None) -> dict:
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
-    """Write the curated datasets + MANIFEST.json into out_dir. Returns {file: row_count}. Call after qa.run_qa().
-    If `report` (a dict) is given it is filled with cleaning metrics (rows in/out per rule, rejects, changed files) for the terminal summary."""
+    """Publish the sources collected on this machine as per-source shards, then regenerate `combined/` from all shards.
+    Returns the combined row counts per file. Call after qa.run_qa(). `report` (a dict) is filled for the terminal summary."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    mpath = out / "MANIFEST.json"
-    old = json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else {}     # read BEFORE anything is overwritten
-    ids = source_ids(con, ids_by_name)
-    specs, resolved = curate_specs(con, ids)
-    vehicles, boiler = curate_vehicles(con, ids)
-    data = {"vehicles": vehicles, "vehicle_specs": specs, "vehicle_specs_resolved": resolved, "price_evidence": curate_prices(con, ids),
-            "qa_rejects": curate_rejects(con, ids), "pages_index": curate_pages(con, ids), "files_manifest": curate_files(con, ids)}
-    carried = {}
-    if owned is not None:
-        # merge-safe: this machine's rows replace ONLY the sources it collected; every other source keeps its committed rows,
-        # so one developer's (partial) database can never wipe another developer's data.
-        keep = set(keep_ids) if keep_ids is not None else set(owned)
-        for name in SOURCE_FILES:
-            extra = _carried(out, name, owned, keep)
-            data[name] = [r for r in data[name] if r.get("source_id") in owned] + extra
-            carried[f"{name}.csv"] = len(extra)
-        specs = [r for r in specs if r["source_id"] in owned]
-        data["vehicle_specs_resolved"] = resolve_specs(data["vehicle_specs"])
-<<<<<<< HEAD
-    if sources_meta is not None:
-        data["sources"] = sources_table(sources_meta, data)
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
-    files = {}
-    for name, rows in data.items():
-        files[f"{name}.csv"] = {"rows": len(rows), "sha256": _write_csv(out / f"{name}.csv", name, rows)}
-    tp = out / "page_text.jsonl"
-    if with_text:
-        files["page_text.jsonl"] = {"rows": con.execute("SELECT COUNT(*) FROM documents WHERE is_current=1").fetchone()[0],
-                                    "sha256": _write_text_jsonl(con, tp)}
-    elif tp.exists():
-        tp.unlink()   # stale snapshot must not be mistaken for current data
-    old_hashes = {k: v["sha256"] for k, v in old.get("files", {}).items()}
-    changed = old_hashes != {k: v["sha256"] for k, v in files.items()}
-    if report is not None:
-        mine = [i for i, rid in ids.items() if owned is None or rid in owned] or [-1]
-        mark = ",".join("?" * len(mine))
-        q = lambda sql: con.execute(sql, mine).fetchone()[0]
-        reasons = Counter(re.sub(r"[-=]?\d[\d.,]*", "N", r["reason"]) for r in con.execute("SELECT reason FROM qa_rejects"))
-        st = Counter(r["status"] for r in data["vehicle_specs_resolved"])
-        prices_local = [r for r in data["price_evidence"] if owned is None or r.get("source_id") in owned]
-        old_rows = {k: v["rows"] for k, v in old.get("files", {}).items()}
-        report.update({
-            "specs_raw": q(f"SELECT COUNT(*) FROM vehicle_specs WHERE is_current=1 AND source_id IN ({mark})"),
-            "specs_rejected": con.execute("SELECT COUNT(*) FROM qa_rejects WHERE dataset='vehicle_specs'").fetchone()[0],
-            "specs_out": len(specs), "spec_status": dict(st),
-            "prices_raw": q(f"SELECT COUNT(*) FROM price_evidence WHERE source_id IN ({mark})"),
-            "prices_rejected": con.execute("SELECT COUNT(*) FROM qa_rejects WHERE dataset='price_evidence'").fetchone()[0],
-            "prices_out": len(prices_local), "price_ranges": sum(1 for r in prices_local if r["is_range"] == "true"),
-            "reject_reasons": dict(reasons), "boilerplate_blanked": len(boiler), "vehicles_flagged": sum(1 for v in data["vehicles"] if v["quality_flags"]),
-            "changed_files": sorted(k for k, v in files.items() if old_hashes.get(k) != v["sha256"]),
-            "rows": {k: v["rows"] for k, v in files.items()}, "carried": carried,
-            "collected_here": sorted(owned) if owned is not None else None,
-            "shrunk": sorted((k, old_rows[k], v["rows"]) for k, v in files.items() if old_rows.get(k, 0) >= 10 and v["rows"] < old_rows[k] * 0.5)})
-    manifest = {"schema_version": SCHEMA_VERSION, "source": source_name,
-                "generated_at": now() if changed or "generated_at" not in old else old["generated_at"],
-                "files": files,
-                "notes": {"removed_boilerplate_descriptions": boiler,
-                          "specs_status": "agreed=one value; resolved=unique best by confidence then #sources; conflict=tie, value left blank, see alternatives"}}
-    mpath.write_text(json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    return {k: v["rows"] for k, v in files.items()}
+    meta_by_id = {m["id"]: m for m in (sources_meta or [])}
+    migrate_legacy(out, meta_by_id)
+    rep = report if report is not None else {}
+    publish_sources(con, out, ids_by_name, owned, meta_by_id, with_text, rep)
+    return combine(out, sources_meta, keep_ids if sources_meta is None else None, rep)
 
 
 def check(out_dir) -> list:
-    """Verify tracked datasets match MANIFEST.json (detects hand edits / partial commits). Returns list of problems."""
+    """Verify every committed shard against its SOURCE.json (catches hand edits and partial commits). Returns a list of problems."""
     out = Path(out_dir)
-    mp = out / "MANIFEST.json"
-    if not mp.exists():
-        return ["MANIFEST.json missing"]
+    shards = out / "sources"
+    if not shards.exists():
+        return ["nothing published yet (no sources/ folder)"]
     problems = []
-    for name, meta in json.loads(mp.read_text(encoding="utf-8"))["files"].items():
-        p = out / name
-        if not p.exists():
-            problems.append(f"{name}: missing")
-        elif hashlib.sha256(p.read_bytes()).hexdigest() != meta["sha256"]:
-            problems.append(f"{name}: content differs from MANIFEST (re-run `python -m mi publish`)")
+    for name in LEGACY_ROOT_FILES:
+        if (out / name).exists():
+            problems.append(f"{name}: left at the track root by an old version of the tool; delete it (the data now lives in sources/<id>/ and combined/)")
+    for d in sorted(p for p in shards.iterdir() if p.is_dir()):
+        mp = d / "SOURCE.json"
+        if not mp.exists():
+            problems.append(f"sources/{d.name}: SOURCE.json missing")
+            continue
+        for fname, meta in json.loads(mp.read_text(encoding="utf-8"))["files"].items():
+            p = d / fname
+            if not p.exists():
+                problems.append(f"sources/{d.name}/{fname}: missing")
+            elif _sha(p) != meta["sha256"]:
+                problems.append(f"sources/{d.name}/{fname}: content differs from SOURCE.json (hand edit? re-run `python -m mi go`)")
     return problems

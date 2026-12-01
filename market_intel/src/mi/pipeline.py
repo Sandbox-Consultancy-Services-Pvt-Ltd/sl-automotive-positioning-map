@@ -16,10 +16,7 @@ from mi.db import now
 from mi.extract import extract_vehicle, record_hash
 from mi.safety import host_allowed
 from mi.urlnorm import normalize
-<<<<<<< HEAD
 from mi import vehicle_auto
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
 from mi.vehicle_auto import extract_vehicle_auto
 
 STALE_RUN_HOURS = 2
@@ -123,14 +120,11 @@ class Pipeline:
                 status = "failed"
             if status == "ok":
                 self.con.execute("UPDATE sources SET last_success_at=? WHERE id=?", (now(), self.sid))
-<<<<<<< HEAD
                 # A source that was up to date (or brand new) is simply recorded. One that was outdated is recorded only after a COMPLETE pass
                 # (no --limit, nothing deferred by the crawl budget), otherwise some stored pages would still carry the old extraction.
                 if "*" in (self.cfg.get("extractors") or {}) and (not self.reextract or (not self.cfg.get("limit") and not self.budget_deferred)):
                     self.con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                                      (f"extractor:{self.sid}", vehicle_auto.EXTRACTOR_VERSION))
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
         except BaseException as e:  # incl. Ctrl+C: never record an unfinished run as "ok"; the finally below frees the run lock
             status = "interrupted" if isinstance(e, KeyboardInterrupt) else "failed"
             stats = {"error": f"{type(e).__name__}: {e}"}
@@ -158,11 +152,7 @@ class Pipeline:
             elif m == "links":
                 found += dsc.links(self.f, base, self.errors, c["allowed_domains"], c.get("link_depth", 2), c.get("link_cap", 30))
             elif m == "tavily_map" and self.tav and self.tav.enabled:
-<<<<<<< HEAD
                 found += self._tavily_map(base)
-=======
-                found += [dsc.Disc(normalize(u), "tavily_map") for u in self.tav.map(base, limit=c.get("tavily_map_limit", 100))]
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
             if len(found) > before:
                 self.discovery_ok = True
         merged: dict[str, dsc.Disc] = {}
@@ -263,15 +253,12 @@ class Pipeline:
 
     def process_pages(self):
         pages = self.con.execute("SELECT * FROM source_pages WHERE source_id=? AND status IN ('active','error') ORDER BY id", (self.sid,)).fetchall()
-<<<<<<< HEAD
         self.budget_deferred = 0
         mx = self.cfg.get("max_pages")
         if mx and len(pages) > mx:                     # crawl budget: never-fetched pages first, then the shallowest paths
             order = sorted(pages, key=lambda p: (p["last_hash"] is not None, urlsplit(p["url"]).path.count("/"), p["id"]))
             self.budget_deferred = sum(1 for p in order[mx:] if p["last_hash"] is None)   # only pages never fetched are really 'deferred'
             pages = order[:mx]
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
         if self.cfg.get("limit"):                      # test mode (--limit N): look at only the first N pages
             pages = pages[:self.cfg["limit"]]
         thin = []

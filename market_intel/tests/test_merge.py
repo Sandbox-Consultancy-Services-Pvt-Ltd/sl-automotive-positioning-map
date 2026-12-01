@@ -1,5 +1,6 @@
 import csv
 import json
+from pathlib import Path
 
 import pytest
 
@@ -35,6 +36,7 @@ def make_db(path, sources):
 
 
 REG = {"a", "b"}
+META = lambda *ids: [{"id": i, "name": i.upper(), "source_type": "official_company", "base_url": f"https://{i}.lk/", "enabled": True} for i in ids]
 
 
 def pub(con, out, owned=None, keep=REG):
@@ -43,64 +45,79 @@ def pub(con, out, owned=None, keep=REG):
     return rep
 
 
+def shard_bytes(out, sid):
+    return {p.name: p.read_bytes() for p in (Path(out) / "sources" / sid).iterdir()}
+
+
+def combined(out, name):
+    return rows(Path(out) / "combined" / f"{name}.csv")
+
+
 def test_collected_here_means_a_successful_run_not_just_rows(tmp_path):
     con = make_db(tmp_path / "x.sqlite", {"a": dict(ok=True, models=["m"]), "b": dict(ok=False, models=["m"])})
     assert collected_here(con) == {"a"}
 
 
-def test_publish_from_a_partial_database_never_wipes_other_sources(tmp_path):
-    """The real incident: a machine whose database lacks a source's vehicles/specs/prices must not delete them from the shared files."""
+def test_each_source_gets_its_own_folder_and_nothing_else_is_committed_per_run(tmp_path):
     out = tmp_path / "datasets"
-    full = make_db(tmp_path / "full.sqlite", {"a": dict(ok=True, models=["m1", "m2"]), "b": dict(ok=True, models=["m3"])})
-    pub(full, out)                                                         # committed baseline: both sources
-    assert len(rows(out / "vehicles.csv")) == 3
+    pub(make_db(tmp_path / "x.sqlite", {"a": dict(ok=True, models=["m1"]), "b": dict(ok=True, models=["m2"])}), out)
+    assert sorted(p.name for p in (out / "sources").iterdir()) == ["a", "b"]
+    assert sorted(p.name for p in (out / "sources" / "a").iterdir()) == sorted(
+        ["SOURCE.json", "vehicles.csv", "vehicle_specs.csv", "price_evidence.csv", "qa_rejects.csv", "pages_index.csv", "files_manifest.csv"])
+    assert [r["model"] for r in rows(out / "sources" / "a" / "vehicles.csv")] == ["m1"]         # only a's own rows live in a's folder
+
+
+def test_publishing_from_a_partial_database_leaves_every_other_sources_files_byte_identical(tmp_path):
+    """The old incident, structurally impossible now: another machine's database can only ever change the folders of sources it collected."""
+    out = tmp_path / "datasets"
+    pub(make_db(tmp_path / "full.sqlite", {"a": dict(ok=True, models=["m1", "m2"]), "b": dict(ok=True, models=["m3"])}), out)
+    a_before = shard_bytes(out, "a")
     # a teammate's machine: knows only pages for 'a' (never finished a run) and has collected 'b' completely
     mine = make_db(tmp_path / "mine.sqlite", {"a": dict(ok=False, models=[]), "b": dict(ok=True, models=["m3", "m4"])})
     rep = pub(mine, out, owned=collected_here(mine))
-    v = rows(out / "vehicles.csv")
-    assert {r["source_id"] + ":" + r["model"] for r in v} == {"a:m1", "a:m2", "b:m3", "b:m4"}      # a's two vehicles survived, b refreshed
-    assert {r["model_key"] for r in rows(out / "vehicle_specs.csv")} == {"a-m1", "a-m2", "b-m3", "b-m4"}
-    assert {r["model_key"] for r in rows(out / "vehicle_specs_resolved.csv")} == {"a-m1", "a-m2", "b-m3", "b-m4"}   # re-resolved after merge
-    assert len(rows(out / "price_evidence.csv")) == 4 and len(rows(out / "files_manifest.csv")) == 2
-    assert rep["carried"]["vehicles.csv"] == 2 and rep["carried"]["vehicle_specs.csv"] == 2 and rep["shrunk"] == []
-    assert check(out) == []
+    assert shard_bytes(out, "a") == a_before                                                     # untouched, down to the byte
+    assert [r["model"] for r in rows(out / "sources" / "b" / "vehicles.csv")] == ["m3", "m4"]
+    assert {r["source_id"] + ":" + r["model"] for r in combined(out, "vehicles")} == {"a:m1", "a:m2", "b:m3", "b:m4"}
+    assert {r["model_key"] for r in combined(out, "vehicle_specs_resolved")} == {"a-m1", "a-m2", "b-m3", "b-m4"}      # re-resolved over all shards
+    assert rep["written"] == ["b"] and rep["untouched"] == ["a"] and check(out) == []
 
 
-def test_partial_rows_for_a_source_not_collected_here_do_not_overwrite_committed_ones(tmp_path):
+def test_a_source_that_was_only_partly_collected_here_never_overwrites_the_committed_one(tmp_path):
     out = tmp_path / "datasets"
     pub(make_db(tmp_path / "full.sqlite", {"a": dict(ok=True, models=["m1", "m2", "m3"])}), out, keep={"a"})
+    before = shard_bytes(out, "a")
     mine = make_db(tmp_path / "mine.sqlite", {"a": dict(ok=False, models=["m1"])})                # interrupted first crawl: 1 of 3 models
     pub(mine, out, owned=collected_here(mine), keep={"a"})
-    assert len(rows(out / "vehicles.csv")) == 3
+    assert shard_bytes(out, "a") == before and len(combined(out, "vehicles")) == 3
 
 
-def test_sources_removed_from_the_registry_are_dropped(tmp_path):
+def test_sources_removed_from_the_registry_leave_the_combined_view_but_their_files_stay_in_git(tmp_path):
     out = tmp_path / "datasets"
     pub(make_db(tmp_path / "full.sqlite", {"a": dict(ok=True, models=["m1"]), "b": dict(ok=True, models=["m2"])}), out)
-    mine = make_db(tmp_path / "mine.sqlite", {"a": dict(ok=True, models=["m1"])})
-    pub(mine, out, owned={"a"}, keep={"a"})                                # 'b' no longer in the registry
-    assert {r["source_id"] for r in rows(out / "vehicles.csv")} == {"a"}
+    build(make_db(tmp_path / "mine.sqlite", {"a": dict(ok=True, models=["m1"])}), out, owned={"a"}, sources_meta=META("a"))
+    assert {r["source_id"] for r in combined(out, "vehicles")} == {"a"} and (out / "sources" / "b" / "vehicles.csv").exists()
 
 
-def test_shrinking_a_collected_source_is_flagged(tmp_path):
+def test_shrinking_a_collected_source_is_flagged_per_file(tmp_path):
     out = tmp_path / "datasets"
     models = [f"m{i}" for i in range(12)]
     pub(make_db(tmp_path / "full.sqlite", {"a": dict(ok=True, models=models)}), out, keep={"a"})
-    mine = make_db(tmp_path / "mine.sqlite", {"a": dict(ok=True, models=models[:3])})
-    rep = pub(mine, out, owned={"a"}, keep={"a"})
-    assert ("vehicles.csv", 12, 3) in rep["shrunk"] and ("vehicle_specs.csv", 12, 3) in rep["shrunk"]
+    rep = pub(make_db(tmp_path / "mine.sqlite", {"a": dict(ok=True, models=models[:3])}), out, owned={"a"}, keep={"a"})
+    assert ("a/vehicles.csv", 12, 3) in rep["shrunk"] and ("a/vehicle_specs.csv", 12, 3) in rep["shrunk"]
     from mi.summary import clean_summary
-    assert any("vehicles.csv shrank from 12 to 3" in w for w in clean_summary(rep)[1])
+    rep.update(spec_status=rep.get("spec_status", {}))
+    assert any("a/vehicles.csv shrank from 12 to 3" in w for w in clean_summary(rep)[1])
 
 
-def test_merged_output_is_deterministic(tmp_path):
+def test_output_is_deterministic_with_zero_git_churn(tmp_path):
     out = tmp_path / "datasets"
     pub(make_db(tmp_path / "full.sqlite", {"a": dict(ok=True, models=["m1"]), "b": dict(ok=True, models=["m2"])}), out)
     mine = make_db(tmp_path / "mine.sqlite", {"a": dict(ok=True, models=["m1"]), "b": dict(ok=False, models=[])})
+    snap = lambda: {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob("*") if p.is_file()}
     pub(mine, out, owned=collected_here(mine))
-    first = {p.name: p.read_bytes() for p in out.iterdir()}
-    pub(mine, out, owned=collected_here(mine))
-    assert {p.name: p.read_bytes() for p in out.iterdir()} == first
+    first = snap()
+    rep = pub(mine, out, owned=collected_here(mine))
+    assert snap() == first and rep["changed_files"] == []                                        # incl. every generated_at
 
 
 def test_reject_rows_keep_their_source(tmp_path):
@@ -110,7 +127,7 @@ def test_reject_rows_keep_their_source(tmp_path):
     run_qa(con)
     out = tmp_path / "datasets"
     pub(con, out, owned={"a"}, keep={"a"})
-    assert [r["source_id"] for r in rows(out / "qa_rejects.csv")] == ["a"]
+    assert [r["source_id"] for r in rows(out / "sources" / "a" / "qa_rejects.csv")] == ["a"]
 
 
 # ---------------- interrupted runs, live request hook

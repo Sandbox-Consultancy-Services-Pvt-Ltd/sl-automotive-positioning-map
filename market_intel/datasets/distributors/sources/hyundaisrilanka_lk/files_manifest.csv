@@ -1,0 +1,9 @@
+source_id,source_url,file_name,doc_type,title,published_at,reporting_period,size,sha256,extraction_status,duplicate_of
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/accent/accent.pdf,accent.pdf,other,,,,2804350,7298a1404a0647ffd25cd1e5f0afdc3696b0f2a89bd931e3f549f9c2f090af31,ok,
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/grand-i10/i10 brochure final.pdf,i10 brochure final.pdf,brochure,,,,19546654,7cafd9f25f2ba2e13da9dae78aa0f1c2e9399712f369c7a53a8b07d381a28ff3,no_text_layer,
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/grand-i10/i10%20brochure%20final.pdf,i10 brochure final.pdf,brochure,,,,19546654,7cafd9f25f2ba2e13da9dae78aa0f1c2e9399712f369c7a53a8b07d381a28ff3,duplicate,https://hyundaisrilanka.lk/images/upload/category/grand-i10/i10 brochure final.pdf
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/ioniq_5/IONIQ5_leaflet.pdf,IONIQ5_leaflet.pdf,brochure,,,,9895496,5f94da5ddd9d5b4fef0ab3a84ac289697da48dc3cabd8bf3f5c624c5b1f51971,ok,
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/ioniq_9/IONIQ9_leaflet.pdf,IONIQ9_leaflet.pdf,brochure,,,,10403469,595c40b5812cb721288ec08ff094abb01e193097d71dfab3ea9d49fa365f957f,ok,
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/palisade/palisade.pdf,palisade.pdf,other,,,,10643417,d370ff8962f7d0b926aa5e019599d2cac2c3c9e230c23ce4c30d0287da7ed64f,no_text_layer,
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/santa-fe/santa-fe.pdf,santa-fe.pdf,other,,,,36541451,31b1b688280977d33086466d74c3ba766f1b05acdc7e2959c1a592c537304976,ok,
+hyundaisrilanka_lk,https://hyundaisrilanka.lk/images/upload/category/tucson/tucson.pdf,tucson.pdf,other,,,,14211599,04e54748437ea4b3240ac8a019ef0e3ac25fb987a63d78997663c714e4be7341,ok,

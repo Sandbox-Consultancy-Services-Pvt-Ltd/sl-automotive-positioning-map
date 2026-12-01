@@ -100,11 +100,7 @@ def discover_summary(con, sid, discovered, errors=(), expects_more=False):
 
 
 # ------------------------------------------------------------------ stage 2
-<<<<<<< HEAD
 def fetch_summary(con, run_id, http_requests=None, deferred=0):
-=======
-def fetch_summary(con, run_id, http_requests=None):
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     pages, files, removed, robots = Counter(), Counter(), 0, Counter()
     for r in con.execute("SELECT event,reason,url FROM url_events WHERE run_id=?", (run_id,)):
         e, why, url = r["event"], r["reason"], r["url"]
@@ -124,11 +120,8 @@ def fetch_summary(con, run_id, http_requests=None):
         line += f"  |  removed {removed}"
     if robots:
         line += f"  |  blocked by robots.txt {sum(robots.values())}"
-<<<<<<< HEAD
     if deferred:
         line += f"  |  deferred by crawl budget {deferred}"
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     if http_requests is not None:
         line += f"  |  {http_requests} HTTP requests"
     warns = []
@@ -157,11 +150,7 @@ def extract_summary(con, sid, spec_stats=None):
     pdf = f"{files.get('ok', 0)} with text" + (f" / {files['no_text_layer']} scanned (no text layer, needs OCR)" if files.get("no_text_layer") else "")
     line = f"pages by type: {counts(cats)}  |  PDFs {sum(files.values())}: {pdf}  |  records: {counts(recs)}"
     warns = []
-<<<<<<< HEAD
     if spec_stats and recs.get("vehicle"):   # brochure matching only means something for a source that has vehicle pages
-=======
-    if spec_stats:
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
         line += f"  |  brochures matched to a model: {spec_stats['files']}" + (f", NOT matched: {spec_stats['unmapped']}" if spec_stats["unmapped"] else "")
         if spec_stats["unmapped"]:
             warns.append(f"{spec_stats['unmapped']} brochure PDF(s) could not be matched to a vehicle page, so no specs were taken from them "
@@ -211,9 +200,12 @@ def publish_summary(rep: dict, out_dir):
     rows = rep["rows"]
     names = {"vehicles.csv": "vehicles", "vehicle_specs_resolved.csv": "specs_resolved", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices",
              "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files", "sources.csv": "sources"}
-    line = f"{out_dir}  " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
-    kept = {k[:-4]: v for k, v in (rep.get("carried") or {}).items() if v}
-    if kept:
-        line += "  |  kept as committed (sources not collected on this machine): " + DOT.join(f"{k} {v}" for k, v in kept.items())
-    ch = rep["changed_files"]
-    return line + ("  →  changed: " + ", ".join(ch) if ch else "  →  no changes (git diff will be empty)")
+    written = rep.get("written") or []
+    line = f"{out_dir}  wrote {len(written)} source folder(s)" + (f" ({', '.join(written[:4])}{', ...' if len(written) > 4 else ''})" if written else "")
+    line += "  |  all sources combined: " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
+    untouched = rep.get("untouched") or []
+    if untouched:
+        line += f"  |  {len(untouched)} other source folder(s) left exactly as committed (collected by others)"
+    ch = rep.get("changed_files") or []
+    shown = ", ".join(ch[:5]) + (f", +{len(ch) - 5} more" if len(ch) > 5 else "")
+    return line + (f"  \u2192  changed: {shown}" if ch else "  \u2192  no changes (git diff will be empty)")
