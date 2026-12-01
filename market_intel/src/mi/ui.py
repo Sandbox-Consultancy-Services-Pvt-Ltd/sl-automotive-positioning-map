@@ -58,6 +58,11 @@ class RichConsole(Console):
         tail = (url[:60] + "…") if len(url) > 61 else url
         self._bar.update(self._task, description=f"{label}  {tail}", total=max(total, 1), completed=done)
 
+    def note(self, text):
+        """Update the text of the running spinner (e.g. live request count during discovery)."""
+        if self._bar is not None and self._phase is None and not self.quiet:
+            self._bar.update(self._task, description=text[:100])
+
     def end(self):
         if self._bar is not None:
             self._bar.stop()

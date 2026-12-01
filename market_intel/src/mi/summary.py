@@ -66,6 +66,9 @@ class Console:
     def progress(self, phase, done, total, url=""):
         pass
 
+    def note(self, text):
+        pass
+
 
 # ------------------------------------------------------------------ stage 1
 def discover_summary(con, sid, discovered, errors=()):
@@ -161,6 +164,9 @@ def clean_summary(rep: dict):
     if rep["boilerplate_blanked"]:
         bits.append(f"site-wide disclaimer removed ({rep['boilerplate_blanked']})")
     warns = []
+    for name, old, new in rep.get("shrunk", []):
+        warns.append(f"{name} shrank from {old} to {new} rows. If that is not intended, this machine probably has an incomplete database: "
+                     "rows of sources it did not collect are kept, but its own sources lost data.")
     if sp.get("conflict"):
         warns.append(f"{sp['conflict']} spec conflict(s) need a human decision: filter vehicle_specs_resolved.csv by status=conflict.")
     if rep["vehicles_flagged"]:
@@ -173,5 +179,8 @@ def publish_summary(rep: dict, out_dir):
     names = {"vehicles.csv": "vehicles", "vehicle_specs_resolved.csv": "specs_resolved", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices",
              "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files"}
     line = f"{out_dir}  " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
+    kept = {k[:-4]: v for k, v in (rep.get("carried") or {}).items() if v}
+    if kept:
+        line += "  |  kept as committed (sources not collected on this machine): " + DOT.join(f"{k} {v}" for k, v in kept.items())
     ch = rep["changed_files"]
     return line + ("  →  changed: " + ", ".join(ch) if ch else "  →  no changes (git diff will be empty)")

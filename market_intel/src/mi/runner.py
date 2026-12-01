@@ -5,7 +5,7 @@ from pathlib import Path
 
 from mi import summary as sm
 from mi.config import load_registry
-from mi.datasets.publish import build
+from mi.datasets.publish import build, collected_here
 from mi.datasets.qa import run_qa
 from mi.db import connect
 from mi.http import Fetcher
@@ -46,6 +46,7 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
         pl = Pipeline(con, cfg, f, tav if tav.enabled else None, data_dir=Path(db).parent, kind=kind)
         pl.on_event = console.event
         pl.on_progress = console.progress               # live bar: pages and files, with % / count / ETA
+        f.on_request = lambda url, f=f, cid=cfg["id"]: console.note(f"Discovering {cid}: {f.request_count} requests so far, now {url[-55:]}")
 
         def on_stage(name, p, info, cfg=cfg):
             console.end()                               # close the spinner / bar before printing the stage line
@@ -91,8 +92,9 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
         try:
             run_qa(con)
             reg = load_registry()
-            build(con, out_dir, source_name=", ".join(c["name"] for c in reg), with_text=with_text, report=report,
-                  ids_by_name={c["name"]: c["id"] for c in reg})
+            ids_by_name = {c["name"]: c["id"] for c in reg}
+            build(con, out_dir, source_name=", ".join(c["name"] for c in reg), with_text=with_text, report=report, ids_by_name=ids_by_name,
+                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg})
         finally:
             console.end()
         line, w = sm.clean_summary(report)

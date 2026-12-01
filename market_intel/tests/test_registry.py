@@ -87,7 +87,10 @@ def test_enable_disable_edits_text_and_keeps_comments(reg):
 def test_shipped_toyota_entry_matches_legacy_yaml():
     """Migrating to the registry must not change anything the pipeline reads."""
     old, new = load_source("config/sources/toyota_lk.yaml"), get_source("toyota_lk")
-    assert {k: v for k, v in new.items() if k in old} == old
+    assert {k: v for k, v in new.items() if k in old and k != "discovery"} == {k: v for k, v in old.items() if k != "discovery"}
+    # the only allowed difference: listing extra pages for Toyota in the registry adds the 'seeds' step on top of the legacy methods
+    assert new["discovery"][:len(old["discovery"])] == old["discovery"]
+    assert new["discovery"][len(old["discovery"]):] == (["seeds"] if new["extra_urls"] else [])
 
 
 def test_duplicate_names_rejected_because_database_keys_sources_by_name(tmp_path):
