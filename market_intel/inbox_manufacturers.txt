@@ -57,3 +57,27 @@
 #  ADD HERE
 # ----------------------------------------------------------------------------------
 
+Toyota Motor Corporation  https://global.toyota/en/
+BYD Company  https://www.byd.com/en
+Hyundai Motor Company  https://www.hyundai.com/worldwide/en
+Tata Motors  https://www.tatamotors.com/
+Mercedes-Benz Group  https://www.mercedes-benz.com/en/
+Jaguar Land Rover  https://www.landrover.com/
+Mahindra  https://www.mahindra.com/
+Nissan Motor Corporation  https://www.nissan-global.com/EN/
+Suzuki Motor Corporation  https://www.suzuki.co.jp/global/
+Renault Group  https://www.renaultgroup.com/en/
+Honda Motor Co  https://global.honda/en/
+Volkswagen Group  https://www.volkswagen-group.com/en
+Changan Automobile  https://www.changan.com/
+Chery Automobile  https://www.chery.cn/
+Perodua  https://www.perodua.com.my/
+Isuzu Motors  https://www.isuzu.co.jp/world/
+Dongfeng Motor  https://www.dongfeng-global.com/
+Ashok Leyland  https://www.ashokleyland.com/
+JAC Motors  https://www.jac.com.cn/
+# Not reachable from this PC (403/timeout/redirect), check from the scraping device and add if they open:
+# Kia Corporation  https://www.kia.com/worldwide/     (redirects)
+# Porsche AG  https://www.porsche.com/international/  (403)
+# Leapmotor  https://www.leapmotor.com/               (403)
+# SAIC / MG  https://www.mgmotor.com/   Great Wall Motor  https://www.gwm-global.com/   Jetour  https://www.jetour.com/   JMEV  https://www.jmev.com.cn/
