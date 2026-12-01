@@ -19,7 +19,11 @@ from pathlib import Path
 from mi.datasets.specs import slug
 from mi.db import now
 
+<<<<<<< HEAD
 SCHEMA_VERSION = 4   # v2: source_id column; v3: qa_rejects.source_id + merge-safe publish; v4: sources.csv master table, one folder per track
+=======
+SCHEMA_VERSION = 3   # v2: source_id column; v3: qa_rejects.source_id + merge-safe publish (rows of sources not collected here are kept)
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
 CONF_RANK = {"high": 2, "medium": 1, "low": 0}
 
 COLUMNS = {
@@ -252,6 +256,7 @@ def _carried(out: Path, name: str, owned, keep) -> list:
         return [r for r in csv.DictReader(fh) if r.get("source_id") and r["source_id"] in keep and r["source_id"] not in owned]
 
 
+<<<<<<< HEAD
 def sources_table(meta: list, data: dict) -> list:
     """Master list of the track's sources: registry facts + what the published tables hold for each (so coverage gaps are visible).
     Counted from the final, merged tables, hence identical on every machine."""
@@ -271,6 +276,8 @@ def sources_table(meta: list, data: dict) -> list:
     return out
 
 
+=======
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
 def _write_csv(path: Path, name: str, rows: list) -> str:
     cols = COLUMNS[name]
     keys = SORT_KEYS[name]
@@ -291,7 +298,11 @@ def _write_text_jsonl(con, path: Path) -> str:
 
 
 def build(con, out_dir, source_name: str = "", with_text: bool = False, report: dict | None = None, ids_by_name: dict | None = None,
+<<<<<<< HEAD
           owned: set | None = None, keep_ids: set | None = None, sources_meta: list | None = None) -> dict:
+=======
+          owned: set | None = None, keep_ids: set | None = None) -> dict:
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     """Write the curated datasets + MANIFEST.json into out_dir. Returns {file: row_count}. Call after qa.run_qa().
     If `report` (a dict) is given it is filled with cleaning metrics (rows in/out per rule, rejects, changed files) for the terminal summary."""
     out = Path(out_dir)
@@ -314,8 +325,11 @@ def build(con, out_dir, source_name: str = "", with_text: bool = False, report: 
             carried[f"{name}.csv"] = len(extra)
         specs = [r for r in specs if r["source_id"] in owned]
         data["vehicle_specs_resolved"] = resolve_specs(data["vehicle_specs"])
+<<<<<<< HEAD
     if sources_meta is not None:
         data["sources"] = sources_table(sources_meta, data)
+=======
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     files = {}
     for name, rows in data.items():
         files[f"{name}.csv"] = {"rows": len(rows), "sha256": _write_csv(out / f"{name}.csv", name, rows)}
