@@ -3,11 +3,7 @@ with the credits Tavily reports (include_usage=true). Docs: https://docs.tavily.
 (extract: 1 credit / 5 URLs basic, 2 / 5 advanced; map: 1 / 10 pages; failed URLs not billed)."""
 import json
 import os
-<<<<<<< HEAD
 from datetime import datetime, timedelta, timezone
-=======
-from datetime import datetime, timezone
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
 
 import httpx
 

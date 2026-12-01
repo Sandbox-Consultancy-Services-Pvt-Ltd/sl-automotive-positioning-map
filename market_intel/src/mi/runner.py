@@ -5,11 +5,8 @@ from pathlib import Path
 
 from mi import summary as sm
 from mi.config import load_registry
-<<<<<<< HEAD
 from mi import tracks
 from mi.catalog import write_catalog
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
 from mi.datasets.publish import build, collected_here
 from mi.datasets.qa import run_qa
 from mi.db import connect
@@ -28,11 +25,7 @@ def has_data(con, cfg) -> bool:
 
 
 def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetcher_factory=make_fetcher, tavily_factory=None,
-<<<<<<< HEAD
                 announced_tavily=False, registry=None) -> dict:
-=======
-                announced_tavily=False) -> dict:
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     """Returns {"ok": bool, "run_ids": [...], "warnings": int, "report": {...}}. Never raises for a single bad source."""
     t0, con = time.time(), connect(db)
     run_ids, warnings, failed, report = [], 0, [], {}
@@ -112,19 +105,12 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
         console.begin("Cleaning, de-duplicating and writing datasets")
         try:
             run_qa(con)
-<<<<<<< HEAD
             reg = registry if registry is not None else load_registry()      # this track's whole registry (for sources.csv and carry-over)
             ids_by_name = {c["name"]: c["id"] for c in reg}
             build(con, out_dir, source_name=", ".join(c["name"] for c in reg), with_text=with_text, report=report, ids_by_name=ids_by_name,
                   owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}, sources_meta=reg)
             if Path(out_dir).name in tracks.TRACKS:       # standard layout datasets/<track>/: refresh the catalog of all tracks
                 write_catalog(Path(out_dir).parent)
-=======
-            reg = load_registry()
-            ids_by_name = {c["name"]: c["id"] for c in reg}
-            build(con, out_dir, source_name=", ".join(c["name"] for c in reg), with_text=with_text, report=report, ids_by_name=ids_by_name,
-                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg})
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
         finally:
             console.end()
         line, w = sm.clean_summary(report)

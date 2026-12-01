@@ -79,12 +79,8 @@ def _common_dir(urls) -> str:
     return "/" + "/".join(common) + ("/" if common else "")
 
 
-<<<<<<< HEAD
 def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company", no_tavily_reason=None,
          local=True, crawl_scoped=False) -> dict:
-=======
-def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company", no_tavily_reason=None) -> dict:
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     """Apply an inbox to sources.yaml. Returns a report dict (see format_report)."""
     path = path or _config.REGISTRY_PATH
     entries, st = parse(text)

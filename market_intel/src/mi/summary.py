@@ -100,11 +100,7 @@ def discover_summary(con, sid, discovered, errors=(), expects_more=False):
 
 
 # ------------------------------------------------------------------ stage 2
-<<<<<<< HEAD
 def fetch_summary(con, run_id, http_requests=None, deferred=0):
-=======
-def fetch_summary(con, run_id, http_requests=None):
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     pages, files, removed, robots = Counter(), Counter(), 0, Counter()
     for r in con.execute("SELECT event,reason,url FROM url_events WHERE run_id=?", (run_id,)):
         e, why, url = r["event"], r["reason"], r["url"]
@@ -124,11 +120,8 @@ def fetch_summary(con, run_id, http_requests=None):
         line += f"  |  removed {removed}"
     if robots:
         line += f"  |  blocked by robots.txt {sum(robots.values())}"
-<<<<<<< HEAD
     if deferred:
         line += f"  |  deferred by crawl budget {deferred}"
-=======
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     if http_requests is not None:
         line += f"  |  {http_requests} HTTP requests"
     warns = []
@@ -157,11 +150,7 @@ def extract_summary(con, sid, spec_stats=None):
     pdf = f"{files.get('ok', 0)} with text" + (f" / {files['no_text_layer']} scanned (no text layer, needs OCR)" if files.get("no_text_layer") else "")
     line = f"pages by type: {counts(cats)}  |  PDFs {sum(files.values())}: {pdf}  |  records: {counts(recs)}"
     warns = []
-<<<<<<< HEAD
     if spec_stats and recs.get("vehicle"):   # brochure matching only means something for a source that has vehicle pages
-=======
-    if spec_stats:
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
         line += f"  |  brochures matched to a model: {spec_stats['files']}" + (f", NOT matched: {spec_stats['unmapped']}" if spec_stats["unmapped"] else "")
         if spec_stats["unmapped"]:
             warns.append(f"{spec_stats['unmapped']} brochure PDF(s) could not be matched to a vehicle page, so no specs were taken from them "

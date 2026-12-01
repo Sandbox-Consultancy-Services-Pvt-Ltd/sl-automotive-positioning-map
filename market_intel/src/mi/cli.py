@@ -72,15 +72,11 @@ def data_cmd(a):
         print("qa:", run_qa(con))
         ids_by_name = {c["name"]: c["id"] for c in reg}
         print("published:", build(con, a.out, source_name=", ".join(c["name"] for c in reg), with_text=a.with_text, ids_by_name=ids_by_name,
-<<<<<<< HEAD
                                   owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}, sources_meta=reg))
         if Path(a.out).name in tracks.TRACKS:
             write_catalog(Path(a.out).parent)
     elif a.cmd == "catalog":
         print("written:", write_catalog(Path(a.out).parent))
-=======
-                                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}))
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     elif a.cmd == "check":
         problems = check(a.out)
         print("; ".join(problems) if problems else "datasets/ matches MANIFEST.json")
@@ -130,11 +126,7 @@ def go_cmd(a):
     if verdict is False:
         tav.key = ""                                   # rejected or missing: do not waste calls on it this run
     rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind,
-<<<<<<< HEAD
                      no_tavily_reason=vmsg if verdict is False else None, local=a.tr.local, crawl_scoped=a.tr.crawl_scoped)
-=======
-                     no_tavily_reason=vmsg if verdict is False else None)
->>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     console = make_console(a.quiet, a.verbose, a.plain)
     if not a.quiet:
         console.report(inbox.format_report(rep, path.name))
