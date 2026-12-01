@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root {
     --deep: #086288;
@@ -2295,6 +2296,72 @@
   .ov-gap-row h5 { font-size: 13px; font-weight: 700; color: #043248; margin-bottom: 2px; }
   .ov-gap-row p { font-size: 11.4px; color: #526A7C; }
 
+
+  /* STICKY-CURTAIN HERO (ELIMINATES ALL BLANK WHITE GAP ON SCROLL!) */
+  #ov-pane-market #hs-overview {
+    position: sticky !important;
+    top: 64px !important;
+    z-index: 1 !important;
+    margin: -24px -28px 0 -28px !important;
+  }
+  .ov-below-fold {
+    position: relative; z-index: 5;
+    background: var(--canvas);
+    margin: 0 -28px;
+    padding: 18px 28px 28px 28px;
+    box-shadow: 0 -18px 40px rgba(3, 27, 41, 0.14);
+  }
+  @media (max-width: 900px) {
+    #ov-pane-market #hs-overview { top: 58px !important; margin: -16px -14px 0 -14px !important; }
+    .ov-below-fold { margin: 0 -14px; padding: 14px 14px 24px 14px; }
+  }
+
+  /* INTERACTIVE 3D CAR STUDIO & LIVE PAINT CONFIGURATOR */
+  .studio-3d-card {
+    background: #031B29; color: #FFFFFF; border: 1px solid #0E4B68;
+    border-radius: 14px; overflow: hidden; margin-top: 18px;
+    display: grid; grid-template-columns: 1.45fr 0.55fr;
+  }
+  @media (max-width: 980px) { .studio-3d-card { grid-template-columns: 1fr; } }
+  .studio-stage {
+    position: relative; min-height: 360px; background: radial-gradient(circle at 50% 42%, #0A3F5C 0%, #031B29 72%);
+    cursor: grab; user-select: none; touch-action: pan-y;
+  }
+  .studio-stage:active { cursor: grabbing; }
+  .studio-stage canvas { display: block; width: 100% !important; height: 360px !important; }
+  .studio-hud-top {
+    position: absolute; top: 16px; left: 20px; z-index: 4; pointer-events: none;
+  }
+  .studio-kicker {
+    display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase;
+    color: #97D7FF; background: rgba(8, 98, 136, 0.45); border: 1px solid rgba(151, 215, 255, 0.3);
+    padding: 3px 9px; border-radius: 5px; margin-bottom: 5px;
+  }
+  .studio-hud-title { font-size: 18px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; }
+  .studio-drag-hint {
+    position: absolute; bottom: 14px; left: 20px; z-index: 4; pointer-events: none;
+    font-size: 11px; font-weight: 600; color: rgba(151, 215, 255, 0.8);
+  }
+  .studio-controls {
+    padding: 22px 22px; background: #042538; border-left: 1px solid #0E4B68;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .studio-ctrl-lbl { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #97D7FF; margin-bottom: 8px; }
+  .swatch-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 10px; }
+  .swatch-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer; transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+  }
+  .swatch-btn:hover { transform: scale(1.12); }
+  .swatch-btn.active { border-color: #FFFFFF; box-shadow: 0 0 0 3px #97D7FF; transform: scale(1.1); }
+  .swatch-name { font-size: 13px; font-weight: 700; color: #FFFFFF; }
+  .studio-toggle-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .studio-pill {
+    padding: 6px 12px; border-radius: 7px; border: 1px solid #1C5D7D;
+    background: #06354E; color: #D7ECF9; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .studio-pill.active, .studio-pill:hover { background: #97D7FF; color: #031B29; border-color: #97D7FF; }
+
 </style>
 </head>
 <body>
@@ -2715,6 +2782,7 @@
           </div>
         </div>
 
+        <div class="ov-below-fold">
         <div class="ov-brands-strip" id="tour-brands">
           <div class="ov-brands-head">
             <div>
@@ -2750,6 +2818,43 @@
             <div class="ov-snap-list" id="ovTopGapList"></div>
           </div>
         </div>
+
+        <!-- INTERACTIVE 3D CAR STUDIO (360° ROTATE + LIVE METALLIC PAINT SWITCHER) -->
+        <div class="studio-3d-card">
+          <div class="studio-stage" id="car3dStage">
+            <div class="studio-hud-top">
+              <div class="studio-kicker">Interactive 3D Showroom • WebGL Studio</div>
+              <div class="studio-hud-title">DriveX Concept EV-SUV — Live Paint Configurator</div>
+            </div>
+            <div class="studio-drag-hint">Drag to rotate 360&deg; • Select a metallic finish on the right</div>
+          </div>
+          <div class="studio-controls">
+            <div>
+              <div class="studio-ctrl-lbl">Exterior Metallic Paint</div>
+              <div class="swatch-grid" id="carSwatchGrid">
+                <button class="swatch-btn active" style="background:#086288;" onclick="setCar3DColor('#086288','Ocean Steel Blue',this)" title="Ocean Steel Blue"></button>
+                <button class="swatch-btn" style="background:#D9E4EC;" onclick="setCar3DColor('#D9E4EC','Glacier Silver',this)" title="Glacier Silver"></button>
+                <button class="swatch-btn" style="background:#161F2A;" onclick="setCar3DColor('#161F2A','Obsidian Black',this)" title="Obsidian Black"></button>
+                <button class="swatch-btn" style="background:#B91C1C;" onclick="setCar3DColor('#B91C1C','Crimson Red',this)" title="Crimson Red"></button>
+                <button class="swatch-btn" style="background:#047857;" onclick="setCar3DColor('#047857','Emerald Racing Green',this)" title="Emerald Racing Green"></button>
+                <button class="swatch-btn" style="background:#F8FAFC;" onclick="setCar3DColor('#F8FAFC','Pearl White',this)" title="Pearl White"></button>
+                <button class="swatch-btn" style="background:#D97706;" onclick="setCar3DColor('#D97706','Solar Copper',this)" title="Solar Copper"></button>
+              </div>
+              <div class="swatch-name" id="carColorName">Ocean Steel Blue</div>
+            </div>
+            <div>
+              <div class="studio-ctrl-lbl">Showroom Controls</div>
+              <div class="studio-toggle-row">
+                <button class="studio-pill active" id="btnSpin3D" onclick="toggleCarSpin(this)">Auto-Rotate: ON</button>
+                <button class="studio-pill" onclick="resetCarView()">Reset Angle</button>
+              </div>
+            </div>
+            <div style="font-size:11.5px; color:#A8CBE0; line-height:1.5; border-top:1px solid #0E4B68; padding-top:12px;">
+              Real-time 3D WebGL physical clearcoat shader with interactive 360&deg; camera orbit—ready to showcase distributor models in client showrooms.
+            </div>
+          </div>
+        </div>
+        </div><!-- /ov-below-fold -->
         </div><!-- /ov-pane-market -->
 
         <!-- SIMPLE & PROFESSIONAL CEO LENS TAB (INSIDE OVERVIEW) -->
@@ -5584,10 +5689,164 @@
     }
   }
 
+
+  // ==================== INTERACTIVE 3D CAR STUDIO (THREE.JS) ====================
+  let car3dBodyMat = null, car3dGroup = null, car3dSpin = true, car3dRotY = 0.58, car3dRotX = 0.08;
+  function initCar3DStudio() {
+    const stage = document.getElementById("car3dStage");
+    if (!stage || typeof THREE === "undefined" || stage.dataset.init) return;
+    stage.dataset.init = "1";
+
+    const w = stage.clientWidth || 680, h = 360;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
+    camera.position.set(0, 1.85, 6.4);
+    camera.lookAt(0, 0.55, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    stage.appendChild(renderer.domElement);
+
+    // Studio Lighting
+    scene.add(new THREE.AmbientLight(0xdbeeff, 0.75));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+    keyLight.position.set(5, 8, 6);
+    keyLight.castShadow = true;
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x97d7ff, 1.15);
+    rimLight.position.set(-6, 4, -5);
+    scene.add(rimLight);
+    const fillLight = new THREE.PointLight(0x4d8dba, 0.9, 18);
+    fillLight.position.set(0, 3, 5);
+    scene.add(fillLight);
+
+    // Reflective Showroom Turntable Floor
+    const floor = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.4, 3.6, 0.14, 64),
+      new THREE.MeshStandardMaterial({ color: 0x052538, metalness: 0.55, roughness: 0.25 })
+    );
+    floor.position.y = -0.07;
+    floor.receiveShadow = true;
+    scene.add(floor);
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(3.28, 3.36, 64),
+      new THREE.MeshBasicMaterial({ color: 0x97d7ff, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.01;
+    scene.add(ring);
+
+    // Sculpted Modern EV-SUV 3D Model
+    car3dGroup = new THREE.Group();
+    car3dBodyMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color("#086288"),
+      metalness: 0.68, roughness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.08
+    });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x061520, metalness: 0.2, roughness: 0.05, clearcoat: 1.0, transparent: true, opacity: 0.9 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0x111922, metalness: 0.3, roughness: 0.55 });
+    const alloyMat = new THREE.MeshStandardMaterial({ color: 0xd8e6f0, metalness: 0.9, roughness: 0.15 });
+    const drlMat = new THREE.MeshBasicMaterial({ color: 0xe6f8ff });
+    const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2a3c });
+
+    // Lower sculpted body
+    const lower = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.72, 1.88), car3dBodyMat);
+    lower.position.set(0, 0.66, 0); lower.castShadow = true; car3dGroup.add(lower);
+
+    // Tapered front hood
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.24, 1.78), car3dBodyMat);
+    hood.position.set(1.36, 1.04, 0); hood.rotation.z = -0.09; car3dGroup.add(hood);
+
+    // Aerodynamic cabin greenhouse
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.62, 1.62), glassMat);
+    cabin.position.set(-0.28, 1.28, 0); car3dGroup.add(cabin);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.1, 1.56), car3dBodyMat);
+    roof.position.set(-0.32, 1.60, 0); car3dGroup.add(roof);
+
+    // Lower cladding & grille
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(4.18, 0.18, 1.94), trimMat);
+    skirt.position.set(0, 0.32, 0); car3dGroup.add(skirt);
+
+    // Full-width LED DRL & Taillight bar
+    const drl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.64), drlMat);
+    drl.position.set(2.04, 0.86, 0); car3dGroup.add(drl);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 1.68), tailMat);
+    tail.position.set(-2.04, 0.88, 0); car3dGroup.add(tail);
+
+    // Side mirrors
+    [-0.96, 0.96].forEach(z => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.24), car3dBodyMat);
+      m.position.set(0.66, 1.12, z); car3dGroup.add(m);
+    });
+
+    // 4 Alloy Wheels with tires & hubs
+    const wheelCoords = [[1.32, 0.40, 0.94], [1.32, 0.40, -0.94], [-1.32, 0.40, 0.94], [-1.32, 0.40, -0.94]];
+    wheelCoords.forEach(([x, y, z]) => {
+      const wg = new THREE.Group();
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.28, 32), trimMat);
+      tire.rotation.x = Math.PI / 2; wg.add(tire);
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.30, 20), alloyMat);
+      rim.rotation.x = Math.PI / 2; wg.add(rim);
+      wg.position.set(x, y, z);
+      car3dGroup.add(wg);
+    });
+
+    scene.add(car3dGroup);
+
+    // Drag to rotate 360°
+    let dragging = false, lastX = 0, lastY = 0;
+    const onDown = (x, y) => { dragging = true; lastX = x; lastY = y; };
+    const onMove = (x, y) => {
+      if (!dragging) return;
+      car3dRotY += (x - lastX) * 0.01;
+      car3dRotX = Math.max(-0.12, Math.min(0.42, car3dRotX + (y - lastY) * 0.005));
+      lastX = x; lastY = y;
+    };
+    const onUp = () => { dragging = false; };
+    stage.addEventListener("mousedown", e => onDown(e.clientX, e.clientY));
+    window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", onUp);
+    stage.addEventListener("touchstart", e => { if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    stage.addEventListener("touchmove", e => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    stage.addEventListener("touchend", onUp);
+
+    window.addEventListener("resize", () => {
+      const nw = stage.clientWidth || 680;
+      camera.aspect = nw / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, h);
+    });
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      if (car3dSpin && !dragging) car3dRotY += 0.0045;
+      car3dGroup.rotation.y = car3dRotY;
+      car3dGroup.rotation.x = car3dRotX;
+      renderer.render(scene, camera);
+    })();
+  }
+
+  function setCar3DColor(hex, name, btn) {
+    if (car3dBodyMat) car3dBodyMat.color.set(hex);
+    const lbl = document.getElementById("carColorName");
+    if (lbl) lbl.textContent = name;
+    document.querySelectorAll("#carSwatchGrid .swatch-btn").forEach(b => b.classList.toggle("active", b === btn));
+  }
+  function toggleCarSpin(btn) {
+    car3dSpin = !car3dSpin;
+    btn.classList.toggle("active", car3dSpin);
+    btn.textContent = car3dSpin ? "Auto-Rotate: ON" : "Auto-Rotate: OFF";
+  }
+  function resetCarView() { car3dRotY = 0.58; car3dRotX = 0.08; }
+
   // Initial setup
   renderLandingLogoWall();
   renderOverviewBrands();
   renderOverviewSnapshot();
+  setTimeout(initCar3DStudio, 150);
   renderOutlooks();
   renderOfferings();
   populateFilters(currentData);
