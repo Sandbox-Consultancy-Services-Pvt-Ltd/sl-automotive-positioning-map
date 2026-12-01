@@ -2413,6 +2413,124 @@
     background: #043248; color: #FFFFFF; box-shadow: 0 2px 6px rgba(4, 50, 72, 0.18);
   }
 
+  /* MODERN OPEN-CANVAS CEO LENS (NO CLUNKY BOXES) */
+  #ov-pane-ceo { padding-top: 56px !important; }
+  #ov-pane-ceo .ov-brands-strip {
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    padding: 4px 0 26px 0 !important; margin: 0 0 26px 0 !important;
+    border-bottom: 1px solid #D5E4EF !important; border-radius: 0 !important;
+  }
+  #ov-pane-ceo .ov-brands-head h3 { font-size: 16px; font-weight: 800; color: #043248; letter-spacing: -0.01em; }
+  #ov-pane-ceo .ov-brands-head p { font-size: 12.5px; color: #527084; }
+  #ov-pane-ceo .ov-marquee-track { gap: 56px !important; }
+  #ov-pane-ceo .ov-logo-emblem { width: 108px !important; height: 76px !important; }
+  #ov-pane-ceo .ov-logo-title { font-size: 13.5px !important; font-weight: 700; color: #043248; margin-top: 4px; }
+  #ov-pane-ceo .ov-logo-sub { font-size: 11px !important; color: #5C7A8E; }
+
+  .ceo-matchup-strip {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px;
+    padding: 0 0 24px 0; margin-bottom: 24px;
+    border-bottom: 1px solid #D5E4EF;
+  }
+  .ceo-matchup-field {
+    display: flex; flex-direction: column; gap: 6px; min-width: 230px; flex: 1 1 240px; max-width: 340px;
+  }
+  .ceo-matchup-kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4D8DBA;
+  }
+  .ceo-matchup-field select {
+    appearance: none; -webkit-appearance: none;
+    background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23043248' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 13px center;
+    color: #043248 !important; -webkit-text-fill-color: #043248 !important;
+    border: 1.5px solid #C5DCEB !important; border-radius: 12px !important;
+    padding: 0 38px 0 14px !important; height: 44px !important;
+    font-size: 13.5px !important; font-weight: 700 !important; cursor: pointer;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .ceo-matchup-field select:focus {
+    outline: none; border-color: #086288 !important;
+    box-shadow: 0 0 0 3px rgba(8, 98, 136, 0.12);
+  }
+  .ceo-vs-pill {
+    width: 38px; height: 38px; border-radius: 99px; flex: 0 0 auto; margin-bottom: 3px;
+    border: 1.5px solid #B8D4E6; background: #EAF4FB; color: #086288;
+    font-size: 11px; font-weight: 900; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.18s;
+  }
+  .ceo-vs-pill:hover { background: #086288; color: #FFFFFF; border-color: #086288; transform: scale(1.06); }
+  .ceo-brief-cta {
+    margin-left: auto; margin-bottom: 3px; height: 42px; padding: 0 18px; border-radius: 99px;
+    border: 1.5px solid #043248; background: #043248; color: #FFFFFF;
+    font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+    cursor: pointer; transition: 0.16s;
+  }
+  .ceo-brief-cta:hover { background: #086288; border-color: #086288; }
+  .ceo-brief-cta .ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .ceo-metrics-ribbon {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-bottom: 28px; padding: 6px 0 26px 0;
+    border-bottom: 1px solid #D5E4EF;
+  }
+  .ceo-metric-col {
+    padding: 4px 24px; border-right: 1px solid #D5E4EF;
+  }
+  .ceo-metric-col:first-child { padding-left: 0; }
+  .ceo-metric-col:last-child { border-right: none; padding-right: 0; }
+  .ceo-metric-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+    color: #4D8DBA; margin-bottom: 8px;
+  }
+  .ceo-metric-val {
+    font-size: 32px; font-weight: 900; color: #043248; letter-spacing: -0.025em; line-height: 1.05;
+  }
+  .ceo-metric-val.accent { color: #086288; }
+  .ceo-metric-sub {
+    font-size: 12px; font-weight: 600; color: #5C7A8E; margin-top: 7px;
+  }
+
+  #ov-pane-ceo .ceo-brief-panel {
+    background: linear-gradient(135deg, #032234 0%, #074666 100%) !important;
+    border: none !important; border-radius: 20px !important;
+    padding: 26px 28px !important; margin-bottom: 30px !important;
+    box-shadow: 0 14px 36px rgba(3, 34, 52, 0.14) !important;
+  }
+  #ov-pane-ceo .ceo-action-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 !important;
+    margin-top: 20px !important; padding-top: 20px;
+    border-top: 1px solid rgba(151, 215, 255, 0.18);
+  }
+  #ov-pane-ceo .ceo-action-card {
+    background: transparent !important; border: none !important; border-radius: 0 !important;
+    box-shadow: none !important; padding: 0 22px !important;
+    border-right: 1px solid rgba(151, 215, 255, 0.16) !important;
+  }
+  #ov-pane-ceo .ceo-action-card:first-child { padding-left: 0 !important; }
+  #ov-pane-ceo .ceo-action-card:last-child { border-right: none !important; padding-right: 0 !important; }
+
+  .ceo-chart-open {
+    padding: 4px 0 16px 0;
+  }
+  .ceo-chart-open-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ceo-chart-open-head h3 {
+    font-size: 18px; font-weight: 800; color: #043248; letter-spacing: -0.015em; margin: 0;
+  }
+  .ceo-chart-open-head p {
+    font-size: 12.5px; color: #5C7A8E; margin: 4px 0 0 0;
+  }
+  @media (max-width: 900px) {
+    .ceo-metrics-ribbon { grid-template-columns: repeat(2, 1fr); gap: 18px 0; }
+    .ceo-metric-col:nth-child(2n) { border-right: none; }
+    .ceo-metric-col:nth-child(odd) { padding-left: 0; }
+    #ov-pane-ceo .ceo-action-grid { grid-template-columns: 1fr; gap: 18px !important; }
+    #ov-pane-ceo .ceo-action-card { padding: 0 0 16px 0 !important; border-right: none !important; border-bottom: 1px solid rgba(151, 215, 255, 0.16) !important; }
+    #ov-pane-ceo .ceo-action-card:last-child { border-bottom: none !important; padding-bottom: 0 !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -2893,19 +3011,6 @@
         </div>
 
         <div class="ov-below-fold">
-        <div class="ov-brands-strip" id="tour-brands">
-          <div class="ov-brands-head">
-            <div>
-              <h3>Key Market Players &amp; Official Brand Franchises</h3>
-              <p>Hover to pause or select any brand emblem to jump straight into its verified distributor record.</p>
-            </div>
-            <button class="reset-btn" onclick="document.getElementById('nav-companies').click()">Browse All 28 Company Profiles &rarr;</button>
-          </div>
-          <div class="ov-marquee-wrap">
-            <div class="ov-marquee-track" id="overviewBrandGrid"></div>
-          </div>
-        </div>
-
         <!-- BORDERLESS REAL 3D CAR & MOTORBIKE + BOTTOM PAINT SWATCHES -->
         <div class="studio-3d-open">
           <div class="studio-stage-open" id="car3dStage">
@@ -2932,24 +3037,58 @@
         </div><!-- /ov-below-fold -->
         </div><!-- /ov-pane-market -->
 
-        <!-- SIMPLE & PROFESSIONAL CEO LENS TAB (INSIDE OVERVIEW) -->
+        <!-- MODERN OPEN-CANVAS CEO LENS TAB (INSIDE OVERVIEW) -->
         <div id="ov-pane-ceo" class="ov-pane">
-          <div class="ceo-simple-bar">
-            <label for="ceoCompanySelect" style="font-size:12px; font-weight:700; color:var(--deep-dark);">Company</label>
-            <select id="ceoCompanySelect" class="ceo-lens-select" style="min-width:215px; padding:8px 11px;" onchange="applyCeoLens()"></select>
-            <label for="ceoRivalSelect" style="font-size:12px; font-weight:700; color:var(--deep-dark);">Compare vs.</label>
-            <select id="ceoRivalSelect" class="ceo-lens-select" style="min-width:205px; padding:8px 11px;" onchange="renderCeoCompareChart()"></select>
-            <button class="board-export-btn" style="margin-left:auto;" onclick="exportBoardBrief()" title="Print / Save 1-Page CEO Brief">
+          <div class="ov-brands-strip" id="tour-brands">
+            <div class="ov-brands-head">
+              <div>
+                <h3>Key Market Players &amp; Official Brand Franchises</h3>
+                <p>Hover to pause or select any brand emblem to open its verified distributor profile.</p>
+              </div>
+              <button class="reset-btn" onclick="document.getElementById('nav-companies').click()">Browse All 28 Profiles &rarr;</button>
+            </div>
+            <div class="ov-marquee-wrap">
+              <div class="ov-marquee-track" id="overviewBrandGrid"></div>
+            </div>
+          </div>
+
+          <div class="ceo-matchup-strip">
+            <div class="ceo-matchup-field">
+              <label for="ceoCompanySelect" class="ceo-matchup-kicker">Your Company Lens</label>
+              <select id="ceoCompanySelect" onchange="applyCeoLens()"></select>
+            </div>
+            <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap Company & Rival">VS</button>
+            <div class="ceo-matchup-field">
+              <label for="ceoRivalSelect" class="ceo-matchup-kicker">Benchmark Against Rival</label>
+              <select id="ceoRivalSelect" onchange="renderCeoCompareChart()"></select>
+            </div>
+            <button class="ceo-brief-cta" onclick="exportBoardBrief()" title="Print / Save 1-Page CEO Brief">
               <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
               Board Brief
             </button>
           </div>
 
-          <div class="kpi-grid cols-4" id="ceoKpiGrid">
-            <div class="kpi"><div class="kpi-label">Active Models</div><div class="kpi-val" id="ckModels">164</div><div class="kpi-sub" id="ckMix">60 EV • 35 Hybrid • 69 ICE</div></div>
-            <div class="kpi steel"><div class="kpi-label">Avg Brand-New Price</div><div class="kpi-val" id="ckPrice">LKR 28.4M</div><div class="kpi-sub" id="ckPriceSub">18% VAT-Inclusive Base</div></div>
-            <div class="kpi"><div class="kpi-label">Avg MECE Score</div><div class="kpi-val" id="ckScore">79.2</div><div class="kpi-sub" id="ckScoreSub">Out of 100 (6 Pillars)</div></div>
-            <div class="kpi steel"><div class="kpi-label">NEV Readiness</div><div class="kpi-val" id="ckNev">58%</div><div class="kpi-sub" id="ckNevSub">EV + Hybrid Share</div></div>
+          <div class="ceo-metrics-ribbon" id="ceoKpiGrid">
+            <div class="ceo-metric-col">
+              <div class="ceo-metric-label">Active Models</div>
+              <div class="ceo-metric-val" id="ckModels">164</div>
+              <div class="ceo-metric-sub" id="ckMix">60 EV &bull; 35 Hybrid &bull; 69 ICE</div>
+            </div>
+            <div class="ceo-metric-col">
+              <div class="ceo-metric-label">Avg Brand-New Price</div>
+              <div class="ceo-metric-val accent" id="ckPrice">LKR 28.4M</div>
+              <div class="ceo-metric-sub" id="ckPriceSub">18% VAT-Inclusive Base</div>
+            </div>
+            <div class="ceo-metric-col">
+              <div class="ceo-metric-label">Avg MECE Score</div>
+              <div class="ceo-metric-val" id="ckScore">79.2</div>
+              <div class="ceo-metric-sub" id="ckScoreSub">Out of 100 (6 Pillars)</div>
+            </div>
+            <div class="ceo-metric-col">
+              <div class="ceo-metric-label">NEV Readiness</div>
+              <div class="ceo-metric-val accent" id="ckNev">58%</div>
+              <div class="ceo-metric-sub" id="ckNevSub">EV + Hybrid Share</div>
+            </div>
           </div>
 
           <div class="ceo-brief-panel" id="ceoBriefPanel">
@@ -2963,10 +3102,14 @@
             <div class="ceo-action-grid" id="ceoActionGrid"></div>
           </div>
 
-          <div class="card">
-            <div class="card-title" id="ceoCompareTitle">Head-to-Head 6-Pillar MECE Comparison</div>
-            <div class="card-sub">Average vehicle capability score across all 6 MECE pillars compared directly against your selected rival.</div>
-            <div id="ceoCompareChart" style="width:100%; height:340px;"></div>
+          <div class="ceo-chart-open">
+            <div class="ceo-chart-open-head">
+              <div>
+                <h3 id="ceoCompareTitle">Head-to-Head 6-Pillar MECE Comparison</h3>
+                <p>Average vehicle capability score across all 6 MECE pillars compared directly against your selected rival.</p>
+              </div>
+            </div>
+            <div id="ceoCompareChart" style="width:100%; height:350px;"></div>
           </div>
         </div><!-- /ov-pane-ceo -->
       </section>
@@ -4511,20 +4654,30 @@
       { x: labels, y: keys.map(k => avg(mine, k)), name: mineName, type: "bar", marker: { color: "#086288" }, text: keys.map(k => avg(mine, k)), textposition: "outside" },
       { x: labels, y: keys.map(k => avg(rival, k)), name: rivalName, type: "bar", marker: { color: "#97D7FF", line: { color: "#043248", width: 1 } }, text: keys.map(k => avg(rival, k)), textposition: "outside" }
     ], {
-      barmode: "group", paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FBFE", font: plotFont,
-      margin: { l: 44, r: 16, t: 24, b: 48 },
-      yaxis: { title: "MECE Score (0–100)", range: [0, 108], gridcolor: gridCol },
+      barmode: "group", paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: plotFont,
+      margin: { l: 44, r: 16, t: 28, b: 48 },
+      yaxis: { title: "MECE Score (0–100)", range: [0, 110], gridcolor: "rgba(4,50,72,0.08)" },
       legend: { orientation: "h", y: 1.14 }
     }, { responsive: true, displaylogo: false });
   }
 
+  function swapCeoMatchup() {
+    const sel = document.getElementById("ceoCompanySelect");
+    const riv = document.getElementById("ceoRivalSelect");
+    if (!sel || !riv || sel.value === "ALL") return;
+    const prevComp = sel.value;
+    sel.value = riv.value;
+    riv.value = prevComp;
+    applyCeoLens();
+  }
+
   function applyCeoLens() {
-    activeCeoCompany = document.getElementById("ceoCompanySelect").value;
+    const sel = document.getElementById("ceoCompanySelect");
+    if (!sel) return;
+    activeCeoCompany = sel.value;
     try { localStorage.setItem("sl_auto_lens", activeCeoCompany); } catch (e) {}
     updateCeoKpis();
-    populateCeoDropdowns();
-  updateCeoKpis();
-  renderCeoDecisionBrief();
+    renderCeoDecisionBrief();
     renderCeoCompareChart();
     if (document.getElementById("view-features").classList.contains("active")) applyPfFilters();
     if (document.getElementById("view-ninebox").classList.contains("active")) applyFilters();
@@ -5950,11 +6103,13 @@
   renderOfferings();
   populateFilters(currentData);
   populatePfFilters(currentData);
+  populateCeoDropdowns();
   try {
     const savedLens = localStorage.getItem("sl_auto_lens");
     const sel = document.getElementById("ceoCompanySelect");
     if (savedLens && [...sel.options].some(o => o.value === savedLens)) { sel.value = savedLens; activeCeoCompany = savedLens; }
   } catch (e) {}
+  updateCeoKpis();
   renderCeoDecisionBrief();
   applyRole();
   renderRegistry();
