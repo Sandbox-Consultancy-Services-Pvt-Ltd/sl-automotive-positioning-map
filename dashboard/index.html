@@ -2906,30 +2906,16 @@
           </div>
         </div>
 
-        <!-- BORDERLESS REAL 3D CAR + BOTTOM PAINT SWATCHES + DOUBLE-CLICK SIDE INSPECTOR -->
+        <!-- BORDERLESS REAL 3D CAR & MOTORBIKE + BOTTOM PAINT SWATCHES -->
         <div class="studio-3d-open">
           <div class="studio-stage-open" id="car3dStage">
             <div class="studio-loader-pill" id="car3dLoader">Loading 3D Model...</div>
           </div>
 
-          <div class="part-drawer" id="partDrawer">
-            <div class="part-drawer-top">
-              <div>
-                <div class="part-kicker" id="partKicker">COMPONENT INSPECTOR</div>
-                <div class="part-title" id="partTitle">Exterior Bodywork</div>
-              </div>
-              <button class="part-close" onclick="closePartDrawer()" aria-label="Close">
-                <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
-            <p class="part-desc" id="partDesc"></p>
-            <div class="part-specs" id="partSpecs"></div>
-          </div>
-
           <div class="studio-bottom-bar">
             <div class="veh-switch-row">
               <button class="active" id="btnVehCar" onclick="switch3DVehicle('car', this)">3D Sports Car</button>
-              <button id="btnVehBike" onclick="switch3DVehicle('bike', this)">3D Superbike</button>
+              <button id="btnVehBike" onclick="switch3DVehicle('bike', this)">3D Motorbike</button>
             </div>
             <div class="swatch-row-clean" id="carSwatchGrid">
               <button class="swatch-btn active" style="background:#086288;" onclick="setCar3DColor('#086288',this)" title="Ocean Steel Blue"></button>
@@ -2940,7 +2926,7 @@
               <button class="swatch-btn" style="background:#F8FAFC;" onclick="setCar3DColor('#F8FAFC',this)" title="Pearl White"></button>
               <button class="swatch-btn" style="background:#D97706;" onclick="setCar3DColor('#D97706',this)" title="Solar Gold"></button>
             </div>
-            <div class="studio-micro-hint">Drag to rotate 360&deg; &bull; Double-click any part of the car to inspect specs</div>
+            <div class="studio-micro-hint">Drag to rotate 360&deg; &bull; Scroll to zoom</div>
           </div>
         </div>
         </div><!-- /ov-below-fold -->
@@ -5778,90 +5764,24 @@
     }
   }
 
-  // ==================== REAL 3D VEHICLE STUDIO (CAR + SUPERBIKE GLB + 360° ORBIT + INSPECTOR) ====================
+  // ==================== REAL 3D VEHICLE STUDIO (SPORTS CAR + REAL MOTORBIKE GLB + 360° ORBIT) ====================
   let car3dBodyMat = null, car3dPivot = null, car3dSpin = true, car3dRotY = 0.62, car3dRotX = 0.05;
   let car3dActiveType = "car", car3dModels = { car: null, bike: null }, car3dLoaderRef = null;
-
-  const CAR_PART_INFO = {
-    body: {
-      kicker: "EXTERIOR & AERODYNAMICS",
-      title: "Sculpted Metallic Bodywork",
-      desc: "Multi-coat metallic clearcoat over lightweight alloy bodywork engineered for low drag and high torsional rigidity.",
-      specs: [["Finish", "Physical Clearcoat"], ["Drag Coeff.", "0.33 Cd Active Aero"], ["Chassis", "Bonded Alloy Frame"], ["MECE Pillar", "Performance & Comfort"]]
-    },
-    wheel: {
-      kicker: "WHEELS & BRAKING",
-      title: "Forged Alloy Wheels & Brakes",
-      desc: "High-strength forged alloys paired with ventilated performance rotors and high-grip radial tires.",
-      specs: [["Wheel Spec", "20-inch Forged Alloy"], ["Braking", "Carbon-Ceramic Discs"], ["Stability", "ABS / ESC / Torque Vec."], ["MECE Pillar", "Safety & Performance"]]
-    },
-    glass: {
-      kicker: "CABIN & VISIBILITY",
-      title: "Panoramic Glass & Safety Cell",
-      desc: "Acoustic laminated UV-cut glass enclosing a high-strength passenger safety cell with integrated ADAS camera array.",
-      specs: [["Glazing", "Acoustic UV-Cut"], ["Safety Rating", "5-Star Structure"], ["Sensors", "Forward ADAS Radar/Cam"], ["MECE Pillar", "Safety & Comfort"]]
-    },
-    interior: {
-      kicker: "COCKPIT & INFOTAINMENT",
-      title: "Driver-Focused Cabin & Tech",
-      desc: "Ergonomic sport seating, digital telemetry cluster, dual-zone climate control, and connected infotainment interface.",
-      specs: [["Cluster", "Full Digital Cockpit"], ["Climate", "Dual-Zone Automatic"], ["Connectivity", "CarPlay / OTA Ready"], ["MECE Pillar", "In-Car Tech & Comfort"]]
-    },
-    trim: {
-      kicker: "LIGHTING & POWERTRAIN",
-      title: "LED Matrix Optics & Trim",
-      desc: "Adaptive high-intensity LED lighting signature with aerodynamic intake ducting and carbon-composite lower trim.",
-      specs: [["Headlights", "Adaptive LED Matrix"], ["Aero Trim", "Carbon-Composite"], ["Efficiency", "Active Intake Cooling"], ["MECE Pillar", "Tech & Efficiency"]]
-    },
-    bike_fairing: {
-      kicker: "SUPERBIKE AERO FAIRING",
-      title: "Wind-Tunnel Fairing & Tank",
-      desc: "Aerodynamic superbike fairing and sculpted fuel tank finished in live metallic clearcoat with integrated winglets.",
-      specs: [["Class", "1000cc Superbike"], ["Aero", "Integrated Winglets"], ["Frame", "Aluminium Bridge Frame"], ["Paint", "Live Metallic Clearcoat"]]
-    },
-    bike_wheel: {
-      kicker: "CHASSIS & BRAKES",
-      title: "Forged Wheels & Brembo Discs",
-      desc: "Lightweight 17-inch forged motorcycle wheels with twin floating front brake discs, inverted USD forks, and cornering ABS.",
-      specs: [["Wheels", "17-inch Forged Alloy"], ["Front Brakes", "Twin 320mm Floating Discs"], ["Suspension", "Electronic USD Forks"], ["Safety", "Cornering ABS Pro"]]
-    },
-    bike_engine: {
-      kicker: "POWERTRAIN & EXHAUST",
-      title: "Inline-4 Superbike Engine",
-      desc: "High-revving liquid-cooled engine with ShiftCam variable valve timing, quick-shifter, and titanium sport exhaust.",
-      specs: [["Output", "205+ hp / 113 Nm"], ["Gearbox", "6-Speed Quick-Shifter"], ["Modes", "Rain / Road / Dynamic / Race"], ["Exhaust", "Titanium Performance"]]
-    }
-  };
-
-  function openPartDrawer(partKey) {
-    const info = CAR_PART_INFO[partKey] || CAR_PART_INFO.body;
-    document.getElementById("partKicker").textContent = info.kicker;
-    document.getElementById("partTitle").textContent = info.title;
-    document.getElementById("partDesc").textContent = info.desc;
-    document.getElementById("partSpecs").innerHTML = info.specs.map(([k, v]) =>
-      `<div class="part-spec-row"><span>${k}</span><b>${v}</b></div>`
-    ).join("");
-    document.getElementById("partDrawer").classList.add("open");
-  }
-  function closePartDrawer() {
-    const d = document.getElementById("partDrawer");
-    if (d) d.classList.remove("open");
-  }
 
   function load3DVehicle(type) {
     if (!car3dPivot || !car3dLoaderRef) return;
     car3dActiveType = type;
-    closePartDrawer();
     Object.entries(car3dModels).forEach(([k, m]) => { if (m) m.visible = (k === type); });
     const ld = document.getElementById("car3dLoader");
     if (car3dModels[type]) {
       if (ld) ld.classList.add("done");
       return;
     }
-    if (ld) { ld.textContent = type === "bike" ? "Loading 3D Superbike..." : "Loading 3D Sports Car..."; ld.classList.remove("done"); }
+    const label = type === "bike" ? "3D Motorbike" : "3D Sports Car";
+    if (ld) { ld.textContent = "Loading " + label + "..."; ld.classList.remove("done"); }
 
     const url = type === "bike"
-      ? "https://cdn.jsdelivr.net/gh/kirilbt/bike-demo-threejs@main/public/models/bike-model.glb"
+      ? "https://cdn.jsdelivr.net/gh/SantiMarin07/garaje-3d@main/modelos/Gixxer150_piezas.glb"
       : "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r147/examples/models/gltf/ferrari.glb";
 
     const glassMat = new THREE.MeshPhysicalMaterial({
@@ -5877,61 +5797,41 @@
             if (!obj.isMesh) return;
             const n = (obj.name || "").toLowerCase();
             const mn = (obj.material && obj.material.name ? obj.material.name : "").toLowerCase();
-            if (n.includes("body") || mn.includes("body")) { obj.material = car3dBodyMat; obj.userData.part = "body"; }
-            else if (n.includes("glass") || mn.includes("glass")) { obj.material = glassMat; obj.userData.part = "glass"; }
-            else if (n.includes("wheel") || n.includes("rim") || n.includes("tire") || n.includes("brake") || mn.includes("tire") || mn.includes("rim")) { obj.userData.part = "wheel"; }
-            else if (n.includes("interior") || n.includes("seat") || n.includes("steering") || mn.includes("leather")) { obj.userData.part = "interior"; }
-            else { obj.userData.part = "trim"; }
+            if (n.includes("body") || mn.includes("body")) { obj.material = car3dBodyMat; }
+            else if (n.includes("glass") || mn.includes("glass")) { obj.material = glassMat; }
           });
           root.scale.setScalar(1.06);
         } else {
-          // Auto-center & auto-scale superbike cleanly to match car viewport scale!
+          // Real Suzuki Gixxer 150 Sport Motorcycle — auto-scale & center cleanly
           const box = new THREE.Box3().setFromObject(root);
           const size = new THREE.Vector3();
           box.getSize(size);
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const sc = 3.45 / maxDim;
-          root.scale.setScalar(sc);
+          root.scale.setScalar(3.55 / maxDim);
           const box2 = new THREE.Box3().setFromObject(root);
           const center = new THREE.Vector3();
           box2.getCenter(center);
           root.position.set(-center.x, -box2.min.y + 0.04, -center.z);
 
-          let paintedCount = 0;
           root.traverse(obj => {
-            if (!obj.isMesh) return;
-            const n = (obj.name || "").toLowerCase();
-            const mn = (obj.material && obj.material.name ? obj.material.name : "").toLowerCase();
-            const isWheel = n.includes("wheel") || n.includes("tire") || n.includes("tyre") || n.includes("rim") || n.includes("brake") || mn.includes("tire") || mn.includes("rubber");
-            const isPaint = n.includes("body") || n.includes("fairing") || n.includes("tank") || n.includes("paint") || n.includes("fender") || n.includes("cover") || n.includes("shell") || mn.includes("paint") || mn.includes("body") || mn.includes("red") || mn.includes("blue") || mn.includes("color");
-            if (isWheel) {
-              obj.userData.part = "bike_wheel";
-            } else if (isPaint) {
+            if (!obj.isMesh || !obj.material) return;
+            const mn = (obj.material.name || "").toLowerCase();
+            if (mn === "paint" || mn === "accent") {
               obj.material = car3dBodyMat;
-              obj.userData.part = "bike_fairing";
-              paintedCount++;
-            } else {
-              obj.userData.part = "bike_engine";
             }
           });
-          // Fallback: if mesh names are generic, paint the largest non-dark body meshes so color swatches ALWAYS work on the bike!
-          if (paintedCount === 0) {
-            root.traverse(obj => {
-              if (!obj.isMesh || obj.userData.part === "bike_wheel") return;
-              const col = obj.material && obj.material.color;
-              if (col && (col.r + col.g + col.b) > 0.55) {
-                obj.material = car3dBodyMat;
-                obj.userData.part = "bike_fairing";
-              }
-            });
-          }
         }
         car3dModels[type] = root;
         root.visible = (car3dActiveType === type);
         car3dPivot.add(root);
         if (ld) ld.classList.add("done");
       },
-      undefined,
+      xhr => {
+        if (ld && xhr && xhr.total) {
+          const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+          ld.textContent = "Loading " + label + "... " + pct + "%";
+        }
+      },
       () => { if (ld) ld.textContent = "3D Model Unavailable Offline"; }
     );
   }
@@ -6019,24 +5919,6 @@
       e.preventDefault();
       camera.position.z = Math.max(3.2, Math.min(8.5, camera.position.z + e.deltaY * 0.004));
     }, { passive: false });
-
-    const raycaster = new THREE.Raycaster();
-    const mouse = new THREE.Vector2();
-    stage.addEventListener("dblclick", e => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(mouse, camera);
-      const activeObj = car3dModels[car3dActiveType];
-      if (!activeObj) return;
-      const hits = raycaster.intersectObjects(activeObj.children, true);
-      if (hits.length) {
-        const part = hits[0].object.userData.part || (car3dActiveType === "bike" ? "bike_fairing" : "body");
-        openPartDrawer(part);
-      } else {
-        closePartDrawer();
-      }
-    });
 
     window.addEventListener("resize", () => {
       const nw = stage.clientWidth || 820, nh = stage.clientHeight || 430;
