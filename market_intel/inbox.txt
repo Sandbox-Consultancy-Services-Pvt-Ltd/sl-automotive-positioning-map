@@ -45,3 +45,181 @@ https://www.toyota.lk/                          # Toyota Lanka (official)
 #  ADD HERE  (new websites, links and names go below this line)
 # ----------------------------------------------------------------------------------
 
+# === 1. John Keells CG Auto (BYD, DENZA) =========================================
+John Keells CG Auto  https://www.johnkeellscgauto.com/          # BYD + DENZA distributor (official)
+https://www.johnkeellscgauto.com/denza/                         # DENZA sub-site
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf          # BYD Atto 1 brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-2-4Page-BYD-Online-Brochure-October.pdf   # BYD Atto 2 brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf             # BYD Atto 3 EVO brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Dolphin-4Page-BYD-Brochure-October.pdf         # BYD Dolphin brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf            # BYD Racco brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf       # BYD Sealion 5 brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-6-4Page-BYD-Brochure-October.pdf       # BYD Sealion 6 brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-8-4Page-BYD-online-Brochure-October.pdf # BYD Sealion 8 brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Shark-4Page-BYD-Brochure-October.pdf           # BYD Shark 6 brochure
+https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/BYD-Ti-7-Brochure-Online.pdf                   # BYD Ti7 brochure
+https://www.johnkeellscgauto.com/denza/wp-content/uploads/sites/2/2026/11/Denza-B5-brochure-Online-2.pdf   # DENZA B5 brochure
+https://www.johnkeellscgauto.com/denza/wp-content/uploads/sites/2/2026/11/Denza-B8-brochure-Digital.pdf    # DENZA B8 brochure
+https://www.johnkeellscgauto.com/product/byd-atto-1-dynamic/    # model page (price shown)
+https://www.johnkeellscgauto.com/product/byd-atto-3-evo-advanced/  # model page (price shown)
+https://www.johnkeellscgauto.com/product/byd-dolphin-dynamic-49/   # model page (price shown)
+https://www.johnkeellscgauto.com/product/byd-m6-standard/       # BYD M6 model page (no brochure found)
+https://www.johnkeellscgauto.com/product/byd-sealion-6-premium/ # model page (price shown)
+
+# === 2. DIMO (Mercedes-Benz, Tata) ===============================================
+DIMO  https://www.dimolanka.com/                                # group site (official; confirmed today)
+https://www.dimolanka.com/passenger-vehicles/                   # passenger brands index
+https://www.mercedes-benz.lk/                                   # Mercedes-Benz Sri Lanka (DIMO)
+https://www.mercedes-benz.lk/models/c-class-w206-806-2/         # C-Class
+https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/   # E-Class
+https://www.mercedes-benz.lk/models/s-class-w223-fl/            # S-Class
+https://www.mercedes-benz.lk/models/cla-c178-806-2/             # CLA
+https://www.mercedes-benz.lk/models/gla-fl-806-2/               # GLA (homepage vs model-page price conflict)
+https://www.mercedes-benz.lk/models/glb-x248/                   # GLB 2026
+https://www.mercedes-benz.lk/models/glc-coupe-c254-806-2/       # GLC Coupe
+https://www.mercedes-benz.lk/models/gle-suv-v167-fl/            # GLE SUV
+https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/          # GLS
+https://www.mercedes-benz.lk/models/g-class-w465/               # G-Class
+https://www.mercedes-benz.lk/models/v-class-fl/                 # V-Class
+https://cars.tatamotors.lk/                                     # Tata passenger cars (DIMO)
+https://cars.tatamotors.lk/ice/punch.php                        # Tata Punch
+https://cars.tatamotors.lk/utility-vehicles/nexon.php           # Tata Nexon
+https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php        # Tata Nexon EV
+https://cars.tatamotors.lk/utility-vehicles/punch-ev.php        # Tata Punch EV
+https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php        # Tata Tiago EV
+https://cars.tatamotors.lk/ice/curvv.php                        # Tata Curvv
+https://cars.tatamotors.lk/utility-vehicles/curvv-ev.php        # Tata Curvv EV
+
+# === 3. Hayleys Mobility (OMODA, JAECOO, Kaiyi, SRM) ==============================
+Hayleys Mobility  https://www.hayleysmobility.com/              # official
+https://www.hayleysmobility.com/wp-content/uploads/2026/04/Jaecoo-J5-HEV.pdf                    # JAECOO J5 HEV spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J6-Spec_compressed.pdf        # JAECOO J6 spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J7-PHEV-Spec_compressed.pdf   # JAECOO J7 PHEV spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J8-Spec_compressed.pdf        # JAECOO J8 spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/11/J8-PHEV-SPEC_compressed.pdf          # JAECOO J8 PHEV spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C5-Spec_compressed.pdf         # OMODA C5 spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C9-Spec_compressed.pdf         # OMODA C9 spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-E5-Spec_compressed.pdf         # OMODA E5 spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/05/KAIYI-eVibe-Spec-Sheet_compressed.pdf  # Kaiyi eVibe spec
+https://www.hayleysmobility.com/wp-content/uploads/2026/08/KAIYI-X3-Pro-July-16-2026-_compressed.pdf  # Kaiyi X3 Pro spec
+https://www.hayleysmobility.com/product/srm-t3-ev-truck/        # SRM T3 EV (commercial)
+https://www.hayleysmobility.com/product/srm-x30l-ev-passenger-van/  # SRM X30L passenger van (commercial)
+
+# === 4. Euro Motors (Jetour, Dongfeng, JAC) ======================================
+Euro Motors  https://euromotors.lk/                             # official (robots.txt could not be read)
+https://euromotors.lk/jetour-t1.html                            # Jetour T1
+https://euromotors.lk/jetour-t2.html                            # Jetour T2
+https://euromotors.lk/dongfeng-box.html                         # Dongfeng Box EV
+https://euromotors.lk/dongfeng-007.html                         # Dongfeng 007
+https://euromotors.lk/dongfeng-vigo.html                        # Dongfeng Vigo
+https://euromotors.lk/jac-t9.html                               # JAC T9 pickup
+
+# === 5. Euro Cars / Eurocars (Porsche) ===========================================
+Eurocars  https://www.porsche.com/pap/_sri-lanka_/              # Porsche Sri Lanka page (no own distributor domain found)
+https://www.porsche.com/pap/_sri-lanka_/aboutporsche/importers  # importer page (Eurocars / Porsche Centre Colombo)
+https://www.porsche.com/pap/_sri-lanka_/models/macan/configure  # Macan
+https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure  # Cayenne
+https://www.porsche.com/pap/_sri-lanka_/models/911/configure    # 911
+https://www.porsche.com/pap/_sri-lanka_/models/panamera/configure # Panamera
+https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure # Taycan (EV)
+
+# === 6. Kia Motors (Lanka) =======================================================
+Kia Motors Lanka  https://www.kia.lk/                           # official (no prices online)
+https://www.kia.lk/product/picanto-2026/                        # Picanto
+https://www.kia.lk/product/sonet/                               # Sonet
+https://www.kia.lk/product/seltos-2026/                         # Seltos
+https://www.kia.lk/product/clavis/                              # Clavis
+https://www.kia.lk/product/sportage/                            # Sportage (incl. HEV)
+https://www.kia.lk/product/sorento-2025/                        # Sorento (incl. HEV)
+https://www.kia.lk/product/carnival/                            # Carnival (incl. HEV)
+https://www.kia.lk/product/tasman/                              # Tasman pickup
+https://www.kia.lk/product/ev-3/                                # EV3
+https://www.kia.lk/product/ev5/                                 # EV5
+https://www.kia.lk/product/2023-ev6-gt/                         # EV6 GT
+https://www.kia.lk/product/ev9/                                 # EV9
+
+# === 7. AMW / Associated Motorways (Suzuki, Nissan, Renault) =====================
+AMW  https://www.amwltd.com/                                    # group site (official)
+https://www.suzuki.lk/                                          # Suzuki Sri Lanka (AMW); robots.txt blocks some bots
+https://www.suzuki.lk/wp-content/uploads/Dzire-Product-Brochure.pdf  # Suzuki Dzire brochure
+https://www.suzuki.lk/wp-content/uploads/Brezza_.pdf            # Suzuki Brezza brochure
+https://www.suzuki.lk/wp-content/uploads/Ertiga-Brochure.pdf    # Suzuki Ertiga brochure
+https://www.suzuki.lk/wp-content/uploads/XL6-Brochure.pdf       # Suzuki XL6 brochure
+https://www.suzuki.lk/vehicles/alto-k10/                        # Alto K10
+https://www.suzuki.lk/vehicles/celerio-auto/                    # Celerio
+https://www.suzuki.lk/vehicles/fronx-auto/                      # Fronx
+https://www.suzuki.lk/vehicles/grand-vitara/                    # Grand Vitara
+https://www.suzuki.lk/vehicles/jimny/                           # Jimny
+https://www.nissanlk.com/                                       # Nissan Sri Lanka (AMW)
+https://www.nissanlk.com/nissan-magnite/                        # Magnite (priced)
+https://www.nissanlk.com/nissan-almera/                         # Almera
+https://www.nissanlk.com/nissan-gravite/                        # Gravite
+https://www.nissanlk.com/nissan-tekton/                         # Tekton
+https://www.nissanlk.com/nissan-x-trail/                        # X-Trail
+https://www.nissanlk.com/nissan-urvan/                          # Urvan (commercial)
+https://www.renault.lk/                                         # Renault Sri Lanka (AMW, relaunched Oct 2026)
+https://www.renault.lk/wp-content/uploads/2026/09/18-09-2026-Renault-Brochure-Kwid-AMW.pdf    # Kwid brochure
+https://www.renault.lk/wp-content/uploads/2026/09/18-09-2026-Renault-Brochure-Kiger-AMW.pdf   # Kiger brochure
+https://www.renault.lk/wp-content/uploads/2026/09/18-09-2026-Renault-Brochure-Triber-AMW.pdf  # Triber brochure
+https://www.renault.lk/wp-content/uploads/2026/08/Duster.pdf    # Duster brochure
+
+# === 8. UML / United Motors Lanka (Mitsubishi, Perodua via Unimo, DFSK) ==========
+United Motors Lanka  https://www.unitedmotors.lk/               # official
+https://www.unitedmotors.lk/united-motors-lanka-introduces-latest-mitsubishi-outlander-sport-to-sri-lanka  # Outlander Sport launch
+https://www.peroduasl.lk/                                       # Perodua Sri Lanka (Unimo); not yet verified
+
+# === 9. Abans Auto (Hyundai) =====================================================
+Abans Auto  https://hyundaisrilanka.lk/                         # Hyundai Sri Lanka (Abans); official
+https://hyundaisrilanka.lk/vehicle/grand-i10                    # Grand i10
+https://hyundaisrilanka.lk/vehicle/accent                       # Accent
+https://hyundaisrilanka.lk/vehicle/creta                        # Creta
+https://hyundaisrilanka.lk/vehicle/tucson                       # Tucson
+https://hyundaisrilanka.lk/vehicle/santa-fe                     # Santa Fe
+https://hyundaisrilanka.lk/vehicle/palisade                     # Palisade
+https://hyundaisrilanka.lk/vehicle/ioniq-5                      # IONIQ 5 (EV)
+https://hyundaisrilanka.lk/vehicle/ioniq-9                      # IONIQ 9 (EV)
+
+# === 10. Browns EV (BAW, Wuling) ==================================================
+Browns EV  https://www.brownsev.com/                            # official
+https://www.brownsev.com/pdfs/new/baw-ev-leaflet.pdf            # BAW EV leaflet
+https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf        # BAW E7 / E7 Pro brochure
+https://www.brownsev.com/pdfs/new/m8-brochure-new.pdf           # BAW M8 REEV brochure
+https://www.brownsev.com/baw/e6-ev/                             # BAW E6 (Budget-EV price floor)
+https://www.brownsev.com/pdfs/new/binguo-brochure.pdf           # Wuling Binguo brochure
+https://www.brownsev.com/pdfs/new/cloud-brochure-new-april.pdf  # Wuling Cloud brochure
+https://www.brownsev.com/pdfs/new/wuling-darion-ev-flyer.pdf    # Wuling Darion EV flyer
+https://www.brownsev.com/pdfs/new/wuling-darion-phef-flyer.pdf  # Wuling Darion PHEV flyer
+https://www.brownsev.com/pdfs/new/wuling-eksion-phev-flyer.pdf  # Wuling Eksion PHEV flyer
+
+# === 11. Car Mart / Carmart (Peugeot, Leapmotor) ==================================
+Carmart  https://www.carmart.lk/                                # registry URL; homepage returned almost no content today - check
+https://leapmotor.lk/                                           # Leapmotor Sri Lanka (Carmart)
+# Peugeot: no official Peugeot Sri Lanka site found yet; add it here once confirmed
+
+# === 12. Stafford Motor Company (Honda) ===========================================
+Stafford Motor  https://www.honda.lk/                           # Honda Sri Lanka (Stafford); brand-new car sales unconfirmed
+https://www.honda.lk/uploads/products-pdf/1d59515a-7985-4489-ad8a-63abd3de2b67.pdf  # Honda model spec PDF
+https://www.honda.lk/uploads/products-pdf/2ffe695b-7566-417d-aa16-537a46bd23e4.pdf  # Honda model spec PDF
+https://www.honda.lk/uploads/products-pdf/3ad08ff1-508e-4cd7-b7eb-903e334960e4.pdf  # Honda model spec PDF
+https://www.honda.lk/uploads/products-pdf/41afb171-1db4-43e5-8523-8a3a98858e3b.pdf  # Honda model spec PDF
+https://www.honda.lk/uploads/products-pdf/49404a83-e3ff-49ab-b933-c7dfdd169c33.pdf  # Honda model spec PDF
+
+# === 13. Colonial Motors Ceylon (Mazda) ===========================================
+Colonial Motors  https://www.mazdalanka.lk/                     # Mazda Sri Lanka (Colonial Motors); confirmed today
+https://www.mazdalanka.lk/assets/Brochures/Mazda2_Hatch_Specs.pdf                               # Mazda2 Hatch spec
+https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%202%20SEDAN%20SPEC%20-%201500CC.pdf     # Mazda2 Sedan spec
+https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%203%20SEDAN%20SPEC%20-%201500CC.pdf     # Mazda3 Sedan spec
+https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-3%20SPEC%20-%201500CC.pdf          # CX-3 spec
+https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-5%20SPEC%20-%202000CC.pdf          # CX-5 spec
+https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-60%20SPEC%20-%202500CC.pdf         # CX-60 spec
+https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20BT%2050%20SPEC%20-%201900CC%20&%203000CC.pdf  # BT-50 spec
+https://www.mazdalanka.lk/cx5-detail.html                       # CX-5 model page
+https://www.mazdalanka.lk/cx60-detail.html                      # CX-60 model page
+
+# === 14. Toyota Lanka =============================================================
+# Site already collected above (toyota.lk). Model pages only, since the site has no sitemap prices:
+https://www.toyota.lk/vehicle-model/yaris-cross/                # Yaris Cross (HEV)
+https://www.toyota.lk/vehicle-model/corolla-cross/              # Corolla Cross (HEV)
+
+# === 15. O'Reilly =================================================================
+O'Reilly                                                        # NOT IDENTIFIED: no SL brand-new distributor of this name found; confirm full name/URL

@@ -73,7 +73,7 @@ def _same(a, b):
     return normalize(a) == normalize(b)
 
 
-def add_source(url, name=None, kind="official_company", brand=None, sid=None, path=None, profile_dir=PROFILE_DIR):
+def add_source(url, name=None, kind="official_company", brand=None, sid=None, scope=None, path=None, profile_dir=PROFILE_DIR):
     """Append a new website to sources.yaml. Returns the new id. Refuses a site whose root is already registered."""
     path = Path(path or REGISTRY_PATH)
     existing = load_registry(path, profile_dir)
@@ -83,13 +83,18 @@ def add_source(url, name=None, kind="official_company", brand=None, sid=None, pa
     sid = sid or id_from_url(url, {c["id"] for c in existing})
     host = (urlsplit(url).hostname or sid).removeprefix("www.")
     if not name:   # default display name; fall back to the full host if another source already uses it (names must be unique)
-        name = host.split(".")[0].replace("-", " ").title()
+        parts = host.split(".")
+        first = parts[1] if parts[0] in ("cars", "shop", "store", "app", "web", "new", "buy", "portal") and len(parts) > 2 else parts[0]
+        name = first.replace("-", " ").title()          # cars.tatamotors.lk -> "Tatamotors", not "Cars"
         if name in {c["name"] for c in existing}:
             name = host
     lines = ["", f"  - id: {sid}", f"    name: {json.dumps(name, ensure_ascii=False)}"]
     if brand:
         lines.append(f"    brand: {json.dumps(brand, ensure_ascii=False)}")
-    lines += [f"    kind: {kind}", "    urls:", f"      - {json.dumps(url)}", "    enabled: true"]
+    lines += [f"    kind: {kind}", "    urls:", f"      - {json.dumps(url)}"]
+    if scope:   # pages-only source: just the listed URLs, no site-wide discovery
+        lines.append(f"    scope: {json.dumps(scope)}")
+    lines.append("    enabled: true")
 
     def mutate(ls):
         while ls and not ls[-1].strip():
@@ -140,9 +145,10 @@ def candidates_from_search(results, name, limit=5):
         if not host or any(host == b or host.endswith("." + b) for b in BLOCKED_HOSTS):
             continue
         match = any(t in host for t in toks)
+        sl = host.endswith(".lk") or "sri lanka" in f"{r.get('title') or ''} {r.get('content') or ''}".lower()
         score = float(r.get("score") or 0) + (0.3 if host.endswith(".lk") else 0) + (0.3 if match else 0)
         if host not in best or score > best[host][0]:
-            best[host] = (score, f"{p.scheme}://{p.netloc}/", (r.get("title") or "").strip()[:80], match)
+            best[host] = (score, f"{p.scheme}://{p.netloc}/", (r.get("title") or "").strip()[:80], match, sl)
     ranked = sorted(best.items(), key=lambda kv: -kv[1][0])[:limit]
     # name_match: the domain itself contains a word of the company name -> safe to accept without asking
-    return [{"host": h, "url": u, "title": t, "score": round(sc, 2), "name_match": m} for h, (sc, u, t, m) in ranked]
+    return [{"host": h, "url": u, "title": t, "score": round(sc, 2), "name_match": m, "sl_match": sl} for h, (sc, u, t, m, sl) in ranked]

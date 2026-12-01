@@ -26,7 +26,7 @@ def host_key(url_or_host: str) -> str:
 
 def parse(text: str):
     """-> (entries, stats). entries: [('url', url, line_no) | ('name', text, line_no)] in file order, duplicates already removed."""
-    entries, seen, stats = [], set(), {"lines": 0, "duplicates": 0, "ignored": []}
+    entries, seen, stats = [], set(), {"lines": 0, "duplicates": 0, "ignored": [], "labels": {}}
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.split("#", 1)[0].strip().strip(",;")
         if not line:
@@ -37,8 +37,12 @@ def parse(text: str):
         if bad:
             stats["ignored"].append((n, raw.strip()[:40], f"unsupported link type {bad[0]}://"))
             continue
-        urls = [m.group(0).rstrip(".,;)") for m in _URL.finditer(line)]
+        found = list(_URL.finditer(line))
+        urls = [m.group(0).rstrip(".,;)") for m in found]
         if urls:
+            label = line[:found[0].start()].strip(" -:|–—")      # "John Keells CG Auto  https://..." -> display name
+            if len(urls) == 1 and re.fullmatch(r"[\w&.' ()-]{2,60}", label) and not label.lower().startswith(("http", "www")):
+                stats["labels"].setdefault(host_key(urls[0]), re.sub(r"\s+", " ", label))
             for u in urls:
                 u = u if u.lower().startswith(("http://", "https://")) else "https://" + u
                 nu = urlsplit(normalize(u))      # same page regardless of scheme, www, case, trailing slash, #fragment, tracking params
@@ -58,6 +62,20 @@ def parse(text: str):
         else:
             stats["ignored"].append((n, raw.strip()[:40], "not a website or a company name"))
     return entries, stats
+
+
+def _common_dir(urls) -> str:
+    """Longest shared directory of the URLs' paths, e.g. /pap/_sri-lanka_/ (used to describe the scope of a pages-only source)."""
+    dirs = []
+    for u in urls:
+        path = urlsplit(u).path
+        dirs.append([x for x in (path if path.endswith("/") else path.rsplit("/", 1)[0] + "/").split("/") if x])
+    common = []
+    for parts in zip(*dirs):
+        if len(set(parts)) != 1:
+            break
+        common.append(parts[0])
+    return "/" + "/".join(common) + ("/" if common else "")
 
 
 def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company") -> dict:
@@ -84,19 +102,40 @@ def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="offic
             rep["ignored"].append((n, val[:40], str(e).split(": ", 1)[-1][:60]))
             continue
         p = urlsplit(val)
-        s = sites.setdefault(host_key(val), {"root": f"{p.scheme}://{p.netloc}/", "extras": []})
-        if p.path not in ("", "/"):
-            s["extras"].append(normalize(val))
+        s = sites.setdefault(host_key(val), {"root": f"{p.scheme}://{p.netloc}/", "pages": [], "has_root": False})
+        if p.path in ("", "/"):
+            s["has_root"] = True
+        else:
+            s["pages"].append(normalize(val))
+
+    def new_source(url, host, scope=None):
+        name = st["labels"].get(host)
+        try:
+            return registry.add_source(url, name=name, kind=kind, scope=scope, path=path, profile_dir=profile_dir)
+        except RegistryError as e:
+            if name and "same name" in str(e):          # two sites with the same label: fall back to a name from the domain
+                return registry.add_source(url, kind=kind, scope=scope, path=path, profile_dir=profile_dir)
+            raise
+
     for host, s in sites.items():
         sid = known_hosts().get(host)
-        if sid:
-            rep["known"].append(sid)
-        else:
-            sid = registry.add_source(s["root"], kind=kind, path=path, profile_dir=profile_dir)
-            rep["new_sources"].append((sid, s["root"]))
-        for u in s["extras"]:
-            if registry.add_extra_url(sid, u, path, profile_dir):
-                rep["new_urls"] += 1
+        pages = s["pages"]
+        try:
+            if sid:
+                rep["known"].append(sid)
+            elif s["has_root"]:
+                sid = new_source(s["root"], host)                      # whole site: sitemap/feeds/API + the listed pages
+                rep["new_sources"].append((sid, s["root"]))
+            else:
+                # only deep links were listed: collect JUST those pages (never the whole, possibly global, site)
+                sid = new_source(pages[0], host, scope=_common_dir(pages))
+                rep["new_sources"].append((sid, pages[0] + "   [only the listed pages]"))
+                pages = pages[1:]
+            for u in pages:
+                if registry.add_extra_url(sid, u, path, profile_dir):
+                    rep["new_urls"] += 1
+        except RegistryError as e:
+            rep["ignored"].append((0, host, f"not added: {str(e)[:70]}"))
     # 2) names
     have_names = {c["name"].lower() for c in cfgs()} | {c["id"] for c in cfgs()}
     for kind_, val, n in entries:
@@ -110,9 +149,9 @@ def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="offic
             continue
         res = tavily.search(f"{val} official website Sri Lanka", max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
         cands = registry.candidates_from_search(res, val)
-        top = next((c for c in cands if c["name_match"]), None)
+        top = next((c for c in cands if c["name_match"] and c["sl_match"]), None)      # domain has a word of the name AND it is Sri Lankan
         if top is None:
-            rep["unresolved"].append((val, "no website whose domain matches the name: add its URL" + (f" (closest: {cands[0]['host']})" if cands else "")))
+            rep["unresolved"].append((val, "no Sri Lankan website whose domain matches the name: add its URL" + (f" (closest: {cands[0]['host']})" if cands else "")))
         elif top["host"] in known_hosts():
             rep["known"].append(f"{val} (= {known_hosts()[top['host']]})")
         else:
