@@ -2176,6 +2176,83 @@
     background-color: #FFFFFF !important;
   }
 
+
+  /* FULL-BLEED OVERVIEW HERO, EMBEDDED TOP-RIGHT TABS & EXTRA-LARGE LOGOS */
+  #view-overview { position: relative; }
+  #view-overview .ov-subtabs-bar {
+    position: absolute; top: 0; right: 0; z-index: 35;
+    margin: 0 !important; padding: 0 !important;
+  }
+  #view-overview.ov-on-market .ov-subtabs-bar {
+    top: 2px; right: 8px;
+  }
+  #view-overview.ov-on-market .ov-subtabs {
+    background: rgba(3, 27, 41, 0.62);
+    border: 1px solid rgba(151, 215, 255, 0.35);
+    backdrop-filter: blur(8px);
+  }
+  #view-overview.ov-on-market .ov-subtabs button { color: rgba(255, 255, 255, 0.86); }
+  #view-overview.ov-on-market .ov-subtabs button:hover { color: #FFFFFF; }
+  #view-overview.ov-on-market .ov-subtabs button.active {
+    background: #FFFFFF; color: #043248;
+  }
+  #ov-pane-ceo { padding-top: 52px; }
+
+  #ov-pane-market #hs-overview {
+    margin: -24px -28px 34px -28px !important;
+    border-radius: 0 !important;
+    min-height: calc(100vh - 64px) !important;
+    box-shadow: none !important;
+  }
+  #ov-pane-market #hs-overview .hs-slide {
+    display: flex; align-items: center;
+  }
+  #ov-pane-market #hs-overview .hs-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 72px 56px 96px 56px !important;
+    max-width: 680px !important;
+  }
+  #ov-pane-market #hs-overview .hs-content h2 {
+    font-size: clamp(32px, 3.6vw, 48px) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 14px !important;
+  }
+  #ov-pane-market #hs-overview .hs-content p {
+    font-size: 15px !important;
+    line-height: 1.62 !important;
+    margin-bottom: 24px !important;
+  }
+  #ov-pane-market #hs-overview .hs-stats {
+    gap: 28px !important;
+    margin-bottom: 26px !important;
+  }
+  #ov-pane-market #hs-overview .hs-cta { align-self: flex-start; }
+
+  @media (max-width: 900px) {
+    #ov-pane-market #hs-overview {
+      margin: -16px -14px 26px -14px !important;
+      min-height: calc(100svh - 60px) !important;
+    }
+    #ov-pane-market #hs-overview .hs-content {
+      padding: 76px 24px 86px 24px !important;
+    }
+    #view-overview.ov-on-market .ov-subtabs-bar { top: 4px; right: 4px; }
+  }
+
+  /* EXTRA-LARGE OFFICIAL BRAND LOGOS IN OVERVIEW */
+  #ov-pane-market .ov-brands-strip {
+    padding: 40px 0 44px 0 !important;
+    margin-bottom: 32px !important;
+  }
+  #ov-pane-market .ov-marquee-track { gap: 74px !important; }
+  #ov-pane-market .ov-logo-emblem { width: 124px !important; height: 88px !important; }
+  #ov-pane-market .ov-logo-title { font-size: 14.5px !important; margin-top: 6px; }
+  #ov-pane-market .ov-logo-sub { font-size: 11.5px !important; }
+  @media (max-width: 640px) {
+    #ov-pane-market .ov-logo-emblem { width: 92px !important; height: 66px !important; }
+    #ov-pane-market .ov-marquee-track { gap: 44px !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -2544,7 +2621,7 @@
     <div class="content">
 
       <!-- ==================== VIEW 0: EXECUTIVE OVERVIEW ==================== -->
-      <section id="view-overview" class="view active">
+      <section id="view-overview" class="view active ov-on-market">
         <div class="ov-subtabs-bar">
           <div class="ov-subtabs" role="tablist">
             <button class="active" id="ovTabMarket" onclick="switchOvTab('market', this)">Market Overview</button>
@@ -4165,6 +4242,7 @@
   function switchOvTab(tab, btn) {
     document.querySelectorAll(".ov-subtabs button").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
+    document.getElementById("view-overview").classList.toggle("ov-on-market", tab === "market");
     document.getElementById("ov-pane-market").classList.toggle("active", tab === "market");
     document.getElementById("ov-pane-ceo").classList.toggle("active", tab === "ceo");
     if (tab === "ceo") {
