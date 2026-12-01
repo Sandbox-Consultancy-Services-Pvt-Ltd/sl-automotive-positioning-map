@@ -1265,34 +1265,102 @@
   html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
   ::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
-  .lp-drive { height: 320vh; min-height: 0; padding: 0; display: block; position: relative; overflow: visible; background: #042538; }
+  .lp-drive { height: 225vh; min-height: 0; padding: 0; display: block; position: relative; overflow: visible; background: #031B29; }
   .drive-stage {
     position: sticky; top: 0; height: 100vh; overflow: hidden;
     display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-    padding: 104px 24px 34px 24px;
-    background: radial-gradient(120% 80% at 50% 60%, #0D4A68 0%, #042538 55%, #021520 100%);
+    padding: 96px 24px 28px 24px;
+    background: linear-gradient(180deg,
+      #042538 0%,
+      #164C6B 22%,
+      #5B92B0 48%,
+      #9CC2D8 65%,
+      #144B6A 68%,
+      #072C42 82%,
+      #021520 100%);
   }
-  .drive-car { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity, filter; transform-origin: 50% 62%; }
-  .drive-car:first-child { opacity: 1; }
-  .drive-car img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center 58%); display: block; }
-  .drive-stage .hero-vignette { z-index: 2; }
-  .drive-stage .hero-top, .drive-stage .drive-foot { position: relative; z-index: 4; }
-  .drive-foot { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 520px; }
-  .drive-caption { text-align: center; min-height: 52px; }
-  .drive-num { font-size: 11px; font-weight: 800; letter-spacing: 3px; color: var(--ice); text-transform: uppercase; }
-  .drive-label { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: #FFFFFF; text-shadow: 0 6px 20px rgba(3,27,41,.6); transition: opacity .3s; }
-  .drive-track { display: flex; gap: 8px; width: 180px; }
-  .drive-track span { flex: 1; height: 3px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .drive-horizon {
+    position: absolute; left: 0; right: 0; top: 44%; height: 26%; pointer-events: none; z-index: 1; opacity: 0.42;
+  }
+  .drive-floor-sheen {
+    position: absolute; left: 0; right: 0; top: 66%; bottom: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(70% 55% at 50% 0%, rgba(151, 215, 255, 0.24) 0%, rgba(4, 37, 56, 0) 75%);
+  }
+  .drive-headline-wrap {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding-top: clamp(106px, 14vh, 148px);
+    text-align: center;
+    will-change: transform;
+  }
+  .drive-reveal-sub {
+    margin-top: 22px; opacity: 0; transform: translateY(18px);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    pointer-events: auto; will-change: opacity, transform;
+  }
+  .drive-reveal-sub p {
+    margin: 0; font-size: clamp(13.5px, 1.3vw, 16px); font-weight: 500;
+    color: rgba(235, 247, 255, 0.9); max-width: 560px; line-height: 1.55;
+    text-shadow: 0 2px 14px rgba(2, 18, 28, 0.65);
+  }
+  .drive-reveal-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px; border-radius: 99px; border: none;
+    background: #FFFFFF; color: #043248; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 10px 28px rgba(2, 18, 28, 0.36);
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .drive-reveal-cta:hover { background: #97D7FF; color: #031B29; transform: translateY(-2px); }
+
+  /* REAL DRIVING SUV RIG WITH PHYSICALLY SPINNING ALLOY WHEELS */
+  .drive-suv-layer {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    padding-top: clamp(72px, 12vh, 128px);
+  }
+  .drive-suv-rig {
+    position: relative;
+    width: min(74vw, 940px);
+    aspect-ratio: 946 / 404;
+    will-change: transform;
+  }
+  .drive-suv-shadow {
+    position: absolute; left: 8%; right: 6%; bottom: -4%; height: 18%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(2, 15, 24, 0.84) 0%, rgba(2, 15, 24, 0.42) 55%, transparent 78%);
+    filter: blur(6px);
+  }
+  .drive-suv-beam {
+    position: absolute; right: -22%; top: 44%; width: 28%; height: 26%;
+    background: radial-gradient(ellipse 90% 55% at 0% 50%, rgba(255, 248, 224, 0.55) 0%, rgba(151, 215, 255, 0.18) 55%, transparent 80%);
+    clip-path: polygon(0 32%, 100% 0, 100% 100%, 0 68%);
+    opacity: 0.35; transition: opacity 0.2s;
+  }
+  .drive-suv-body {
+    position: relative; z-index: 2; width: 100%; height: 100%; display: block;
+    filter: drop-shadow(0 18px 28px rgba(2, 18, 28, 0.45));
+  }
+  .drive-suv-wheel {
+    position: absolute; z-index: 3;
+    width: 16.279%; height: 38.119%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    transform-origin: center center;
+    will-change: transform;
+    display: block;
+  }
+  .drive-suv-wheel.rear { left: 22.727%; top: 78.465%; }
+  .drive-suv-wheel.front { left: 82.558%; top: 78.465%; }
+
+  .drive-stage .hero-vignette { z-index: 4; pointer-events: none; }
+  .drive-stage .drive-eyebrow, .drive-stage .drive-foot { position: relative; z-index: 5; }
+  .drive-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 520px; transition: opacity 0.25s; }
+  .drive-track { display: flex; width: 160px; }
+  .drive-track span { flex: 1; height: 3px; background: rgba(255,255,255,.22); border-radius: 99px; overflow: hidden; }
   .drive-track span i { display: block; height: 100%; width: 0; background: var(--ice); }
   @media (max-width: 760px) {
-    .drive-stage { padding: 88px 16px 26px 16px; background: linear-gradient(180deg, #031B29 0%, #0B4562 50%, #031B29 100%); }
-    .drive-car img { position: absolute; top: 52%; left: -8%; width: 116%; height: auto; transform: translateY(-50%); object-fit: initial;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%), linear-gradient(90deg, transparent 4%, #000 14%, #000 86%, transparent 96%);
-      -webkit-mask-composite: source-in;
-              mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%), linear-gradient(90deg, transparent 4%, #000 14%, #000 86%, transparent 96%);
-              mask-composite: intersect; }
-    .drive-stage .hero-vignette { background: linear-gradient(180deg, rgba(3,27,41,.55) 0%, rgba(3,27,41,0) 30%, rgba(3,27,41,0) 70%, rgba(3,27,41,.7) 100%); }
-    .drive-label { font-size: 18px; }
+    .drive-stage { padding: 84px 16px 24px 16px; }
+    .drive-suv-rig { width: 92vw; }
+    .drive-headline-wrap { padding-top: 112px; }
   }
 
   /* square blue era tag (no rounded pill) */
@@ -3075,21 +3143,38 @@
 
   <section class="lp-hero lp-drive" id="top">
     <div class="drive-stage">
-      <div class="drive-layer">
-        <img class="drive-img bg" src="assets/cars/hero_suv.jpg" alt="Brand-new SUV, side profile" style="--pos:center 58%">
-        <img class="drive-img bg" src="assets/cars/hero_bmw.jpg" alt="Premium sedan driving through the city" style="--pos:center 62%">
-        <img class="drive-img bg" src="assets/cars/hero_ev.jpg" alt="Electric SUV on a mountain road" style="--pos:center 62%">
+      <!-- Atmospheric misty mountain horizon & studio floor sheen (no duplicate baked car) -->
+      <svg class="drive-horizon" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,260 L0,168 L110,126 L230,154 L370,104 L510,148 L670,96 L820,142 L990,88 L1160,138 L1310,108 L1440,145 L1440,260 Z" fill="#5D92B0" opacity="0.45"/>
+        <path d="M0,260 L0,192 L180,152 L340,182 L540,136 L740,176 L920,140 L1120,178 L1290,148 L1440,175 L1440,260 Z" fill="#2C6686" opacity="0.52"/>
+      </svg>
+      <div class="drive-floor-sheen"></div>
+
+      <div class="hero-eyebrow drive-eyebrow">Sri Lanka Brand-New Market &bull; 28 Distributors &bull; 2026</div>
+
+      <!-- Headline starts behind SUV roof, glides smoothly into dead-center as SUV drives forward -->
+      <div class="drive-headline-wrap" id="driveHeadlineWrap">
+        <h1 class="hero-3d" id="hero3d"><span class="t1">THE NEW</span><span class="t2">AUTOMOTIVE <em>ERA</em></span></h1>
+        <div class="drive-reveal-sub" id="driveRevealSub">
+          <p>Live executive positioning intelligence across all 28 authorized Sri Lankan distributors &amp; 164 brand-new vehicles.</p>
+          <button class="drive-reveal-cta" onclick="openAuth()">Open Executive Dashboard &rarr;</button>
+        </div>
       </div>
-      <div class="hero-eyebrow drive-eyebrow">Sri Lanka Brand-New Market • 28 Distributors • 2026</div>
-      <h1 class="hero-3d" id="hero3d"><span class="t1">THE NEW</span><span class="t2">AUTOMOTIVE <em>ERA</em></span></h1>
-      <div class="drive-layer cuts" aria-hidden="true">
-        <img class="drive-img cut" src="assets/cars/hero_suv_cut.webp" alt="" style="--pos:center 58%">
-        <img class="drive-img cut" src="assets/cars/hero_bmw_cut.webp" alt="" style="--pos:center 62%">
-        <img class="drive-img cut" src="assets/cars/hero_ev_cut.webp" alt="" style="--pos:center 62%">
+
+      <!-- Single Real SUV Cutout + Physically Spinning Rear & Front Alloy Wheels -->
+      <div class="drive-suv-layer" aria-hidden="true">
+        <div class="drive-suv-rig" id="driveSuvRig">
+          <div class="drive-suv-shadow"></div>
+          <div class="drive-suv-beam" id="driveSuvBeam"></div>
+          <img class="drive-suv-body" src="assets/cars/hero_suv_body.webp" alt="Brand-new SUV side profile">
+          <img class="drive-suv-wheel rear" id="driveWheelRear" src="assets/cars/hero_suv_wheel_rear.webp" alt="">
+          <img class="drive-suv-wheel front" id="driveWheelFront" src="assets/cars/hero_suv_wheel_front.webp" alt="">
+        </div>
       </div>
+
       <div class="hero-vignette"></div>
-      <div class="drive-foot">
-        <div class="drive-track"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <div class="drive-foot" id="driveFoot">
+        <div class="drive-track"><span><i id="driveProgressFill"></i></span></div>
         <a class="scroll-cue" href="#evolution"><span>Scroll to drive</span><div class="scroll-line"></div></a>
       </div>
     </div>
@@ -5927,37 +6012,63 @@
     if (e.key === "ArrowLeft") stepCompany(-1);
   });
 
-  // ==================== PHASE 3.3: SCROLL-DRIVEN 3-CAR HERO (title behind the cars) ====================
+  // ==================== SCROLL-DRIVEN FORWARD-DRIVING SUV + SPINNING WHEELS + CENTERED TITLE REVEAL ====================
   (function driveHero() {
     const sec = document.getElementById("top");
     if (!sec || !sec.classList.contains("lp-drive")) return;
-    const bgs = [...sec.querySelectorAll(".drive-img.bg")];
-    const cuts = [...sec.querySelectorAll(".drive-img.cut")];
-    const fills = [...sec.querySelectorAll(".drive-track i")];
+    const rig = document.getElementById("driveSuvRig");
+    const wheelR = document.getElementById("driveWheelRear");
+    const wheelF = document.getElementById("driveWheelFront");
+    const beam = document.getElementById("driveSuvBeam");
+    const headWrap = document.getElementById("driveHeadlineWrap");
     const title = document.getElementById("hero3d");
-    const mq = window.matchMedia("(max-width: 760px)");
+    const revSub = document.getElementById("driveRevealSub");
+    const fill = document.getElementById("driveProgressFill");
+    const foot = document.getElementById("driveFoot");
     let ticking = false;
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
     function frame() {
       ticking = false;
       if (document.getElementById("landing-mode").classList.contains("hidden")) return;
       const total = sec.offsetHeight - window.innerHeight;
       const p = clamp((window.scrollY - sec.offsetTop) / Math.max(1, total), 0, 1);
-      const seg = clamp(p * 2.5 - 0.15, 0, 2);
-      bgs.forEach((img, i) => {
-        const t = seg - i;
-        let o = 0, sc = 1, y = 0, blur = 0;
-        if (t <= -1) o = 0;
-        else if (t < 0) { const k = 1 + t; o = k; sc = 0.8 + 0.2 * k; y = (1 - k) * 6; }
-        else if (i < bgs.length - 1 && t < 1) { o = 1 - t; sc = 1 + 0.55 * t; y = -t * 3; blur = t * 7; }
-        else if (i < bgs.length - 1) o = 0;
-        else { o = 1; sc = 1 + Math.min(0.06, t * 0.06); }
-        const tf = (mq.matches ? "translateY(-50%) " : "") + `translateY(${y.toFixed(2)}%) scale(${sc.toFixed(3)})`, fl = blur ? `blur(${blur.toFixed(1)}px)` : "none";
-        [img, cuts[i]].forEach(el => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transform = tf; el.style.filter = fl; });
-      });
-      fills.forEach((f, i) => { f.style.width = (clamp(seg - i + 1, 0, 1) * 100).toFixed(1) + "%"; });
-      if (title) title.style.transform = `perspective(900px) rotateX(${(12 - p * 6).toFixed(2)}deg)`;
+
+      // Smooth forward acceleration curve (SUV drives right off-screen)
+      const driveP = clamp((p - 0.03) / 0.85, 0, 1);
+      const easeDrive = Math.pow(driveP, 1.18);
+      const travelPx = easeDrive * (window.innerWidth * 1.18);
+      const heaveY = Math.sin(easeDrive * 24) * 1.8 * (1 - easeDrive);
+
+      if (rig) {
+        rig.style.transform = `translate3d(${travelPx.toFixed(1)}px, ${heaveY.toFixed(2)}px, 0)`;
+        // Physically accurate wheel rotation: angle = distance / wheelRadius
+        const wheelRadiusPx = Math.max(24, rig.clientWidth * (77 / 946));
+        const rotDeg = (travelPx / wheelRadiusPx) * (180 / Math.PI);
+        const wTf = `translate(-50%, -50%) rotate(${rotDeg.toFixed(1)}deg)`;
+        if (wheelR) wheelR.style.transform = wTf;
+        if (wheelF) wheelF.style.transform = wTf;
+      }
+      if (beam) beam.style.opacity = (0.32 + Math.min(0.6, driveP * 0.9)).toFixed(2);
+
+      // Background headline smoothly glides down into dead-center as SUV clears it
+      const centerP = clamp((p - 0.08) / 0.68, 0, 1);
+      const easeCenter = 1 - Math.pow(1 - centerP, 3);
+      const shiftVh = easeCenter * 17.5;
+      const titleScale = 1 + easeCenter * 0.07;
+      if (headWrap) headWrap.style.transform = `translate3d(0, ${shiftVh.toFixed(2)}vh, 0) scale(${titleScale.toFixed(3)})`;
+      if (title) title.style.transform = `perspective(900px) rotateX(${(10 - easeCenter * 10).toFixed(2)}deg)`;
+
+      // Reveal subtitle + CTA once SUV clears the center text
+      const subP = clamp((p - 0.48) / 0.34, 0, 1);
+      if (revSub) {
+        revSub.style.opacity = subP.toFixed(3);
+        revSub.style.transform = `translate3d(0, ${((1 - subP) * 18).toFixed(1)}px, 0)`;
+      }
+      if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+      if (foot) foot.style.opacity = clamp(1 - p * 1.5, 0, 1).toFixed(2);
     }
+
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
