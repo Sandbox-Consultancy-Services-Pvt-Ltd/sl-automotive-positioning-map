@@ -1,39 +1,41 @@
 {
   "files": {
     "files_manifest.csv": {
-      "rows": 120,
-      "sha256": "929fbda7e3301b49910d6a09c1f56834813fdef6328824622c0d4848ceac37b7"
+      "rows": 162,
+      "sha256": "8fe44ff2237429bd7999f4e7b980624524ef9168ac3b3bd2748a5991e2505865"
     },
     "pages_index.csv": {
       "rows": 668,
-      "sha256": "9f5454635154794a29a7b2149333be91a3e56a301c2ecab649b50c0eeddf2505"
+      "sha256": "82e957991bea1cecdcc799c9977b085203df3fa9307d58f4a2ac8372273ac4a1"
     },
     "price_evidence.csv": {
-      "rows": 0,
-      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+      "rows": 25,
+      "sha256": "c66a9b86d241f7b83fde6b5fbfdb61d964f97439a1e9b512600a9c3808e3748f"
     },
     "qa_rejects.csv": {
-      "rows": 0,
-      "sha256": "60aee16dafbdaec1a252ba048a7474a4ca783a636cdea309664de4fc975088e8"
+      "rows": 3,
+      "sha256": "23d465d7e949806e03264010ce4a9c9b63254c3c3c967fcab90b58ddf1c50e9f"
     },
     "vehicle_specs.csv": {
-      "rows": 0,
-      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+      "rows": 175,
+      "sha256": "7fc87e4da051d706bfefea9c641524bcd186d7962ac44db530e5cd8db39dea21"
     },
     "vehicle_specs_resolved.csv": {
-      "rows": 0,
-      "sha256": "d321aecc1cf37512799bf32124c8f0bf48d92786fd723ed41bb445c75bec2c93"
+      "rows": 153,
+      "sha256": "8652ffb7b149927183322a6f9e3bb7f887585dc0d00129d899e17c724605a51b"
     },
     "vehicles.csv": {
-      "rows": 0,
-      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+      "rows": 19,
+      "sha256": "5ad00365438400d0c2652f6355e2e197e521bcb5ab93cb84158b511d6a4f60e0"
     }
   },
-  "generated_at": "2026-12-01T07:03:04Z",
+  "generated_at": "2026-12-01T07:27:00Z",
   "notes": {
-    "removed_boilerplate_descriptions": [],
+    "removed_boilerplate_descriptions": [
+      "The images and content have been sourced globally and may differ from your local specifications."
+    ],
     "specs_status": "agreed=one value; resolved=unique best by confidence then #sources; conflict=tie, value left blank, see alternatives"
   },
-  "schema_version": 2,
+  "schema_version": 3,
   "source": "Toyota Lanka, John Keells CG Auto, DIMO, Mercedes Benz, Tatamotors, Hayleys Mobility, Euro Motors, Eurocars, Kia Motors Lanka, AMW, Suzuki, Nissanlk, Renault, United Motors Lanka, Peroduasl, Abans Auto, Browns EV, Carmart, Leapmotor, Stafford Motor, Colonial Motors"
 }
