@@ -14,6 +14,7 @@ from mi.datasets.prices import parse_amounts
 from mi.datasets.specs import extract_page
 from mi.extract import VehicleRecord
 
+EXTRACTOR_VERSION = "2026-12-01.2"   # bump when detection logic changes: stored pages are then re-read once on the next run
 MIN_SPEC_KINDS = 3
 PRICE_RANGE = (1_000_000, 150_000_000)
 NUMERIC_KINDS = {"engine_displacement_cc", "engine_displacement_l", "power_kw", "power_hp", "torque_nm", "battery_kwh", "range_km",
@@ -32,10 +33,10 @@ BRANDS = {
     "Jaguar": ["jaguar"], "MG": ["mg"], "BYD": ["byd"], "Denza": ["denza"], "Chery": ["chery"], "Omoda": ["omoda"],
     "Jaecoo": ["jaecoo"], "Jetour": ["jetour"], "Geely": ["geely"], "Haval": ["haval"], "GWM": ["gwm", "great wall"],
     "Changan": ["changan"], "Dongfeng": ["dongfeng"], "JAC": ["jac"], "Foton": ["foton"], "DFSK": ["dfsk"],
-    "Wuling": ["wuling"], "BAW": ["baw"], "Tata": ["tata"], "Mahindra": ["mahindra"], "Micro": ["micro"],
+    "Wuling": ["wuling"], "BAW": ["baw"], "Tata": ["tata"], "Mahindra": ["mahindra"], "Deepal": ["deepal"], "JMEV": ["jmev"], "Higer": ["higer"], "Torrex": ["torrex"],
     "Leapmotor": ["leapmotor"], "Kaiyi": ["kaiyi"], "SRM": ["srm"], "Zeekr": ["zeekr"], "Xpeng": ["xpeng"], "Tesla": ["tesla"],
     "Ford": ["ford"], "Chevrolet": ["chevrolet"], "Jeep": ["jeep"], "Fiat": ["fiat"], "Skoda": ["skoda"], "Citroen": ["citroen"],
-    "Mini": ["mini"], "Proton": ["proton"], "KGM": ["kgm", "ssangyong"], "Hino": ["hino"], "Eicher": ["eicher"], "Ashok Leyland": ["ashok leyland"],
+    "Mini": ["mini"], "Proton": ["proton"], "KGM": ["kgm", "ssangyong"], "Hino": ["hino"], "Eicher": ["eicher"], "Ashok Leyland": ["ashok leyland", "lal"],
 }
 MODEL_URL = re.compile(r"/(?:product|products|vehicle|vehicles|vehicle-model|models?|cars?|new-cars?|our-vehicles|range|showroom|"
                        r"utility-vehicles|passenger-vehicles|commercial-vehicles|ice|ev)/[^/?#]+", re.I)
@@ -64,18 +65,18 @@ def infer_brand(cfg_brand, title, url):
         return cfg_brand
     low = f" {(title or '').lower()} "
     for alias, canon in _ALIASES:
-        if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", low):
+        if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z])", low):
             return canon
     p = urlsplit(url)
     path = f" {re.sub(r'[-_/]+', ' ', p.path.lower())} "
     for alias, canon in _ALIASES:
-        if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", path):
+        if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z])", path):
             return canon
     host = _norm((p.hostname or "").removeprefix("www."))
     label = _norm((p.hostname or "").removeprefix("www.").split(".")[0])
     for alias, canon in _ALIASES:
         a = _norm(alias)
-        if (len(a) >= 4 and a in host) or a == label:
+        if (len(a) >= 4 and a in host) or (len(a) >= 3 and label.startswith(a)) or a == label:     # gwmsrilanka.lk -> GWM
             return canon
     return None
 

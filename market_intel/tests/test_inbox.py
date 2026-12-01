@@ -169,3 +169,9 @@ def test_name_lookup_accepts_when_page_text_says_sri_lanka_even_on_a_dot_com(reg
             return [{"url": "https://www.brownsev.com/", "title": "Browns EV", "score": 0.5, "content": "Browns EV, electric vehicles in Sri Lanka"}]
     rep = inbox.sync("Browns EV\n", p, prof, tavily=T())
     assert [c["id"] for c in load_registry(p, prof)] == ["toyota_lk", "brownsev_com"] and rep["names_resolved"]
+
+
+def test_pasted_column_headers_are_not_mistaken_for_company_names():
+    entries, st = inbox.parse("Spec_Sheet_URL\nURL_List\nhttps://www.toyota.lk/vehicle-model/prius/\nCeylon Motors\nCitroën Sri Lanka\n")
+    assert [(k, v) for k, v, _ in entries] == [("url", "https://www.toyota.lk/vehicle-model/prius/"), ("name", "Ceylon Motors"), ("name", "Citroën Sri Lanka")]
+    assert [t for _, t, _ in st["ignored"]] == ["Spec_Sheet_URL", "URL_List"]

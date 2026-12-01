@@ -42,6 +42,20 @@ def _transaction(path, mutate, profile_dir=PROFILE_DIR):
         raise
 
 
+def set_field(sid, key, value, path=None, profile_dir=PROFILE_DIR):
+    """Set one scalar field of a source in the registry text, e.g. set_field('sathosamotorsplc_com', 'brand', 'Isuzu'). Re-validated like every edit."""
+    def mutate(lines):
+        s, e = _entry_span(lines, sid)
+        pad = " " * (len(lines[s]) - len(lines[s].lstrip()) + 2)
+        text = f"{pad}{key}: {json.dumps(value, ensure_ascii=False)}"
+        for i in range(s + 1, e):
+            if re.match(rf"^\s*{re.escape(key)}:", lines[i]):
+                lines[i] = text
+                return
+        lines.insert(e, text)
+    _transaction(path, mutate, profile_dir)
+
+
 def set_enabled(sid, enabled: bool, path=None, profile_dir=PROFILE_DIR):
     def mutate(lines):
         s, e = _entry_span(lines, sid)

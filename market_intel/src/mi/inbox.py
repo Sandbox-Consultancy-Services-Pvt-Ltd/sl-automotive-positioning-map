@@ -53,7 +53,7 @@ def parse(text: str):
                 else:
                     seen.add(key)
                     entries.append(("url", u, n))
-        elif re.fullmatch(r"[\w&.' ()-]{3,60}", line) and re.search(r"[a-z]{3}", line, re.I):   # a plausible company name
+        elif re.fullmatch(r"(?:[^\W_]|[&.' ()-]){3,60}", line) and re.search(r"[a-z]{3}", line, re.I):   # a plausible company name (no underscores: "Spec_Sheet_URL" is a column header)
             key = ("name", re.sub(r"\s+", " ", line).lower())
             if key in seen:
                 stats["duplicates"] += 1

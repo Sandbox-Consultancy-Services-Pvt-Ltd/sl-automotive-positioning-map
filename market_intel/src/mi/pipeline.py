@@ -16,6 +16,7 @@ from mi.db import now
 from mi.extract import extract_vehicle, record_hash
 from mi.safety import host_allowed
 from mi.urlnorm import normalize
+from mi import vehicle_auto
 from mi.vehicle_auto import extract_vehicle_auto
 
 STALE_RUN_HOURS = 2
@@ -100,6 +101,7 @@ class Pipeline:
     # ---------- main ----------
     def run(self) -> dict:
         self.sid = self._source_id()
+        self.reextract = self._extractor_outdated()
         self._acquire()
         status, stats = "ok", {}
         try:
@@ -118,6 +120,11 @@ class Pipeline:
                 status = "failed"
             if status == "ok":
                 self.con.execute("UPDATE sources SET last_success_at=? WHERE id=?", (now(), self.sid))
+                # A source that was up to date (or brand new) is simply recorded. One that was outdated is recorded only after a COMPLETE pass
+                # (no --limit, nothing deferred by the crawl budget), otherwise some stored pages would still carry the old extraction.
+                if "*" in (self.cfg.get("extractors") or {}) and (not self.reextract or (not self.cfg.get("limit") and not self.budget_deferred)):
+                    self.con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                                     (f"extractor:{self.sid}", vehicle_auto.EXTRACTOR_VERSION))
         except BaseException as e:  # incl. Ctrl+C: never record an unfinished run as "ok"; the finally below frees the run lock
             status = "interrupted" if isinstance(e, KeyboardInterrupt) else "failed"
             stats = {"error": f"{type(e).__name__}: {e}"}
@@ -219,7 +226,18 @@ class Pipeline:
                         self.con.execute("UPDATE source_pages SET miss_count=? WHERE id=?", (mc, r["id"]))
 
     # ---------- page processing ----------
+    def _extractor_outdated(self) -> bool:
+        """True when this source uses automatic vehicle detection and its stored pages were last read by an older extractor version.
+        Improving the extractor would otherwise never reach pages whose content has not changed."""
+        if "*" not in (self.cfg.get("extractors") or {}):
+            return False
+        row = self.con.execute("SELECT value FROM meta WHERE key=?", (f"extractor:{self.sid}",)).fetchone()
+        has_pages = self.con.execute("SELECT 1 FROM source_pages WHERE source_id=? AND last_hash IS NOT NULL LIMIT 1", (self.sid,)).fetchone()
+        return bool(has_pages) and (row is None or row[0] != vehicle_auto.EXTRACTOR_VERSION)
+
     def _needs_fetch(self, p):
+        if getattr(self, "reextract", False):
+            return True, "extractor upgraded: page is re-read once"
         hint = self._hints.get(p["url"])
         if p["last_hash"] is None:
             return True, "new page"
@@ -299,6 +317,12 @@ class Pipeline:
 
     # ---------- versioning ----------
     def store_page(self, p, cl: Cleaned, via, meta):
+        self._pending_reextract = None
+        self._store_page(p, cl, via, meta)
+        if self._pending_reextract and getattr(self, "reextract", False):   # unchanged content, but a newer extractor must look at it again
+            self.after_document(p, self._pending_reextract, cl, cl.hash)
+
+    def _store_page(self, p, cl: Cleaned, via, meta):
         h = cl.hash
         hint = self._hints.get(p["url"])
         with self._tx():
@@ -309,6 +333,7 @@ class Pipeline:
             if cur and cur["content_hash"] == h:
                 self.con.execute(upd, args)
                 self.ev(p["url"], "unchanged", "content hash identical")
+                self._pending_reextract = cur["id"]
                 return
             alias_row = self.con.execute("SELECT * FROM document_aliases WHERE page_id=?", (p["id"],)).fetchone()
             if alias_row and alias_row["content_hash"] == h and cur is None:

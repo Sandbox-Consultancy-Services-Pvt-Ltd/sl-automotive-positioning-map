@@ -274,6 +274,12 @@ No per-site setup is needed. For every page a source collects, the pipeline deci
 - **Known limits:** scanned PDFs without a text layer give no specs (no OCR); a brochure covering many variants yields several values per spec (`conflict` /
   `resolved` rows); variant pages of one model (Atto 1 Dynamic / Premium) get separate keys.
 
+- **A distributor that sells one brand but never says so on its pages** (Sathosa Motors sells Isuzu): set `brand: Isuzu` on the source in `sources.yaml` **before its first run**;
+  without it those pages are skipped rather than guessed. Pages that name the brand (title, URL or domain) need nothing.
+- **Improvements reach data you already collected.** The extractor has a version; when it changes, each source's stored pages are re-read **once** on the next run
+  (one request per page, even if the page itself did not change), so a teammate's older database fills in without any manual step. Test runs (`--limit`) and
+  crawl-budget runs do not finish that pass, so it simply continues on the next run.
+
 **Check a new site quickly:** `python -m mi run --source <id> --limit 15 --db <tmp>/db.sqlite --out <tmp>/ds`, then open `<tmp>/ds/vehicles.csv`.
 
 ## 5. What is and isn't in git
