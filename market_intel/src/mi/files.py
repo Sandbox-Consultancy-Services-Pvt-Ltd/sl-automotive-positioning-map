@@ -41,7 +41,9 @@ class FileProcessor:
 
     def run(self, cands: dict):
         verify = timedelta(hours=self.cfg["verify_interval_hours"])
-        for url, hint in sorted(cands.items()):
+        items = sorted(cands.items())
+        for i, (url, hint) in enumerate(items):
+            self.pl._progress("files", i, len(items), url)
             row = self.con.execute("SELECT * FROM dataset_files WHERE source_id=? AND source_url=? AND is_current=1",
                                    (self.pl.sid, url)).fetchone()
             if row is not None:
@@ -63,6 +65,7 @@ class FileProcessor:
                 self.pl.ev(url, "failed", f"file: {r.error}")
                 continue
             self._store(url, hint, r, row)
+        self.pl._progress("files", len(items), len(items))
 
     def _store(self, url, hint, r, row):
         sha = sha256(r.content)

@@ -1,8 +1,47 @@
-# INBOX: dump everything you find here, one per line. No need to tidy it.
-#   - a website or a page/PDF link:      https://www.tata.lk/      or just      tata.lk
-#   - a company name (looked up for you): Ceylon Motors
-# Duplicates, www/http differences, blank lines, notes and junk are ignored automatically.
-# Then run:   python -m mi go
-# (Looking up names needs TAVILY_API_KEY in .env; without it, put the website URL instead.)
+# =====================================================================================
+#  INBOX: dump everything you find here. Then run:   python -m mi go
+# =====================================================================================
+#  Rules
+#   * One item per line. Anything after a  #  on a line is a note and is ignored.
+#   * No need to tidy: duplicates, www/http differences, trailing slashes, tracking
+#     parameters, blank lines, emails and junk are skipped automatically.
+#   * Safe to re-run: sites already collected are not added or downloaded twice.
+#   * Lines starting with # (like this block) are comments. To switch an example on,
+#     copy it below the "ADD HERE" line WITHOUT the leading #.
+#
+#  What you can put on a line
+#   1. A company website       https://www.example.lk/      or just      example.lk
+#   2. A page or PDF link      https://example.lk/models/city/      https://example.lk/brochure.pdf
+#                              (kept as an extra page of that company's site)
+#   3. A company name only     Example Motors
+#                              Looked up for you (needs TAVILY_API_KEY in .env). It is used ONLY
+#                              if the website's domain contains a word of the name; otherwise the
+#                              report says "needs a URL" and nothing is collected. If you know the
+#                              website, prefer 1: it is free and exact.
+#   4. Name + URL together     Example Motors  https://example.lk/       (the URL is used)
+#
+#  Tips
+#   * Use the official site of the company, not Facebook, Instagram, ikman, riyasewana etc.
+#   * Add the brochures/price-list PDFs and the model pages you care about as type 2 lines:
+#     sites without a sitemap only collect what you list.
+#   * Mixed brands under one company (e.g. a distributor)? Add the distributor's site once.
+#
+# ----------------------------------------------------------------------------------
+#  EXAMPLES (all switched off; copy one below without the leading # to use it)
+# ----------------------------------------------------------------------------------
+# https://www.example.lk/                       # website
+# example.lk                                    # same site, written differently -> counted once
+# https://www.example.lk/models/city/           # one model page
+# https://www.example.lk/downloads/city.pdf     # one brochure
+# Example Motors                                # name only
+# Example Motors  https://www.example.lk/       # name + url
+#
+# ----------------------------------------------------------------------------------
+#  ALREADY COLLECTED
+# ----------------------------------------------------------------------------------
+https://www.toyota.lk/                          # Toyota Lanka (official)
 
-https://www.toyota.lk/
+# ----------------------------------------------------------------------------------
+#  ADD HERE  (new websites, links and names go below this line)
+# ----------------------------------------------------------------------------------
+

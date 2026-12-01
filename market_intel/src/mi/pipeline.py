@@ -35,6 +35,7 @@ class Pipeline:
         self.run_id = None
         self.on_stage = None     # optional callback(stage, pipeline, info) for live progress: "discover" | "pages" | "files"
         self.on_event = None     # optional callback(url, event, reason) for every per-URL outcome (verbose output)
+        self.on_progress = None  # optional callback(phase, done, total, url) while pages/files are processed (progress bar + ETA)
         self.errors: list[str] = []
         self._excl = [re.compile(p) for p in cfg["exclude_patterns"]]
         self._rules = [(re.compile(r["pattern"]), r["category"]) for r in cfg["category_rules"]]
@@ -45,6 +46,10 @@ class Pipeline:
                          (self.run_id, url, event, reason, now()))
         if self.on_event:
             self.on_event(url, event, reason)
+
+    def _progress(self, phase, done, total, url=""):
+        if self.on_progress:
+            self.on_progress(phase, done, total, url)
 
     def _stage(self, name, **info):
         if self.on_stage:
@@ -211,7 +216,8 @@ class Pipeline:
     def process_pages(self):
         pages = self.con.execute("SELECT * FROM source_pages WHERE source_id=? AND status IN ('active','error') ORDER BY id", (self.sid,)).fetchall()
         thin = []
-        for p in pages:
+        for i, p in enumerate(pages):
+            self._progress("pages", i, len(pages), p["url"])
             need, why = self._needs_fetch(p)
             if not need:
                 self.ev(p["url"], "unchanged", why)
@@ -237,6 +243,7 @@ class Pipeline:
                 thin.append((p, cl, meta))
                 continue
             self.store_page(p, cl, "http", meta)
+        self._progress("pages", len(pages), len(pages))
         if thin:  # one batched Tavily call for all thin/JS pages
             got = self.tav.extract([p["url"] for p, _, _ in thin])
             for p, cl, meta in thin:

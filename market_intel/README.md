@@ -1,5 +1,7 @@
 # market_intel — generic incremental web-data collector
 
+> **New here? Read [GUIDE.md](GUIDE.md)**: setup, every command, how to read the report, troubleshooting.
+
 Collects accurate, versioned data from websites into SQLite (`data/mi.sqlite`, git-ignored). First source: Toyota Lanka.
 **What is shared in git:** only the small cleaned snapshot in [`datasets/`](datasets/README.md) (~150 KB, with a data dictionary). The raw DB and the ~250 MB of PDFs stay local and are regenerable.
 Chatbot/RAG is **out of scope**; `content_blocks` stores heading-level, hashed, chunk-ready text so RAG can be added later.
@@ -88,7 +90,7 @@ still passes the domain allowlist, SSRF check and robots.txt.
 python -m mi baseline | monitor | report | audit | schedule   # lower-level steps (single source), schedule = loop every interval_min
 python -m mi specs | prices                                    # prices spends Tavily credits, so it is not part of `run`
 python -m mi qa | publish | check | fetch-files                # QA only | clean+write datasets/ | verify datasets/ | restore PDFs (per-source allowlist)
-python -m pytest tests -q                                      # 69 tests on a fake site (no network)
+python -m pytest tests -q                                      # 80 tests on a fake site (no network)
 ```
 Notes: `name` in `sources.yaml` is the database key (unique; renaming starts a fresh baseline). Auto mode does **not** follow links: a site with no sitemap/RSS/WordPress API yields only the URLs you list (`probe` warns). `schedule` runs the same full pipeline unattended.
 Never commit `data/` or `.env` (copy `.env.example` to `.env` for the optional Tavily key). `datasets/` is the only thing shared: see [datasets/README.md](datasets/README.md).

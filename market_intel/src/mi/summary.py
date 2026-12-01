@@ -46,8 +46,25 @@ class Console:
         if self.verbose and event not in ("discovered_new",):
             print(f"      {event:<13} {url}  {('(' + reason + ')') if reason else ''}", file=self.out, flush=True)
 
-    def final(self, text):
+    def final(self, text, ok=True, warnings=0):
         print(text, file=self.out, flush=True)
+
+    # --- hooks used by the pretty console; no-ops here so plain/log output is unchanged
+    def header(self, text):
+        self.say("")
+        self.say(f"=== {text} ===")
+
+    def report(self, text):
+        print(text, file=self.out, flush=True)
+
+    def begin(self, label):
+        pass
+
+    def end(self):
+        pass
+
+    def progress(self, phase, done, total, url=""):
+        pass
 
 
 # ------------------------------------------------------------------ stage 1

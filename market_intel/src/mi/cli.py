@@ -10,6 +10,7 @@ from mi.config import RegistryError, get_source, load_registry
 from mi.db import connect
 from mi.pipeline import Pipeline, RunLocked
 from mi.runner import make_fetcher
+from mi.ui import make_console
 from mi.tavily import Tavily
 
 ROOT = Path(__file__).resolve().parents[2]  # market_intel/
@@ -101,17 +102,18 @@ def go_cmd(a):
     con = connect(a.db)
     tav = Tavily(con)
     rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind)
-    print(inbox.format_report(rep, path.name))
+    console = make_console(a.quiet, a.verbose, a.plain)
+    if not a.quiet:
+        console.report(inbox.format_report(rep, path.name))
     a.all = True
-    print()
-    return run_cmd(a)
+    return run_cmd(a, console)
 
 
-def run_cmd(a):
+def run_cmd(a, console=None):
     """The one command: collect -> extract -> dedupe -> clean/QA -> publish, with a live terminal report."""
     from mi.probe import format_probe, probe
     from mi.runner import run_sources
-    from mi.summary import Console
+    console = console or make_console(a.quiet, a.verbose, a.plain)
     if a.all:
         cfgs = [c for c in load_registry() if c["enabled"]]
         if not cfgs:
@@ -126,7 +128,7 @@ def run_cmd(a):
             finally:
                 f.close()
         return 0
-    res = run_sources(cfgs, a.db, a.out, Console(a.quiet, a.verbose), with_text=a.with_text)
+    res = run_sources(cfgs, a.db, a.out, console, with_text=a.with_text)
     return 0 if res["ok"] else 1
 
 
@@ -225,6 +227,11 @@ def resolve_name(a):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):   # Windows consoles default to cp1252 and would crash on the arrows/dots used in reports
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     load_env()
     ap = argparse.ArgumentParser(prog="mi")
     ap.add_argument("cmd", choices=["baseline", "monitor", "report", "audit", "schedule", "specs", "prices", "qa", "publish", "check", "fetch-files",
@@ -235,6 +242,7 @@ def main(argv=None):
     ap.add_argument("--inbox", default=str(ROOT / "inbox.txt"), help="go: the list of websites/names to collect from")
     ap.add_argument("--all", action="store_true", help="run: every enabled source in sources.yaml")
     ap.add_argument("--dry-run", action="store_true", help="run: probe only, collect nothing")
+    ap.add_argument("--plain", action="store_true", help="run/go: plain text output (no colours, bars or spinners)")
     ap.add_argument("-q", "--quiet", action="store_true", help="run: warnings + final line only")
     ap.add_argument("-v", "--verbose", action="store_true", help="run: also print every URL outcome")
     ap.add_argument("--yes", type=int, metavar="N", help="add <name>: accept candidate N without prompting")

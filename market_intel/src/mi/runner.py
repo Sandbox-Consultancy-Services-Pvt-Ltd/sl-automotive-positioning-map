@@ -36,7 +36,7 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
     tav = (tavily_factory or Tavily)(con)
     for cfg in cfgs:
         kind = "monitor" if has_data(con, cfg) else "baseline"
-        console.say(f"\n=== {cfg['id']}  {cfg['name']}  ({kind}) ===")
+        console.header(f"{cfg['id']}  {cfg['name']}  ({kind})")
         try:
             f = fetcher_factory(cfg)
         except Exception as e:
@@ -45,8 +45,10 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
             continue
         pl = Pipeline(con, cfg, f, tav if tav.enabled else None, data_dir=Path(db).parent, kind=kind)
         pl.on_event = console.event
+        pl.on_progress = console.progress               # live bar: pages and files, with % / count / ETA
 
         def on_stage(name, p, info, cfg=cfg):
+            console.end()                               # close the spinner / bar before printing the stage line
             if name == "discover":
                 line, w = sm.discover_summary(con, p.sid, info["discovered"], p.errors)
                 console.stage(1, "DISCOVER", "", line)
@@ -57,6 +59,7 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
                 console.stage(2, "FETCH", "", line)
                 warn(w)
         pl.on_stage = on_stage
+        console.begin(f"Discovering URLs for {cfg['id']}")
         try:
             pl.run()
         except RunLocked as e:
@@ -69,20 +72,29 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
             continue
         finally:
             f.close()
+            console.end()
         run_ids.append(pl.run_id)
         if "vehicle" in (cfg.get("extractors") or {}):
             from mi.datasets.specs import build_specs
-            build_specs(con, pl.sid, log=lambda *a: None, aliases=cfg.get("model_aliases"))
+            console.begin("Extracting specs from PDFs")
+            try:
+                build_specs(con, pl.sid, log=lambda *a: None, aliases=cfg.get("model_aliases"))
+            finally:
+                console.end()
         line, w = sm.extract_summary(con, pl.sid)
         console.stage(3, "EXTRACT", "", line)
         warn(w)
         console.stage(4, "DEDUPE", "", sm.dedupe_summary(con, pl.sid, getattr(pl, "_discovered", None)))
     if publish and run_ids:
-        console.say("\n=== all sources ===")
-        run_qa(con)
-        reg = load_registry()
-        build(con, out_dir, source_name=", ".join(c["name"] for c in reg), with_text=with_text, report=report,
-              ids_by_name={c["name"]: c["id"] for c in reg})
+        console.header("all sources")
+        console.begin("Cleaning, de-duplicating and writing datasets")
+        try:
+            run_qa(con)
+            reg = load_registry()
+            build(con, out_dir, source_name=", ".join(c["name"] for c in reg), with_text=with_text, report=report,
+                  ids_by_name={c["name"]: c["id"] for c in reg})
+        finally:
+            console.end()
         line, w = sm.clean_summary(report)
         console.stage(5, "CLEAN/QA", "", line)
         warn(w)
@@ -92,5 +104,6 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
     secs = int(time.time() - t0)
     tail = "datasets/ is unchanged" if report and not report["changed_files"] else "next: git add market_intel/datasets && git commit"
     console.final(f"\nDONE in {secs // 60}m{secs % 60:02d}s · {len(run_ids)} source(s) ok" + (f", {len(failed)} skipped/failed ({', '.join(failed)})" if failed else "")
-                  + f" · {warnings} warning(s) · Tavily {calls['n']} calls / {calls['c']} credits · {tail if publish and run_ids else 'not published'}")
+                  + f" · {warnings} warning(s) · Tavily {calls['n']} calls / {calls['c']} credits · {tail if publish and run_ids else 'not published'}",
+                  ok=not failed, warnings=warnings)
     return {"ok": not failed, "run_ids": run_ids, "warnings": warnings, "report": report}
