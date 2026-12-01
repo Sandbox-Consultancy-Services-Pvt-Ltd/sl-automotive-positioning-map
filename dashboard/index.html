@@ -2131,6 +2131,51 @@
     padding: 14px 18px; margin-bottom: 16px;
   }
 
+
+  /* OVERVIEW FULL-VIEWPORT HERO, TOP-RIGHT TABS, LARGER LOGOS & CRISP CEO DROPDOWNS */
+  .ov-subtabs-bar {
+    display: flex; justify-content: flex-end; align-items: center;
+    margin-bottom: 12px;
+  }
+  .ov-subtabs { margin-bottom: 0 !important; }
+  #ov-pane-market #hs-overview {
+    min-height: calc(100vh - 146px) !important;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    margin-bottom: 28px;
+    will-change: opacity, transform, filter;
+    transition: opacity 0.12s linear, transform 0.12s linear;
+  }
+  @media (max-width: 760px) {
+    #ov-pane-market #hs-overview { min-height: calc(100svh - 140px) !important; }
+  }
+  #ov-pane-market .ov-brands-strip {
+    padding: 34px 0 36px 0 !important;
+    margin-bottom: 26px !important;
+  }
+  #ov-pane-market .ov-marquee-track { gap: 58px !important; }
+  #ov-pane-market .ov-logo-emblem { width: 96px !important; height: 72px !important; }
+  #ov-pane-market .ov-logo-title { font-size: 13.5px !important; margin-top: 4px; }
+  #ov-pane-market .ov-logo-sub { font-size: 11px !important; }
+  @media (max-width: 640px) {
+    #ov-pane-market .ov-logo-emblem { width: 76px !important; height: 56px !important; }
+    #ov-pane-market .ov-marquee-track { gap: 38px !important; }
+  }
+  #ceoCompanySelect, #ceoRivalSelect, .ceo-simple-bar .ceo-lens-select {
+    color: #043248 !important;
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #B8D4E6 !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    height: 38px !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #043248 !important;
+  }
+  #ceoCompanySelect option, #ceoRivalSelect option {
+    color: #043248 !important;
+    background-color: #FFFFFF !important;
+  }
+
 </style>
 </head>
 <body>
@@ -2500,9 +2545,11 @@
 
       <!-- ==================== VIEW 0: EXECUTIVE OVERVIEW ==================== -->
       <section id="view-overview" class="view active">
-        <div class="ov-subtabs" role="tablist">
-          <button class="active" id="ovTabMarket" onclick="switchOvTab('market', this)">Market Overview</button>
-          <button id="ovTabCeo" onclick="switchOvTab('ceo', this)">CEO Lens</button>
+        <div class="ov-subtabs-bar">
+          <div class="ov-subtabs" role="tablist">
+            <button class="active" id="ovTabMarket" onclick="switchOvTab('market', this)">Market Overview</button>
+            <button id="ovTabCeo" onclick="switchOvTab('ceo', this)">CEO Lens</button>
+          </div>
         </div>
 
         <div id="ov-pane-market" class="ov-pane active">
@@ -2548,9 +2595,6 @@
             </div>
           </div>
         </div>
-
-        <div class="kpi-grid" id="tour-kpis">
-          <div class="kpi"><div class="kpi-label">2025 Registrations</div><div class="kpi-val">360,117</div><div class="kpi-sub">Up ~5x from 74,410 (2024, DMT)</div></div>
           <div class="kpi steel"><div class="kpi-label">2025 Import Bill</div><div class="kpi-val">$2.05 Bn</div><div class="kpi-sub">Central Bank of Sri Lanka (CBSL)</div></div>
           <div class="kpi"><div class="kpi-label">BYD New-Car Share</div><div class="kpi-val">48.8%</div><div class="kpi-sub">221 of 453 brand-new cars (Oct '26)</div></div>
           <div class="kpi steel"><div class="kpi-label">MECE Distributors</div><div class="kpi-val">28</div><div class="kpi-sub">100% Brand-New • 18% VAT Base</div></div>
@@ -3517,7 +3561,7 @@
   // ==================== INTERACTIVE 5-STEP GUIDED TOUR ====================
   const tourSteps = [
     { view: "overview", target: "#tour-nav", title: "Executive Sidebar Navigation", desc: "Switch seamlessly between Overview, the 9-Box Price Simulator, Gartner Magic Quadrant, SCALE Strategy, Macro Analytics, and all 28 Distributors." },
-    { view: "overview", target: "#tour-kpis", title: "Headline Market Pulse", desc: "Instant boardroom metrics: 360,117 post-ban registrations, $2.05B import bill, BYD's 48.8% Oct 2026 new-car share, and Sri Lanka's EV luxury tax edge." },
+    { view: "overview", target: "#hs-overview", title: "Headline Market Pulse", desc: "Instant boardroom metrics: 360,117 post-ban registrations, $2.05B import bill, BYD's 48.8% Oct 2026 new-car share, and Sri Lanka's EV luxury tax edge." },
     { view: "overview", target: "#tour-brands", title: "Interactive Official Brand Grid", desc: "Click any automotive brand logo to jump directly to its verified Sri Lankan distributor and website status." },
     { view: "features", target: "#tour-pf-filters", title: "Price vs. Features (MECE Matrix)", desc: "Compare all 164 brand-new models apples-to-apples across 6 MECE feature pillars, filter by EV/ICE/Hybrid, and click any model dot for its full scorecard." },
     { view: "ninebox", target: "#tour-sliders", title: "Live 9-Box Price Simulator", desc: "Drag the Budget and Mid-Range LKR sliders in real time to test how ICE, Hybrid, and EV models (including DIMO EVs & United Motors) shift across the 9 boxes." }
@@ -4215,7 +4259,7 @@
 
     if (activeCeoCompany === "ALL") {
       titleEl.textContent = "Proactive CEO Decision Radar — Market-Wide Executive Lens";
-      subEl.textContent = "Switch the CEO Lens dropdown in the topbar to any distributor (e.g., United Motors, DIMO, Toyota) for tailored blind spots and launch moves.";
+      subEl.textContent = "Select any distributor from the Company dropdown above (e.g., United Motors, DIMO, Toyota) for tailored blind spots and launch moves.";
       gridEl.innerHTML = `
         <div class="ceo-act-card go">
           <div class="ceo-act-tag">Launch Opportunity</div>
