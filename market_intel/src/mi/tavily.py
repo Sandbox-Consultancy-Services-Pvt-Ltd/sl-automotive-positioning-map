@@ -4,10 +4,13 @@ with the credits Tavily reports (include_usage=true). Docs: https://docs.tavily.
 import json
 import os
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import httpx
 
+from mi import config
 from mi.db import now
+from mi.envfile import parse_env
 from mi.mdclean import clean_markdown
 
 API = "https://api.tavily.com"
@@ -31,6 +34,19 @@ class Tavily:
         self.con.execute("INSERT INTO api_calls(run_id,provider,endpoint,n_urls,credits,ok,detail,ts) VALUES(?,?,?,?,?,?,?,?)",
                          (self.run_id, "tavily", endpoint, n_urls, credits, int(ok), detail[:500], now()))
 
+    def _shadow_hint(self) -> str:
+        """If the key in use is NOT the one written in .env, a TAVILY_API_KEY environment variable is overriding the file (a non-empty
+        variable always wins), so editing .env would change nothing. Say so, without printing any key."""
+        try:
+            in_file = parse_env((Path(config.ROOT) / ".env").read_text(encoding="utf-8-sig")).get("TAVILY_API_KEY", "")
+        except OSError:
+            return ""
+        if in_file and self.key and in_file != self.key:
+            return (" NOTE: the key being used comes from a TAVILY_API_KEY environment variable on this computer, NOT from .env (the two differ), "
+                    "so editing .env changes nothing. Remove that variable (PowerShell: [Environment]::SetEnvironmentVariable('TAVILY_API_KEY', $null, 'User'), "
+                    "then open a NEW terminal) or put the right key in it.")
+        return ""
+
     def verify(self):
         """Check the key with GET /usage (costs no credits). -> (True|False|None, message); never includes the key.
         False = Tavily rejected it (401/403): callers should stop using Tavily. None = could not tell (network/other)."""
@@ -42,7 +58,7 @@ class Tavily:
             return None, f"could not reach Tavily to check the key ({type(e).__name__})"
         if r.status_code in (401, 403):
             return False, (f"Tavily REJECTED the API key (HTTP {r.status_code}: missing or invalid key). Create a new key at "
-                           "https://app.tavily.com and put it in market_intel/.env as TAVILY_API_KEY=...")
+                           "https://app.tavily.com and put it in market_intel/.env as TAVILY_API_KEY=..." + self._shadow_hint())
         if r.status_code != 200:
             return None, f"Tavily answered HTTP {r.status_code} when checking the key"
         try:
