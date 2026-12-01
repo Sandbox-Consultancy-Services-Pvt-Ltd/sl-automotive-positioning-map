@@ -48,18 +48,23 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
     ids_by_name = {c["name"]: c["id"] for c in reg}
     meta_by_id = {c["id"]: c for c in reg}
     written, changed_all, interrupted = [], [], None
+    console.plan(len(cfgs), Path(out_dir).name)
     try:
-        for cfg in cfgs:
+        for n, cfg in enumerate(cfgs, 1):
             kind = "monitor" if has_data(con, cfg) else "baseline"
+            console.source(n, cfg["id"], kind)
             console.header(f"{cfg['id']}  {cfg['name']}  ({kind})")
             try:
                 f = fetcher_factory(cfg)
             except Exception as e:
                 warn([f"{cfg['id']} could not start: {type(e).__name__}: {e}"])
                 failed.append(cfg["id"])
+                console.source_done(False)
                 continue
             pl = Pipeline(con, cfg, f, tav if tav.enabled else None, data_dir=Path(db).parent, kind=kind)
             pl.on_event = console.event
+            pl.on_found = console.found
+            console.watch(f, pl)
             pl.on_progress = console.progress               # live bar: pages and files, with % / count / ETA
             f.on_request = lambda url, f=f, cid=cfg["id"]: console.note(f"Discovering {cid}: {f.request_count} requests so far, now {url[-55:]}")
 
@@ -82,15 +87,18 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
             except RunLocked as e:
                 warn([f"skipped {cfg['id']}: {e}"])
                 failed.append(cfg["id"])
+                console.source_done(False)
                 continue
             except Exception as e:                      # one broken source must not stop the others
                 warn([f"{cfg['id']} failed: {type(e).__name__}: {e}"])
                 failed.append(cfg["id"])
+                console.source_done(False)
                 continue
             finally:
                 f.close()
                 console.end()
             run_ids.append(pl.run_id)
+            console.source_done(True)
             spec_stats = None
             if "vehicle" in (cfg.get("extractors") or {}).values():
                 from mi.datasets.specs import build_specs

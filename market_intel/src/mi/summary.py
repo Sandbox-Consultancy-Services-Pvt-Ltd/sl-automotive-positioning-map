@@ -51,6 +51,21 @@ class Console:
         print(text, file=self.out, flush=True)
 
     # --- hooks used by the pretty console; no-ops here so plain/log output is unchanged
+    def plan(self, total_sources, track=""):
+        pass
+
+    def source(self, index, source_id, kind):
+        pass
+
+    def watch(self, fetcher, pipeline):
+        pass
+
+    def found(self, kind, text):
+        pass
+
+    def source_done(self, ok=True):
+        pass
+
     def header(self, text):
         self.say("")
         self.say(f"=== {text} ===")

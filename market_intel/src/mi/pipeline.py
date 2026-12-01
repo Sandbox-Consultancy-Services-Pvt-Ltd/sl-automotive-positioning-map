@@ -36,6 +36,7 @@ class Pipeline:
         self.data_dir, self.kind = Path(data_dir), kind
         self.run_id = None
         self.on_stage = None     # optional callback(stage, pipeline, info) for live progress: "discover" | "pages" | "files"
+        self.on_found = None     # optional callback(kind, text) when something new is found, e.g. ("vehicle", "BYD Atto 3")
         self.on_event = None     # optional callback(url, event, reason) for every per-URL outcome (verbose output)
         self.on_progress = None  # optional callback(phase, done, total, url) while pages/files are processed (progress bar + ETA)
         self.errors: list[str] = []
@@ -418,12 +419,14 @@ class Pipeline:
         rh = record_hash(payload)
         with self._tx():
             self.con.execute("UPDATE extracted_records SET is_current=0 WHERE source_url=? AND record_type='vehicle' AND content_hash<>?", (p["url"], rh))
-            self.con.execute(
+            cur = self.con.execute(
                 "INSERT OR IGNORE INTO extracted_records(source_id,document_id,record_type,payload,source_url,price,currency,price_type,price_observed_at,retrieved_at,content_hash,status,is_current) "
                 "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1)",
                 (self.sid, doc_id, "vehicle", payload, p["url"], rec.price, rec.currency, rec.price_type,
                  now() if rec.price else None, now(), rh, "validated"))
             self.con.execute("UPDATE extracted_records SET is_current=1 WHERE source_url=? AND record_type='vehicle' AND content_hash=?", (p["url"], rh))
+        if cur.rowcount and self.on_found:
+            self.on_found("vehicle", f"{rec.brand or ''} {rec.model or ''}".strip())
 
     # ---------- files ----------
     def process_files(self, discovered):
