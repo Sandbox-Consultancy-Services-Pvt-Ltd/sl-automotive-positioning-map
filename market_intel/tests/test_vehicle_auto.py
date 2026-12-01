@@ -168,12 +168,12 @@ def test_pipeline_finds_vehicles_by_content_maps_brochures_and_publishes(site, t
     c = cfg(id="fake", brand="Fake", discovery=["links", "seeds"], link_depth=2, extractors={"*": "vehicle"}, category_rules=[], exclude_patterns=[],
             seed_urls=[HOST + "/models/eta/", HOST + "/files/Company-profile.pdf"])
     buf = io.StringIO()
-    res = run_sources([c], tmp_path / "db.sqlite", tmp_path / "datasets", Console(out=buf), fetcher_factory=lambda x: site.fetcher())
+    res = run_sources([c], tmp_path / "db.sqlite", tmp_path / "datasets", Console(out=buf), fetcher_factory=lambda x: site.fetcher(), registry=[c])
     out = buf.getvalue()
-    vehicles = {r["model"]: r for r in csv.DictReader(open(tmp_path / "datasets" / "vehicles.csv", encoding="utf-8"))}
+    vehicles = {r["model"]: r for r in csv.DictReader(open(tmp_path / "datasets" / "combined" / "vehicles.csv", encoding="utf-8"))}
     assert set(vehicles) == {"Zeta", "Eta"}                                                          # home page and the news article are not vehicles
     assert vehicles["Zeta"]["price"] == "7250000" and vehicles["Zeta"]["engine_displacement_cc"] == "1498" and vehicles["Eta"]["price"] == ""
-    specs = list(csv.DictReader(open(tmp_path / "datasets" / "vehicle_specs.csv", encoding="utf-8")))
+    specs = list(csv.DictReader(open(tmp_path / "datasets" / "combined" / "vehicle_specs.csv", encoding="utf-8")))
     by_model = {}
     for s in specs:
         by_model.setdefault(s["model_key"], set()).add(s["spec_key"])

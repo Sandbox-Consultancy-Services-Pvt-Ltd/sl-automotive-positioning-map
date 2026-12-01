@@ -145,7 +145,13 @@ def load_registry(path=None, profile_dir=PROFILE_DIR) -> list:
             raise RegistryError(f"sources[{i}] must be a mapping")
         cfg = build_source_cfg(entry, profile_dir)
         if cfg["id"] in seen:
-            raise RegistryError(f"duplicate source id '{cfg['id']}'")
+            first = next(c for c in out if c["id"] == cfg["id"])
+            if first["base_url"] != cfg["base_url"]:
+                raise RegistryError(f"duplicate source id '{cfg['id']}' with different websites ({first['base_url']} vs {cfg['base_url']})")
+            # the same site registered twice (typically two people ran `go`, and Git kept both appended entries): merge, never fail
+            for k in ("extra_urls", "seed_urls"):
+                first[k] = first[k] + [u for u in cfg[k] if u not in first[k]]
+            continue
         seen.add(cfg["id"])
         if cfg["name"] in names:   # the database identifies a source by NAME: two entries sharing one would overwrite each other's pages
             raise RegistryError(f"sources '{names[cfg['name']]}' and '{cfg['id']}' have the same name '{cfg['name']}'; names must be unique")

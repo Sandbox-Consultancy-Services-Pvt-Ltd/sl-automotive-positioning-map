@@ -27,9 +27,12 @@ desktop.ini
 private_notes/
 
 # market_intel collector: raw DB + downloaded PDFs + secrets stay local.
-# The cleaned, shared snapshot is market_intel/datasets/ (tracked) -> regenerate with `python -m mi publish`.
+# The cleaned, shared data is market_intel/datasets/<track>/sources/<id>/ (tracked, one folder per source) -> `python -m mi go`.
 market_intel/data/
 # legacy output folder, superseded by datasets/
 market_intel/exports/
+# GENERATED locally from the committed per-source folders (python -m mi combine / go); never committed, so it can never conflict.
+market_intel/datasets/*/combined/
+market_intel/datasets/CATALOG.md
 .env
 .pytest_cache/

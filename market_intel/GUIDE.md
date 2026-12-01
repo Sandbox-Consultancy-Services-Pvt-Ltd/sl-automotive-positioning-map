@@ -93,7 +93,7 @@ The pipeline runs as two independent **tracks**. They never share a list, a data
 | Your list | `inbox.txt` | `inbox_manufacturers.txt` |
 | Registry | `sources.yaml` | `manufacturers.yaml` |
 | Database + PDFs (git-ignored) | `data/mi.sqlite`, `data/files/` | `data/manufacturers/mi.sqlite`, `data/manufacturers/files/` |
-| Published data (in git) | `datasets/distributors/` | `datasets/manufacturers/` |
+| Published data (in git) | `datasets/distributors/sources/<id>/` | `datasets/manufacturers/sources/<id>/` |
 | Run it | `python -m mi go` | `python -m mi go --track manufacturers` |
 
 Every command takes `--track <name>` (default `distributors`): `sources`, `status`, `add`, `run`, `publish`, `check`, `schedule`, `fetch-files` ...
@@ -106,22 +106,26 @@ Every command takes `--track <name>` (default `distributors`): `sources`, `statu
   Change it with `max_pages:` in `manufacturers.yaml`.
 - **Name lookup is global** (no Sri Lanka check): `Toyota Motor Corporation` is accepted when the found domain contains a word of the name.
 - **What you get:** pages, PDFs (annual / sustainability / investor reports are typed `report`, brochures `brochure`), and vehicles, specs and prices wherever a page or
-  brochure states them (same automatic detection as for distributors, section 4b). Corporate sites often have few model pages: look at `sources.csv` first.
+  brochure states them (same automatic detection as for distributors, section 4b). Corporate sites often have few model pages: look at `combined/sources.csv` first.
 - Optional master data in `manufacturers.yaml` (`country`, `group`, `brands`) shows up in `sources.csv`, which also lists what was actually found per source.
 
 **Where everything lives**
 ```
 market_intel/
-  inbox.txt                 inbox_manufacturers.txt        <- you edit these (committed)
-  sources.yaml              manufacturers.yaml             <- registries (committed; `add` edits them)
+  inbox.txt                 inbox_manufacturers.txt        <- you edit these (committed; two people appending never conflict)
+  sources.yaml              manufacturers.yaml             <- registries (committed; `add`/`go` edit them)
   data/                     (git-ignored: databases + downloaded PDFs, one folder per track)
-  datasets/                 (committed, generated: never edit by hand)
-    CATALOG.md              map of ALL published data, both tracks (auto-generated)
-    README.md               column dictionary
-    distributors/           sources.csv vehicles.csv vehicle_specs*.csv price_evidence.csv qa_rejects.csv pages_index.csv files_manifest.csv MANIFEST.json
-    manufacturers/          the same files, for manufacturers
+  datasets/
+    README.md               column dictionary (committed)
+    distributors/
+      sources/<source_id>/  COMMITTED: one folder per source, written only by whoever collected it:
+                            vehicles.csv vehicle_specs.csv price_evidence.csv qa_rejects.csv pages_index.csv files_manifest.csv SOURCE.json
+      combined/             GENERATED locally from the folders above, git-ignored: all sources together + vehicle_specs_resolved.csv + sources.csv
+    manufacturers/          the same, for manufacturers
+    CATALOG.md              GENERATED locally, git-ignored: map of everything, both tracks
 ```
-Start with `datasets/CATALOG.md`: it lists every file, its row count and every source with how much data it has.
+**Why this layout:** everything that is committed is *one source's own files*. Two people who collect different sources change different files, so Git never
+has to merge them: **no conflicts, no lost data**. The all-sources view is rebuilt from the committed folders by `python -m mi combine` (needs no database).
 
 ## 3. Command reference
 Always `python -m mi <command> [target] [options]`, from the `market_intel` folder with `PYTHONPATH=src` set.
@@ -168,9 +172,10 @@ Output options for `go` and `run`: `--plain` (no colours/bars/spinners), `-q` (w
 | `python -m mi specs --source <id>` | Extract specs from the downloaded brochure PDFs of a vehicle source into the database. |
 | `python -m mi prices --source <id>` | Search third-party price evidence for each vehicle model. **Spends Tavily credits**, so it is never part of `go`. Needs `TAVILY_API_KEY`. |
 | `python -m mi qa` | Quality rules only: flags out-of-range specs and bad prices into the `qa_rejects` table. |
-| `python -m mi publish` | QA + cleaning -> writes `datasets/*.csv` and `MANIFEST.json` from the current database. Add `--with-text` for page text. |
-| `python -m mi catalog` | Rewrite `datasets/CATALOG.md` (the map of all published data; also done after every publish). |
-| `python -m mi check` | Verify `datasets/` still matches `MANIFEST.json` (catches hand edits and partial commits). |
+| `python -m mi publish` | QA + cleaning -> writes the folders of the sources THIS machine collected (`datasets/<track>/sources/<id>/`) and rebuilds `combined/`. Other sources' folders are never touched. `--with-text` adds page text. |
+| `python -m mi combine` | Rebuild `combined/` (all sources together, resolved specs, `sources.csv`) and `CATALOG.md` from the committed folders. **Run it after every `git pull`.** Needs no database. |
+| `python -m mi catalog` | Rewrite `datasets/CATALOG.md` only. |
+| `python -m mi check` | Verify every source folder still matches its `SOURCE.json` (catches hand edits and partial commits) and report files left by an old version of the tool. |
 | `python -m mi fetch-files` | Re-download the PDFs listed in `datasets/files_manifest.csv` into `data/files/` and verify each sha256. `--source <id>` for one source. |
 
 ### 3.5 Options (all commands)
@@ -240,23 +245,30 @@ python -m mi schedule
 ```
 
 ## 4. What you get: `datasets/<track>/`
-Small, cleaned, deterministic CSVs per track (about 150 KB each). Rerunning on unchanged data gives an **empty git diff**. `datasets/CATALOG.md` maps all of it.
+Small, cleaned, deterministic CSVs. Re-running on unchanged data gives an **empty git diff**.
+
+**Committed, one folder per source: `sources/<source_id>/`** (only that source's rows; `source_id` is in every row)
 
 | File | Use it for |
 |---|---|
-| `sources.csv` | The track's master list: who, kind, country, brands found, and how many pages / files / vehicles / specs / prices each source has (shows gaps). |
-| `vehicle_specs_resolved.csv` | **Start here for analysis.** One row per model and spec, with `status` agreed / resolved / conflict. |
-| `vehicles.csv` | One row per official model page. |
-| `vehicle_specs.csv` | Evidence behind the specs: PDF, page, snippet. |
+| `vehicles.csv` | One row per model page found. |
+| `vehicle_specs.csv` | Specs with the PDF, page and sentence each value came from. |
 | `price_evidence.csv` | Prices with source and date; ranges keep low and high. |
 | `qa_rejects.csv` | Records excluded and why. Nothing is silently dropped. |
-| `pages_index.csv`, `files_manifest.csv` | Coverage: every URL and PDF seen. |
-| `MANIFEST.json` | Row counts and file hashes. |
+| `pages_index.csv`, `files_manifest.csv` | Coverage: every URL and PDF seen (with sha256). |
+| `SOURCE.json` | Row counts and hashes of this source's files, so hand edits are detected. |
 
-Every row carries `source_id`. Column meanings, cleaning rules and known caveats: [`datasets/README.md`](datasets/README.md).
+**Generated by `python -m mi combine` (or `go`), git-ignored: `combined/`** (the same tables for all sources together, plus)
+
+| File | Use it for |
+|---|---|
+| `vehicle_specs_resolved.csv` | **Start here for analysis.** One row per model and spec across all sources, with `status` agreed / resolved / conflict. |
+| `sources.csv` | The master list: who, kind, country, brands found, and how many pages / files / vehicles / specs / prices each source has (shows gaps). |
+
+Column meanings, cleaning rules and known caveats: [`datasets/README.md`](datasets/README.md). `datasets/CATALOG.md` (generated) maps everything.
 
 **Cleaning applied automatically:** text normalised, exact duplicates collapsed, out-of-range values and hire/rental "prices" rejected,
-conflicting specs flagged (never guessed), price ranges kept, site-wide disclaimer text removed.
+conflicting specs flagged (never guessed), price ranges kept, site-wide disclaimer text removed (per source).
 
 ## 4b. How vehicles, specs and prices are found (all sources, automatically)
 No per-site setup is needed. For every page a source collects, the pipeline decides whether it is a **vehicle page** and, if so, writes one row to `vehicles.csv`:
@@ -280,7 +292,7 @@ No per-site setup is needed. For every page a source collects, the pipeline deci
   (one request per page, even if the page itself did not change), so a teammate's older database fills in without any manual step. Test runs (`--limit`) and
   crawl-budget runs do not finish that pass, so it simply continues on the next run.
 
-**Check a new site quickly:** `python -m mi run --source <id> --limit 15 --db <tmp>/db.sqlite --out <tmp>/ds`, then open `<tmp>/ds/vehicles.csv`.
+**Check a new site quickly:** `python -m mi run --source <id> --limit 15 --db <tmp>/db.sqlite --out <tmp>/ds`, then open `<tmp>/ds/combined/vehicles.csv`.
 
 ## 5. What is and isn't in git
 | In git (share) | Local only (git-ignored) |
@@ -289,16 +301,29 @@ No per-site setup is needed. For every page a source collects, the pipeline deci
 
 A teammate who pulls gets the cleaned data immediately. The raw DB and PDFs are regenerable: `go` rebuilds the DB, `fetch-files` restores PDFs.
 
-## 5b. Working as a team (read this before you publish)
-`datasets/` is built from **your local database**, and every developer has their own. To stop one person's publish from erasing another's data:
-- **You only replace the sources you have successfully collected on your machine.** Rows of every other source stay exactly as committed.
-  The PUBLISH line says so: `kept as committed (sources not collected on this machine): vehicles 19 · pages 436 ...`.
-- **A source you only partly collected (interrupted, failed) never overwrites** the committed rows of that source.
-- **A big drop is flagged:** if a file loses more than half of its rows you get a `! ... shrank from N to M rows` warning. Don't commit until you know why.
+## 5b. Working as a team: no conflicts, no lost data
+Every developer has their own database and publishes only **the sources they collected**. Because each source has its own folder, `git pull` and `git merge` never
+conflict on data, and nobody can overwrite anybody else's source.
+
+**Routine (every time):**
+1. `git pull` (or `git fetch` + merge; never resolve data files by hand).
+2. `python -m mi combine`: rebuild the all-sources view from what you just pulled (no database needed).
+3. Add your finds to `inbox.txt`, run `python -m mi go`.
+4. `git add market_intel/datasets market_intel/inbox.txt market_intel/sources.yaml`, commit, push.
+
+**The rules that make it safe**
+- **One collector per source.** The only way to get a data conflict is two people publishing the *same* source from different databases. Agree who owns which
+  source (e.g. split `inbox.txt` by brand); the other person just pulls.
+- **You only write the sources you collected successfully on your machine.** A source you only partly collected (interrupted, failed) never overwrites the committed one.
+  The PUBLISH line says what happened: `wrote 2 source folder(s) (kia_lk, honda_lk) | ... | 31 other source folder(s) left exactly as committed`.
+- **`inbox*.txt`, `sources.yaml`, `manufacturers.yaml` merge automatically** (`merge=union` in `.gitattributes`): two people adding different lines keep both. If both
+  register the same site the entry appears twice and the tool merges it silently.
+- **Generated files are never committed** (`combined/`, `CATALOG.md` are git-ignored), because they would change on every publish and conflict.
+- **A big drop is flagged:** if one of your source files loses more than half of its rows you get a `! ... shrank from N to M rows` warning. Don't commit until you know why.
 - **Ctrl+C is safe.** The run is recorded as `interrupted`, nothing is published, and the same command continues next time.
-- **Routine:** `git pull` first, run `python -m mi go`, check the PUBLISH line and `git diff --stat datasets`, then commit and push soon after,
-  so two people don't publish the same source from different databases.
-- **Vehicles, specs and prices are detected automatically** on every source (see section 4b). They are only as good as what the site publishes: check `quality_flags` and the `status` of `vehicle_specs_resolved.csv` before using a number.
+- **Never "Sync Changes"/pull a branch whose history was rewritten**, and never edit `datasets/` by hand: `python -m mi check` flags hand edits.
+- **Vehicles, specs and prices are detected automatically** on every source (section 4b). They are only as good as what the site publishes: check `quality_flags` and the
+  `status` of `vehicle_specs_resolved.csv` before using a number.
 
 ## 6. Rules and limits
 - **Be polite.** One request every 1.5 s per site, robots.txt respected, only allowed domains, private/local addresses blocked. Don't weaken these.

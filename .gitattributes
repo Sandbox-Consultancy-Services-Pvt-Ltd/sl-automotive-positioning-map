@@ -1,4 +1,11 @@
-# Tracked datasets are generated with LF endings so regenerating never creates whitespace-only diffs
-market_intel/datasets/*.csv text eol=lf
-market_intel/datasets/*.json text eol=lf
-market_intel/datasets/*.jsonl text eol=lf
+# Published data is generated with LF endings so regenerating never creates whitespace-only diffs (any depth: datasets/<track>/sources/<id>/...)
+market_intel/datasets/**/*.csv text eol=lf
+market_intel/datasets/**/*.json text eol=lf
+market_intel/datasets/**/*.jsonl text eol=lf
+
+# Shared lists that people append to by hand or via `python -m mi go`: when two people add DIFFERENT lines, keep both sides
+# instead of raising a conflict (built-in merge driver, no setup needed). The tool tolerates the same entry appearing twice.
+market_intel/inbox.txt merge=union
+market_intel/inbox_manufacturers.txt merge=union
+market_intel/sources.yaml merge=union
+market_intel/manufacturers.yaml merge=union

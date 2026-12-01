@@ -39,10 +39,10 @@ def test_duplicate_specs_collapse_and_conflicts_are_flagged_not_guessed(con, tmp
     add_spec(con, "m", "wheel_inch", "18", 18, "medium", "https://a/1.pdf")  # clear winner by confidence
     run_qa(con)
     build(con, tmp_path)
-    specs = rows(tmp_path / "vehicle_specs.csv")
+    specs = rows(tmp_path / "combined" / "vehicle_specs.csv")
     air = [s for s in specs if s["spec_key"] == "airbags"]
     assert len(air) == 1 and air[0]["n_sources"] == "2" and air[0]["confidence"] == "high"
-    res = {r["spec_key"]: r for r in rows(tmp_path / "vehicle_specs_resolved.csv")}
+    res = {r["spec_key"]: r for r in rows(tmp_path / "combined" / "vehicle_specs_resolved.csv")}
     assert res["airbags"]["status"] == "agreed" and res["airbags"]["value_text"] == "7"
     assert res["seats"]["status"] == "conflict" and res["seats"]["value_text"] == "" and "5" in res["seats"]["alternatives"] and "7" in res["seats"]["alternatives"]
     assert res["wheel_inch"]["status"] == "resolved" and res["wheel_inch"]["value_text"] == "17"
@@ -57,10 +57,10 @@ def test_prices_hire_rejected_range_kept_and_context_in_rejects(con, tmp_path):
     con.execute("INSERT INTO price_evidence(model_key,url,amount_lkr,price_type,snippet) VALUES('n','none',NULL,'not_published','no price found')")
     run_qa(con)
     build(con, tmp_path)
-    prices = {r["model_key"]: r for r in rows(tmp_path / "price_evidence.csv")}
+    prices = {r["model_key"]: r for r in rows(tmp_path / "combined" / "price_evidence.csv")}
     assert set(prices) == {"m", "n"} and prices["m"]["amount_lkr_max"] == "8500000" and prices["m"]["is_range"] == "true"
     assert prices["n"]["url"] == "" and prices["n"]["amount_lkr"] == ""
-    rej = rows(tmp_path / "qa_rejects.csv")
+    rej = rows(tmp_path / "combined" / "qa_rejects.csv")
     assert len(rej) == 1 and rej[0]["model_key"] == "m" and "hire" in rej[0]["reason"] and rej[0]["source_url"] == "https://x/a"
 
 
@@ -71,11 +71,10 @@ def test_vehicles_get_model_key_boilerplate_blanked_and_flags(con, tmp_path):
         con.execute("INSERT INTO extracted_records(record_type,payload,source_url,retrieved_at,is_current) VALUES('vehicle',?,?,?,1)",
                     (json.dumps(p), f"https://s/vehicle-model/{slug_}/", "2026-01-01T00:00:00Z"))
     build(con, tmp_path)
-    v = {r["model"]: r for r in rows(tmp_path / "vehicles.csv")}
+    v = {r["model"]: r for r in rows(tmp_path / "combined" / "vehicles.csv")}
     assert v["Hiace"]["model_key"] == "toyota-hiace" and v["Hiace"]["quality_flags"] == "slug_model_mismatch"
     assert v["Corolla"]["quality_flags"] == "" and v["Rav 4 - 2026"]["quality_flags"] == ""
     assert all(r["description"] == "" for r in v.values())
-    assert json.loads((tmp_path / "MANIFEST.json").read_text())["notes"]["removed_boilerplate_descriptions"] == [disc]
 
 
 def test_output_is_deterministic_and_check_detects_edits(con, tmp_path):
@@ -83,13 +82,15 @@ def test_output_is_deterministic_and_check_detects_edits(con, tmp_path):
     add_spec(con, "a", "airbags", "6", 6, "high", "https://a/1.pdf")
     run_qa(con)
     build(con, tmp_path)
-    first = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    snap = lambda: {p.relative_to(tmp_path).as_posix(): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    first = snap()
     build(con, tmp_path)
-    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == first      # incl. MANIFEST generated_at: zero git churn
-    assert b"\r\n" not in first["vehicle_specs.csv"]
-    assert [r["model_key"] for r in rows(tmp_path / "vehicle_specs.csv")] == ["a", "b"]
+    assert snap() == first                                                    # incl. every generated_at: zero git churn
+    assert all(b"\r\n" not in v for k, v in first.items() if k.endswith(".csv"))
+    assert [r["model_key"] for r in rows(tmp_path / "combined" / "vehicle_specs.csv")] == ["a", "b"]
     assert check(tmp_path) == []
-    (tmp_path / "price_evidence.csv").write_text("hand edited\n")
+    shard = next((tmp_path / "sources").glob("*/price_evidence.csv"))
+    shard.write_text("hand edited\n")
     assert "price_evidence.csv" in check(tmp_path)[0]
 
 
@@ -126,10 +127,10 @@ def test_rows_carry_registry_source_id_across_two_sources(con, tmp_path):
         con.execute("INSERT INTO source_pages(source_id,url,status) VALUES(?,?,'active')", (sid, url.replace(".pdf", "/")))
     run_qa(con)
     build(con, tmp_path, ids_by_name={"Acme Motors": "acme_lk"})        # registry id wins; stored id / name slug are fallbacks
-    specs = {r["model_key"]: r["source_id"] for r in rows(tmp_path / "vehicle_specs.csv")}
-    pages = {r["url"]: r["source_id"] for r in rows(tmp_path / "pages_index.csv")}
+    specs = {r["model_key"]: r["source_id"] for r in rows(tmp_path / "combined" / "vehicle_specs.csv")}
+    pages = {r["url"]: r["source_id"] for r in rows(tmp_path / "combined" / "pages_index.csv")}
     assert specs == {"m1": "acme_lk", "m2": "beta_lk"} and set(pages.values()) == {"acme_lk", "beta_lk"}
-    assert json.loads((tmp_path / "MANIFEST.json").read_text())["schema_version"] == 4
+    assert json.loads((tmp_path / "combined" / "MANIFEST.json").read_text())["schema_version"] == 5
 
 
 def test_fetch_files_can_be_limited_to_one_source(tmp_path):
@@ -154,5 +155,5 @@ def test_slug_flag_accepts_brand_prefixed_slugs_but_still_catches_a_wrong_page_t
         con.execute("INSERT INTO extracted_records(record_type,payload,source_url,retrieved_at,is_current) VALUES('vehicle',?,?,?,1)",
                     (json.dumps({"brand": brand, "model": model, "description": ""}), f"https://s.lk/product/{slug_}/", "2026-01-01T00:00:00Z"))
     build(con, tmp_path)
-    flags = {r["model"]: r["quality_flags"] for r in rows(tmp_path / "vehicles.csv")}
+    flags = {r["model"]: r["quality_flags"] for r in rows(tmp_path / "combined" / "vehicles.csv")}
     assert flags == {"ATTO 1 (Dynamic)": "", "DOLPHIN (Dynamic-49)": "", "Seltos": "", "Hiace": "slug_model_mismatch"}

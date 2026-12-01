@@ -200,9 +200,12 @@ def publish_summary(rep: dict, out_dir):
     rows = rep["rows"]
     names = {"vehicles.csv": "vehicles", "vehicle_specs_resolved.csv": "specs_resolved", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices",
              "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files", "sources.csv": "sources"}
-    line = f"{out_dir}  " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
-    kept = {k[:-4]: v for k, v in (rep.get("carried") or {}).items() if v}
-    if kept:
-        line += "  |  kept as committed (sources not collected on this machine): " + DOT.join(f"{k} {v}" for k, v in kept.items())
-    ch = rep["changed_files"]
-    return line + ("  →  changed: " + ", ".join(ch) if ch else "  →  no changes (git diff will be empty)")
+    written = rep.get("written") or []
+    line = f"{out_dir}  wrote {len(written)} source folder(s)" + (f" ({', '.join(written[:4])}{', ...' if len(written) > 4 else ''})" if written else "")
+    line += "  |  all sources combined: " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
+    untouched = rep.get("untouched") or []
+    if untouched:
+        line += f"  |  {len(untouched)} other source folder(s) left exactly as committed (collected by others)"
+    ch = rep.get("changed_files") or []
+    shown = ", ".join(ch[:5]) + (f", +{len(ch) - 5} more" if len(ch) > 5 else "")
+    return line + (f"  \u2192  changed: {shown}" if ch else "  \u2192  no changes (git diff will be empty)")

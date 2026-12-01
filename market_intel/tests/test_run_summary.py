@@ -25,16 +25,16 @@ def test_first_run_prints_all_six_stages_and_publishes(site, tmp_path):
     assert "pages new 3" in out and "files new 1" in out                                 # 3 html pages (login excluded) + brochure PDF
     assert "PDFs 1: 1 with text" in out and "records: vehicle 1" in out
     assert "DONE in" in out and "git add market_intel/datasets" in out
-    assert res["ok"] and (tmp_path / "datasets" / "MANIFEST.json").exists()
+    assert res["ok"] and (tmp_path / "datasets" / "combined" / "MANIFEST.json").exists()
 
 
 def test_second_run_is_all_unchanged_and_datasets_do_not_change(site, tmp_path):
     go(tmp_path, site)
-    before = (tmp_path / "datasets" / "MANIFEST.json").read_bytes()
+    before = (tmp_path / "datasets" / "combined" / "MANIFEST.json").read_bytes()
     res, out = go(tmp_path, site)
     assert "(monitor)" in out and "new" not in out.split("[2/6]")[1].split("\n")[0]
     assert "no changes (git diff will be empty)" in out and "datasets/ is unchanged" in out
-    assert (tmp_path / "datasets" / "MANIFEST.json").read_bytes() == before
+    assert (tmp_path / "datasets" / "combined" / "MANIFEST.json").read_bytes() == before
 
 
 def test_duplicate_content_is_counted_not_stored_twice(site, tmp_path):

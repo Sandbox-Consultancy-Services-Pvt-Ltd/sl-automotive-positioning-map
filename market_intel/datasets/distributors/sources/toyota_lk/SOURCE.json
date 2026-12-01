@@ -1,0 +1,34 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 42,
+      "sha256": "5cd6fdaa5d1e9a78125fd3734c939428e605aa7e4c3f4e848649f63bbfb2166c"
+    },
+    "pages_index.csv": {
+      "rows": 232,
+      "sha256": "23b4bb61d9ce910c75a976ca31128a39763f20ed8ea9a10a5316c0c50fa597e3"
+    },
+    "price_evidence.csv": {
+      "rows": 25,
+      "sha256": "c66a9b86d241f7b83fde6b5fbfdb61d964f97439a1e9b512600a9c3808e3748f"
+    },
+    "qa_rejects.csv": {
+      "rows": 3,
+      "sha256": "23d465d7e949806e03264010ce4a9c9b63254c3c3c967fcab90b58ddf1c50e9f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 175,
+      "sha256": "7fc87e4da051d706bfefea9c641524bcd186d7962ac44db530e5cd8db39dea21"
+    },
+    "vehicles.csv": {
+      "rows": 19,
+      "sha256": "5ad00365438400d0c2652f6355e2e197e521bcb5ab93cb84158b511d6a4f60e0"
+    }
+  },
+  "generated_at": "2026-12-01T09:00:24Z",
+  "kind": "official_company",
+  "name": "Toyota Lanka",
+  "schema_version": 5,
+  "source_id": "toyota_lk",
+  "website": "https://www.toyota.lk/"
+}
