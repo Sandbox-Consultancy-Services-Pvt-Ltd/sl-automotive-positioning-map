@@ -75,6 +75,7 @@ INBOX inbox.txt: 16 line(s) -> 7 unique entries  (4 duplicate(s) ignored)
 [6/6] PUBLISH   rows per dataset file and which files changed
 DONE in 0m41s · 1 source(s) ok · 2 warning(s) · Tavily 1 calls / 1 credits · next: git add ...
 ```
+The six stages run **for each company in turn**, and each company is cleaned and **saved to its own folder as soon as it finishes** (`[6/6] PUBLISH ... saved`), so a long run never keeps finished work waiting for the last company. Only the combined all-companies view is built once, at the very end (`=== all sources ===`, also after Ctrl+C).
 | Marker | Meaning | What to do |
 |---|---|---|
 | `! nothing discovered` | No sitemap, feed or API answered | Run `python -m mi probe --source <id>`; add pages with `add-url`. |
@@ -320,7 +321,8 @@ conflict on data, and nobody can overwrite anybody else's source.
   register the same site the entry appears twice and the tool merges it silently.
 - **Generated files are never committed** (`combined/`, `CATALOG.md` are git-ignored), because they would change on every publish and conflict.
 - **A big drop is flagged:** if one of your source files loses more than half of its rows you get a `! ... shrank from N to M rows` warning. Don't commit until you know why.
-- **Ctrl+C is safe.** The run is recorded as `interrupted`, nothing is published, and the same command continues next time.
+- **Ctrl+C is safe.** Every company is saved the moment it finishes, so the ones already done are kept. The interrupted company is recorded as `interrupted`
+  (never as a success), and the same command continues next time.
 - **Never "Sync Changes"/pull a branch whose history was rewritten**, and never edit `datasets/` by hand: `python -m mi check` flags hand edits.
 - **Vehicles, specs and prices are detected automatically** on every source (section 4b). They are only as good as what the site publishes: check `quality_flags` and the
   `status` of `vehicle_specs_resolved.csv` before using a number.

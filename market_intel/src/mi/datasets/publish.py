@@ -365,6 +365,7 @@ def publish_sources(con, out_dir, ids_by_name=None, owned=None, meta_by_id=None,
     else:
         targets = set(owned) & known
     written, changed, shrunk = [], [], []
+    shard_rows, spec_rows_all = {}, []
     agg = {"specs_out": 0, "prices_out": 0, "price_ranges": 0, "vehicles_flagged": 0, "boiler": set(), "reasons": Counter(), "spec_rej": 0, "price_rej": 0}
     for sid in sorted(targets):
         key = "" if sid == UNASSIGNED else sid
@@ -375,6 +376,8 @@ def publish_sources(con, out_dir, ids_by_name=None, owned=None, meta_by_id=None,
         db_ids = [i for i, rid in ids.items() if rid == sid]
         info = write_source_shard(out, sid, tables, (meta_by_id or {}).get(sid), _text_rows(con, db_ids) if with_text else None)
         written.append(sid)
+        shard_rows[sid] = info["rows"]
+        spec_rows_all += tables["vehicle_specs"]
         changed += [f"{sid}/{f}" for f in info["changed"]]
         shrunk += [(f"{sid}/{f}", info["old_rows"][f], n) for f, n in info["rows"].items() if info["old_rows"].get(f, 0) >= 10 and n < info["old_rows"][f] * 0.5]
         agg["specs_out"] += len(tables["vehicle_specs"])
@@ -395,6 +398,7 @@ def publish_sources(con, out_dir, ids_by_name=None, owned=None, meta_by_id=None,
                        "specs_rejected": agg["spec_rej"], "prices_rejected": agg["price_rej"], "specs_out": agg["specs_out"], "prices_out": agg["prices_out"],
                        "price_ranges": agg["price_ranges"], "reject_reasons": dict(agg["reasons"]), "boilerplate_blanked": len(agg["boiler"]),
                        "vehicles_flagged": agg["vehicles_flagged"], "written": written, "changed_files": changed, "shrunk": sorted(shrunk),
+                       "shard_rows": shard_rows, "spec_status": dict(Counter(r["status"] for r in resolve_specs(spec_rows_all))),
                        "collected_here": sorted(owned) if owned is not None else None})
     return {"written": written, "changed": changed, "shrunk": shrunk}
 

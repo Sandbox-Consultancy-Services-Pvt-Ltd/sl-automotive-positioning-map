@@ -271,7 +271,7 @@ def main(argv=None):
         return _main(argv)
     except KeyboardInterrupt:
         print(file=sys.stderr)
-        print("Stopped (Ctrl+C). Nothing was published; the run is recorded as interrupted. Run the same command again to continue.", file=sys.stderr)
+        print("Stopped (Ctrl+C). Companies that had already finished are saved; the interrupted one is recorded as interrupted. Run the same command again to continue.", file=sys.stderr)
         return 130
 
 
