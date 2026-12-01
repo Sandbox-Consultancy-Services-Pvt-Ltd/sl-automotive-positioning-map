@@ -2921,6 +2921,72 @@
   #coBody .co-tile .co-tile-row b { font-size: 13px; font-weight: 800; color: #043248; }
   #coBody .co-tile .co-tile-score { font-size: 17px; font-weight: 800; color: #086288; }
   #coBody .co-tile .co-tile-score small { font-size: 11px; font-weight: 800; margin-left: 5px; }
+
+  /* ===== MAP: supply lines + country box with flag hero ===== */
+  .gm-arc { fill: none; stroke: rgba(151, 215, 255, 0.16); stroke-width: 1.1; transition: opacity 0.35s, stroke 0.35s; }
+  .gm-arc-flow {
+    fill: none; stroke: #97D7FF; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 10;
+    animation: gmFlow 1.5s linear infinite; opacity: 0.55; transition: opacity 0.35s, stroke-width 0.35s, stroke 0.35s;
+  }
+  @keyframes gmFlow { to { stroke-dashoffset: -24; } }
+  .gm-particle { fill: #E6F6FF; transition: opacity 0.35s; }
+  .gm-hero.has-focus .gm-arc:not(.is-active), .gm-hero.has-focus .gm-arc-flow:not(.is-active) { opacity: 0.18; }
+  .gm-hero.has-focus .gm-particle:not(.is-active) { opacity: 0.25; }
+  .gm-arc-flow.is-active { opacity: 1; stroke: #FFFFFF; stroke-width: 2.4; filter: drop-shadow(0 0 5px #97D7FF); }
+  .gm-arc.is-active { stroke: rgba(151, 215, 255, 0.5); }
+
+  #gmCard.gm-card {
+    width: 360px; padding: 0; overflow-y: auto; overflow-x: hidden; max-height: calc(100% - 8px);
+    scrollbar-width: thin; scrollbar-color: rgba(151, 215, 255, 0.35) transparent;
+  }
+  .gmc-hero { position: relative; padding: 20px 20px 16px 20px; overflow: hidden; isolation: isolate; border-bottom: 1px solid rgba(151, 215, 255, 0.18); }
+  .gmc-hero::before { content: ""; position: absolute; inset: -30px; z-index: -2; background: var(--flag) center / cover; filter: blur(22px) saturate(1.1); opacity: 0.5; }
+  .gmc-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 27, 41, 0.35), rgba(3, 27, 41, 0.88)); }
+  .gmc-flag { width: 64px; height: 44px; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.4); display: block; margin-bottom: 12px; }
+  .gmc-kick { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #97D7FF; }
+  .gmc-hero .gmc-name { font-size: 26px; font-weight: 800; color: #FFFFFF; line-height: 1.1; margin: 4px 0 12px 0; padding-right: 0; }
+  .gmc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .gmc-stats div { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(151, 215, 255, 0.18); border-radius: 10px; padding: 7px 6px; text-align: center; }
+  .gmc-stats b { display: block; font-size: 17px; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
+  .gmc-stats span { font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(214, 236, 249, 0.75); }
+  .gmc-hero .gmc-close { top: 14px; right: 14px; }
+  .gmc-sec { padding: 14px 18px 4px 18px; }
+  .gmc-h { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #97D7FF; margin-bottom: 8px; }
+  .gmc-brands { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .gmc-brand {
+    display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 8px 5px 5px; border-radius: 10px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(151, 215, 255, 0.14); color: #E6F6FF; text-align: left; transition: background 0.15s, border-color 0.15s;
+  }
+  .gmc-brand:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(151, 215, 255, 0.45); }
+  .gmc-blogo { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; padding: 4px; overflow: hidden; }
+  .gmc-blogo img, .gmc-blogo svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .gmc-blogo .logo-fallback { font-size: 7.5px; font-weight: 800; color: #043248; }
+  .gmc-bname { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gmc-bn { font-size: 11px; font-weight: 800; color: #97D7FF; }
+  .gmc-dists { display: flex; flex-direction: column; gap: 6px; padding-bottom: 14px; }
+  .gmc-dist {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 10px; cursor: pointer; text-align: left;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(151, 215, 255, 0.14); color: #E6F6FF; transition: background 0.15s, border-color 0.15s;
+  }
+  .gmc-dist:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(151, 215, 255, 0.45); }
+  .gmc-dtxt { min-width: 0; display: flex; flex-direction: column; }
+  .gmc-dtxt b { font-size: 12.5px; font-weight: 800; color: #FFFFFF; }
+  .gmc-dtxt span { font-size: 11px; color: rgba(214, 236, 249, 0.7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gmc-dist em { font-style: normal; font-size: 14px; font-weight: 800; color: #97D7FF; flex: 0 0 auto; }
+  @media (max-width: 900px) { #gmCard.gm-card { width: 100%; max-height: none; } }
+
+  /* ===== COMPANY PROFILE: overview + brands in one card, packed signals ===== */
+  .co-ov { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+  .co-ov-text p { font-size: 14px; line-height: 1.7; color: #3D566A; margin: 0; }
+  .co-ov-brands { border-left: 1px solid #DCE8F1; padding-left: 24px; }
+  .co-ov-h { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #4D8DBA; margin-bottom: 12px; }
+  .co-ov-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+  .co-ov-brand { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 14px; background: #F4F9FC; font-size: 12px; font-weight: 700; color: #043248; text-align: center; }
+  .co-ov-logo { width: 46px; height: 46px; display: grid; place-items: center; }
+  .co-ov-logo img, .co-ov-logo svg { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  @media (max-width: 900px) { .co-ov { grid-template-columns: 1fr; } .co-ov-brands { border-left: none; padding-left: 0; border-top: 1px solid #DCE8F1; padding-top: 16px; } }
+  #coSecSignals .co-sig-grid { display: block; columns: 3 300px; column-gap: 14px; }
+  #coSecSignals .co-sig-grid .co-sig { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px 0; }
 </style>
 </head>
 <body>
@@ -3424,6 +3490,7 @@
               </defs>
               <use href="#gmLandPath" class="gm-land-glow"/>
               <use href="#gmLandPath" class="gm-land"/>
+              <g id="gmArcs"></g>
               <g class="gm-colombo">
                 <circle class="c-ring" cx="859.6" cy="265.7" r="7"/>
                 <circle class="c-ring r2" cx="859.6" cy="265.7" r="7"/>
@@ -5932,33 +5999,20 @@
     const offer = c.offerKey ? offeringsData.find(o => o[0] === c.offerKey) : null;
     const fin = c.fin ? companyFin[c.fin] : null;
     const press = pressSignals[c.name];
-    const signals = [outlook, quad, fin, offer, press].filter(Boolean).length + 1;
+    const signals = [outlook, quad, fin, offer, press].filter(Boolean).length;
     let secOverview = "", secModels = "", secSignals = "";
 
     {
       const prices = models.map(m => m.Std_Price_Mn);
       secOverview = `
-        <div class="co-grid">
-          <div class="card co-overview">
-            <div class="card-title">Company Overview</div>
+        <div class="card co-ov">
+          <div class="co-ov-text">
+            <div class="card-title">Company overview</div>
             <p>${c.text}</p>
-            ${n ? `
-              <div class="co-sub-h">Powertrain mix</div>
-              <div class="co-mix">${["EV", "Hybrid", "ICE"].map(pt => cnt(pt) ? `<i style="width:${cnt(pt) / n * 100}%;background:${PT_COLOR[pt]}" title="${pt}: ${cnt(pt)}"></i>` : "").join("")}</div>
-              <div class="co-legend">${["EV", "Hybrid", "ICE"].map(pt => `<button onclick="setCoPt('${pt}');coJump('coSecModels')" style="--c:${PT_COLOR[pt]}">${pt} ${cnt(pt)}</button>`).join("")}</div>
-              <div class="co-sub-h">Price ladder (LKR M, 18% VAT)</div>
-              <div class="co-ladder">
-                ${models.slice().sort((a, b) => a.Std_Price_Mn - b.Std_Price_Mn).map(m => {
-                  const lo = Math.min(...prices), hi = Math.max(...prices), x = hi > lo ? (m.Std_Price_Mn - lo) / (hi - lo) * 100 : 50;
-                  return `<i style="left:${x}%;background:${PT_COLOR[m.Powertrain]}" title="${m.Brand} ${m.Model} — LKR ${m.Std_Price_Mn.toFixed(2)}M"></i>`;
-                }).join("")}
-                <span class="lo">${Math.min(...prices).toFixed(1)}M</span><span class="hi">${Math.max(...prices).toFixed(1)}M</span>
-              </div>` : `<div class="co-empty" style="margin-top:14px">This distributor's models are not yet in the 116-model MECE matrix; its record comes from the verified 28-distributor registry.</div>`}
           </div>
-          <div class="card">
-            <div class="card-title">Brands Carried</div>
-            <div class="card-sub">Official franchises in Sri Lanka (brand-new only).</div>
-            <div class="co-brand-grid">${c.brands.map(b => `<div class="co-brand-tile"><div class="co-brand-logo">${brandLogoInner(b)}</div><span>${b}</span></div>`).join("")}</div>
+          <div class="co-ov-brands">
+            <div class="co-ov-h">Brands carried</div>
+            <div class="co-ov-logos">${c.brands.map(b => `<div class="co-ov-brand"><span class="co-ov-logo">${brandLogoInner(b)}</span><span>${b}</span></div>`).join("")}</div>
           </div>
         </div>`;
     }
@@ -5993,7 +6047,6 @@
             <div class="co-fin">${fin.map(f => `<div><b>${f[1]}B</b><i style="height:${Math.max(10, f[1] / finMax * 62)}px"></i><span>${f[0]}</span></div>`).join("")}</div></div>` : ""}
         ${offer ? `<div class="co-sig"><h5>Evidenced offering • ${offer[1]}</h5><p>${offer[3]}</p></div>` : ""}
         ${press ? `<div class="co-sig"><h5>Registration signals (press, 2025–26)</h5><ul class="press-list">${press.map(p => `<li>${p}</li>`).join("")}</ul><div class="press-src">JB Securities • HNB Stockbrokers • CAL Research via Daily FT / Daily Mirror</div></div>` : ""}
-        <div class="co-sig"><h5>Registry record</h5><p>Website status: <strong>Verified</strong> (${c.web})</p></div>
       </div>`;
     }
 
@@ -6829,27 +6882,27 @@
   // Origin country -> [brand, Sri Lankan distributor]; distributors follow the 28-distributor registry.
   const GM_COLOMBO = { x: 859.6, y: 265.7 };
   const OEM_ORIGINS = [
-    { id: "china", name: "China", x: 952, y: 159.6, brands: [
+    { id: "china", name: "China", flag: "cn", x: 952, y: 159.6, brands: [
       ["BYD", "John Keells CG Auto"], ["Jetour", "Euro Motors"], ["Dongfeng", "Euro Motors"], ["JAC", "Euro Motors"],
       ["GWM", "David Pieris"], ["JAECOO", "Hayleys Mobility"], ["OMODA", "Hayleys Mobility"], ["Kaiyi", "Hayleys Mobility"],
       ["SRM", "Hayleys Mobility"], ["MG", "Micro Cars"], ["Chery", "Micro Cars"], ["Deepal", "Senok / Prime EV"],
       ["Changan", "Senok / Prime EV"], ["BAW", "Browns EV"], ["Wuling", "Browns EV"], ["Leapmotor", "Carmart"],
       ["XPeng", "Evolution Auto"], ["Avatr", "Evolution Auto"], ["Riddara", "Evolution Auto"], ["JMEV", "GS Evo Motors"],
       ["Livan", "Sterling Automobiles"], ["Honri", "China Lanka Motors"]] },
-    { id: "japan", name: "Japan", x: 1062.1, y: 153.1, brands: [
+    { id: "japan", name: "Japan", flag: "jp", x: 1062.1, y: 153.1, brands: [
       ["Toyota", "Toyota Lanka"], ["Mitsubishi", "United Motors"], ["Suzuki", "AMW"], ["Nissan", "AMW"],
       ["Honda", "Stafford Motor Co."], ["Mazda", "Colonial Motors"], ["Isuzu", "Sathosa Motors"]] },
-    { id: "korea", name: "South Korea", x: 1025.8, y: 151.9, brands: [
+    { id: "korea", name: "South Korea", flag: "kr", x: 1025.8, y: 151.9, brands: [
       ["Kia", "Kia Motors Lanka"], ["Hyundai", "Abans Auto"], ["KGM", "Micro Cars"]] },
-    { id: "germany", name: "Germany", x: 618.8, y: 95.5, brands: [
+    { id: "germany", name: "Germany", flag: "de", x: 618.8, y: 95.5, brands: [
       ["Mercedes-Benz", "DIMO"], ["BMW", "Mels Automobiles"], ["Porsche", "Eurocars"], ["Volkswagen", "Continental Cars"]] },
-    { id: "india", name: "India", x: 856.6, y: 205.8, brands: [
+    { id: "india", name: "India", flag: "in", x: 856.6, y: 205.8, brands: [
       ["Tata", "DIMO"], ["Mahindra", "Ideal Motors"], ["Ashok Leyland", "Lanka Ashok Leyland"]] },
-    { id: "uk", name: "United Kingdom", x: 574, y: 82.7, brands: [
+    { id: "uk", name: "United Kingdom", flag: "gb", x: 574, y: 82.7, brands: [
       ["Land Rover", "Access Motors"], ["MINI", "Prestige Automobile"]] },
-    { id: "france", name: "France", x: 590.3, y: 114.5, brands: [
+    { id: "france", name: "France", flag: "fr", x: 590.3, y: 114.5, brands: [
       ["Peugeot", "Carmart"], ["Renault", "AMW"]] },
-    { id: "malaysia", name: "Malaysia", x: 937.1, y: 276.1, brands: [
+    { id: "malaysia", name: "Malaysia", flag: "my", x: 937.1, y: 276.1, brands: [
       ["Perodua", "United Motors"], ["Proton", "David Pieris"]] }
   ];
   const GM_NS = "http://www.w3.org/2000/svg";
@@ -6879,6 +6932,24 @@
       o.dists = new Set(o.brands.map(b => b[1])).size;
     });
     const maxM = Math.max(1, ...OEM_ORIGINS.map(o => o.models));
+    const arcsG = document.getElementById("gmArcs");
+    if (arcsG) {
+      arcsG.innerHTML = "";
+      OEM_ORIGINS.forEach(o => {
+        const dist = Math.hypot(GM_COLOMBO.x - o.x, GM_COLOMBO.y - o.y);
+        const cx = (o.x + GM_COLOMBO.x) / 2, cy = Math.min(o.y, GM_COLOMBO.y) - dist * 0.3;
+        const d = `M${o.x},${o.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${GM_COLOMBO.x},${GM_COLOMBO.y}`;
+        gmEl("path", { d, class: "gm-arc", "data-hub": o.id }, arcsG);
+        gmEl("path", { d, id: "gmArc-" + o.id, class: "gm-arc-flow", "data-hub": o.id }, arcsG);
+        const n = o.models ? Math.max(1, Math.round(o.share * 6)) : 0;
+        const dur = 2.4 + dist / 240;
+        for (let i = 0; i < n; i++) {
+          const c = gmEl("circle", { r: 2.2, class: "gm-particle", "data-hub": o.id }, arcsG);
+          const am = gmEl("animateMotion", { dur: dur.toFixed(2) + "s", repeatCount: "indefinite", begin: (-(i * dur / n)).toFixed(2) + "s" }, c);
+          gmEl("mpath", { href: "#gmArc-" + o.id }, am);
+        }
+      });
+    }
     OEM_ORIGINS.forEach(o => {
       const r = 4 + 7.5 * Math.sqrt(o.models / maxM);
       const g = gmEl("g", { class: "gm-node", "data-hub": o.id, tabindex: "0", role: "button", "aria-label": `${o.name}: ${o.models} models` }, nodesG);
@@ -6905,7 +6976,7 @@
     const hero = document.getElementById("globalOriginHero");
     if (hero) {
       hero.classList.remove("has-focus");
-      hero.querySelectorAll(".gm-node").forEach(el => el.classList.remove("is-active"));
+      hero.querySelectorAll("[data-hub]").forEach(el => el.classList.remove("is-active"));
     }
     const card = document.getElementById("gmCard");
     if (card) card.classList.remove("show");
@@ -6918,24 +6989,39 @@
     if (gmActive === id) { gmClear(); return; }
     gmActive = id;
     hero.classList.add("has-focus");
-    hero.querySelectorAll(".gm-node").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-hub") === id));
+    hero.querySelectorAll("[data-hub]").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-hub") === id));
     const card = document.getElementById("gmCard");
     if (!card) return;
     const pct = Math.round(o.share * 100);
-    const shown = o.brands.slice(0, 10);
-    const logos = shown.map(b => `<button class="gmc-logo" title="${b[0]} · ${b[1]}" aria-label="${b[0]}, ${b[1]}" onclick="openCompanyByName('${b[0]}')">${gmLogo(b[0])}</button>`).join("");
-    const more = o.brands.length > shown.length ? `<span class="gmc-more">+${o.brands.length - shown.length}</span>` : "";
-    card.innerHTML = `<button class="gmc-close" onclick="gmClear()" aria-label="Close">&times;</button>
-      <div class="gmc-name">${o.name}</div>
-      <div class="gmc-num"><b>${o.models}</b><span>${o.models === 1 ? "model" : "models"} &middot; ${pct}% of the line-up</span></div>
-      <div class="gmc-bar"><i></i></div>
-      <div class="gmc-logos">${logos}${more}</div>
-      <div class="gmc-meta">${o.brands.length} brands &middot; ${o.dists} ${o.dists === 1 ? "distributor" : "distributors"}</div>`;
+    const flag = `https://flagcdn.com/${o.flag}.svg`;
+    const brandN = b => currentData.filter(d => (d.Brand || "").toLowerCase() === b.toLowerCase()).length;
+    const brands = o.brands.map(([b, d]) => ({ b, d, n: brandN(b) })).sort((x, y) => y.n - x.n || x.b.localeCompare(y.b));
+    const dmap = {};
+    brands.forEach(x => { (dmap[x.d] = dmap[x.d] || { d: x.d, brands: [], n: 0, first: x.b }); dmap[x.d].brands.push(x.b); dmap[x.d].n += x.n; });
+    const dists = Object.values(dmap).sort((x, y) => y.n - x.n || x.d.localeCompare(y.d));
+    card.innerHTML = `
+      <div class="gmc-hero" style="--flag:url('${flag}')">
+        <button class="gmc-close" onclick="gmClear()" aria-label="Close">&times;</button>
+        <img class="gmc-flag" src="${flag}" alt="${o.name} flag" onerror="this.style.display='none'">
+        <div class="gmc-kick">Origin country</div>
+        <div class="gmc-name">${o.name}</div>
+        <div class="gmc-stats">
+          <div><b>${o.models}</b><span>models</span></div>
+          <div><b>${pct}%</b><span>of line-up</span></div>
+          <div><b>${o.brands.length}</b><span>brands</span></div>
+          <div><b>${o.dists}</b><span>distributors</span></div>
+        </div>
+      </div>
+      <div class="gmc-sec">
+        <div class="gmc-h">Brands</div>
+        <div class="gmc-brands">${brands.map(x => `<button class="gmc-brand" onclick="openCompanyByName('${x.b}')" title="${x.b} · ${x.d}"><span class="gmc-blogo">${gmLogo(x.b)}</span><span class="gmc-bname">${x.b}</span><span class="gmc-bn">${x.n || "–"}</span></button>`).join("")}</div>
+      </div>
+      <div class="gmc-sec">
+        <div class="gmc-h">Sri Lankan distributors</div>
+        <div class="gmc-dists">${dists.map(x => `<button class="gmc-dist" onclick="openCompanyByName('${x.first}')"><span class="gmc-dtxt"><b>${x.d}</b><span>${x.brands.join(" · ")}</span></span><em>${x.n}</em></button>`).join("")}</div>
+      </div>`;
+    card.scrollTop = 0;
     card.classList.add("show");
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const bar = card.querySelector(".gmc-bar i");
-      if (bar) bar.style.width = Math.max(2, pct) + "%";
-    }));
   }
 
   function gmRenderStats() {
