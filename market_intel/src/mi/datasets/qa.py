@@ -5,7 +5,7 @@ import re
 from mi.db import now
 
 RANGES = {  # sanity bounds (value_num) per spec; outside => reject with reason
-    "engine_displacement_cc": (600, 8000), "engine_displacement_l": (0.6, 8.0), "power_kw": (30, 800),
+    "charging_kw": (1, 500), "engine_displacement_cc": (600, 8000), "engine_displacement_l": (0.6, 8.0), "power_kw": (30, 800),
     "power_hp": (40, 1000), "torque_nm": (60, 1500), "airbags": (1, 14), "transmission_speeds": (4, 10),
     "seating_capacity": (2, 30), "fuel_tank_l": (20, 200), "battery_kwh": (5, 200), "range_km": (50, 1500),
     "display_inch": (3, 20), "wheel_inch": (13, 24),

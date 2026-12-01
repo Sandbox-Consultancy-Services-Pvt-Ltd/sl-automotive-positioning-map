@@ -83,14 +83,15 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
             f.close()
             console.end()
         run_ids.append(pl.run_id)
-        if "vehicle" in (cfg.get("extractors") or {}):
+        spec_stats = None
+        if "vehicle" in (cfg.get("extractors") or {}).values():
             from mi.datasets.specs import build_specs
             console.begin("Extracting specs from PDFs")
             try:
-                build_specs(con, pl.sid, log=lambda *a: None, aliases=cfg.get("model_aliases"))
+                spec_stats = build_specs(con, pl.sid, log=lambda *a: None, aliases=cfg.get("model_aliases"))
             finally:
                 console.end()
-        line, w = sm.extract_summary(con, pl.sid)
+        line, w = sm.extract_summary(con, pl.sid, spec_stats)
         console.stage(3, "EXTRACT", "", line)
         warn(w)
         console.stage(4, "DEDUPE", "", sm.dedupe_summary(con, pl.sid, getattr(pl, "_discovered", None)))

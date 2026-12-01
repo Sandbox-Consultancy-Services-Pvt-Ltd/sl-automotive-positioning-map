@@ -184,7 +184,9 @@ def curate_vehicles(con, ids=None):
         # URL slug vs model name (hyphens ignored: "rav4-2026" == "Rav 4 - 2026"); catches pages whose title names another model
         a = re.sub(r"[^a-z0-9]", "", (p["source_url"] or "").rstrip("/").rsplit("/", 1)[-1].lower())
         b = re.sub(r"[^a-z0-9]", "", (p.get("model") or "").lower())
-        if a and b and not (a.startswith(b) or b.startswith(a)):
+        brand = re.sub(r"[^a-z0-9]", "", (p.get("brand") or "").lower())
+        names = {b, brand + b}                      # slugs often carry the brand: /product/byd-atto-1-dynamic/ for model "ATTO 1 (Dynamic)"
+        if a and b and not any(a.startswith(x) or x.startswith(a) for x in names):
             flags.append("slug_model_mismatch")
         row = {c: (json.dumps(p[c], ensure_ascii=False) if isinstance(p.get(c), (list, dict)) else clean_text(p.get(c)) if isinstance(p.get(c), str) else _num(p.get(c)) if isinstance(p.get(c), (int, float)) else "")
                for c in COLUMNS["vehicles"] if c not in ("description", "quality_flags")}
