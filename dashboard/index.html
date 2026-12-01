@@ -2253,6 +2253,48 @@
     #ov-pane-market .ov-marquee-track { gap: 44px !important; }
   }
 
+
+  /* ZERO-GAP BORDERLESS BRAND STRIP & LIVE EXECUTIVE SNAPSHOT (OVERVIEW) */
+  #ov-pane-market #hs-overview {
+    margin: -24px -28px 0 -28px !important;
+  }
+  @media (max-width: 900px) {
+    #ov-pane-market #hs-overview { margin: -16px -14px 0 -14px !important; }
+  }
+  #ov-pane-market .ov-brands-strip {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 16px 0 22px 0 !important;
+    margin: 0 0 18px 0 !important;
+  }
+  #ov-pane-market .ov-brands-head {
+    margin-bottom: 12px !important;
+  }
+  .ov-snap-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px;
+  }
+  @media (max-width: 960px) { .ov-snap-grid { grid-template-columns: 1fr; } }
+  .ov-snap-list { display: flex; flex-direction: column; gap: 10px; }
+  .ov-dist-row {
+    display: grid; grid-template-columns: 165px 1fr 48px; align-items: center; gap: 10px;
+    padding: 7px 10px; border-radius: 8px; cursor: pointer; transition: background 0.15s;
+  }
+  .ov-dist-row:hover { background: #EEF6FB; }
+  .ov-dist-name { font-size: 12.5px; font-weight: 700; color: #043248; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ov-dist-bar { height: 9px; border-radius: 99px; background: #E6F0F7; overflow: hidden; display: flex; }
+  .ov-dist-bar i { display: block; height: 100%; }
+  .ov-dist-cnt { font-size: 12px; font-weight: 800; color: #086288; text-align: right; font-variant-numeric: tabular-nums; }
+  .ov-gap-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 11px 13px; border-radius: 9px; background: #F5F9FC; border: 1px solid #D6E4EE;
+    border-left: 3.5px solid #086288; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .ov-gap-row:hover { background: #EEF6FB; border-color: #086288; }
+  .ov-gap-row h5 { font-size: 13px; font-weight: 700; color: #043248; margin-bottom: 2px; }
+  .ov-gap-row p { font-size: 11.4px; color: #526A7C; }
+
 </style>
 </head>
 <body>
@@ -2685,40 +2727,27 @@
             <div class="ov-marquee-track" id="overviewBrandGrid"></div>
           </div>
         </div>
+        <div class="ov-snap-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <div>
+                <div class="card-title">Leading Distributors by Tracked Line-Up</div>
+                <div class="card-sub" style="margin-bottom:0;">Click any distributor to open its full Company Profile (EV · Hybrid · ICE mix).</div>
+              </div>
+              <button class="reset-btn" onclick="document.getElementById('nav-companies').click()">All 28 &rarr;</button>
+            </div>
+            <div class="ov-snap-list" id="ovTopDistList"></div>
+          </div>
 
-        <div class="grid-3">
-          <div class="visual-card" onclick="document.getElementById('nav-ninebox').click()">
-            <img class="visual-card-img" src="https://images.unsplash.com/photo-1709620435533-56483034bdd4?auto=format&fit=crop&w=900&q=75" alt="Toyota Land Cruiser on a beach" loading="lazy">
-            <div class="visual-card-body">
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
               <div>
-                <div class="visual-card-kicker">Interactive Simulator</div>
-                <h4>9-Box Product Positioning Map</h4>
-                <p>Adjust live Budget &amp; Mid-Range LKR price ceilings to spot overcrowded ICE SUV boxes and open EV white spaces.</p>
+                <div class="card-title">Top Uncontested Market Gaps (Live Radar)</div>
+                <div class="card-sub" style="margin-bottom:0;">Underserved Sri Lankan Price &times; Powertrain cells auto-detected from 164 models.</div>
               </div>
-              <div class="visual-card-cta">Open 9-Box Simulator &rarr;</div>
+              <button class="reset-btn" onclick="document.getElementById('nav-features').click()">Open Matrix &rarr;</button>
             </div>
-          </div>
-          <div class="visual-card" onclick="document.getElementById('nav-features').click()">
-            <img class="visual-card-img" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=75" alt="Porsche 911 on a mountain road" loading="lazy">
-            <div class="visual-card-body">
-              <div>
-                <div class="visual-card-kicker">NEW • MECE Model-Level Map</div>
-                <h4>Price vs. Features Positioning</h4>
-                <p>Apples-to-apples scoring of 164 brand-new models across 6 MECE feature pillars (Comfort, Safety, Performance, Tech, Efficiency, Service) to expose exact market gaps.</p>
-              </div>
-              <div class="visual-card-cta">Open Price vs. Features &rarr;</div>
-            </div>
-          </div>
-          <div class="visual-card" onclick="document.getElementById('nav-scale').click()">
-            <img class="visual-card-img" src="https://images.unsplash.com/photo-1615829386703-e2bb66a7cb7d?auto=format&fit=crop&w=900&q=75" alt="Electric car charging on a city street" loading="lazy">
-            <div class="visual-card-body">
-              <div>
-                <div class="visual-card-kicker">Executive Playbook</div>
-                <h4>The SCALE Pathway Suite</h4>
-                <p>Blue Ocean Strategy Canvas, ERRC Action Grid, Innovator's Dilemma, and 70/20/10 Three Horizons roadmap.</p>
-              </div>
-              <div class="visual-card-cta">View SCALE Strategy &rarr;</div>
-            </div>
+            <div class="ov-snap-list" id="ovTopGapList"></div>
           </div>
         </div>
         </div><!-- /ov-pane-market -->
@@ -5514,9 +5543,51 @@
     btns.forEach(b => io.observe(document.getElementById(b.dataset.t)));
   })();
 
+
+  function renderOverviewSnapshot() {
+    const distEl = document.getElementById("ovTopDistList");
+    const gapEl = document.getElementById("ovTopGapList");
+    if (distEl) {
+      const byDist = {};
+      currentData.forEach(m => {
+        if (!byDist[m.Distributor]) byDist[m.Distributor] = { name: m.Distributor, ev: 0, hyb: 0, ice: 0, total: 0 };
+        byDist[m.Distributor].total++;
+        if (m.Powertrain === "EV") byDist[m.Distributor].ev++;
+        else if (m.Powertrain === "Hybrid") byDist[m.Distributor].hyb++;
+        else byDist[m.Distributor].ice++;
+      });
+      const top = Object.values(byDist).sort((a, b) => b.total - a.total).slice(0, 6);
+      const maxT = top[0]?.total || 1;
+      distEl.innerHTML = top.map(d => `
+        <div class="ov-dist-row" onclick="openCompanyByName('${d.name.split(' ')[0]}')" title="${d.name}: ${d.ev} EV, ${d.hyb} Hybrid, ${d.ice} ICE">
+          <div class="ov-dist-name">${d.name}</div>
+          <div class="ov-dist-bar">
+            ${d.ev ? `<i style="width:${(d.ev / maxT) * 100}%; background:#97D7FF;"></i>` : ""}
+            ${d.hyb ? `<i style="width:${(d.hyb / maxT) * 100}%; background:#4D8DBA;"></i>` : ""}
+            ${d.ice ? `<i style="width:${(d.ice / maxT) * 100}%; background:#043248;"></i>` : ""}
+          </div>
+          <div class="ov-dist-cnt">${d.total}</div>
+        </div>
+      `).join("");
+    }
+    if (gapEl && typeof detectAutoGaps === "function") {
+      const gaps = detectAutoGaps(currentData);
+      gapEl.innerHTML = gaps.map(g => `
+        <div class="ov-gap-row" onclick="document.getElementById('nav-features').click()">
+          <div>
+            <h5>${g.title}</h5>
+            <p>LKR ${g.x0}M–${g.x1}M • Target Score ${g.y0}+ (${g.pt})</p>
+          </div>
+          <span class="gap-pill">${g.count === 0 ? "OPEN" : g.count + " Rivals"}</span>
+        </div>
+      `).join("");
+    }
+  }
+
   // Initial setup
   renderLandingLogoWall();
   renderOverviewBrands();
+  renderOverviewSnapshot();
   renderOutlooks();
   renderOfferings();
   populateFilters(currentData);
