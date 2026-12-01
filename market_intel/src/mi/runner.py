@@ -22,7 +22,8 @@ def has_data(con, cfg) -> bool:
     return bool(con.execute("SELECT 1 FROM source_pages p JOIN sources s ON s.id=p.source_id WHERE s.name=? LIMIT 1", (cfg["name"],)).fetchone())
 
 
-def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetcher_factory=make_fetcher, tavily_factory=None) -> dict:
+def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetcher_factory=make_fetcher, tavily_factory=None,
+                announced_tavily=False) -> dict:
     """Returns {"ok": bool, "run_ids": [...], "warnings": int, "report": {...}}. Never raises for a single bad source."""
     t0, con = time.time(), connect(db)
     run_ids, warnings, failed, report = [], 0, [], {}
@@ -34,6 +35,13 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
             console.warn(m)
 
     tav = (tavily_factory or Tavily)(con)
+    if tav.enabled and hasattr(tav, "verify") and not announced_tavily:
+        verdict, msg = tav.verify()                    # free call; a rejected key is switched off so nothing is wasted or silently empty
+        if verdict is False:
+            warn([msg + ". Continuing without Tavily (no site mapping, no JavaScript-page extraction)."])
+            tav.key = ""
+        elif verdict is True:
+            console.say(msg)
     for cfg in cfgs:
         kind = "monitor" if has_data(con, cfg) else "baseline"
         console.header(f"{cfg['id']}  {cfg['name']}  ({kind})")
@@ -86,6 +94,8 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
         console.stage(3, "EXTRACT", "", line)
         warn(w)
         console.stage(4, "DEDUPE", "", sm.dedupe_summary(con, pl.sid, getattr(pl, "_discovered", None)))
+    if tav.enabled and getattr(tav, "skipped", 0):
+        warn([f"Tavily was skipped {tav.skipped} time(s): the monthly credit cap ({tav.monthly_cap:g}) is reached. Raise TAVILY_MONTHLY_CAP in .env to continue."])
     if publish and run_ids:
         console.header("all sources")
         console.begin("Cleaning, de-duplicating and writing datasets")

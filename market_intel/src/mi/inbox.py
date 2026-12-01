@@ -78,7 +78,7 @@ def _common_dir(urls) -> str:
     return "/" + "/".join(common) + ("/" if common else "")
 
 
-def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company") -> dict:
+def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company", no_tavily_reason=None) -> dict:
     """Apply an inbox to sources.yaml. Returns a report dict (see format_report)."""
     path = path or REGISTRY_PATH
     entries, st = parse(text)
@@ -145,7 +145,7 @@ def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="offic
             rep["known"].append(val)
             continue
         if tavily is None or not tavily.enabled:
-            rep["unresolved"].append((val, "no TAVILY_API_KEY: add its website URL instead"))
+            rep["unresolved"].append((val, no_tavily_reason or "no TAVILY_API_KEY: add its website URL instead"))
             continue
         res = tavily.search(f"{val} official website Sri Lanka", max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
         cands = registry.candidates_from_search(res, val)

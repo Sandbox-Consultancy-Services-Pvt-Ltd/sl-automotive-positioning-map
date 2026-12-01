@@ -11,7 +11,11 @@ DEFAULTS = {
     "priority": "high",
     "interval_min": 180,
     "allowed_domains": [],
-    "discovery": ["sitemap", "wp_rest", "rss"],
+    "discovery": ["sitemap", "wp_rest", "rss", "links"],
+    "link_depth": 2,                # "links" discovery: follow the home page navigation this many levels...
+    "link_cap": 30,                 # ...fetching at most this many pages
+    "tavily_map_limit": 100,        # pages per Tavily map call (about 1 credit per 10 pages)
+    "limit": None,                  # test mode: process at most N pages and N files per source (python -m mi run --limit N)
     "min_delay": 1.5,
     "timeout": 20,
     "retries": 3,
@@ -87,6 +91,8 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
         if entry.get(k):
             cfg[k] = entry[k]
     cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (entry.get("extract") or [])}}
+    if not prof:   # auto mode: also let Tavily map the site (uses free credits; skipped without a key or when the monthly cap is reached)
+        cfg["discovery"] = list(cfg["discovery"]) + ["tavily_map"]
     # explicit URLs are fetched as "seeds". With a profile (hand-tuned site) only the extras are seeded, so existing behaviour is unchanged;
     # without one the start URLs are seeded too, which makes a site with no sitemap/REST/RSS still work.
     cfg["seed_urls"] = extra + (urls[1:] if prof else urls)

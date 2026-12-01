@@ -4,6 +4,7 @@ Everything here is derived from the DB / the objects the pipeline already produc
 plain strings so they can be unit-tested; `Console` only decides what is printed (quiet / normal / verbose)."""
 import re
 import sys
+from urllib.parse import urlsplit
 from collections import Counter
 
 STAGES = 6
@@ -84,8 +85,8 @@ def discover_summary(con, sid, discovered, errors=()):
         line += f" · excluded {sum(excl.values())} ({', '.join(f'{k} {v}' for k, v in excl.most_common(3))})"
     warns, na = [], []
     for e in errors:   # a 404 on an optional entry point (no feed / not WordPress) is normal, not a problem
-        if "http 404" in e and e.startswith(("sitemap ", "rss ", "wp_rest types")):
-            na.append(e.split()[0].rstrip(":"))
+        if re.search(r"http (401|403|404)", e) and e.startswith(("sitemap ", "rss ", "wp_rest")):
+            na.append("wp_rest (some private post types)" if e.startswith("wp_rest") and not e.startswith("wp_rest types") else e.split()[0].rstrip(":"))
         else:
             warns.append(f"discovery: {e}")
     if na:
@@ -97,13 +98,15 @@ def discover_summary(con, sid, discovered, errors=()):
 
 # ------------------------------------------------------------------ stage 2
 def fetch_summary(con, run_id, http_requests=None):
-    pages, files, removed = Counter(), Counter(), 0
-    for r in con.execute("SELECT event,reason FROM url_events WHERE run_id=?", (run_id,)):
-        e, why = r["event"], r["reason"]
+    pages, files, removed, robots = Counter(), Counter(), 0, Counter()
+    for r in con.execute("SELECT event,reason,url FROM url_events WHERE run_id=?", (run_id,)):
+        e, why, url = r["event"], r["reason"], r["url"]
         if e in ("discovered_new", "excluded"):
             continue
         if e == "removed":
             removed += 1
+        elif "blocked by robots.txt" in (why or ""):
+            robots[urlsplit(url).hostname or "?"] += 1
         elif is_file_event(e, why):
             files[{"new_file": "new", "updated_file": "updated", "skipped_dup": "duplicate"}.get(e, e)] += 1
         else:
@@ -112,9 +115,14 @@ def fetch_summary(con, run_id, http_requests=None):
     line = f"pages {counts(pages, order) if pages else 'none fetched'}  |  files {counts(files, order) if files else 'none'}"
     if removed:
         line += f"  |  removed {removed}"
+    if robots:
+        line += f"  |  blocked by robots.txt {sum(robots.values())}"
     if http_requests is not None:
         line += f"  |  {http_requests} HTTP requests"
     warns = []
+    if robots:
+        warns.append(f"{sum(robots.values())} URL(s) were not downloaded because the site's robots.txt forbids bots "
+                     f"({', '.join(f'{h} {n}' for h, n in robots.most_common(3))}). We respect robots.txt; ask the site owner or add the data by hand.")
     total = sum(pages.values()) + sum(files.values())
     failed = pages["failed"] + files["failed"]
     if failed and total and failed / total > 0.1:
