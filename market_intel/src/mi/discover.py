@@ -33,6 +33,48 @@ def seeds(urls):
     return [Disc(normalize(u), "seeds", "pdf" if u.lower().split("?")[0].endswith(".pdf") else None) for u in urls]
 
 
+_ASSET = re.compile(r"\.(?:jpe?g|png|gif|svg|webp|ico|css|js|mjs|json|xml|woff2?|ttf|eot|mp[34]|avi|mov|zip|rar|gz|docx?|xlsx?|pptx?)(?:\?|$)", re.I)
+
+
+def links(fetcher, base_url, errors, allowed, depth=2, cap=30, max_urls=600):
+    """Same-site links found by following the site's own navigation from the home page (breadth-first, `depth` levels,
+    at most `cap` pages fetched). Catches model pages and brochures that no sitemap, feed or API lists."""
+    from urllib.parse import urlsplit
+
+    from mi.clean import clean_html
+    from mi.safety import host_allowed
+    start = normalize(base_url)
+    seen, out, frontier, fetched = {start}, [], [start], 0
+    for level in range(max(depth, 1)):
+        nxt = []
+        for page in frontier:
+            if fetched >= cap:
+                return out
+            r = fetcher.get(page)
+            fetched += 1
+            if not r.ok:
+                if level == 0:
+                    errors.append(f"links {page}: {r.error}")
+                continue
+            ct = (r.headers.get("content-type") or "").lower()
+            if ct and "html" not in ct:
+                continue
+            for raw in clean_html(r.text, page).links:
+                u = normalize(raw)
+                p = urlsplit(u)
+                if p.scheme not in ("http", "https") or not host_allowed(p.hostname or "", allowed) or _ASSET.search(u) or u in seen:
+                    continue
+                seen.add(u)
+                is_pdf = p.path.lower().endswith(".pdf")
+                out.append(Disc(u, "links", "pdf" if is_pdf else None))
+                if not is_pdf:
+                    nxt.append(u)
+                if len(out) >= max_urls:
+                    return out
+        frontier = nxt
+    return out
+
+
 def sitemap(fetcher, base_url, errors, sitemap_url=None, depth=0):
     out = []
     start = sitemap_url or base_url.rstrip("/") + "/sitemap_index.xml"

@@ -141,8 +141,10 @@ class Pipeline:
                 found += dsc.rss(self.f, base, self.errors)
             elif m == "seeds":
                 found += dsc.seeds(c.get("seed_urls") or [])
+            elif m == "links":
+                found += dsc.links(self.f, base, self.errors, c["allowed_domains"], c.get("link_depth", 2), c.get("link_cap", 30))
             elif m == "tavily_map" and self.tav and self.tav.enabled:
-                found += [dsc.Disc(normalize(u), "tavily_map") for u in self.tav.map(base)]
+                found += [dsc.Disc(normalize(u), "tavily_map") for u in self.tav.map(base, limit=c.get("tavily_map_limit", 100))]
             if len(found) > before:
                 self.discovery_ok = True
         merged: dict[str, dsc.Disc] = {}
@@ -216,6 +218,8 @@ class Pipeline:
 
     def process_pages(self):
         pages = self.con.execute("SELECT * FROM source_pages WHERE source_id=? AND status IN ('active','error') ORDER BY id", (self.sid,)).fetchall()
+        if self.cfg.get("limit"):                      # test mode (--limit N): look at only the first N pages
+            pages = pages[:self.cfg["limit"]]
         thin = []
         for i, p in enumerate(pages):
             self._progress("pages", i, len(pages), p["url"])
@@ -371,6 +375,8 @@ class Pipeline:
             u = normalize(u)
             if host_allowed(urlsplit(u).hostname or "", self.cfg["allowed_domains"]):
                 cands.setdefault(u, None)
+        if self.cfg.get("limit"):
+            cands = dict(sorted(cands.items())[:self.cfg["limit"]])
         FileProcessor(self).run(cands)
 
     # ---------- reporting ----------

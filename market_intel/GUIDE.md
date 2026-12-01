@@ -28,6 +28,9 @@ Check it works: `python -m pytest tests -q` (about 80 tests, offline, no network
 
 **Tavily key (optional).** Put `TAVILY_API_KEY=...` in `.env`. It is only needed to look up a company *name*, for JavaScript-only pages,
 and for `mi prices`. Never commit `.env` (it is git-ignored).
+Every `go` / `run` **checks the key first** (a free call): a rejected key (HTTP 401) is reported in red/yellow and Tavily is skipped for that run, so you are never
+left with silently empty results. Tavily use is capped at 900 credits per month by default (free plan = 1,000; change with `TAVILY_MONTHLY_CAP` in `.env`).
+Where Tavily is used: mapping a site's pages (about 1 credit per 10 pages), extracting JavaScript-only pages, and looking up company names.
 
 ## 2. The daily workflow
 
@@ -136,6 +139,7 @@ Output options for `go` and `run`: `--plain` (no colours/bars/spinners), `-q` (w
 | `-q`, `--quiet` | `run` / `go`: warnings + final line only | off |
 | `-v`, `--verbose` | `run` / `go`: print every URL outcome | off |
 | `--with-text` | `run` / `go` / `publish`: also write `page_text.jsonl` | off |
+| `--limit <N>` | `run` / `go`: **test mode**, process at most N pages and N files per source (discovery still runs fully). Combine with `--db <tmp>/db.sqlite --out <tmp>/ds` to test without touching real data. | off |
 | `--inbox <file>` | `go`: list file to read | `inbox.txt` |
 | `--name <text>` | `add`: display name | derived from the domain |
 | `--kind <kind>` | `add` / `go`: `official_company`, `distributor`, `marketplace`, `news` | `official_company` |
@@ -247,7 +251,14 @@ A teammate who pulls gets the cleaned data immediately. The raw DB and PDFs are 
 | `skipped: another run is active` | A previous run is still going; a crashed run's lock frees itself after 2 hours. |
 | `check` reports a mismatch | Someone edited `datasets/` by hand: re-run `python -m mi go`. |
 | Garbled characters (`â€“`) in PowerShell | Only display; the files are valid UTF-8. Open them in VS Code. |
-| Source returns almost nothing | Probably JavaScript-rendered: set `TAVILY_API_KEY`, or add the site's key pages with `add-url`. |
+| Source returns almost nothing | Probably JavaScript-rendered: set a valid `TAVILY_API_KEY`, or add the site's key pages with `add-url`. |
+| `Tavily REJECTED the API key (HTTP 401)` | The key in `.env` is invalid or revoked. Create a new one at https://app.tavily.com and replace the value. |
+| `N URL(s) ... robots.txt forbids bots` | The site tells crawlers not to fetch those URLs. We obey it. (A CDN that answers `403 AccessDenied` for robots.txt just has no robots.txt and is crawled.) |
+| Want a quick safe trial of a site | `python -m mi run --source <id> --limit 10 --db $TMP/db.sqlite --out $TMP/ds` (use any temp folder). |
+
+**How much a source collects ("everything we can find").** Auto mode combines: sitemap, WordPress API, RSS, **following the site's own navigation links**
+(2 levels, up to 30 pages), Tavily site mapping (when the key is valid), and every URL you list. On the first live test, `kia.lk` went from the 13 pages
+listed in the inbox to 524 discovered URLs.
 
 ## 8. Where the code is
 `src/mi/`: `cli.py` (commands) · `inbox.py` (inbox parsing) · `registry.py` + `config.py` (sources.yaml) · `runner.py` + `summary.py` (pipeline + report) ·

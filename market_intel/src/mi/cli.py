@@ -116,11 +116,18 @@ def go_cmd(a):
         raise RegistryError(f"{path} not found: create it and list websites / company names, one per line")
     con = connect(a.db)
     tav = Tavily(con)
-    rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind)
+    verdict, vmsg = tav.verify() if tav.enabled else (False, tavily_status(False))
+    if verdict is False:
+        tav.key = ""                                   # rejected or missing: do not waste calls on it this run
+    rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind,
+                     no_tavily_reason=vmsg if verdict is False else None)
     console = make_console(a.quiet, a.verbose, a.plain)
     if not a.quiet:
         console.report(inbox.format_report(rep, path.name))
-        console.say(tavily_status(tav.enabled))
+        console.say(vmsg)
+    elif verdict is False:
+        console.warn(vmsg)
+    a.announced_tavily = True
     a.all = True
     return run_cmd(a, console)
 
@@ -136,6 +143,8 @@ def run_cmd(a, console=None):
             raise RegistryError("no enabled sources; add one with: python -m mi add https://site.lk/")
     else:
         cfgs = [get_source(a.source or default_source())]
+    for c in cfgs:
+        c["limit"] = a.limit
     if a.dry_run:                                   # look, don't collect
         for c in cfgs:
             f = make_fetcher(c)
@@ -144,7 +153,7 @@ def run_cmd(a, console=None):
             finally:
                 f.close()
         return 0
-    res = run_sources(cfgs, a.db, a.out, console, with_text=a.with_text)
+    res = run_sources(cfgs, a.db, a.out, console, with_text=a.with_text, announced_tavily=getattr(a, "announced_tavily", False))
     return 0 if res["ok"] else 1
 
 
@@ -267,6 +276,7 @@ def _main(argv=None):
     ap.add_argument("--inbox", default=str(ROOT / "inbox.txt"), help="go: the list of websites/names to collect from")
     ap.add_argument("--all", action="store_true", help="run: every enabled source in sources.yaml")
     ap.add_argument("--dry-run", action="store_true", help="run: probe only, collect nothing")
+    ap.add_argument("--limit", type=int, metavar="N", help="run/go: TEST MODE, process at most N pages and N files per source")
     ap.add_argument("--plain", action="store_true", help="run/go: plain text output (no colours, bars or spinners)")
     ap.add_argument("-q", "--quiet", action="store_true", help="run: warnings + final line only")
     ap.add_argument("-v", "--verbose", action="store_true", help="run: also print every URL outcome")

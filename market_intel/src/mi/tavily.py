@@ -3,6 +3,7 @@ with the credits Tavily reports (include_usage=true). Docs: https://docs.tavily.
 (extract: 1 credit / 5 URLs basic, 2 / 5 advanced; map: 1 / 10 pages; failed URLs not billed)."""
 import json
 import os
+from datetime import datetime, timezone
 
 import httpx
 
@@ -12,8 +13,12 @@ API = "https://api.tavily.com"
 
 
 class Tavily:
-    def __init__(self, con, run_id=None, api_key=None, transport=None, base=API):
+    def __init__(self, con, run_id=None, api_key=None, transport=None, base=API, monthly_cap=None):
         self.con, self.run_id, self.base = con, run_id, base
+        # free plan = 1,000 credits/month; stop at 900 by default (override: TAVILY_MONTHLY_CAP). Counted from THIS database's api_calls,
+        # so teammates sharing one key should split the budget.
+        self.monthly_cap = monthly_cap if monthly_cap is not None else float(os.environ.get("TAVILY_MONTHLY_CAP") or 900)
+        self.skipped = 0
         self.key = api_key if api_key is not None else os.environ.get("TAVILY_API_KEY", "")
         self.client = httpx.Client(timeout=60, transport=transport)
 
@@ -25,9 +30,43 @@ class Tavily:
         self.con.execute("INSERT INTO api_calls(run_id,provider,endpoint,n_urls,credits,ok,detail,ts) VALUES(?,?,?,?,?,?,?,?)",
                          (self.run_id, "tavily", endpoint, n_urls, credits, int(ok), detail[:500], now()))
 
+    def verify(self):
+        """Check the key with GET /usage (costs no credits). -> (True|False|None, message); never includes the key.
+        False = Tavily rejected it (401/403): callers should stop using Tavily. None = could not tell (network/other)."""
+        if not self.enabled:
+            return False, "no API key"
+        try:
+            r = self.client.get(f"{self.base}/usage", headers={"Authorization": f"Bearer {self.key}"})
+        except httpx.HTTPError as e:
+            return None, f"could not reach Tavily to check the key ({type(e).__name__})"
+        if r.status_code in (401, 403):
+            return False, (f"Tavily REJECTED the API key (HTTP {r.status_code}: missing or invalid key). Create a new key at "
+                           "https://app.tavily.com and put it in market_intel/.env as TAVILY_API_KEY=...")
+        if r.status_code != 200:
+            return None, f"Tavily answered HTTP {r.status_code} when checking the key"
+        try:
+            d = r.json()
+            acc, key = d.get("account") or {}, d.get("key") or {}
+            used, limit = acc.get("plan_usage", key.get("usage")), acc.get("plan_limit", key.get("limit"))
+        except ValueError:
+            used = limit = None
+        if isinstance(used, (int, float)) and isinstance(limit, (int, float)):
+            self.remote_used = float(used)           # shared by everyone using this key, so it also protects against teammates' usage
+            return True, f"Tavily key accepted: {used:g} of {limit:g} credits used this period"
+        return True, "Tavily key accepted"
+
+    def month_spent(self) -> float:
+        first = datetime.now(timezone.utc).strftime("%Y-%m-01T00:00:00Z")
+        local = float(self.con.execute("SELECT COALESCE(SUM(credits),0) FROM api_calls WHERE provider='tavily' AND ts>=?", (first,)).fetchone()[0] or 0)
+        return max(local, getattr(self, "remote_used", 0.0))
+
     def _post(self, endpoint, body, n_urls):
         if not self.enabled:
             raise RuntimeError("TAVILY_API_KEY not set")
+        if self.month_spent() >= self.monthly_cap:      # never burn the whole free plan
+            self.skipped += 1
+            self._log(endpoint, n_urls, 0, False, "skipped: monthly credit cap reached")
+            return None
         body = {**body, "include_usage": True}
         try:
             r = self.client.post(f"{self.base}/{endpoint}", json=body,
