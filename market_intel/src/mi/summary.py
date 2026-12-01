@@ -196,6 +196,16 @@ def clean_summary(rep: dict):
     return DOT.join(bits), warns
 
 
+def source_publish_summary(rep: dict, sid: str, out_dir):
+    """The PUBLISH line for ONE source, printed as soon as that source is finished and saved."""
+    n = (rep.get("shard_rows") or {}).get(sid, {})
+    names = {"vehicles.csv": "vehicles", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices", "qa_rejects.csv": "rejects",
+             "pages_index.csv": "pages", "files_manifest.csv": "files"}
+    line = f"{out_dir}sources/{sid}/  saved: " + DOT.join(f"{label} {n[f]}" for f, label in names.items() if f in n)
+    ch = [c.split("/", 1)[1] for c in rep.get("changed_files") or []]
+    return line + (f"  \u2192  changed: {', '.join(ch)}" if ch else "  \u2192  no changes (git diff will be empty)")
+
+
 def publish_summary(rep: dict, out_dir):
     rows = rep["rows"]
     names = {"vehicles.csv": "vehicles", "vehicle_specs_resolved.csv": "specs_resolved", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices",

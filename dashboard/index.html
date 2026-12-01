@@ -1265,34 +1265,102 @@
   html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
   ::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
-  .lp-drive { height: 320vh; min-height: 0; padding: 0; display: block; position: relative; overflow: visible; background: #042538; }
+  .lp-drive { height: 225vh; min-height: 0; padding: 0; display: block; position: relative; overflow: visible; background: #031B29; }
   .drive-stage {
     position: sticky; top: 0; height: 100vh; overflow: hidden;
     display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-    padding: 104px 24px 34px 24px;
-    background: radial-gradient(120% 80% at 50% 60%, #0D4A68 0%, #042538 55%, #021520 100%);
+    padding: 96px 24px 28px 24px;
+    background: linear-gradient(180deg,
+      #042538 0%,
+      #164C6B 22%,
+      #5B92B0 48%,
+      #9CC2D8 65%,
+      #144B6A 68%,
+      #072C42 82%,
+      #021520 100%);
   }
-  .drive-car { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity, filter; transform-origin: 50% 62%; }
-  .drive-car:first-child { opacity: 1; }
-  .drive-car img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center 58%); display: block; }
-  .drive-stage .hero-vignette { z-index: 2; }
-  .drive-stage .hero-top, .drive-stage .drive-foot { position: relative; z-index: 4; }
-  .drive-foot { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 520px; }
-  .drive-caption { text-align: center; min-height: 52px; }
-  .drive-num { font-size: 11px; font-weight: 800; letter-spacing: 3px; color: var(--ice); text-transform: uppercase; }
-  .drive-label { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: #FFFFFF; text-shadow: 0 6px 20px rgba(3,27,41,.6); transition: opacity .3s; }
-  .drive-track { display: flex; gap: 8px; width: 180px; }
-  .drive-track span { flex: 1; height: 3px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .drive-horizon {
+    position: absolute; left: 0; right: 0; width: 100%; top: 44%; height: 26%; pointer-events: none; z-index: 1; opacity: 0.42;
+  }
+  .drive-floor-sheen {
+    position: absolute; left: 0; right: 0; top: 66%; bottom: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(70% 55% at 50% 0%, rgba(151, 215, 255, 0.24) 0%, rgba(4, 37, 56, 0) 75%);
+  }
+  .drive-headline-wrap {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding-top: clamp(106px, 14vh, 148px);
+    text-align: center;
+    will-change: transform;
+  }
+  .drive-reveal-sub {
+    margin-top: 22px; opacity: 0; transform: translateY(18px);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    pointer-events: auto; will-change: opacity, transform;
+  }
+  .drive-reveal-sub p {
+    margin: 0; font-size: clamp(13.5px, 1.3vw, 16px); font-weight: 500;
+    color: rgba(235, 247, 255, 0.9); max-width: 560px; line-height: 1.55;
+    text-shadow: 0 2px 14px rgba(2, 18, 28, 0.65);
+  }
+  .drive-reveal-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px; border-radius: 99px; border: none;
+    background: #FFFFFF; color: #043248; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 10px 28px rgba(2, 18, 28, 0.36);
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .drive-reveal-cta:hover { background: #97D7FF; color: #031B29; transform: translateY(-2px); }
+
+  /* REAL DRIVING SUV RIG WITH PHYSICALLY SPINNING ALLOY WHEELS */
+  .drive-suv-layer {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    padding-top: clamp(72px, 12vh, 128px);
+  }
+  .drive-suv-rig {
+    position: relative;
+    width: min(74vw, 940px);
+    aspect-ratio: 946 / 404;
+    will-change: transform;
+  }
+  .drive-suv-shadow {
+    position: absolute; left: 8%; right: 6%; bottom: -4%; height: 18%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(2, 15, 24, 0.84) 0%, rgba(2, 15, 24, 0.42) 55%, transparent 78%);
+    filter: blur(6px);
+  }
+  .drive-suv-beam {
+    position: absolute; right: -22%; top: 44%; width: 28%; height: 26%;
+    background: radial-gradient(ellipse 90% 55% at 0% 50%, rgba(255, 248, 224, 0.55) 0%, rgba(151, 215, 255, 0.18) 55%, transparent 80%);
+    clip-path: polygon(0 32%, 100% 0, 100% 100%, 0 68%);
+    opacity: 0.35; transition: opacity 0.2s;
+  }
+  .drive-suv-body {
+    position: relative; z-index: 2; width: 100%; height: 100%; display: block;
+    filter: drop-shadow(0 18px 28px rgba(2, 18, 28, 0.45));
+  }
+  .drive-suv-wheel {
+    position: absolute; z-index: 3;
+    width: 16.279%; height: 38.119%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    transform-origin: center center;
+    will-change: transform;
+    display: block;
+  }
+  .drive-suv-wheel.rear { left: 22.727%; top: 78.465%; }
+  .drive-suv-wheel.front { left: 82.558%; top: 78.465%; }
+
+  .drive-stage .hero-vignette { z-index: 4; pointer-events: none; }
+  .drive-stage .drive-eyebrow, .drive-stage .drive-foot { position: relative; z-index: 5; }
+  .drive-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 520px; transition: opacity 0.25s; }
+  .drive-track { display: flex; width: 160px; }
+  .drive-track span { flex: 1; height: 3px; background: rgba(255,255,255,.22); border-radius: 99px; overflow: hidden; }
   .drive-track span i { display: block; height: 100%; width: 0; background: var(--ice); }
   @media (max-width: 760px) {
-    .drive-stage { padding: 88px 16px 26px 16px; background: linear-gradient(180deg, #031B29 0%, #0B4562 50%, #031B29 100%); }
-    .drive-car img { position: absolute; top: 52%; left: -8%; width: 116%; height: auto; transform: translateY(-50%); object-fit: initial;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%), linear-gradient(90deg, transparent 4%, #000 14%, #000 86%, transparent 96%);
-      -webkit-mask-composite: source-in;
-              mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%), linear-gradient(90deg, transparent 4%, #000 14%, #000 86%, transparent 96%);
-              mask-composite: intersect; }
-    .drive-stage .hero-vignette { background: linear-gradient(180deg, rgba(3,27,41,.55) 0%, rgba(3,27,41,0) 30%, rgba(3,27,41,0) 70%, rgba(3,27,41,.7) 100%); }
-    .drive-label { font-size: 18px; }
+    .drive-stage { padding: 84px 16px 24px 16px; }
+    .drive-suv-rig { width: 92vw; }
+    .drive-headline-wrap { padding-top: 112px; }
   }
 
   /* square blue era tag (no rounded pill) */
@@ -2752,9 +2820,312 @@
   @media (max-width: 900px) { .sheet-frame { height: 460px; } }
 
 
+
+  /* ===== CEO LENS: compare block, scoreboard, 4-card brief ===== */
+  #ov-pane-ceo #hs-overview { margin: 0 0 6px 0 !important; }
+  #ov-pane-ceo .ceo-logo-strip { margin: 0 0 4px 0 !important; }
+  .ceo-compare {
+    background: #FFFFFF; border-radius: 20px; box-shadow: var(--soft); padding: 18px 20px 12px 20px;
+    margin: 0 0 22px 0; transition: box-shadow 0.3s;
+  }
+  .ceo-compare.flash { animation: ccFlash 0.9s ease; }
+  @keyframes ccFlash { 0% { box-shadow: 0 0 0 0 rgba(8, 98, 136, 0.55); } 100% { box-shadow: 0 0 0 14px rgba(8, 98, 136, 0); } }
+  .ceo-compare-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .ceo-compare-head h3 { font-size: 17px; font-weight: 800; color: #043248; margin: 0; }
+  .ceo-compare-head h3 em { font-style: normal; font-size: 12px; font-weight: 800; color: #4D8DBA; margin: 0 6px; text-transform: uppercase; }
+  .ceo-compare-hint { font-size: 11.5px; color: #6B8496; }
+  .ceo-compare-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: center; }
+  .cc-a { color: #086288; } .cc-b { color: #4D8DBA; }
+  .ceo-score { background: #F4F9FC; border-radius: 16px; padding: 14px 16px; }
+  .cs-verdict { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .cs-verdict b { font-size: 30px; font-weight: 800; line-height: 1; }
+  .cs-verdict b:first-child { color: #086288; } .cs-verdict b:last-child { color: #4D8DBA; text-align: right; }
+  .cs-verdict span { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #043248; }
+  .cs-verdict i { display: none; }
+  .cs-names { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+  .cs-names span { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cs-names span:last-child { text-align: right; }
+  .cs-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #DCE8F1; font-size: 12.5px; }
+  .cs-row span { font-size: 10.5px; font-weight: 700; color: #6B8496; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; }
+  .cs-row b { font-weight: 700; color: #4D6B80; }
+  .cs-row b:last-child { text-align: right; }
+  .cs-row b.win { color: #043248; font-weight: 800; }
+  .cs-row b.win::after { content: " \25B2"; font-size: 9px; color: #086288; }
+  #ceoActionGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ceo-act-stat { font-size: 26px; font-weight: 800; line-height: 1.05; margin: 8px 0 6px 0; color: #FFFFFF; letter-spacing: -0.02em; }
+  #ceoBriefPanel .ceo-act-card h5 { font-size: 14px; }
+  @media (max-width: 1200px) { #ceoActionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .ceo-compare-body { grid-template-columns: 1fr; }
+    #ceoActionGrid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== COMPANY PROFILES: one-page sections, model tiles, slide-in drawer ===== */
+  .co-secnav {
+    position: sticky; top: 74px; z-index: 20; display: inline-flex; gap: 4px; padding: 5px; margin: 18px 0 6px 0;
+    background: #FFFFFF; border-radius: 99px; box-shadow: var(--soft);
+  }
+  .co-secnav button { border: none; background: transparent; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #086288; cursor: pointer; }
+  .co-secnav button:hover { background: #E6F3FB; }
+  .co-sec { margin-top: 18px; scroll-margin-top: 140px; }
+  .co-sec-h { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DBA; margin: 6px 0 12px 0; }
+  .co-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .co-tile {
+    display: flex; flex-direction: column; background: #FFFFFF; border-radius: 16px; overflow: hidden; cursor: pointer;
+    box-shadow: var(--soft); transition: transform 0.18s, box-shadow 0.18s; outline: none; min-width: 0;
+  }
+  .co-tile:hover, .co-tile:focus-visible { transform: translateY(-3px); box-shadow: var(--soft-hover); }
+  .co-tile.active { box-shadow: 0 0 0 3px #086288, var(--soft-hover); }
+  .co-tile-photo { display: block; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #EEF5FA, #DCEAF4); }
+  .co-tile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .co-tile-body { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px 14px; }
+  .co-tile-name { font-size: 14px; font-weight: 800; color: #043248; }
+  .co-tile-meta { font-size: 11.5px; color: #6B8496; }
+  .co-tile-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; }
+  .co-tile-row b { font-size: 13px; color: #043248; }
+  .co-tile-score { font-size: 17px; font-weight: 800; color: #086288; }
+  .co-tile-score small { font-size: 11px; font-weight: 800; margin-left: 5px; }
+  .co-tile-score small.up { color: #086288; } .co-tile-score small.down { color: #4D8DBA; }
+
+  .md-back { position: fixed; inset: 0; z-index: 400; background: rgba(3, 27, 41, 0.45); opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+  .md-back.open { opacity: 1; visibility: visible; }
+  .md-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 401; width: min(620px, 100vw);
+    background: #FFFFFF; box-shadow: -24px 0 60px rgba(3, 27, 41, 0.28);
+    transform: translateX(104%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column;
+  }
+  .md-drawer.open { transform: none; }
+  .md-drawer-in { flex: 1; overflow-y: auto; padding: 18px 24px 28px 24px; }
+  body.md-lock { overflow: hidden; }
+  .mdd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: sticky; top: -18px; background: #FFFFFF; padding: 6px 0; z-index: 2; }
+  .mdd-step { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #4D6B80; }
+  .mdd-step button, .mdd-close {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D6E4EE; background: #FFFFFF; color: #043248;
+    display: grid; place-items: center; cursor: pointer; padding: 0; font-size: 20px; line-height: 1;
+  }
+  .mdd-step button:hover, .mdd-close:hover { background: #043248; color: #FFFFFF; border-color: #043248; }
+  .md-drawer .mp-photo { height: auto; aspect-ratio: 16 / 9; margin-bottom: 12px; }
+  .mdd-name { font-size: 22px; font-weight: 800; color: #043248; line-height: 1.2; }
+  .mdd-meta { font-size: 12.5px; color: #6B8496; margin: 4px 0 14px 0; }
+  .md-drawer .sheet-frame { height: calc(100vh - 330px); min-height: 420px; }
+
+  /* specificity overrides for the new CEO brief grid and model tiles */
+  #ov-pane-ceo #ceoBriefPanel #ceoActionGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1200px) { #ov-pane-ceo #ceoBriefPanel #ceoActionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { #ov-pane-ceo #ceoBriefPanel #ceoActionGrid { grid-template-columns: 1fr; } }
+  #coBody .co-tile .co-tile-photo { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+  #coBody .co-tile .co-tile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #coBody .co-tile .co-tile-name { font-size: 14px; font-weight: 800; color: #043248; line-height: 1.3; }
+  #coBody .co-tile .co-tile-meta { font-size: 11.5px; font-weight: 500; color: #6B8496; }
+  #coBody .co-tile .co-tile-row b { font-size: 13px; font-weight: 800; color: #043248; }
+  #coBody .co-tile .co-tile-score { font-size: 17px; font-weight: 800; color: #086288; }
+  #coBody .co-tile .co-tile-score small { font-size: 11px; font-weight: 800; margin-left: 5px; }
+
+  /* ===== MAP: supply lines + country box with flag hero ===== */
+  .gm-arc { fill: none; stroke: rgba(151, 215, 255, 0.16); stroke-width: 1.1; transition: opacity 0.35s, stroke 0.35s; }
+  .gm-arc-flow {
+    fill: none; stroke: #97D7FF; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 10;
+    animation: gmFlow 1.5s linear infinite; opacity: 0.55; transition: opacity 0.35s, stroke-width 0.35s, stroke 0.35s;
+  }
+  @keyframes gmFlow { to { stroke-dashoffset: -24; } }
+  .gm-particle { fill: #E6F6FF; transition: opacity 0.35s; }
+  .gm-hero.has-focus .gm-arc:not(.is-active), .gm-hero.has-focus .gm-arc-flow:not(.is-active) { opacity: 0.18; }
+  .gm-hero.has-focus .gm-particle:not(.is-active) { opacity: 0.25; }
+  .gm-arc-flow.is-active { opacity: 1; stroke: #FFFFFF; stroke-width: 2.4; filter: drop-shadow(0 0 5px #97D7FF); }
+  .gm-arc.is-active { stroke: rgba(151, 215, 255, 0.5); }
+
+  #gmCard.gm-card {
+    width: 360px; padding: 0; overflow-y: auto; overflow-x: hidden; max-height: calc(100% - 8px);
+    scrollbar-width: thin; scrollbar-color: rgba(151, 215, 255, 0.35) transparent;
+  }
+  .gmc-hero { position: relative; padding: 20px 20px 16px 20px; overflow: hidden; isolation: isolate; border-bottom: 1px solid rgba(151, 215, 255, 0.18); }
+  .gmc-hero::before { content: ""; position: absolute; inset: -30px; z-index: -2; background: var(--flag) center / cover; filter: blur(22px) saturate(1.1); opacity: 0.5; }
+  .gmc-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(3, 27, 41, 0.35), rgba(3, 27, 41, 0.88)); }
+  .gmc-flag { width: 64px; height: 44px; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.4); display: block; margin-bottom: 12px; }
+  .gmc-kick { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #97D7FF; }
+  .gmc-hero .gmc-name { font-size: 26px; font-weight: 800; color: #FFFFFF; line-height: 1.1; margin: 4px 0 12px 0; padding-right: 0; }
+  .gmc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .gmc-stats div { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(151, 215, 255, 0.18); border-radius: 10px; padding: 7px 6px; text-align: center; }
+  .gmc-stats b { display: block; font-size: 17px; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
+  .gmc-stats span { font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(214, 236, 249, 0.75); }
+  .gmc-hero .gmc-close { top: 14px; right: 14px; }
+  .gmc-sec { padding: 14px 18px 4px 18px; }
+  .gmc-h { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #97D7FF; margin-bottom: 8px; }
+  .gmc-brands { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .gmc-brand {
+    display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 8px 5px 5px; border-radius: 10px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(151, 215, 255, 0.14); color: #E6F6FF; text-align: left; transition: background 0.15s, border-color 0.15s;
+  }
+  .gmc-brand:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(151, 215, 255, 0.45); }
+  .gmc-blogo { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; padding: 4px; overflow: hidden; }
+  .gmc-blogo img, .gmc-blogo svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .gmc-blogo .logo-fallback { font-size: 7.5px; font-weight: 800; color: #043248; }
+  .gmc-bname { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gmc-bn { font-size: 11px; font-weight: 800; color: #97D7FF; }
+  .gmc-dists { display: flex; flex-direction: column; gap: 6px; padding-bottom: 14px; }
+  .gmc-dist {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 10px; cursor: pointer; text-align: left;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(151, 215, 255, 0.14); color: #E6F6FF; transition: background 0.15s, border-color 0.15s;
+  }
+  .gmc-dist:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(151, 215, 255, 0.45); }
+  .gmc-dtxt { min-width: 0; display: flex; flex-direction: column; }
+  .gmc-dtxt b { font-size: 12.5px; font-weight: 800; color: #FFFFFF; }
+  .gmc-dtxt span { font-size: 11px; color: rgba(214, 236, 249, 0.7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gmc-dist em { font-style: normal; font-size: 14px; font-weight: 800; color: #97D7FF; flex: 0 0 auto; }
+  @media (max-width: 900px) { #gmCard.gm-card { width: 100%; max-height: none; } }
+
+  /* ===== COMPANY PROFILE: overview + brands in one card, packed signals ===== */
+  .co-ov { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+  .co-ov-text p { font-size: 14px; line-height: 1.7; color: #3D566A; margin: 0; }
+  .co-ov-brands { border-left: 1px solid #DCE8F1; padding-left: 24px; }
+  .co-ov-h { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #4D8DBA; margin-bottom: 12px; }
+  .co-ov-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+  .co-ov-brand { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 14px; background: #F4F9FC; font-size: 12px; font-weight: 700; color: #043248; text-align: center; }
+  .co-ov-logo { width: 46px; height: 46px; display: grid; place-items: center; }
+  .co-ov-logo img, .co-ov-logo svg { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  @media (max-width: 900px) { .co-ov { grid-template-columns: 1fr; } .co-ov-brands { border-left: none; padding-left: 0; border-top: 1px solid #DCE8F1; padding-top: 16px; } }
+  #coSecSignals .co-sig-grid { display: block; columns: 3 300px; column-gap: 14px; }
+  #coSecSignals .co-sig-grid .co-sig { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 14px 0; }
+
+  /* ===== LANDING: letters emerge from behind the SUV ===== */
+  body.intro .drive-stage .hero-3d { animation: none; }
+  .hero-3d .ch { display: inline-block; transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+  .hero-3d.split .t2, .hero-3d.split .t2 em { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #EAF6FF; -webkit-text-fill-color: #EAF6FF; }
+  .hero-3d.split .t2 em { color: #97D7FF; -webkit-text-fill-color: #97D7FF; }
+  .hero-3d .ch.pre { opacity: 0; transform: translateX(-70px) scale(0.72); }
+  .hero-3d .ch.pre.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .hero-3d .ch.pre { opacity: 1; transform: none; } }
+
+  /* ===== LOGO: loader car in a dark tile ===== */
+  .brand-mark use { pointer-events: none; }
+
+  /* ===== LANDING STEERING WHEEL ===== */
+  .steer {
+    position: fixed; right: 28px; bottom: 26px; z-index: 60; width: 112px; height: 112px;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    opacity: 0; visibility: hidden; transform: translateY(24px) scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s;
+    filter: drop-shadow(0 16px 26px rgba(1, 10, 18, 0.55));
+  }
+  .steer.show { opacity: 1; visibility: visible; transform: none; }
+  .steer.grab { cursor: grabbing; }
+  .steer svg { position: absolute; display: block; }
+  .steer-ring { inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .sr-bg { fill: rgba(3, 27, 41, 0.55); stroke: rgba(151, 215, 255, 0.18); stroke-width: 3; }
+  .sr-fg { fill: none; stroke: #97D7FF; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .steer-wheel { inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); will-change: transform; }
+  .steer:hover .sr-fg { stroke: #FFFFFF; }
+  @media (max-width: 760px) { .steer { width: 78px; height: 78px; right: 14px; bottom: 14px; } .steer-wheel { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); } }
+  @media print { .steer { display: none !important; } }
+
+  /* ===== LANDING: whole chapter images over a blurred copy ===== */
+  .car-slide::before { content: ""; position: absolute; inset: -40px; background: var(--img) center / cover no-repeat; filter: blur(30px) brightness(0.5) saturate(1.1); }
+  #evolution .car-slide img { position: relative; z-index: 1; object-fit: contain; }
+  @keyframes chapKen { from { transform: scale(1.04); } to { transform: scale(1); } }
+
+  /* ===== LANDING: SUV pass (right to left) ===== */
+  .lp-pass { position: relative; height: 190vh; background: #021520; }
+  .lp-pass-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: radial-gradient(120% 80% at 50% 72%, #0B3C56 0%, #031B29 60%, #021520 100%); }
+  .lp-pass-stage::after { content: ""; position: absolute; left: 0; right: 0; top: 70%; height: 2px; background: linear-gradient(90deg, transparent, rgba(151, 215, 255, 0.25), transparent); }
+  .lp-pass-white { position: absolute; top: 0; bottom: 0; right: 0; left: 100%; z-index: 1; background: #FFFFFF; box-shadow: -40px 0 80px rgba(255, 255, 255, 0.35); }
+  .lp-pass-rig { position: absolute; left: 50%; top: 54%; z-index: 2; width: min(62vw, 820px); aspect-ratio: 946 / 404; transform: translate(-50%, -50%); will-change: transform; }
+  .lp-pass-flip { position: relative; width: 100%; height: 100%; transform: scaleX(-1); }
+  @media (max-width: 760px) { .lp-pass { height: 150vh; } .lp-pass-rig { width: 88vw; } }
+
+  /* ===== LANDING: white brands section ===== */
+  .lp-brands-sec { background: #FFFFFF !important; border-top: none !important; }
+  .lp-brands-sec .lp-brands-title { color: #043248; }
+  .lp-brands-sec .lp-brands-sub { color: #4D6B80; }
+  .lp-brands-sec .lp-logo-card { background: #FFFFFF; border: 1px solid #DCE8F1; box-shadow: 0 12px 32px rgba(4, 50, 72, 0.08); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lp-brands-sec .lp-logo-card:hover { background: #F4F9FC; border-color: #086288; }
+  .lp-brands-sec .lp-logo-pill { box-shadow: 0 10px 26px rgba(4, 50, 72, 0.12); }
+  .lp-brands-sec .lp-logo-name { color: #043248; }
+  .lp-brands-sec .lp-logo-dist { color: #4D8DBA; }
+
+  /* ===== LANDING: transparent logo + footer ===== */
+  .brand-mark.bm-clear { outline: none; border-radius: 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
+  .lp-foot-grid { grid-template-columns: 1.6fr 1fr 1fr; }
+  @media (max-width: 860px) { .lp-foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .lp-foot-grid { grid-template-columns: 1fr; } }
+  .lp-foot-grid a.lp-foot-sandbox { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 99px; background: #FFFFFF; color: #043248; font-weight: 800; font-size: 13px; }
+  .lp-foot-grid a.lp-foot-sandbox:hover { background: #97D7FF; color: #031B29; }
+  .lp-foot-note { font-size: 12.5px; margin-top: 10px; color: rgba(225, 241, 252, 0.65); }
+  .lp-foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .lp-foot-bottom a { color: inherit; text-decoration: none; }
+  .lp-foot-bottom a:hover { color: #FFFFFF; }
+  .lp-foot-site { font-weight: 700; color: #97D7FF !important; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="dxLogoCar" viewBox="28 10 404 166">
+      <defs>
+        <filter id="lgAmberGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="5" result="b1"/>
+          <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="lgHyperBody" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8FA9BC"/>
+          <stop offset="22%" stop-color="#3A5B73"/>
+          <stop offset="58%" stop-color="#11293B"/>
+          <stop offset="100%" stop-color="#05111A"/>
+        </linearGradient>
+        <linearGradient id="lgHyperHood" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#B9D3E6" stop-opacity="0.9"/>
+          <stop offset="38%" stop-color="#4A708B" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#0B2233" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="lgHyperGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6BB8CC" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#1A4F66" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#061924" stop-opacity="0.96"/>
+        </linearGradient>
+        <linearGradient id="lgRimHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#5B86A3" stop-opacity="0.35"/>
+          <stop offset="50%" stop-color="#F0FAFF" stop-opacity="0.96"/>
+          <stop offset="100%" stop-color="#5B86A3" stop-opacity="0.35"/>
+        </linearGradient>
+        <radialGradient id="lgAmberCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFDF0"/>
+          <stop offset="45%" stop-color="#FFE07D"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </radialGradient>
+      </defs>
+      <path d="M98 78 C108 62, 128 60, 144 68 L138 86 L98 88 Z" fill="#1C394D" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M362 78 C352 62, 332 60, 316 68 L322 86 L362 88 Z" fill="#1C394D" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M54 66 C60 59, 76 59, 86 65 L82 74 L60 73 C53 72, 51 69, 54 66 Z" fill="#2A4C63" stroke="#9AC0D9" stroke-width="1.1"/>
+      <path d="M84 71 L96 86" stroke="#183244" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M406 66 C400 59, 384 59, 374 65 L378 74 L400 73 C407 72, 409 69, 406 66 Z" fill="#2A4C63" stroke="#9AC0D9" stroke-width="1.1"/>
+      <path d="M376 71 L364 86" stroke="#183244" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M204 20 C212 14, 248 14, 256 20 L252 30 L208 30 Z" fill="#0B2233" stroke="#A7CBE0" stroke-width="1.2"/>
+      <path d="M212 22 L248 22 L245 27 L215 27 Z" fill="#020B12"/>
+      <path d="M126 84 C144 36, 178 24, 230 24 C282 24, 316 36, 334 84 Z" fill="url(#lgHyperBody)" stroke="url(#lgRimHighlight)" stroke-width="1.6"/>
+      <path d="M138 80 C154 42, 184 32, 230 32 C276 32, 306 42, 322 80 Z" fill="url(#lgHyperGlass)"/>
+      <path d="M168 78 C170 54, 182 48, 194 52 C202 55, 206 66, 206 78 Z" fill="#081C29" opacity="0.65"/>
+      <path d="M292 78 C290 54, 278 48, 266 52 C258 55, 254 66, 254 78 Z" fill="#081C29" opacity="0.65"/>
+      <path d="M150 78 L216 74" stroke="#06141E" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M40 138 C42 96, 62 72, 92 72 C110 72, 126 84, 140 94 L320 94 C334 84, 350 72, 368 72 C398 72, 418 96, 420 138 L424 156 C424 166, 414 170, 396 170 L64 170 C46 170, 36 166, 36 156 Z" fill="url(#lgHyperBody)" stroke="url(#lgRimHighlight)" stroke-width="1.6"/>
+      <path d="M134 90 L326 90 L294 134 C264 142, 196 142, 166 134 Z" fill="url(#lgHyperHood)"/>
+      <path d="M148 94 L194 102 L186 116 L146 108 Z" fill="#041019" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M312 94 L266 102 L274 116 L314 108 Z" fill="#041019" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M188 94 C202 114, 214 128, 230 130 C246 128, 258 114, 272 94" fill="none" stroke="#E2F4FF" stroke-width="2" opacity="0.48"/>
+      <circle cx="230" cy="130" r="6" fill="#041A29" stroke="#C4E5F8" stroke-width="1.3"/>
+      <circle cx="230" cy="130" r="2.5" fill="#97D7FF"/>
+      <path d="M138 140 C166 134, 216 134, 226 142 L224 162 L130 162 Z" fill="#030D15" stroke="#4D8DBA" stroke-width="1.2"/>
+      <path d="M322 140 C294 134, 244 134, 234 142 L236 162 L330 162 Z" fill="#030D15" stroke="#4D8DBA" stroke-width="1.2"/>
+      <path d="M54 136 L116 146 L110 164 L50 160 Z" fill="#030D15" stroke="#366582" stroke-width="1"/>
+      <path d="M406 136 L344 146 L350 164 L410 160 Z" fill="#030D15" stroke="#366582" stroke-width="1"/>
+      <path d="M34 156 L46 168 L134 164 L230 170 L326 164 L414 168 L426 156" fill="none" stroke="#A7D8F5" stroke-width="2" opacity="0.72"/>
+      <path d="M62 104 L148 122 L124 136 L68 126 Z" fill="#04101A" stroke="#85B9D6" stroke-width="1.2"/>
+      <path d="M398 104 L312 122 L336 136 L392 126 Z" fill="#04101A" stroke="#85B9D6" stroke-width="1.2"/>
+      <g filter="url(#lgAmberGlow)">
+        <path d="M64 106 L74 126 L124 134" fill="none" stroke="#FFF4CC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="86" cy="116" rx="11" ry="6.5" fill="url(#lgAmberCore)"/>
+        <ellipse cx="108" cy="122" rx="7.5" ry="5" fill="#FFD147"/>
+        <path d="M396 106 L386 126 L336 134" fill="none" stroke="#FFF4CC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="374" cy="116" rx="11" ry="6.5" fill="url(#lgAmberCore)"/>
+        <ellipse cx="352" cy="122" rx="7.5" ry="5" fill="#FFD147"/>
+      </g></symbol></svg>
 
 <!-- ==================== RAPID BRAND-FLASH PRELOADER ==================== -->
 <div id="preloader">
@@ -2870,7 +3241,7 @@
       <img src="assets/cars/hero_suv.jpg" alt="Executive Portal">
       <div class="login-visual-grad"></div>
       <div class="login-visual-top">
-        <a class="brand"><svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><g transform="translate(3.5 15) scale(.2375)"><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF"/><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF" transform="translate(240 0) scale(-1 1)"/><path d="M68 25C82 15 99 11 116 11C101 13 86 19 77 31C74 29 71 27 68 25Z" fill="#0B1117" opacity=".55"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629" transform="translate(240 0) scale(-1 1)"/><path class="spark" d="M112.5 68l2-4 2 4-2 4zM123.5 68l2-4 2 4-2 4z" fill="#FFC629"/></g></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
+        <a class="brand"><svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><use href="#dxLogoCar" x="4" y="20.5" width="56" height="23"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
       </div>
       <div class="login-visual-bot">
         <h3>Sri Lanka <span>2026</span> Positioning Portal</h3>
@@ -2944,11 +3315,10 @@
 <!-- ====================================================================== -->
 <div id="landing-mode">
   <nav class="lp-nav" id="lpNav">
-    <a class="brand" href="#top"><svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><g transform="translate(3.5 15) scale(.2375)"><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF"/><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF" transform="translate(240 0) scale(-1 1)"/><path d="M68 25C82 15 99 11 116 11C101 13 86 19 77 31C74 29 71 27 68 25Z" fill="#0B1117" opacity=".55"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629" transform="translate(240 0) scale(-1 1)"/><path class="spark" d="M112.5 68l2-4 2 4-2 4zM123.5 68l2-4 2 4-2 4z" fill="#FFC629"/></g></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
+    <a class="brand" href="#top"><svg class="brand-mark bm-clear" width="62" height="26" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
     <div class="lp-links">
       <a href="#evolution">The Evolution</a>
       <a href="#lp-brands">Brands</a>
-      <a href="#lp-footer">Data Sources</a>
     </div>
     <div class="lp-actions">
       <button class="lp-signin" onclick="enterDashboard('overview')">Sign in</button>
@@ -2960,7 +3330,7 @@
   <aside id="lp-drawer">
     <div>
       <div class="lp-drawer-head">
-        <a class="brand" href="#top" onclick="toggleLpDrawer(false)"><svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><g transform="translate(3.5 15) scale(.2375)"><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF"/><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF" transform="translate(240 0) scale(-1 1)"/><path d="M68 25C82 15 99 11 116 11C101 13 86 19 77 31C74 29 71 27 68 25Z" fill="#0B1117" opacity=".55"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629" transform="translate(240 0) scale(-1 1)"/><path class="spark" d="M112.5 68l2-4 2 4-2 4zM123.5 68l2-4 2 4-2 4z" fill="#FFC629"/></g></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
+        <a class="brand" href="#top" onclick="toggleLpDrawer(false)"><svg class="brand-mark bm-clear" width="56" height="23" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
         <button class="lp-drawer-close" onclick="toggleLpDrawer(false)" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="lp-drawer-nav">
@@ -2974,38 +3344,46 @@
 
   <section class="lp-hero lp-drive" id="top">
     <div class="drive-stage">
-      <div class="drive-layer">
-        <img class="drive-img bg" src="assets/cars/hero_suv.jpg" alt="Brand-new SUV, side profile" style="--pos:center 58%">
-        <img class="drive-img bg" src="assets/cars/hero_bmw.jpg" alt="Premium sedan driving through the city" style="--pos:center 62%">
-        <img class="drive-img bg" src="assets/cars/hero_ev.jpg" alt="Electric SUV on a mountain road" style="--pos:center 62%">
+      <!-- Atmospheric misty mountain horizon & studio floor sheen (no duplicate baked car) -->
+      <svg class="drive-horizon" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,260 L0,168 L110,126 L230,154 L370,104 L510,148 L670,96 L820,142 L990,88 L1160,138 L1310,108 L1440,145 L1440,260 Z" fill="#5D92B0" opacity="0.45"/>
+        <path d="M0,260 L0,192 L180,152 L340,182 L540,136 L740,176 L920,140 L1120,178 L1290,148 L1440,175 L1440,260 Z" fill="#2C6686" opacity="0.52"/>
+      </svg>
+      <div class="drive-floor-sheen"></div>
+
+
+      <!-- Headline starts behind SUV roof, glides smoothly into dead-center as SUV drives forward -->
+      <div class="drive-headline-wrap" id="driveHeadlineWrap">
+        <h1 class="hero-3d" id="hero3d"><span class="t1">THE NEW</span><span class="t2">AUTOMOTIVE <em>ERA</em></span></h1>
       </div>
-      <div class="hero-eyebrow drive-eyebrow">Sri Lanka Brand-New Market • 28 Distributors • 2026</div>
-      <h1 class="hero-3d" id="hero3d"><span class="t1">THE NEW</span><span class="t2">AUTOMOTIVE <em>ERA</em></span></h1>
-      <div class="drive-layer cuts" aria-hidden="true">
-        <img class="drive-img cut" src="assets/cars/hero_suv_cut.webp" alt="" style="--pos:center 58%">
-        <img class="drive-img cut" src="assets/cars/hero_bmw_cut.webp" alt="" style="--pos:center 62%">
-        <img class="drive-img cut" src="assets/cars/hero_ev_cut.webp" alt="" style="--pos:center 62%">
+
+      <!-- Single Real SUV Cutout + Physically Spinning Rear & Front Alloy Wheels -->
+      <div class="drive-suv-layer" aria-hidden="true">
+        <div class="drive-suv-rig" id="driveSuvRig">
+          <div class="drive-suv-shadow"></div>
+          <div class="drive-suv-beam" id="driveSuvBeam"></div>
+          <img class="drive-suv-body" src="assets/cars/hero_suv_body.webp" alt="Brand-new SUV side profile">
+          <img class="drive-suv-wheel rear" id="driveWheelRear" src="assets/cars/hero_suv_wheel_rear.webp" alt="">
+          <img class="drive-suv-wheel front" id="driveWheelFront" src="assets/cars/hero_suv_wheel_front.webp" alt="">
+        </div>
       </div>
+
       <div class="hero-vignette"></div>
-      <div class="drive-foot">
-        <div class="drive-track"><span><i></i></span><span><i></i></span><span><i></i></span></div>
-        <a class="scroll-cue" href="#evolution"><span>Scroll to drive</span><div class="scroll-line"></div></a>
-      </div>
     </div>
   </section>
 
   <!-- STICKY SPLIT-SCREEN SCROLLYTELLING -->
   <section id="evolution" class="scrolly-wrap">
     <div class="scrolly-left">
-      <div class="car-slide active" id="slide-0">
+      <div class="car-slide active" id="slide-0" style="--img:url('assets/cars/stage1_ice.jpg')">
         <img src="assets/cars/stage1_ice.jpg" alt="Petrol ICE Refueling Era">
         <div class="car-slide-overlay"></div>
       </div>
-      <div class="car-slide" id="slide-1">
+      <div class="car-slide" id="slide-1" style="--img:url('assets/cars/stage2_jeep.jpg')">
         <img src="assets/cars/stage2_jeep.jpg" alt="Modern Rugged Jeep SUV Boom">
         <div class="car-slide-overlay"></div>
       </div>
-      <div class="car-slide" id="slide-2">
+      <div class="car-slide" id="slide-2" style="--img:url('assets/cars/hero_suv.jpg')">
         <img src="assets/cars/hero_suv.jpg" alt="Pure EV Electric Mobility">
         <div class="ev-glow-ring"></div>
         <div class="car-slide-overlay"></div>
@@ -3067,26 +3445,36 @@
     </div>
   </section>
 
+  <!-- SUV drives back from right to left; the page turns white behind it before the brands -->
+  <section id="lp-pass" class="lp-pass" aria-hidden="true">
+    <div class="lp-pass-stage">
+      <div class="lp-pass-white" id="passWhite"></div>
+      <div class="lp-pass-rig" id="passRig">
+        <div class="lp-pass-flip">
+          <div class="drive-suv-shadow"></div>
+          <img class="drive-suv-body" src="assets/cars/hero_suv_body.webp" alt="">
+          <img class="drive-suv-wheel rear" id="passWheelR" src="assets/cars/hero_suv_wheel_rear.webp" alt="">
+          <img class="drive-suv-wheel front" id="passWheelF" src="assets/cars/hero_suv_wheel_front.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- OFFICIAL BRAND LOGOS CAROUSEL ON LANDING PAGE -->
   <section id="lp-brands" class="lp-brands-sec">
     <div class="lp-brands-inner">
-      <div class="lp-brands-kicker">MECE Market Coverage • Active 2026 Franchises</div>
       <h2 class="lp-brands-title">Brands Competing Across Sri Lanka</h2>
-      <p class="lp-brands-sub">Hover to pause or click any brand to unlock its distributor record, powertrain portfolio, and positioning inside the dashboard.</p>
+      <p class="lp-brands-sub">Click any brand to open its distributor record.</p>
     </div>
     <div class="carousel-viewport" id="brandCarouselViewport">
       <div class="carousel-track" id="lpLogoWall"></div>
-    </div>
-    <div class="carousel-controls">
-      <button class="car-ctrl-btn" onclick="nudgeCarousel(-1)">&larr; Slower / Reverse</button>
-      <button class="car-ctrl-btn" onclick="enterDashboard('registry')">View All 28 Distributors &rarr;</button>
     </div>
   </section>
 
   <footer class="lp-footer" id="lp-footer">
     <div class="lp-foot-grid">
       <div>
-        <a class="brand" href="#top"><svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><g transform="translate(3.5 15) scale(.2375)"><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF"/><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF" transform="translate(240 0) scale(-1 1)"/><path d="M68 25C82 15 99 11 116 11C101 13 86 19 77 31C74 29 71 27 68 25Z" fill="#0B1117" opacity=".55"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629" transform="translate(240 0) scale(-1 1)"/><path class="spark" d="M112.5 68l2-4 2 4-2 4zM123.5 68l2-4 2 4-2 4z" fill="#FFC629"/></g></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
+        <a class="brand" href="#top"><svg class="brand-mark bm-clear" width="62" height="26" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
         <p>Executive positioning intelligence for Sri Lanka's brand-new vehicle market — 28 official distributors, 164 scored models and the SCALE strategy playbook in one portal.</p>
       </div>
       <div>
@@ -3096,20 +3484,14 @@
         <a href="#lp-brands">Brands</a>
       </div>
       <div>
-        <h5>Inside the Portal</h5>
-        <a onclick="enterDashboard('overview')">Executive Overview</a>
-        <a onclick="enterDashboard('companies')">Company Profiles</a>
-        <a onclick="enterDashboard('features')">Price vs. Features</a>
-        <a onclick="enterDashboard('ninebox')">9-Box Simulator</a>
-        <a onclick="enterDashboard('scale')">SCALE Strategy</a>
-      </div>
-      <div>
-        <h5>Data Sources</h5>
-        <div class="lp-foot-src">Department of Motor Traffic (DMT)<br>Central Bank of Sri Lanka (CBSL)<br>Dept. of Census &amp; Statistics (DCS)<br>Sri Lanka Customs • CSE annual reports</div>
+        <h5>Built by</h5>
+        <a class="lp-foot-sandbox" href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy &#8599;</a>
+        <p class="lp-foot-note">Executive coaching &amp; strategy, Colombo.</p>
       </div>
     </div>
     <div class="lp-foot-bottom">
-      <span>© 2026 Sandbox Consultancy Services (Pvt) Ltd</span>
+      <span>&copy; 2026 <a href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy Services (Pvt) Ltd</a></span>
+      <a class="lp-foot-site" href="https://sandbox.lk/" target="_blank" rel="noopener">sandbox.lk &#8599;</a>
     </div>
   </footer>
 </div>
@@ -3121,7 +3503,7 @@
   <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><g transform="translate(3.5 15) scale(.2375)"><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF"/><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF" transform="translate(240 0) scale(-1 1)"/><path d="M68 25C82 15 99 11 116 11C101 13 86 19 77 31C74 29 71 27 68 25Z" fill="#0B1117" opacity=".55"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629" transform="translate(240 0) scale(-1 1)"/><path class="spark" d="M112.5 68l2-4 2 4-2 4zM123.5 68l2-4 2 4-2 4z" fill="#FFC629"/></g></svg></div>
+      <div class="sb-logo"><svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><use href="#dxLogoCar" x="4" y="20.5" width="56" height="23"/></svg></div>
       <div>
         <div class="sb-brand-title">DRIVE<b>X</b></div>
         <div class="sb-brand-sub" id="sbSub">SL Auto Intelligence</div>
@@ -3238,6 +3620,7 @@
               </defs>
               <use href="#gmLandPath" class="gm-land-glow"/>
               <use href="#gmLandPath" class="gm-land"/>
+              <g id="gmArcs"></g>
               <g class="gm-colombo">
                 <circle class="c-ring" cx="859.6" cy="265.7" r="7"/>
                 <circle class="c-ring r2" cx="859.6" cy="265.7" r="7"/>
@@ -3289,11 +3672,6 @@
 
         <!-- MODERN OPEN-CANVAS CEO LENS TAB (INSIDE OVERVIEW) -->
         <div id="ov-pane-ceo" class="ov-pane">
-          <div class="ov-brands-strip ceo-logo-strip" id="tour-brands">
-            <div class="ov-marquee-wrap">
-              <div class="ov-marquee-track" id="overviewBrandGrid"></div>
-            </div>
-          </div>
           <div class="hero-show" id="hs-overview">
             <div class="hs-slide active" style="--img:url('https://images.unsplash.com/photo-1780690165069-32978b08e556?auto=format&fit=crop&w=1800&q=80'); --pos:center 60%;">
               <div class="hs-bg"></div><div class="hs-shade"></div>
@@ -3337,15 +3715,20 @@
             </div>
           </div>
 
+          <div class="ov-brands-strip ceo-logo-strip" id="tour-brands">
+            <div class="ov-marquee-wrap">
+              <div class="ov-marquee-track" id="overviewBrandGrid"></div>
+            </div>
+          </div>
           <div class="ceo-matchup-strip">
             <div class="ceo-matchup-field">
-              <label for="ceoCompanySelect" class="ceo-matchup-kicker">Your Company Lens</label>
-              <select id="ceoCompanySelect" onchange="applyCeoLens()"></select>
+              <label for="ceoCompanySelect" class="ceo-matchup-kicker">Your company</label>
+              <select id="ceoCompanySelect" onchange="applyCeoLens(true)"></select>
             </div>
-            <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap Company & Rival">VS</button>
+            <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap the two companies" aria-label="Swap the two companies">VS</button>
             <div class="ceo-matchup-field">
-              <label for="ceoRivalSelect" class="ceo-matchup-kicker">Benchmark Against Rival</label>
-              <select id="ceoRivalSelect" onchange="renderCeoCompareChart()"></select>
+              <label for="ceoRivalSelect" class="ceo-matchup-kicker">Compare with</label>
+              <select id="ceoRivalSelect" onchange="renderCeoCompareChart(true)"></select>
             </div>
             <button class="ceo-brief-cta" onclick="exportBoardBrief()" title="Print / Save 1-Page CEO Brief">
               <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -3353,6 +3736,16 @@
             </button>
           </div>
 
+          <div class="ceo-compare" id="ceoCompare">
+            <div class="ceo-compare-head">
+              <h3 id="ceoCompareTitle">Head-to-head</h3>
+              <span class="ceo-compare-hint">Change either company and the chart updates</span>
+            </div>
+            <div class="ceo-compare-body">
+              <div id="ceoCompareChart" style="width:100%; height:340px;"></div>
+              <div class="ceo-score" id="ceoScoreboard"></div>
+            </div>
+          </div>
           <div class="ceo-metrics-ribbon" id="ceoKpiGrid">
             <div class="ceo-metric-col">
               <div class="ceo-metric-label">Active Models</div>
@@ -3382,20 +3775,11 @@
                 <div class="ceo-brief-title" id="ceoBriefTitle">CEO Decision Summary</div>
                 <div class="ceo-brief-sub" id="ceoBriefSub">Tailored portfolio blind spots, launch opportunity, and core moat priority.</div>
               </div>
-              <span class="badge dark" id="ceoBriefBadge">Executive Summary</span>
+              <span class="badge dark" id="ceoBriefBadge">Calculated from the model data</span>
             </div>
             <div class="ceo-action-grid" id="ceoActionGrid"></div>
           </div>
 
-          <div class="ceo-chart-open">
-            <div class="ceo-chart-open-head">
-              <div>
-                <h3 id="ceoCompareTitle">Head-to-Head 6-Pillar MECE Comparison</h3>
-                <p>Average vehicle capability score across all 6 MECE pillars compared directly against your selected rival.</p>
-              </div>
-            </div>
-            <div id="ceoCompareChart" style="width:100%; height:350px;"></div>
-          </div>
         </div><!-- /ov-pane-ceo -->
       </section>
 
@@ -4105,7 +4489,7 @@
       bar.style.width = (100 * (1 - Math.pow(1 - k, 2.4))).toFixed(1) + "%";
       if (k < 1) return requestAnimationFrame(step);
       pre.classList.add("flash");                                   // headlights full beam
-      setTimeout(() => { pre.classList.add("hidden"); document.body.classList.add("intro"); }, 420);
+      setTimeout(() => { pre.classList.add("hidden"); document.body.classList.add("intro"); if (window.startDriveIntro) window.startDriveIntro(); }, 420);
       setTimeout(() => document.body.classList.remove("intro"), 2200);
     })(t0);
   })();
@@ -4472,6 +4856,7 @@
     document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
     document.getElementById("view-" + id).classList.add("active");
     document.body.classList.toggle("ov-active", id === "overview");
+    if (id !== "companies" && typeof closeModelDrawer === "function") closeModelDrawer();
     if (btn) btn.classList.add("active");
     document.getElementById("topTitle").textContent = title;
     document.getElementById("topCrumb").textContent = crumb;
@@ -4945,30 +5330,72 @@
     set("ckNevSub", `${evC + hybC} of ${subset.length} models electrified`);
   }
 
-  function renderCeoCompareChart() {
+  // Keep the "Compare with" company different from "Your company"; default to the closest-priced rival.
+  function ensureCeoRival() {
+    const sel = document.getElementById("ceoCompanySelect"), riv = document.getElementById("ceoRivalSelect");
+    if (!sel || !riv) return;
+    [...riv.options].forEach(o => { o.disabled = o.value === sel.value; });
+    if (riv.value && riv.value !== sel.value) return;
+    // Most direct rival = the distributor with the most models within +/-20% of your prices
+    const mine = sel.value === "ALL" ? currentData : currentData.filter(d => d.Distributor === sel.value);
+    const overlap = dist => currentData.filter(o => o.Distributor === dist && mine.some(m => Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2)).length;
+    const dists = [...riv.options].map(o => o.value).filter(v => v !== sel.value).sort((a, b) => overlap(b) - overlap(a));
+    if (dists[0]) riv.value = dists[0];
+  }
+
+  function renderCeoCompareChart(flash) {
     const el = document.getElementById("ceoCompareChart");
     if (!el) return;
-    const mineName = activeCeoCompany === "ALL" ? "Market Average (All 28)" : activeCeoCompany;
+    ensureCeoRival();
+    const mineName = activeCeoCompany === "ALL" ? "Market average" : activeCeoCompany;
     const rivalName = document.getElementById("ceoRivalSelect")?.value || "John Keells CG Auto";
     const mine = activeCeoCompany === "ALL" ? currentData : currentData.filter(d => d.Distributor === activeCeoCompany);
     const rival = currentData.filter(d => d.Distributor === rivalName);
-
-    const avg = (arr, k) => arr.length ? +(arr.reduce((s, d) => s + d[k], 0) / arr.length).toFixed(1) : 0;
+    const avg = (arr, k) => arr.length ? +(arr.reduce((s, d) => s + +d[k], 0) / arr.length).toFixed(1) : 0;
     const keys = ["Comfort", "Performance", "Safety_ADAS", "Tech_OTA", "Efficiency", "AfterSales"];
-    const labels = ["Comfort & Cabin", "Performance", "Safety & ADAS", "Tech & OTA", "Efficiency & Range", "After-Sales Moat"];
-
+    const labels = ["Comfort", "Performance", "Safety & ADAS", "Tech & OTA", "Efficiency", "After-Sales"];
+    const a = keys.map(k => avg(mine, k)), b = keys.map(k => avg(rival, k));
     const tEl = document.getElementById("ceoCompareTitle");
-    if (tEl) tEl.textContent = `Head-to-Head MECE Benchmark: ${mineName} vs. ${rivalName}`;
-
-    Plotly.newPlot("ceoCompareChart", [
-      { x: labels, y: keys.map(k => avg(mine, k)), name: mineName, type: "bar", marker: { color: "#086288" }, text: keys.map(k => avg(mine, k)), textposition: "outside" },
-      { x: labels, y: keys.map(k => avg(rival, k)), name: rivalName, type: "bar", marker: { color: "#97D7FF", line: { color: "#043248", width: 1 } }, text: keys.map(k => avg(rival, k)), textposition: "outside" }
+    if (tEl) tEl.innerHTML = `<span class="cc-a">${mineName}</span> <em>vs</em> <span class="cc-b">${rivalName}</span>`;
+    Plotly.react("ceoCompareChart", [
+      { x: labels, y: a, name: mineName, type: "bar", marker: { color: "#086288" }, text: a, textposition: "outside", cliponaxis: false },
+      { x: labels, y: b, name: rivalName, type: "bar", marker: { color: "#97D7FF", line: { color: "#043248", width: 1 } }, text: b, textposition: "outside", cliponaxis: false }
     ], {
       barmode: "group", paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: plotFont,
-      margin: { l: 44, r: 16, t: 28, b: 48 },
-      yaxis: { title: "MECE Score (0–100)", range: [0, 110], gridcolor: "rgba(4,50,72,0.08)" },
-      legend: { orientation: "h", y: 1.14 }
+      margin: { l: 40, r: 10, t: 30, b: 40 }, bargap: 0.28,
+      yaxis: { range: [0, 110], gridcolor: "rgba(4,50,72,0.08)", title: "Pillar score (0-100)" },
+      legend: { orientation: "h", y: 1.16 },
+      transition: { duration: 450, easing: "cubic-in-out" }
     }, { responsive: true, displaylogo: false });
+
+    const gapOfM = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const stat = arr => ({
+      n: arr.length,
+      price: arr.length ? arr.reduce((s, d) => s + d.Std_Price_Mn, 0) / arr.length : 0,
+      score: arr.length ? arr.reduce((s, d) => s + d.Feature_Score, 0) / arr.length : 0,
+      above: arr.length ? arr.filter(m => gapOfM(m) >= 0).length / arr.length * 100 : 0,
+      nev: arr.length ? arr.filter(m => m.Powertrain !== "ICE").length / arr.length * 100 : 0
+    });
+    const A = stat(mine), B = stat(rival);
+    const wonA = a.filter((v, i) => v > b[i]).length, wonB = b.filter((v, i) => v > a[i]).length;
+    const row = (label, va, vb, fa, better) => {
+      const wa = better === "high" ? va > vb : better === "low" ? va < vb : false;
+      const wb = better === "high" ? vb > va : better === "low" ? vb < va : false;
+      return `<div class="cs-row"><b class="${wa ? "win" : ""}">${fa(va)}</b><span>${label}</span><b class="${wb ? "win" : ""}">${fa(vb)}</b></div>`;
+    };
+    const sb = document.getElementById("ceoScoreboard");
+    if (sb) sb.innerHTML = `
+      <div class="cs-verdict"><b>${wonA}</b><span>pillars won</span><i>of 6</i><b>${wonB}</b></div>
+      <div class="cs-names"><span class="cc-a">${mineName}</span><span class="cc-b">${rivalName}</span></div>
+      ${row("Models", A.n, B.n, v => v, "none")}
+      ${row("Avg price", A.price, B.price, v => "LKR " + v.toFixed(1) + "M", "low")}
+      ${row("Avg score", A.score, B.score, v => v.toFixed(1), "high")}
+      ${row("Above frontier", A.above, B.above, v => Math.round(v) + "%", "high")}
+      ${row("EV + Hybrid", A.nev, B.nev, v => Math.round(v) + "%", "high")}`;
+    if (flash) {
+      const box = document.getElementById("ceoCompare");
+      if (box) { box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash"); }
+    }
   }
 
   function swapCeoMatchup() {
@@ -4978,10 +5405,10 @@
     const prevComp = sel.value;
     sel.value = riv.value;
     riv.value = prevComp;
-    applyCeoLens();
+    applyCeoLens(true);
   }
 
-  function applyCeoLens() {
+  function applyCeoLens(flash) {
     const sel = document.getElementById("ceoCompanySelect");
     if (!sel) return;
     activeCeoCompany = sel.value;
@@ -4989,7 +5416,7 @@
     if (typeof markLensBrand === "function") markLensBrand();
     updateCeoKpis();
     renderCeoDecisionBrief();
-    renderCeoCompareChart();
+    renderCeoCompareChart(flash);
     if (document.getElementById("view-features").classList.contains("active")) applyPfFilters();
     if (document.getElementById("view-ninebox").classList.contains("active")) applyFilters();
     if (document.getElementById("view-companies").classList.contains("active")) {
@@ -4997,74 +5424,75 @@
     }
   }
 
+  // CEO War-Room Brief: four cards calculated from the 164-model dataset for the selected company.
   function renderCeoDecisionBrief() {
     const titleEl = document.getElementById("ceoBriefTitle");
     const subEl = document.getElementById("ceoBriefSub");
     const gridEl = document.getElementById("ceoActionGrid");
     if (!gridEl) return;
+    const all = currentData;
+    const gapOfM = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const sign = v => (v >= 0 ? "+" : "") + v.toFixed(1);
+    const card = (cls, tag, st, h, p) => `<div class="ceo-act-card ${cls}"><div class="ceo-act-tag">${tag}</div><div class="ceo-act-stat">${st}</div><h5>${h}</h5><p>${p}</p></div>`;
+    const gaps = detectAutoGaps(all).slice().sort((a, b) => a.count - b.count);
 
     if (activeCeoCompany === "ALL") {
-      titleEl.textContent = "Proactive CEO Decision Radar — Market-Wide Executive Lens";
-      subEl.textContent = "Select any distributor from the Company dropdown above (e.g., United Motors, DIMO, Toyota) for tailored blind spots and launch moves.";
-      gridEl.innerHTML = `
-        <div class="ceo-act-card go">
-          <div class="ceo-act-tag">Launch Opportunity</div>
-          <h5>Capture the LKR 10M–17.5M Hybrid Gap</h5>
-          <p>Only 2 models compete in Budget Hybrids despite massive buyer anxiety over EV charging outside Colombo. Ideal H2 entry for legacy distributors.</p>
-        </div>
-        <div class="ceo-act-card warn">
-          <div class="ceo-act-tag">Competitive Threat</div>
-          <h5>BYD &amp; Tata EVs Compressing ICE Margins</h5>
-          <p>BYD captured 48.8% of Oct '26 brand-new cars while Tata Tiago.ev (Rs 8.7M) &amp; BYD ATTO 1 (Rs 9.3M) undercut entry petrol cars on total cost of ownership.</p>
-        </div>
-        <div class="ceo-act-card">
-          <div class="ceo-act-tag">Board Priority</div>
-          <h5>Convert H1 Cashflow Into H2 NEV Franchises</h5>
-          <p>Audited CSE revenue surged (DIMO Rs 103.6B, UNIMO Rs 52.4B). Allocate 20% capital now to secure NEV/Hybrid models before 2027 tariff adjustments.</p>
-        </div>
-      `;
+      const g0 = gaps[0];
+      const vd = {};
+      all.forEach(m => { if (gapOfM(m) >= 3.5) vd[m.Distributor] = (vd[m.Distributor] || 0) + 1; });
+      const lead = Object.entries(vd).sort((a, b) => b[1] - a[1])[0] || ["—", 0];
+      const nev = all.filter(m => m.Powertrain !== "ICE").length;
+      const over = all.filter(m => gapOfM(m) <= -3.5).length;
+      titleEl.textContent = "CEO War-Room Brief — whole market";
+      subEl.textContent = `${all.length} models from ${new Set(all.map(m => m.Distributor)).size} distributors. Pick your company above for a tailored brief.`;
+      gridEl.innerHTML =
+        card("go", "Launch opportunity", `${g0.count} rivals`, g0.title, `${g0.pt} at LKR ${g0.x0}M–${g0.x1}M: ${g0.count ? `only ${g0.count} ${g0.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g0.y0}+ today.`) +
+        card("warn", "Value leader", `${lead[1]} models`, lead[0], `Has the most models scoring 3.5+ pts above the Value Frontier — the most features per rupee.`) +
+        card("", "Electrification", `${Math.round(nev / all.length * 100)}%`, "EV + Hybrid share of the line-up", `${nev} of ${all.length} models. BYD took 48.8% of brand-new cars in Oct 2026 (JB Securities).`) +
+        card("warn", "Pricing risk", `${over} models`, "Priced above their features", `Score 3.5+ pts below the Value Frontier — exposed when cheaper, better-equipped rivals arrive.`);
       return;
     }
 
-    const mine = currentData.filter(d => d.Distributor === activeCeoCompany);
-    const evC = mine.filter(d => d.Powertrain === "EV").length;
-    const hybC = mine.filter(d => d.Powertrain === "Hybrid").length;
-    const iceC = mine.filter(d => d.Powertrain === "ICE").length;
-    const avgP = mine.length ? (mine.reduce((a, b) => a + parseFloat(b.Std_Price_Mn), 0) / mine.length).toFixed(1) : "N/A";
-    const avgF = mine.length ? (mine.reduce((a, b) => a + b.Feature_Score, 0) / mine.length).toFixed(1) : "N/A";
+    const dist = activeCeoCompany;
+    const mine = all.filter(d => d.Distributor === dist);
+    const n = mine.length;
+    if (!n) { gridEl.innerHTML = ""; return; }
+    const ev = mine.filter(m => m.Powertrain === "EV").length, hy = mine.filter(m => m.Powertrain === "Hybrid").length, ice = mine.filter(m => m.Powertrain === "ICE").length;
+    const avgP = mine.reduce((a, m) => a + m.Std_Price_Mn, 0) / n, avgS = mine.reduce((a, m) => a + m.Feature_Score, 0) / n;
+    const above = mine.filter(m => gapOfM(m) >= 0).length;
+    titleEl.textContent = `CEO War-Room Brief — ${dist}`;
+    subEl.textContent = `${n} models (${ice} ICE · ${hy} Hybrid · ${ev} EV) · avg LKR ${avgP.toFixed(1)}M · avg score ${avgS.toFixed(1)} · ${above} of ${n} on or above the Value Frontier`;
 
-    titleEl.textContent = `CEO War-Room Brief — ${activeCeoCompany}`;
-    subEl.textContent = `Active Portfolio: ${mine.length} models (${iceC} ICE • ${hybC} Hybrid • ${evC} EV) | Avg Price: LKR ${avgP}M | Avg MECE Feature Score: ${avgF}/100`;
+    // 1. Blind spot
+    const worst = [...mine].sort((a, b) => gapOfM(a) - gapOfM(b))[0];
+    const under25 = mine.some(m => m.Std_Price_Mn <= 25);
+    let blind;
+    if (!ev) blind = card("warn", "Blind spot", "0 EV", "No electric model", `EVs are ${all.filter(m => m.Powertrain === "EV").length} of ${all.length} tracked models and pay the lower 60% luxury tax.`);
+    else if (!hy && ice) blind = card("warn", "Blind spot", "0 Hybrid", "No hybrid bridge", `Buyers unsure about charging have no in-between option; ${all.filter(m => m.Powertrain === "Hybrid" && m.Std_Price_Mn <= 25).length} rival hybrids sell at LKR 25M or less.`);
+    else if (!under25) blind = card("warn", "Blind spot", "0 under 25M", "Premium-only line-up", `No model at LKR 25M or less, where ${all.filter(m => m.Std_Price_Mn <= 25).length} of ${all.length} models compete.`);
+    else if (gapOfM(worst) < 0) blind = card("warn", "Blind spot", sign(gapOfM(worst)), `${worst.Model} is overpriced`, `It scores ${Math.abs(gapOfM(worst)).toFixed(1)} pts below the Value Frontier at LKR ${worst.Std_Price_Mn.toFixed(1)}M.`);
+    else blind = card("warn", "Blind spot", "None", "No obvious gap", "Every model sits on or above the Value Frontier.");
 
-    let blindSpot = evC === 0
-      ? `Zero EV exposure (${evC} EVs) while EVs capture 48.8% of new-car demand and enjoy the 60% luxury tax advantage.`
-      : (hybC === 0
-        ? `Zero Hybrid bridge models (${hybC} Hybrids)—missing outstation buyers hesitant about pure-EV charging.`
-        : `Balanced ${evC} EV + ${hybC} Hybrid mix; focus on defending Rs 15M–25M Mid-Range SUV share against Jetour & BYD.`);
+    // 2. Biggest threat: strongest higher-scoring rival within +/-20% of one of your prices
+    let top = null, pressured = 0;
+    mine.forEach(m => {
+      const r = all.filter(o => o.Distributor !== dist && Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2 && o.Feature_Score > m.Feature_Score)
+        .sort((x, y) => y.Feature_Score - x.Feature_Score)[0];
+      if (r) { pressured++; const d = r.Feature_Score - m.Feature_Score; if (!top || d > top.d) top = { m, r, d }; }
+    });
+    const threat = top
+      ? card("", "Biggest threat", `${pressured}/${n}`, `${top.r.Brand} ${top.r.Model} vs your ${top.m.Model}`, `${top.r.Distributor} scores ${top.d.toFixed(1)} pts higher at LKR ${top.r.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival within ±20% of price.`)
+      : card("", "Biggest threat", `0/${n}`, "No stronger rival nearby", "No rival scores higher within ±20% of any of your prices.");
 
-    let launchBet = evC === 0
-      ? `Introduce a LKR 12M–17M Hybrid or EV SUV (Target MECE Score 83+) to leapfrog directly into Sri Lanka's highest-growth white space.`
-      : `Target the Executive EV Gap (LKR 24M–36M, Score 85+) where competition is thin between mass Chinese EVs and Rs 39M+ Mercedes EQ.`;
+    // 3. Launch bet: the thinnest white-space band you are not already in
+    const g = gaps.find(x => !mine.some(m => m.Powertrain === x.pt && m.Std_Price_Mn >= x.x0 && m.Std_Price_Mn <= x.x1)) || gaps[0];
+    const bet = card("go", "Launch bet", `${g.count} rivals`, g.title, `${g.pt} at LKR ${g.x0}M–${g.x1}M: ${g.count ? `${g.count} ${g.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g.y0}+ today.`);
 
-    let defendMove = `Leverage your islandwide service network & resale trust to bundle 5-year battery/service warranties—countering new entrants' thin after-sales footprints.`;
+    // 4. Strength to defend
+    const best = [...mine].sort((a, b) => gapOfM(b) - gapOfM(a))[0];
+    const strength = card("go", "Strength", sign(gapOfM(best)), `Lead with the ${best.Model}`, `Your best value: ${best.Feature_Score.toFixed(1)} score at LKR ${best.Std_Price_Mn.toFixed(1)}M, ${gapOfM(best) >= 0 ? "above" : "below"} the Value Frontier.`);
 
-    gridEl.innerHTML = `
-      <div class="ceo-act-card warn">
-        <div class="ceo-act-tag">Critical Blind Spot</div>
-        <h5>${evC === 0 ? "Urgent EV Portfolio Gap" : (hybC === 0 ? "Missing Hybrid Bridge" : "Mid-Range Margin Defense")}</h5>
-        <p>${blindSpot}</p>
-      </div>
-      <div class="ceo-act-card go">
-        <div class="ceo-act-tag">Recommended Launch Bet</div>
-        <h5>Proactive White-Space Move</h5>
-        <p>${launchBet}</p>
-      </div>
-      <div class="ceo-act-card">
-        <div class="ceo-act-tag">Defend Core Moat</div>
-        <h5>Monetize Service &amp; Trust Advantage</h5>
-        <p>${defendMove}</p>
-      </div>
-    `;
+    gridEl.innerHTML = blind + threat + bet + strength;
   }
 
   function runWhatIfSim() {
@@ -5529,9 +5957,13 @@
     document.getElementById("nav-companies").click();
     openCompany(i < 0 ? 0 : i);
   }
-  function setCoTab(t) { coTab = t; renderProfileBody(); }
+  function setCoTab(t) { coTab = t; coJump({ overview: "coSecOverview", models: "coSecModels", signals: "coSecSignals" }[t] || "coSecOverview"); }
+  function coJump(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+  }
   function setCoPt(pt) { coPt = pt; coModel = null; renderProfileBody(); }
-  function pickModel(k) { coModel = k; renderProfileBody(); }
+  function pickModel(k) { const i = coDrawerList.findIndex(m => m.Model === k); if (i >= 0) openModelDrawer(i); }
 
   function coModels() {
     const c = companyProfiles[coIdx];
@@ -5587,8 +6019,82 @@
   // Official spec sheets per model (Brand|Model). e = 1 when the distributor's site allows an inline preview.
   // f = specs extracted from distributor brochures (vehicle_specs.csv), highest-confidence value per spec.
   const SPEC_SHEETS = {"Ashok Leyland|Dost+ Light Truck":{"u":"https://lal.lk/trucks/dost-plus/","e":1},"Ashok Leyland|Viking Passenger Bus":{"u":"https://lal.lk/buses-2/viking/","e":1},"BAW|E7 EV":{"u":"https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf","e":0},"BAW|E7 Pro EV":{"u":"https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf","e":0},"BAW|M8 REEV":{"u":"https://www.brownsev.com/pdfs/new/m8-brochure-new.pdf","e":0},"BYD|ATTO 1 Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf","e":0},"BYD|ATTO 1 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf","e":0},"BYD|ATTO 3 EVO Advanced":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Performance":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Superior":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|RACCO Advanced":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|RACCO Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|RACCO Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|SEALION 5 Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SEALION 5 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SEALION 6 Superior":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-6-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SHARK 6 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Shark-4Page-BYD-Brochure-October.pdf","e":0},"Changan|Lumin EV":{"u":"https://deepal.lk/models/lumin/","e":1},"Deepal|E07 Multi-Utility EV":{"u":"https://deepal.lk/models/e07/","e":1},"Deepal|L07 EV Sedan":{"u":"https://deepal.lk/models/l07/","e":1},"Deepal|S05 EV":{"u":"https://deepal.lk/models/s05/","e":1},"Deepal|S05 REEV":{"u":"https://deepal.lk/models/s05/","e":1},"Deepal|S07 EV SUV":{"u":"https://deepal.lk/models/s07/","e":1},"Dongfeng|007":{"u":"https://euromotors.lk/dongfeng-007.html","e":1},"Dongfeng|Box":{"u":"https://euromotors.lk/dongfeng-box.html","e":1},"Dongfeng|Vigo":{"u":"https://euromotors.lk/dongfeng-vigo.html","e":1},"GWM|Haval H6":{"u":"https://www.gwmsrilanka.lk/vehicles/haval-h6","e":0},"GWM|Haval H6 GT":{"u":"https://www.gwmsrilanka.lk/vehicles/haval-h6-gt","e":0},"GWM|Ora 5":{"u":"https://www.gwmsrilanka.lk/vehicles/ora-5","e":0},"GWM|Tank 300":{"u":"https://www.gwmsrilanka.lk/vehicles/tank-300","e":0},"GWM|Tank 500":{"u":"https://www.gwmsrilanka.lk/vehicles/tank-500","e":0},"Hyundai|Creta":{"u":"https://hyundaisrilanka.lk/vehicle/creta","e":0},"Hyundai|Grand i10":{"u":"https://hyundaisrilanka.lk/vehicle/grand-i10","e":0},"Hyundai|Ioniq 5 EV":{"u":"https://hyundaisrilanka.lk/vehicle/ioniq-5","e":0},"Hyundai|Tucson":{"u":"https://hyundaisrilanka.lk/vehicle/tucson","e":0},"Isuzu|D-Max 4x4 Double Cab":{"u":"https://www.sathosamotorsplc.com/d-max.php","e":1},"Isuzu|N-Series Commercial Truck":{"u":"https://www.sathosamotorsplc.com/n-series.php","e":1},"JAC|T9 Double Cab":{"u":"https://euromotors.lk/jac-t9.html","e":1},"JAECOO|J5 HEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/Jaecoo-J5-HEV.pdf","e":1},"JAECOO|J6":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J6-Spec_compressed.pdf","e":1},"JAECOO|J7 PHEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J7-PHEV-Spec_compressed.pdf","e":1},"JAECOO|J8":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J8-Spec_compressed.pdf","e":1},"JAECOO|J8 PHEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/11/J8-PHEV-SPEC_compressed.pdf","e":1},"JMEV|EV3 City Hatchback":{"u":"https://gsevo.com/vehicles/jmev-ev3/","e":1},"JMEV|EVEasy EWind EV":{"u":"https://gsevo.com/vehicles/jmev-eveasy/","e":1},"Jetour|T1":{"u":"https://euromotors.lk/jetour-t1.html","e":1},"Jetour|T2":{"u":"https://euromotors.lk/jetour-t2.html","e":1},"Kaiyi|X3 Pro EV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/08/KAIYI-X3-Pro-July-16-2026-_compressed.pdf","e":1},"Kaiyi|eVibe e04":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/KAIYI-eVibe-Spec-Sheet_compressed.pdf","e":1},"Kia|EV5 Long Range":{"u":"https://www.kia.lk/product/ev5/","e":1},"Kia|EV5 Standard Range":{"u":"https://www.kia.lk/product/ev5/","e":1},"Kia|Sonet GTX+":{"u":"https://www.kia.lk/product/sonet/","e":1},"Kia|Sonet HTX":{"u":"https://www.kia.lk/product/sonet/","e":1},"Kia|Sportage Turbo-Hybrid":{"u":"https://www.kia.lk/product/sportage/","e":1},"Land Rover|Defender 110 P300":{"u":"https://www.landrover.lk/defender/27my/defender-110/overview","e":0},"Land Rover|Defender 110 P400e PHEV":{"u":"https://www.landrover.lk/defender/27my/defender-110/overview","e":0},"Land Rover|Range Rover Evoque":{"u":"https://www.landrover.lk/range-rover/27my/range-rover-evoque/overview","e":0},"Land Rover|Range Rover Sport":{"u":"https://www.landrover.lk/range-rover/27my/range-rover-sport/overview","e":0},"MG|HS Hybrid+":{"u":"https://mgsrilanka.lk/models/mg-hs-hybrid","e":1},"MG|HS Plug-In Hybrid":{"u":"https://mgsrilanka.lk/models/mg-hs-plug-in-hybrid","e":1},"MG|MG4 Electric":{"u":"https://mgsrilanka.lk/models/mg-4-electric","e":1},"MG|MG4 Urban EV":{"u":"https://mgsrilanka.lk/models/mg4-urban-ev","e":1},"MG|S5 EV":{"u":"https://mgsrilanka.lk/models/mg-s5-ev","e":1},"MG|S9 PHEV":{"u":"https://mgsrilanka.lk/models/mg-s9-phev/","e":1},"MG|U9":{"u":"https://mgsrilanka.lk/models/mg-u9","e":1},"MG|ZS Hybrid+":{"u":"https://mgsrilanka.lk/models/mg-zs-hybrid","e":1},"MG|ZS MCE":{"u":"https://mgsrilanka.lk/models/mg-zs-mce","e":1},"Mahindra|Bolero MaXX HD 1.7T":{"u":"https://mahindrasrilanka.lk/mahindra-bolero-maxx-hd-1-7t/","e":1},"Mahindra|Bolero MaXX Pik-Up City 1.5T":{"u":"https://mahindrasrilanka.lk/mahindra-bolero-maxx-pik-up-city/","e":1},"Mahindra|Pik-Up Single Cab S6 4x4":{"u":"https://mahindrasrilanka.lk/single-cab/","e":1},"Mahindra|XUV 3XO 1.2 AX5 AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mahindra|XUV 3XO 1.2 AX7L AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mahindra|XUV 3XO 1.2 MX3 AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mazda|CX-5 Signature":{"u":"https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-5%20SPEC%20-%202000CC.pdf","e":1},"Mazda|Mazda3 Skyactiv-G":{"u":"https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%203%20SEDAN%20SPEC%20-%201500CC.pdf","e":1},"Mercedes-Benz|C-Class C 180":{"u":"https://www.mercedes-benz.lk/models/c-class-w206-806-2/","e":0},"Mercedes-Benz|CLA 180":{"u":"https://www.mercedes-benz.lk/models/cla-c178-806-2/","e":0},"Mercedes-Benz|E-Class E 200 Exclusive":{"u":"https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/","e":0},"Mercedes-Benz|E-Class E 300":{"u":"https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/","e":0},"Mercedes-Benz|G-Class G 500":{"u":"https://www.mercedes-benz.lk/models/g-class-w465/","e":0},"Mercedes-Benz|GLA 200 Progressive":{"u":"https://www.mercedes-benz.lk/models/gla-fl-806-2/","e":0},"Mercedes-Benz|GLB":{"u":"https://www.mercedes-benz.lk/models/glb-x248/","e":0},"Mercedes-Benz|GLE":{"u":"https://www.mercedes-benz.lk/models/gle-suv-v167-fl/","e":0},"Mercedes-Benz|GLS 450 4MATIC":{"u":"https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/","e":0},"Mercedes-Benz|Mercedes-AMG G 63":{"u":"https://www.mercedes-benz.lk/models/g-class-w465/","e":0},"Mercedes-Benz|Mercedes-Maybach GLS 600":{"u":"https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/","e":0},"Mercedes-Benz|Mercedes-Maybach S 580 4MATIC":{"u":"https://www.mercedes-benz.lk/models/mercedes-maybach-s-class/","e":0},"Mercedes-Benz|S-Class":{"u":"https://www.mercedes-benz.lk/models/s-class-w223-fl/","e":0},"Mercedes-Benz|V-Class V 220 d":{"u":"https://www.mercedes-benz.lk/models/v-class-fl/","e":0},"Mitsubishi|Xforce / Outlander Sport":{"u":"https://www.unitedmotors.lk/united-motors-lanka-introduces-latest-mitsubishi-outlander-sport-to-sri-lanka","e":0},"Nissan|Magnite Accenta 1.0 AT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite N-Connecta 1.0 Turbo CVT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite Tekna+ 1.0 AT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite Tekna+ 1.0 Turbo CVT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"OMODA|C5":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C5-Spec_compressed.pdf","e":1},"OMODA|C9":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C9-Spec_compressed.pdf","e":1},"OMODA|E5":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-E5-Spec_compressed.pdf","e":1},"Porsche|911 Carrera":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/911/configure","e":0},"Porsche|Cayenne 3.0 V6":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure","e":0},"Porsche|Macan 2.0T":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/macan/configure","e":0},"Porsche|Taycan Electric":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure","e":0},"SRM|T3 EV Truck":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/SRM-T3-EV-Silent-Sales-Person_compressed.pdf","e":1},"SRM|X30L EV Cargo Van":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-Cargo-Silent-Sales-Person_compressed.pdf","e":1},"SRM|X30L EV Passenger Van":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-9-Seater-Silent-Sales-Person_compressed.pdf","e":1},"Suzuki|Fronx Mild-Hybrid":{"u":"https://www.suzuki.lk/vehicles/fronx-auto/","e":0},"Tata|Nexon.ev Creative":{"u":"https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php","e":0},"Tata|Nexon.ev Empowered+":{"u":"https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php","e":0},"Tata|Tiago.ev":{"u":"https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php","e":0},"Toyota|Corolla Cross Hybrid":{"u":"https://www.toyota.lk/vehicle-model/corolla-cross/","e":1,"f":{"specs":[["Airbags","7","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["Wheels","16 in","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",4]],"feats":[["Hybrid system","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["Leather seats","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",3],["Surround view camera","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",4]]}},"Toyota|Hilux Double Cab":{"u":"https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf","e":1,"f":{"specs":[["Engine","2755 cc","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Power","204 hp","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",6],["Torque","500 Nm","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Gears","6-speed","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",6],["Screen","12.3 in","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",4]],"feats":[["Android Auto","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Apple CarPlay","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Electric parking brake","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Leather seats","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",4],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",3],["Vehicle stability control","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Wireless charger","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7]]}},"Toyota|Raize 1.0T":{"u":"https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf","e":1,"f":{"specs":[["Engine","998 cc","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Gears","5-speed","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Screen","7 in","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",7]],"feats":[["Android Auto","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Apple CarPlay","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Hill assist control","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Leather seats","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",3],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",2],["Parking sensors","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Push start","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",3],["Sunroof","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Surround view camera","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",11],["Vehicle stability control","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",4]]}},"Toyota|Wigo":{"u":"https://www.toyota.lk/wp-content/uploads/2024/06/Toyota-Wigo-2025_compressed.pdf","e":1},"Volkswagen|Taigun 1.0 TSI":{"u":"https://www.volkswagen.lk/en/models/taigun.html","e":0},"Volkswagen|Virtus 1.0 TSI":{"u":"https://www.volkswagen.lk/en/models/virtus-chrome.html","e":0},"Wuling|Binguo EV":{"u":"https://www.brownsev.com/pdfs/new/binguo-brochure.pdf","e":0},"Wuling|Cloud EV":{"u":"https://www.brownsev.com/pdfs/new/cloud-brochure-new-april.pdf","e":0},"Wuling|Darion EV":{"u":"https://www.brownsev.com/pdfs/new/wuling-darion-ev-flyer.pdf","e":0},"Wuling|Darion Plug-in Hybrid":{"u":"https://www.brownsev.com/pdfs/new/wuling-darion-phef-flyer.pdf","e":0},"Wuling|Eksion Plug-in Hybrid":{"u":"https://www.brownsev.com/pdfs/new/wuling-eksion-phev-flyer.pdf","e":0}};
-  let coDetailTab = "score";
-  function setCoDetailTab(t) { coDetailTab = t; renderProfileBody(); }
+  let coDetailTab = "score", coDrawerList = [], coDrawerIdx = 0;
+  function setCoDetailTab(t) { coDetailTab = t; renderModelDrawer(); }
+
+  // Model detail drawer (slides in from the right in Company Profiles)
+  function openModelDrawer(i) {
+    coDrawerIdx = i;
+    renderModelDrawer();
+    const d = document.getElementById("mdDrawer");
+    d.classList.add("open");
+    d.setAttribute("aria-hidden", "false");
+    document.getElementById("mdBack").classList.add("open");
+    document.body.classList.add("md-lock");
+  }
+  function closeModelDrawer() {
+    const d = document.getElementById("mdDrawer");
+    if (!d || !d.classList.contains("open")) return;
+    d.classList.remove("open");
+    d.setAttribute("aria-hidden", "true");
+    document.getElementById("mdBack").classList.remove("open");
+    document.body.classList.remove("md-lock");
+    document.querySelectorAll(".co-tile.active").forEach(t => t.classList.remove("active"));
+    setTimeout(() => { if (!d.classList.contains("open")) document.getElementById("mdDrawerIn").innerHTML = ""; }, 320);
+  }
+  function stepModelDrawer(dir) {
+    if (!coDrawerList.length) return;
+    coDrawerIdx = (coDrawerIdx + dir + coDrawerList.length) % coDrawerList.length;
+    renderModelDrawer();
+  }
+  function renderModelDrawer() {
+    const el = document.getElementById("mdDrawerIn"), m = coDrawerList[coDrawerIdx];
+    if (!el || !m) return;
+    const g = m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const pillars = [["Comfort & Cabin", m.Comfort], ["Performance", m.Performance], ["Safety & ADAS", m.Safety_ADAS], ["Tech & OTA", m.Tech_OTA], ["Efficiency & Range", m.Efficiency], ["After-Sales", m.AfterSales]];
+    const t = coDetailTab;
+    const specGrid = m.Engine_Battery ? `
+      <div class="spec-sec-hdr">Technical specifications</div>
+      <div class="spec-grid">
+        <div class="spec-cell"><div class="spec-k">Engine / Battery</div><div class="spec-v">${m.Engine_Battery}</div></div>
+        <div class="spec-cell"><div class="spec-k">Power / Torque</div><div class="spec-v">${m.Power_Torque}</div></div>
+        <div class="spec-cell"><div class="spec-k">Transmission</div><div class="spec-v">${m.Transmission}</div></div>
+        <div class="spec-cell"><div class="spec-k">Range / Economy</div><div class="spec-v">${m.Range_Fuel}</div></div>
+        <div class="spec-cell"><div class="spec-k">Seating &amp; Clearance</div><div class="spec-v">${m.Seats_GC}</div></div>
+        <div class="spec-cell"><div class="spec-k">Warranty</div><div class="spec-v">${m.Warranty}</div></div>
+        <div class="spec-cell full"><div class="spec-k">Safety &amp; ADAS</div><div class="spec-v">${m.Safety_Specs}</div></div>
+      </div>` : "";
+    el.innerHTML = `
+      <div class="mdd-top">
+        <div class="mdd-step">
+          <button onclick="stepModelDrawer(-1)" aria-label="Previous model"><svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <span>${coDrawerIdx + 1} / ${coDrawerList.length}</span>
+          <button onclick="stepModelDrawer(1)" aria-label="Next model"><svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        <button class="mdd-close" onclick="closeModelDrawer()" aria-label="Close">&times;</button>
+      </div>
+      ${t === "sheet" ? "" : modelPhotoHTML(m)}
+      <div class="mdd-name">${m.Brand} ${m.Model}</div>
+      <div class="mdd-meta">${m.Powertrain} &middot; ${m.Body_Type} &middot; ${m.Distributor}</div>
+      <div class="co-md-row">
+        <div><b>LKR ${m.Std_Price_Mn.toFixed(2)}M</b><span>Brand-new price</span></div>
+        <div><b>${m.Feature_Score.toFixed(1)}</b><span>MECE score / 100</span></div>
+        <div><b class="${g >= 0 ? "up" : "down"}">${g >= 0 ? "+" : ""}${g.toFixed(1)}</b><span>vs. Value Frontier</span></div>
+      </div>
+      <div class="md-tabs" role="tablist">${[["score", "Scorecard"], ["specs", "Specs"], ["sheet", "Spec sheet"]].map(([k, l]) => `<button class="${t === k ? "active" : ""}" onclick="setCoDetailTab('${k}')">${l}</button>`).join("")}</div>
+      ${t === "score" ? pillars.map(([k, v]) => `<div class="co-pillar"><span>${k}</span><div class="track"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("") : ""}
+      ${t === "specs" ? specFactsHTML(m) + specGrid : ""}
+      ${t === "sheet" ? specSheetHTML(m) : ""}`;
+    el.scrollTop = 0;
+    document.querySelectorAll(".co-tile").forEach((tile, i) => tile.classList.toggle("active", i === coDrawerIdx));
+  }
+  document.addEventListener("keydown", e => {
+    const d = document.getElementById("mdDrawer");
+    if (!d || !d.classList.contains("open")) return;
+    if (e.key === "Escape") closeModelDrawer();
+    else if (e.key === "ArrowRight") stepModelDrawer(1);
+    else if (e.key === "ArrowLeft") stepModelDrawer(-1);
+  });
   function specSheetHTML(m) {
     const ss = SPEC_SHEETS[m.Brand + "|" + m.Model];
     const docIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>`;
@@ -5623,87 +6129,45 @@
     const offer = c.offerKey ? offeringsData.find(o => o[0] === c.offerKey) : null;
     const fin = c.fin ? companyFin[c.fin] : null;
     const press = pressSignals[c.name];
-    const signals = [outlook, quad, fin, offer, press].filter(Boolean).length + 1;
-    const tabs = [["overview", "Overview"], ["models", `Models${n ? ` (${n})` : ""}`], ["signals", `Market Signals (${signals})`]];
-    let body = "";
+    const signals = [outlook, quad, fin, offer, press].filter(Boolean).length;
+    let secOverview = "", secModels = "", secSignals = "";
 
-    if (coTab === "overview") {
+    {
       const prices = models.map(m => m.Std_Price_Mn);
-      body = `
-        <div class="co-grid">
-          <div class="card co-overview">
-            <div class="card-title">Company Overview</div>
+      secOverview = `
+        <div class="card co-ov">
+          <div class="co-ov-text">
+            <div class="card-title">Company overview</div>
             <p>${c.text}</p>
-            ${n ? `
-              <div class="co-sub-h">Powertrain mix</div>
-              <div class="co-mix">${["EV", "Hybrid", "ICE"].map(pt => cnt(pt) ? `<i style="width:${cnt(pt) / n * 100}%;background:${PT_COLOR[pt]}" title="${pt}: ${cnt(pt)}"></i>` : "").join("")}</div>
-              <div class="co-legend">${["EV", "Hybrid", "ICE"].map(pt => `<button onclick="coTab='models';setCoPt('${pt}')" style="--c:${PT_COLOR[pt]}">${pt} ${cnt(pt)}</button>`).join("")}</div>
-              <div class="co-sub-h">Price ladder (LKR M, 18% VAT)</div>
-              <div class="co-ladder">
-                ${models.slice().sort((a, b) => a.Std_Price_Mn - b.Std_Price_Mn).map(m => {
-                  const lo = Math.min(...prices), hi = Math.max(...prices), x = hi > lo ? (m.Std_Price_Mn - lo) / (hi - lo) * 100 : 50;
-                  return `<i style="left:${x}%;background:${PT_COLOR[m.Powertrain]}" title="${m.Brand} ${m.Model} — LKR ${m.Std_Price_Mn.toFixed(2)}M"></i>`;
-                }).join("")}
-                <span class="lo">${Math.min(...prices).toFixed(1)}M</span><span class="hi">${Math.max(...prices).toFixed(1)}M</span>
-              </div>` : `<div class="co-empty" style="margin-top:14px">This distributor's models are not yet in the 116-model MECE matrix; its record comes from the verified 28-distributor registry.</div>`}
           </div>
-          <div class="card">
-            <div class="card-title">Brands Carried</div>
-            <div class="card-sub">Official franchises in Sri Lanka (brand-new only).</div>
-            <div class="co-brand-grid">${c.brands.map(b => `<div class="co-brand-tile"><div class="co-brand-logo">${brandLogoInner(b)}</div><span>${b}</span></div>`).join("")}</div>
+          <div class="co-ov-brands">
+            <div class="co-ov-h">Brands carried</div>
+            <div class="co-ov-logos">${c.brands.map(b => `<div class="co-ov-brand"><span class="co-ov-logo">${brandLogoInner(b)}</span><span>${b}</span></div>`).join("")}</div>
           </div>
         </div>`;
     }
 
-    if (coTab === "models") {
-      if (!n) body = `<div class="card"><div class="co-empty">No scored models yet for ${c.name}. Its record comes from the verified 28-distributor registry.</div></div>`;
-      else {
-        const list = models.filter(m => coPt === "ALL" || m.Powertrain === coPt).sort((a, b) => b.Feature_Score - a.Feature_Score);
-        const sel = list.find(m => m.Model === coModel) || list[0];
-        const gap = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
-        const pillars = sel ? [["Comfort & Cabin", sel.Comfort], ["Performance", sel.Performance], ["Safety & ADAS", sel.Safety_ADAS], ["Tech & OTA", sel.Tech_OTA], ["Efficiency & Range", sel.Efficiency], ["After-Sales", sel.AfterSales]] : [];
-        body = `
-          <div class="co-pt-filter">${["ALL", "EV", "Hybrid", "ICE"].map(pt => `<button class="${coPt === pt ? "active" : ""}" onclick="setCoPt('${pt}')">${pt === "ALL" ? `All (${n})` : `${pt} (${cnt(pt)})`}</button>`).join("")}</div>
-          <div class="co-grid models">
-            <div class="co-model-list">
-              ${list.map(m => `
-                <button class="co-model ${sel && m.Model === sel.Model ? "active" : ""}" onclick="pickModel('${m.Model.replace(/'/g, "\\'")}')">
-                  ${modelThumbHTML(m)}
-                  <span class="co-model-main"><span class="co-model-name">${m.Brand} ${m.Model}</span><span class="co-model-meta">${m.Powertrain} • ${m.Body_Type} • LKR ${m.Std_Price_Mn.toFixed(2)}M</span></span>
-                  <span class="co-model-score">${m.Feature_Score.toFixed(1)}<small class="${gap(m) >= 0 ? "up" : "down"}">${gap(m) >= 0 ? "+" : ""}${gap(m).toFixed(1)}</small></span>
-                </button>`).join("") || `<div class="co-empty">No ${coPt} models for this distributor.</div>`}
-            </div>
-            ${sel ? `<div class="card co-model-detail ${coDetailTab === "sheet" ? "sheet-on" : ""}">
-              ${modelPhotoHTML(sel)}
-              <div class="co-md-name">${sel.Brand} ${sel.Model}</div>
-              <div class="co-md-row">
-                <div><b>LKR ${sel.Std_Price_Mn.toFixed(2)}M</b><span>Brand-new price</span></div>
-                <div><b>${sel.Feature_Score.toFixed(1)}</b><span>MECE score / 100</span></div>
-                <div><b class="${gap(sel) >= 0 ? "up" : "down"}">${gap(sel) >= 0 ? "+" : ""}${gap(sel).toFixed(1)}</b><span>vs. Value Frontier</span></div>
-              </div>
-              <div class="md-tabs" role="tablist">${[["score", "Scorecard"], ["specs", "Specs"], ["sheet", "Spec sheet"]].map(([k, l]) => `<button class="${coDetailTab === k ? "active" : ""}" onclick="setCoDetailTab('${k}')">${l}</button>`).join("")}</div>
-              ${coDetailTab === "score" ? pillars.map(([k, v]) => `<div class="co-pillar"><span>${k}</span><div class="track"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("") : ""}
-              ${coDetailTab === "sheet" ? specSheetHTML(sel) : ""}
-              ${coDetailTab === "specs" ? specFactsHTML(sel) : ""}
-              ${coDetailTab === "specs" && sel.Engine_Battery ? `
-                <div class="spec-sec-hdr">Technical specifications</div>
-                <div class="spec-grid">
-                  <div class="spec-cell"><div class="spec-k">Engine / Battery</div><div class="spec-v">${sel.Engine_Battery}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Power / Torque</div><div class="spec-v">${sel.Power_Torque}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Transmission</div><div class="spec-v">${sel.Transmission}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Range / Economy</div><div class="spec-v">${sel.Range_Fuel}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Seating &amp; Clearance</div><div class="spec-v">${sel.Seats_GC}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Warranty</div><div class="spec-v">${sel.Warranty}</div></div>
-                  <div class="spec-cell full"><div class="spec-k">Safety &amp; ADAS</div><div class="spec-v">${sel.Safety_Specs}</div></div>
-                </div>` : ""}
-            </div>` : ""}
-          </div>`;
-      }
+    {
+      const list = models.filter(m => coPt === "ALL" || m.Powertrain === coPt).sort((a, b) => b.Feature_Score - a.Feature_Score);
+      coDrawerList = list;
+      const gap = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+      const img = m => { const p = MODEL_PHOTOS[`${m.Brand}|${m.Model}`]; return p ? `<span class="co-tile-photo"><img src="${p[0]}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>` : `<span class="co-tile-photo none"></span>`; };
+      secModels = !n ? `<div class="card"><div class="co-empty">No scored models yet for ${c.name}. Its record comes from the verified 28-distributor registry.</div></div>` : `
+        <div class="co-pt-filter">${["ALL", "EV", "Hybrid", "ICE"].map(pt => `<button class="${coPt === pt ? "active" : ""}" onclick="setCoPt('${pt}')">${pt === "ALL" ? `All (${n})` : `${pt} (${cnt(pt)})`}</button>`).join("")}</div>
+        <div class="co-tiles">${list.map((m, i) => `
+          <div class="co-tile" role="button" tabindex="0" onclick="openModelDrawer(${i})" onkeydown="if(event.key==='Enter')openModelDrawer(${i})">
+            ${img(m)}
+            <span class="co-tile-body">
+              <span class="co-tile-name">${m.Brand} ${m.Model}</span>
+              <span class="co-tile-meta">${m.Powertrain} &bull; ${m.Body_Type}</span>
+              <span class="co-tile-row"><b>LKR ${m.Std_Price_Mn.toFixed(1)}M</b><span class="co-tile-score">${m.Feature_Score.toFixed(1)}<small class="${gap(m) >= 0 ? "up" : "down"}">${gap(m) >= 0 ? "+" : ""}${gap(m).toFixed(1)}</small></span></span>
+            </span>
+          </div>`).join("") || `<div class="co-empty">No ${coPt} models for this distributor.</div>`}</div>`;
     }
 
-    if (coTab === "signals") {
+    {
       const finMax = fin ? Math.max(...fin.map(f => f[1])) : 1;
-      body = `<div class="co-sig-grid">
+      secSignals = `<div class="co-sig-grid">
         ${outlook ? `<div class="co-sig"><h5>Analyst outlook</h5><span class="badge dark">${outlook.label}</span><p>${outlook.text}</p></div>` : ""}
         ${quad ? `<div class="co-sig"><h5>Innovator benchmark (${quad.seg})</h5>
             <div class="co-qbar"><span>Ability to execute</span><div class="track"><i style="width:${quad.exec / 5 * 100}%"></i></div><b>${quad.exec.toFixed(2)}</b></div>
@@ -5713,13 +6177,15 @@
             <div class="co-fin">${fin.map(f => `<div><b>${f[1]}B</b><i style="height:${Math.max(10, f[1] / finMax * 62)}px"></i><span>${f[0]}</span></div>`).join("")}</div></div>` : ""}
         ${offer ? `<div class="co-sig"><h5>Evidenced offering • ${offer[1]}</h5><p>${offer[3]}</p></div>` : ""}
         ${press ? `<div class="co-sig"><h5>Registration signals (press, 2025–26)</h5><ul class="press-list">${press.map(p => `<li>${p}</li>`).join("")}</ul><div class="press-src">JB Securities • HNB Stockbrokers • CAL Research via Daily FT / Daily Mirror</div></div>` : ""}
-        <div class="co-sig"><h5>Registry record</h5><p>Website status: <strong>Verified</strong> (${c.web})</p></div>
       </div>`;
     }
 
+    const nav = [["coSecOverview", "Overview"], ["coSecModels", `Models${n ? ` (${n})` : ""}`], ["coSecSignals", `Market Signals (${signals})`]];
     document.getElementById("coBody").innerHTML = `
-      <div class="co-tabs">${tabs.map(([k, l]) => `<button class="${coTab === k ? "active" : ""}" onclick="setCoTab('${k}')">${l}</button>`).join("")}</div>
-      <div class="co-tab-body">${body}</div>`;
+      <div class="co-secnav">${nav.map(([id, l]) => `<button onclick="coJump('${id}')">${l}</button>`).join("")}</div>
+      <section class="co-sec" id="coSecOverview">${secOverview}</section>
+      <section class="co-sec" id="coSecModels"><h3 class="co-sec-h">Models</h3>${secModels}</section>
+      <section class="co-sec" id="coSecSignals"><h3 class="co-sec-h">Market signals</h3>${secSignals}</section>`;
   }
 
   document.addEventListener("keydown", e => {
@@ -5729,36 +6195,185 @@
     if (e.key === "ArrowLeft") stepCompany(-1);
   });
 
-  // ==================== PHASE 3.3: SCROLL-DRIVEN 3-CAR HERO (title behind the cars) ====================
+  // ==================== SCROLL-DRIVEN FORWARD-DRIVING SUV + SPINNING WHEELS + CENTERED TITLE REVEAL ====================
   (function driveHero() {
     const sec = document.getElementById("top");
     if (!sec || !sec.classList.contains("lp-drive")) return;
-    const bgs = [...sec.querySelectorAll(".drive-img.bg")];
-    const cuts = [...sec.querySelectorAll(".drive-img.cut")];
-    const fills = [...sec.querySelectorAll(".drive-track i")];
+    const rig = document.getElementById("driveSuvRig");
+    const wheelR = document.getElementById("driveWheelRear");
+    const wheelF = document.getElementById("driveWheelFront");
+    const beam = document.getElementById("driveSuvBeam");
+    const headWrap = document.getElementById("driveHeadlineWrap");
     const title = document.getElementById("hero3d");
-    const mq = window.matchMedia("(max-width: 760px)");
-    let ticking = false;
+    const revSub = document.getElementById("driveRevealSub");
+    const fill = document.getElementById("driveProgressFill");
+    const foot = document.getElementById("driveFoot");
+    let ticking = false, introX = 0;
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    // Split the title into letters so each one can slide out from behind the SUV.
+    const letters = [];
+    function splitInto(el) {
+      [...el.childNodes].forEach(node => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...node.textContent].forEach(ch => {
+            const sp = document.createElement("span");
+            sp.className = "ch";
+            sp.textContent = ch === " " ? "\u00A0" : ch;
+            frag.appendChild(sp);
+            letters.push(sp);
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1) splitInto(node);
+      });
+    }
+    if (title) { [...title.children].forEach(splitInto); title.classList.add("split"); }
+    let introDone = false;
+    function revealAll() {
+      letters.forEach((l, i) => setTimeout(() => l.classList.add("on"), i * 18));
+      introDone = true;
+    }
+    // Plays after the loader: the SUV drives in from the left; letters appear as its nose passes them.
+    window.startDriveIntro = function () {
+      if (introDone || !rig || !letters.length || document.getElementById("landing-mode").classList.contains("hidden") || window.scrollY > sec.offsetTop + 40) { revealAll(); return; }
+      introDone = true;
+      const centers = letters.map(l => { const r = l.getBoundingClientRect(); return r.left + r.width / 2; });
+      letters.forEach(l => l.classList.add("pre"));
+      const startX = -(rig.getBoundingClientRect().right + 60);
+      const dur = 2300, t0 = performance.now();
+      const shown = new Set();
+      (function step(t) {
+        const k = Math.min(1, (t - t0) / dur);
+        introX = startX * Math.pow(1 - k, 3);
+        frame();
+        const nose = rig.getBoundingClientRect().right - rig.clientWidth * 0.05;
+        letters.forEach((l, i) => { if (!shown.has(i) && centers[i] < nose) { shown.add(i); l.classList.add("on"); } });
+        if (k < 1) requestAnimationFrame(step);
+        else {
+          introX = 0; frame();
+          let j = 0;
+          letters.forEach((l, i) => { if (!shown.has(i)) { shown.add(i); setTimeout(() => l.classList.add("on"), 60 + j++ * 55); } });
+        }
+      })(t0);
+    };
+    // Safety: never leave the title hidden if the intro could not run.
+    setTimeout(() => { if (!introDone) revealAll(); }, 6000);
+
     function frame() {
       ticking = false;
       if (document.getElementById("landing-mode").classList.contains("hidden")) return;
       const total = sec.offsetHeight - window.innerHeight;
       const p = clamp((window.scrollY - sec.offsetTop) / Math.max(1, total), 0, 1);
-      const seg = clamp(p * 2.5 - 0.15, 0, 2);
-      bgs.forEach((img, i) => {
-        const t = seg - i;
-        let o = 0, sc = 1, y = 0, blur = 0;
-        if (t <= -1) o = 0;
-        else if (t < 0) { const k = 1 + t; o = k; sc = 0.8 + 0.2 * k; y = (1 - k) * 6; }
-        else if (i < bgs.length - 1 && t < 1) { o = 1 - t; sc = 1 + 0.55 * t; y = -t * 3; blur = t * 7; }
-        else if (i < bgs.length - 1) o = 0;
-        else { o = 1; sc = 1 + Math.min(0.06, t * 0.06); }
-        const tf = (mq.matches ? "translateY(-50%) " : "") + `translateY(${y.toFixed(2)}%) scale(${sc.toFixed(3)})`, fl = blur ? `blur(${blur.toFixed(1)}px)` : "none";
-        [img, cuts[i]].forEach(el => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transform = tf; el.style.filter = fl; });
-      });
-      fills.forEach((f, i) => { f.style.width = (clamp(seg - i + 1, 0, 1) * 100).toFixed(1) + "%"; });
-      if (title) title.style.transform = `perspective(900px) rotateX(${(12 - p * 6).toFixed(2)}deg)`;
+
+      // Smooth forward acceleration curve (SUV drives right off-screen)
+      const driveP = clamp((p - 0.03) / 0.85, 0, 1);
+      const easeDrive = Math.pow(driveP, 1.18);
+      const travelPx = easeDrive * (window.innerWidth * 1.18);
+      const heaveY = Math.sin(easeDrive * 24) * 1.8 * (1 - easeDrive);
+
+      if (rig) {
+        const x = travelPx + introX;
+        rig.style.transform = `translate3d(${x.toFixed(1)}px, ${heaveY.toFixed(2)}px, 0)`;
+        // Physically accurate wheel rotation: angle = distance / wheelRadius
+        const wheelRadiusPx = Math.max(24, rig.clientWidth * (77 / 946));
+        const rotDeg = (x / wheelRadiusPx) * (180 / Math.PI);
+        const wTf = `translate(-50%, -50%) rotate(${rotDeg.toFixed(1)}deg)`;
+        if (wheelR) wheelR.style.transform = wTf;
+        if (wheelF) wheelF.style.transform = wTf;
+      }
+      if (beam) beam.style.opacity = (0.32 + Math.min(0.6, driveP * 0.9)).toFixed(2);
+
+      // Background headline smoothly glides down into dead-center as SUV clears it
+      const centerP = clamp((p - 0.08) / 0.68, 0, 1);
+      const easeCenter = 1 - Math.pow(1 - centerP, 3);
+      const shiftVh = easeCenter * 17.5;
+      const titleScale = 1 + easeCenter * 0.07;
+      if (headWrap) headWrap.style.transform = `translate3d(0, ${shiftVh.toFixed(2)}vh, 0) scale(${titleScale.toFixed(3)})`;
+      if (title) title.style.transform = `perspective(900px) rotateX(${(10 - easeCenter * 10).toFixed(2)}deg)`;
+
+      // Reveal subtitle + CTA once SUV clears the center text
+      const subP = clamp((p - 0.48) / 0.34, 0, 1);
+      if (revSub) {
+        revSub.style.opacity = subP.toFixed(3);
+        revSub.style.transform = `translate3d(0, ${((1 - subP) * 18).toFixed(1)}px, 0)`;
+      }
+      if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+      if (foot) foot.style.opacity = clamp(1 - p * 1.5, 0, 1).toFixed(2);
+    }
+
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    frame();
+  })();
+
+
+  // ==================== LANDING STEERING WHEEL: turns with the scroll, drag it to scroll ====================
+  function steeringWheel() {
+    const box = document.getElementById("steer"), wheel = document.getElementById("steerWheel"), prog = document.getElementById("steerProg");
+    const land = document.getElementById("landing-mode");
+    if (!box || !wheel) return;
+    const RATIO = 0.45;            // degrees of wheel turn per pixel scrolled
+    let angle = 0, dragging = false, lastA = 0;
+    function loop() {
+      const pre = document.getElementById("preloader"), ev = document.getElementById("evolution");
+      const er = ev ? ev.getBoundingClientRect() : null;
+      const mid = window.innerHeight * 0.5;
+      const inChapters = !!er && er.top < mid && er.bottom > mid;
+      const show = !!land && !land.classList.contains("hidden") && (!pre || pre.classList.contains("hidden")) && inChapters;
+      box.classList.toggle("show", show);
+      if (show) {
+        const target = window.scrollY * RATIO;
+        angle += (target - angle) * 0.16;
+        wheel.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+        const pct = Math.min(1, Math.max(0, (mid - er.top) / er.height));
+        if (prog) prog.style.strokeDashoffset = (100 - pct * 100).toFixed(2);
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    const ang = e => { const r = box.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+    box.addEventListener("pointerdown", e => { dragging = true; lastA = ang(e); box.setPointerCapture(e.pointerId); box.classList.add("grab"); });
+    box.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const a = ang(e);
+      let d = a - lastA;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      lastA = a;
+      window.scrollTo({ top: window.scrollY + d / RATIO, behavior: "instant" });
+    });
+    const up = () => { dragging = false; box.classList.remove("grab"); };
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", up);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", steeringWheel); else steeringWheel();
+
+  // ==================== LANDING: SUV drives right-to-left after the chapters, white wipe behind it ====================
+  (function passDrive() {
+    const sec = document.getElementById("lp-pass"), rig = document.getElementById("passRig"), white = document.getElementById("passWhite");
+    const wr = document.getElementById("passWheelR"), wf = document.getElementById("passWheelF"), land = document.getElementById("landing-mode");
+    if (!sec || !rig || !white) return;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let ticking = false;
+    function frame() {
+      ticking = false;
+      if (land && land.classList.contains("hidden")) return;
+      const r = sec.getBoundingClientRect();
+      const total = sec.offsetHeight - window.innerHeight;
+      const p = clamp(-r.top / Math.max(1, total), 0, 1);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const W = window.innerWidth, rw = rig.offsetWidth;
+      const startX = W / 2 + rw / 2 + 40, endX = -(W / 2 + rw / 2 + 40);
+      const x = startX + (endX - startX) * e;
+      rig.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), -50%)`;
+      const deg = (startX - x) / Math.max(20, rw * (77 / 946)) * (180 / Math.PI);
+      const tf = `translate(-50%, -50%) rotate(${deg.toFixed(1)}deg)`;
+      if (wr) wr.style.transform = tf;
+      if (wf) wf.style.transform = tf;
+      const rr = rig.getBoundingClientRect();
+      white.style.left = clamp(rr.right - rr.width * 0.1, 0, W).toFixed(1) + "px";
     }
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     window.addEventListener("scroll", req, { passive: true });
@@ -6520,27 +7135,27 @@
   // Origin country -> [brand, Sri Lankan distributor]; distributors follow the 28-distributor registry.
   const GM_COLOMBO = { x: 859.6, y: 265.7 };
   const OEM_ORIGINS = [
-    { id: "china", name: "China", x: 952, y: 159.6, brands: [
+    { id: "china", name: "China", flag: "cn", x: 952, y: 159.6, brands: [
       ["BYD", "John Keells CG Auto"], ["Jetour", "Euro Motors"], ["Dongfeng", "Euro Motors"], ["JAC", "Euro Motors"],
       ["GWM", "David Pieris"], ["JAECOO", "Hayleys Mobility"], ["OMODA", "Hayleys Mobility"], ["Kaiyi", "Hayleys Mobility"],
       ["SRM", "Hayleys Mobility"], ["MG", "Micro Cars"], ["Chery", "Micro Cars"], ["Deepal", "Senok / Prime EV"],
       ["Changan", "Senok / Prime EV"], ["BAW", "Browns EV"], ["Wuling", "Browns EV"], ["Leapmotor", "Carmart"],
       ["XPeng", "Evolution Auto"], ["Avatr", "Evolution Auto"], ["Riddara", "Evolution Auto"], ["JMEV", "GS Evo Motors"],
       ["Livan", "Sterling Automobiles"], ["Honri", "China Lanka Motors"]] },
-    { id: "japan", name: "Japan", x: 1062.1, y: 153.1, brands: [
+    { id: "japan", name: "Japan", flag: "jp", x: 1062.1, y: 153.1, brands: [
       ["Toyota", "Toyota Lanka"], ["Mitsubishi", "United Motors"], ["Suzuki", "AMW"], ["Nissan", "AMW"],
       ["Honda", "Stafford Motor Co."], ["Mazda", "Colonial Motors"], ["Isuzu", "Sathosa Motors"]] },
-    { id: "korea", name: "South Korea", x: 1025.8, y: 151.9, brands: [
+    { id: "korea", name: "South Korea", flag: "kr", x: 1025.8, y: 151.9, brands: [
       ["Kia", "Kia Motors Lanka"], ["Hyundai", "Abans Auto"], ["KGM", "Micro Cars"]] },
-    { id: "germany", name: "Germany", x: 618.8, y: 95.5, brands: [
+    { id: "germany", name: "Germany", flag: "de", x: 618.8, y: 95.5, brands: [
       ["Mercedes-Benz", "DIMO"], ["BMW", "Mels Automobiles"], ["Porsche", "Eurocars"], ["Volkswagen", "Continental Cars"]] },
-    { id: "india", name: "India", x: 856.6, y: 205.8, brands: [
+    { id: "india", name: "India", flag: "in", x: 856.6, y: 205.8, brands: [
       ["Tata", "DIMO"], ["Mahindra", "Ideal Motors"], ["Ashok Leyland", "Lanka Ashok Leyland"]] },
-    { id: "uk", name: "United Kingdom", x: 574, y: 82.7, brands: [
+    { id: "uk", name: "United Kingdom", flag: "gb", x: 574, y: 82.7, brands: [
       ["Land Rover", "Access Motors"], ["MINI", "Prestige Automobile"]] },
-    { id: "france", name: "France", x: 590.3, y: 114.5, brands: [
+    { id: "france", name: "France", flag: "fr", x: 590.3, y: 114.5, brands: [
       ["Peugeot", "Carmart"], ["Renault", "AMW"]] },
-    { id: "malaysia", name: "Malaysia", x: 937.1, y: 276.1, brands: [
+    { id: "malaysia", name: "Malaysia", flag: "my", x: 937.1, y: 276.1, brands: [
       ["Perodua", "United Motors"], ["Proton", "David Pieris"]] }
   ];
   const GM_NS = "http://www.w3.org/2000/svg";
@@ -6570,6 +7185,24 @@
       o.dists = new Set(o.brands.map(b => b[1])).size;
     });
     const maxM = Math.max(1, ...OEM_ORIGINS.map(o => o.models));
+    const arcsG = document.getElementById("gmArcs");
+    if (arcsG) {
+      arcsG.innerHTML = "";
+      OEM_ORIGINS.forEach(o => {
+        const dist = Math.hypot(GM_COLOMBO.x - o.x, GM_COLOMBO.y - o.y);
+        const cx = (o.x + GM_COLOMBO.x) / 2, cy = Math.min(o.y, GM_COLOMBO.y) - dist * 0.3;
+        const d = `M${o.x},${o.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${GM_COLOMBO.x},${GM_COLOMBO.y}`;
+        gmEl("path", { d, class: "gm-arc", "data-hub": o.id }, arcsG);
+        gmEl("path", { d, id: "gmArc-" + o.id, class: "gm-arc-flow", "data-hub": o.id }, arcsG);
+        const n = o.models ? Math.max(1, Math.round(o.share * 6)) : 0;
+        const dur = 2.4 + dist / 240;
+        for (let i = 0; i < n; i++) {
+          const c = gmEl("circle", { r: 2.2, class: "gm-particle", "data-hub": o.id }, arcsG);
+          const am = gmEl("animateMotion", { dur: dur.toFixed(2) + "s", repeatCount: "indefinite", begin: (-(i * dur / n)).toFixed(2) + "s" }, c);
+          gmEl("mpath", { href: "#gmArc-" + o.id }, am);
+        }
+      });
+    }
     OEM_ORIGINS.forEach(o => {
       const r = 4 + 7.5 * Math.sqrt(o.models / maxM);
       const g = gmEl("g", { class: "gm-node", "data-hub": o.id, tabindex: "0", role: "button", "aria-label": `${o.name}: ${o.models} models` }, nodesG);
@@ -6596,7 +7229,7 @@
     const hero = document.getElementById("globalOriginHero");
     if (hero) {
       hero.classList.remove("has-focus");
-      hero.querySelectorAll(".gm-node").forEach(el => el.classList.remove("is-active"));
+      hero.querySelectorAll("[data-hub]").forEach(el => el.classList.remove("is-active"));
     }
     const card = document.getElementById("gmCard");
     if (card) card.classList.remove("show");
@@ -6609,24 +7242,39 @@
     if (gmActive === id) { gmClear(); return; }
     gmActive = id;
     hero.classList.add("has-focus");
-    hero.querySelectorAll(".gm-node").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-hub") === id));
+    hero.querySelectorAll("[data-hub]").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-hub") === id));
     const card = document.getElementById("gmCard");
     if (!card) return;
     const pct = Math.round(o.share * 100);
-    const shown = o.brands.slice(0, 10);
-    const logos = shown.map(b => `<button class="gmc-logo" title="${b[0]} · ${b[1]}" aria-label="${b[0]}, ${b[1]}" onclick="openCompanyByName('${b[0]}')">${gmLogo(b[0])}</button>`).join("");
-    const more = o.brands.length > shown.length ? `<span class="gmc-more">+${o.brands.length - shown.length}</span>` : "";
-    card.innerHTML = `<button class="gmc-close" onclick="gmClear()" aria-label="Close">&times;</button>
-      <div class="gmc-name">${o.name}</div>
-      <div class="gmc-num"><b>${o.models}</b><span>${o.models === 1 ? "model" : "models"} &middot; ${pct}% of the line-up</span></div>
-      <div class="gmc-bar"><i></i></div>
-      <div class="gmc-logos">${logos}${more}</div>
-      <div class="gmc-meta">${o.brands.length} brands &middot; ${o.dists} ${o.dists === 1 ? "distributor" : "distributors"}</div>`;
+    const flag = `https://flagcdn.com/${o.flag}.svg`;
+    const brandN = b => currentData.filter(d => (d.Brand || "").toLowerCase() === b.toLowerCase()).length;
+    const brands = o.brands.map(([b, d]) => ({ b, d, n: brandN(b) })).sort((x, y) => y.n - x.n || x.b.localeCompare(y.b));
+    const dmap = {};
+    brands.forEach(x => { (dmap[x.d] = dmap[x.d] || { d: x.d, brands: [], n: 0, first: x.b }); dmap[x.d].brands.push(x.b); dmap[x.d].n += x.n; });
+    const dists = Object.values(dmap).sort((x, y) => y.n - x.n || x.d.localeCompare(y.d));
+    card.innerHTML = `
+      <div class="gmc-hero" style="--flag:url('${flag}')">
+        <button class="gmc-close" onclick="gmClear()" aria-label="Close">&times;</button>
+        <img class="gmc-flag" src="${flag}" alt="${o.name} flag" onerror="this.style.display='none'">
+        <div class="gmc-kick">Origin country</div>
+        <div class="gmc-name">${o.name}</div>
+        <div class="gmc-stats">
+          <div><b>${o.models}</b><span>models</span></div>
+          <div><b>${pct}%</b><span>of line-up</span></div>
+          <div><b>${o.brands.length}</b><span>brands</span></div>
+          <div><b>${o.dists}</b><span>distributors</span></div>
+        </div>
+      </div>
+      <div class="gmc-sec">
+        <div class="gmc-h">Brands</div>
+        <div class="gmc-brands">${brands.map(x => `<button class="gmc-brand" onclick="openCompanyByName('${x.b}')" title="${x.b} · ${x.d}"><span class="gmc-blogo">${gmLogo(x.b)}</span><span class="gmc-bname">${x.b}</span><span class="gmc-bn">${x.n || "–"}</span></button>`).join("")}</div>
+      </div>
+      <div class="gmc-sec">
+        <div class="gmc-h">Sri Lankan distributors</div>
+        <div class="gmc-dists">${dists.map(x => `<button class="gmc-dist" onclick="openCompanyByName('${x.first}')"><span class="gmc-dtxt"><b>${x.d}</b><span>${x.brands.join(" · ")}</span></span><em>${x.n}</em></button>`).join("")}</div>
+      </div>`;
+    card.scrollTop = 0;
     card.classList.add("show");
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const bar = card.querySelector(".gmc-bar i");
-      if (bar) bar.style.width = Math.max(2, pct) + "%";
-    }));
   }
 
   function gmRenderStats() {
@@ -6675,5 +7323,26 @@
     unlockDashboard(savedView, "", true);
   }
 </script>
+<div class="steer" id="steer" role="slider" aria-label="Steering wheel: scroll or drag to move through the page" tabindex="-1">
+  <svg class="steer-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="sr-bg" cx="60" cy="60" r="56"/><circle class="sr-fg" id="steerProg" cx="60" cy="60" r="56" pathLength="100"/></svg>
+  <svg class="steer-wheel" id="steerWheel" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="stRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97D7FF"/><stop offset=".45" stop-color="#4D8DBA"/><stop offset="1" stop-color="#155E94"/></linearGradient>
+      <radialGradient id="stHub" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#155E94"/><stop offset="1" stop-color="#04182A"/></radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="url(#stRim)" stroke-width="9.5"/>
+    <circle cx="50" cy="50" r="44.6" fill="none" stroke="rgba(151,215,255,.35)" stroke-width=".8"/>
+    <path d="M18 34 A36 36 0 0 1 34 17" fill="none" stroke="#97D7FF" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <path d="M66 17 A36 36 0 0 1 82 34" fill="none" stroke="#97D7FF" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <rect x="47.5" y="5.6" width="5" height="9" rx="2" fill="#E6F6FF"/>
+    <path d="M36 46 L11.5 43 L11.5 57 L36 58 Z" fill="#0B2E48" stroke="#4D8DBA" stroke-width="1"/>
+    <path d="M64 46 L88.5 43 L88.5 57 L64 58 Z" fill="#0B2E48" stroke="#4D8DBA" stroke-width="1"/>
+    <path d="M44 61 L40.5 88 L59.5 88 L56 61 Z" fill="#0B2E48" stroke="#4D8DBA" stroke-width="1"/>
+    <circle cx="50" cy="51" r="16" fill="url(#stHub)" stroke="#97D7FF" stroke-width="1.4"/>
+    <use href="#dxLogoCar" x="37" y="45.5" width="26" height="11"/>
+  </svg>
+</div>
+<div class="md-back" id="mdBack" onclick="closeModelDrawer()"></div>
+<aside class="md-drawer" id="mdDrawer" role="dialog" aria-label="Model details" aria-hidden="true"><div class="md-drawer-in" id="mdDrawerIn"></div></aside>
 </body>
 </html>
