@@ -2147,8 +2147,8 @@
     min-height: calc(100vh - 146px) !important;
     display: flex; flex-direction: column; justify-content: flex-end;
     margin-bottom: 28px;
-    will-change: opacity, transform, filter;
-    transition: opacity 0.12s linear, transform 0.12s linear;
+    will-change: opacity;
+    transition: opacity 0.12s linear;
   }
   @media (max-width: 760px) {
     #ov-pane-market #hs-overview { min-height: calc(100svh - 140px) !important; }
@@ -2192,9 +2192,8 @@
     top: 2px; right: 8px;
   }
   #view-overview.ov-on-market .ov-subtabs {
-    background: rgba(3, 27, 41, 0.62);
+    background: rgba(3, 27, 41, 0.78);
     border: 1px solid rgba(151, 215, 255, 0.35);
-    backdrop-filter: blur(8px);
   }
   #view-overview.ov-on-market .ov-subtabs button { color: rgba(255, 255, 255, 0.86); }
   #view-overview.ov-on-market .ov-subtabs button:hover { color: #FFFFFF; }
@@ -6044,25 +6043,38 @@
     }
   };
 
+  let car3dGlassMat = null, car3dCurrentRoot = null, car3dLoadToken = 0, car3dInView = true;
+
+  function dispose3DObject(root) {
+    if (!root) return;
+    if (car3dPivot) car3dPivot.remove(root);
+    root.traverse(obj => {
+      if (!obj.isMesh) return;
+      if (obj.geometry) obj.geometry.dispose();
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach(m => {
+        if (!m || m === car3dBodyMat || m === car3dGlassMat) return;
+        ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap"].forEach(k => {
+          if (m[k] && m[k].dispose) m[k].dispose();
+        });
+        if (m.dispose) m.dispose();
+      });
+    });
+  }
+
   function load3DVehicle(type) {
     if (!car3dPivot || !car3dLoaderRef || !VEHICLE_3D_CATALOG[type]) return;
     car3dActiveType = type;
-    Object.entries(car3dModels).forEach(([k, m]) => { if (m) m.visible = (k === type); });
+    const token = ++car3dLoadToken;
     const ld = document.getElementById("car3dLoader");
-    if (car3dModels[type]) {
-      if (ld) ld.classList.add("done");
-      return;
-    }
     const cfg = VEHICLE_3D_CATALOG[type];
     if (ld) { ld.textContent = "Loading " + cfg.label + "..."; ld.classList.remove("done"); }
-
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b1a26, metalness: 0.25, roughness: 0.04, transmission: 0.72, transparent: true, opacity: 0.88
-    });
 
     car3dLoaderRef.load(
       cfg.url,
       gltf => {
+        if (token !== car3dLoadToken) { dispose3DObject(gltf.scene); return; }
+        dispose3DObject(car3dCurrentRoot);
         const root = type === "ferrari" ? (gltf.scene.children[0] || gltf.scene) : gltf.scene;
         root.traverse(obj => {
           if (!obj.isMesh || !obj.material) return;
@@ -6071,7 +6083,7 @@
           if (cfg.hideMesh && cfg.hideMesh(n, mn)) { obj.visible = false; return; }
           const col = obj.material.color || null;
           if (cfg.isCarPaint(n, mn, col)) { obj.material = car3dBodyMat; }
-          else if (cfg.isGlass(n, mn)) { obj.material = glassMat; }
+          else if (cfg.isGlass(n, mn)) { obj.material = car3dGlassMat; }
         });
 
         const box = new THREE.Box3().setFromObject(root);
@@ -6084,18 +6096,17 @@
         box2.getCenter(center);
         root.position.set(-center.x, -box2.min.y + 0.04, -center.z);
 
-        car3dModels[type] = root;
-        root.visible = (car3dActiveType === type);
+        car3dCurrentRoot = root;
         car3dPivot.add(root);
         if (ld) ld.classList.add("done");
       },
       xhr => {
-        if (ld && xhr && xhr.total) {
+        if (token === car3dLoadToken && ld && xhr && xhr.total) {
           const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
           ld.textContent = "Loading " + cfg.label + "... " + pct + "%";
         }
       },
-      () => { if (ld) ld.textContent = cfg.label + " Unavailable Offline"; }
+      () => { if (token === car3dLoadToken && ld) ld.textContent = cfg.label + " Unavailable Offline"; }
     );
   }
 
@@ -6115,9 +6126,9 @@
     camera.position.set(0, 1.38, 5.2);
     camera.lookAt(0, 0.52, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     renderer.setSize(w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -6125,7 +6136,9 @@
 
     if (THREE.RoomEnvironment) {
       const pmrem = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+      const envScene = new THREE.RoomEnvironment();
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
     }
     scene.add(new THREE.AmbientLight(0xffffff, 0.55));
     const dir = new THREE.DirectionalLight(0xffffff, 1.15);
@@ -6155,6 +6168,9 @@
       color: new THREE.Color("#086288"),
       metalness: 0.72, roughness: 0.22, clearcoat: 1.0, clearcoatRoughness: 0.05
     });
+    car3dGlassMat = new THREE.MeshStandardMaterial({
+      color: 0x0b1c29, metalness: 0.85, roughness: 0.08, transparent: true, opacity: 0.82
+    });
 
     const draco = new THREE.DRACOLoader();
     draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/libs/draco/gltf/");
@@ -6164,6 +6180,14 @@
       car3dLoaderRef.setMeshoptDecoder(window.MeshoptDecoder);
     }
     load3DVehicle("ferrari");
+
+    // Auto-pause WebGL GPU loop when scrolled off-screen or on another tab
+    if (typeof IntersectionObserver !== "undefined") {
+      const io = new IntersectionObserver(entries => {
+        car3dInView = !!(entries[0] && entries[0].isIntersecting);
+      }, { threshold: 0.02 });
+      io.observe(stage);
+    }
 
     // Full 360° Free Orbit (Horizontal + Vertical Up/Down + Wheel Zoom)
     let dragging = false, lastX = 0, lastY = 0;
@@ -6195,6 +6219,8 @@
 
     (function animate() {
       requestAnimationFrame(animate);
+      const ovPane = document.getElementById("ov-pane-market");
+      if (!car3dInView || document.hidden || !ovPane || !ovPane.classList.contains("active")) return;
       if (car3dSpin && !dragging) car3dRotY += 0.0035;
       car3dPivot.rotation.y = car3dRotY;
       car3dPivot.rotation.x = car3dRotX;
