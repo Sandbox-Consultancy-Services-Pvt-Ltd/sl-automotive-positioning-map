@@ -20,3 +20,287 @@ sources:
     extract: [vehicle]
     profile: toyota_lk
     enabled: true
+    extra_urls:
+      - "https://www.toyota.lk/vehicle-model/yaris-cross/"
+      - "https://www.toyota.lk/vehicle-model/corolla-cross/"
+
+  - id: johnkeellscgauto_com
+    name: "John Keells CG Auto"
+    kind: official_company
+    urls:
+      - "https://www.johnkeellscgauto.com/"
+    enabled: true
+    extra_urls:
+      - "https://www.johnkeellscgauto.com/denza/"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-2-4Page-BYD-Online-Brochure-October.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Dolphin-4Page-BYD-Brochure-October.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-6-4Page-BYD-Brochure-October.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-8-4Page-BYD-online-Brochure-October.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Shark-4Page-BYD-Brochure-October.pdf"
+      - "https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/BYD-Ti-7-Brochure-Online.pdf"
+      - "https://www.johnkeellscgauto.com/denza/wp-content/uploads/sites/2/2026/11/Denza-B5-brochure-Online-2.pdf"
+      - "https://www.johnkeellscgauto.com/denza/wp-content/uploads/sites/2/2026/11/Denza-B8-brochure-Digital.pdf"
+      - "https://www.johnkeellscgauto.com/product/byd-atto-1-dynamic/"
+      - "https://www.johnkeellscgauto.com/product/byd-atto-3-evo-advanced/"
+      - "https://www.johnkeellscgauto.com/product/byd-dolphin-dynamic-49/"
+      - "https://www.johnkeellscgauto.com/product/byd-m6-standard/"
+      - "https://www.johnkeellscgauto.com/product/byd-sealion-6-premium/"
+
+  - id: dimolanka_com
+    name: "DIMO"
+    kind: official_company
+    urls:
+      - "https://www.dimolanka.com/"
+    enabled: true
+    extra_urls:
+      - "https://www.dimolanka.com/passenger-vehicles/"
+
+  - id: mercedes_benz_lk
+    name: "Mercedes Benz"
+    kind: official_company
+    urls:
+      - "https://www.mercedes-benz.lk/"
+    enabled: true
+    extra_urls:
+      - "https://www.mercedes-benz.lk/models/c-class-w206-806-2/"
+      - "https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/"
+      - "https://www.mercedes-benz.lk/models/s-class-w223-fl/"
+      - "https://www.mercedes-benz.lk/models/cla-c178-806-2/"
+      - "https://www.mercedes-benz.lk/models/gla-fl-806-2/"
+      - "https://www.mercedes-benz.lk/models/glb-x248/"
+      - "https://www.mercedes-benz.lk/models/glc-coupe-c254-806-2/"
+      - "https://www.mercedes-benz.lk/models/gle-suv-v167-fl/"
+      - "https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/"
+      - "https://www.mercedes-benz.lk/models/g-class-w465/"
+      - "https://www.mercedes-benz.lk/models/v-class-fl/"
+
+  - id: cars_tatamotors_lk
+    name: "Tatamotors"
+    kind: official_company
+    urls:
+      - "https://cars.tatamotors.lk/"
+    enabled: true
+    extra_urls:
+      - "https://cars.tatamotors.lk/ice/punch.php"
+      - "https://cars.tatamotors.lk/utility-vehicles/nexon.php"
+      - "https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php"
+      - "https://cars.tatamotors.lk/utility-vehicles/punch-ev.php"
+      - "https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php"
+      - "https://cars.tatamotors.lk/ice/curvv.php"
+      - "https://cars.tatamotors.lk/utility-vehicles/curvv-ev.php"
+
+  - id: hayleysmobility_com
+    name: "Hayleys Mobility"
+    kind: official_company
+    urls:
+      - "https://www.hayleysmobility.com/"
+    enabled: true
+    extra_urls:
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/04/Jaecoo-J5-HEV.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J6-Spec_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J7-PHEV-Spec_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J8-Spec_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/11/J8-PHEV-SPEC_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C5-Spec_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C9-Spec_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-E5-Spec_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/05/KAIYI-eVibe-Spec-Sheet_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/08/KAIYI-X3-Pro-July-16-2026-_compressed.pdf"
+      - "https://www.hayleysmobility.com/product/srm-t3-ev-truck/"
+      - "https://www.hayleysmobility.com/product/srm-x30l-ev-passenger-van/"
+
+  - id: euromotors_lk
+    name: "Euro Motors"
+    kind: official_company
+    urls:
+      - "https://euromotors.lk/"
+    enabled: true
+    extra_urls:
+      - "https://euromotors.lk/jetour-t1.html"
+      - "https://euromotors.lk/jetour-t2.html"
+      - "https://euromotors.lk/dongfeng-box.html"
+      - "https://euromotors.lk/dongfeng-007.html"
+      - "https://euromotors.lk/dongfeng-vigo.html"
+      - "https://euromotors.lk/jac-t9.html"
+
+  - id: porsche_com
+    name: "Eurocars"
+    kind: official_company
+    urls:
+      - "https://www.porsche.com/pap/_sri-lanka_/"
+    scope: "/pap/_sri-lanka_/"
+    enabled: true
+    extra_urls:
+      - "https://www.porsche.com/pap/_sri-lanka_/aboutporsche/importers"
+      - "https://www.porsche.com/pap/_sri-lanka_/models/macan/configure"
+      - "https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure"
+      - "https://www.porsche.com/pap/_sri-lanka_/models/911/configure"
+      - "https://www.porsche.com/pap/_sri-lanka_/models/panamera/configure"
+      - "https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure"
+
+  - id: kia_lk
+    name: "Kia Motors Lanka"
+    kind: official_company
+    urls:
+      - "https://www.kia.lk/"
+    enabled: true
+    extra_urls:
+      - "https://www.kia.lk/product/picanto-2026/"
+      - "https://www.kia.lk/product/sonet/"
+      - "https://www.kia.lk/product/seltos-2026/"
+      - "https://www.kia.lk/product/clavis/"
+      - "https://www.kia.lk/product/sportage/"
+      - "https://www.kia.lk/product/sorento-2025/"
+      - "https://www.kia.lk/product/carnival/"
+      - "https://www.kia.lk/product/tasman/"
+      - "https://www.kia.lk/product/ev-3/"
+      - "https://www.kia.lk/product/ev5/"
+      - "https://www.kia.lk/product/2023-ev6-gt/"
+      - "https://www.kia.lk/product/ev9/"
+
+  - id: amwltd_com
+    name: "AMW"
+    kind: official_company
+    urls:
+      - "https://www.amwltd.com/"
+    enabled: true
+
+  - id: suzuki_lk
+    name: "Suzuki"
+    kind: official_company
+    urls:
+      - "https://www.suzuki.lk/"
+    enabled: true
+    extra_urls:
+      - "https://www.suzuki.lk/wp-content/uploads/Dzire-Product-Brochure.pdf"
+      - "https://www.suzuki.lk/wp-content/uploads/Brezza_.pdf"
+      - "https://www.suzuki.lk/wp-content/uploads/Ertiga-Brochure.pdf"
+      - "https://www.suzuki.lk/wp-content/uploads/XL6-Brochure.pdf"
+      - "https://www.suzuki.lk/vehicles/alto-k10/"
+      - "https://www.suzuki.lk/vehicles/celerio-auto/"
+      - "https://www.suzuki.lk/vehicles/fronx-auto/"
+      - "https://www.suzuki.lk/vehicles/grand-vitara/"
+      - "https://www.suzuki.lk/vehicles/jimny/"
+
+  - id: nissanlk_com
+    name: "Nissanlk"
+    kind: official_company
+    urls:
+      - "https://www.nissanlk.com/"
+    enabled: true
+    extra_urls:
+      - "https://www.nissanlk.com/nissan-magnite/"
+      - "https://www.nissanlk.com/nissan-almera/"
+      - "https://www.nissanlk.com/nissan-gravite/"
+      - "https://www.nissanlk.com/nissan-tekton/"
+      - "https://www.nissanlk.com/nissan-x-trail/"
+      - "https://www.nissanlk.com/nissan-urvan/"
+
+  - id: renault_lk
+    name: "Renault"
+    kind: official_company
+    urls:
+      - "https://www.renault.lk/"
+    enabled: true
+    extra_urls:
+      - "https://www.renault.lk/wp-content/uploads/2026/09/18-09-2026-Renault-Brochure-Kwid-AMW.pdf"
+      - "https://www.renault.lk/wp-content/uploads/2026/09/18-09-2026-Renault-Brochure-Kiger-AMW.pdf"
+      - "https://www.renault.lk/wp-content/uploads/2026/09/18-09-2026-Renault-Brochure-Triber-AMW.pdf"
+      - "https://www.renault.lk/wp-content/uploads/2026/08/Duster.pdf"
+
+  - id: unitedmotors_lk
+    name: "United Motors Lanka"
+    kind: official_company
+    urls:
+      - "https://www.unitedmotors.lk/"
+    enabled: true
+    extra_urls:
+      - "https://www.unitedmotors.lk/united-motors-lanka-introduces-latest-mitsubishi-outlander-sport-to-sri-lanka"
+
+  - id: peroduasl_lk
+    name: "Peroduasl"
+    kind: official_company
+    urls:
+      - "https://www.peroduasl.lk/"
+    enabled: true
+
+  - id: hyundaisrilanka_lk
+    name: "Abans Auto"
+    kind: official_company
+    urls:
+      - "https://hyundaisrilanka.lk/"
+    enabled: true
+    extra_urls:
+      - "https://hyundaisrilanka.lk/vehicle/grand-i10"
+      - "https://hyundaisrilanka.lk/vehicle/accent"
+      - "https://hyundaisrilanka.lk/vehicle/creta"
+      - "https://hyundaisrilanka.lk/vehicle/tucson"
+      - "https://hyundaisrilanka.lk/vehicle/santa-fe"
+      - "https://hyundaisrilanka.lk/vehicle/palisade"
+      - "https://hyundaisrilanka.lk/vehicle/ioniq-5"
+      - "https://hyundaisrilanka.lk/vehicle/ioniq-9"
+
+  - id: brownsev_com
+    name: "Browns EV"
+    kind: official_company
+    urls:
+      - "https://www.brownsev.com/"
+    enabled: true
+    extra_urls:
+      - "https://www.brownsev.com/pdfs/new/baw-ev-leaflet.pdf"
+      - "https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf"
+      - "https://www.brownsev.com/pdfs/new/m8-brochure-new.pdf"
+      - "https://www.brownsev.com/baw/e6-ev/"
+      - "https://www.brownsev.com/pdfs/new/binguo-brochure.pdf"
+      - "https://www.brownsev.com/pdfs/new/cloud-brochure-new-april.pdf"
+      - "https://www.brownsev.com/pdfs/new/wuling-darion-ev-flyer.pdf"
+      - "https://www.brownsev.com/pdfs/new/wuling-darion-phef-flyer.pdf"
+      - "https://www.brownsev.com/pdfs/new/wuling-eksion-phev-flyer.pdf"
+
+  - id: carmart_lk
+    name: "Carmart"
+    kind: official_company
+    urls:
+      - "https://www.carmart.lk/"
+    enabled: true
+
+  - id: leapmotor_lk
+    name: "Leapmotor"
+    kind: official_company
+    urls:
+      - "https://leapmotor.lk/"
+    enabled: true
+
+  - id: honda_lk
+    name: "Stafford Motor"
+    kind: official_company
+    urls:
+      - "https://www.honda.lk/"
+    enabled: true
+    extra_urls:
+      - "https://www.honda.lk/uploads/products-pdf/1d59515a-7985-4489-ad8a-63abd3de2b67.pdf"
+      - "https://www.honda.lk/uploads/products-pdf/2ffe695b-7566-417d-aa16-537a46bd23e4.pdf"
+      - "https://www.honda.lk/uploads/products-pdf/3ad08ff1-508e-4cd7-b7eb-903e334960e4.pdf"
+      - "https://www.honda.lk/uploads/products-pdf/41afb171-1db4-43e5-8523-8a3a98858e3b.pdf"
+      - "https://www.honda.lk/uploads/products-pdf/49404a83-e3ff-49ab-b933-c7dfdd169c33.pdf"
+
+  - id: mazdalanka_lk
+    name: "Colonial Motors"
+    kind: official_company
+    urls:
+      - "https://www.mazdalanka.lk/"
+    enabled: true
+    extra_urls:
+      - "https://www.mazdalanka.lk/assets/Brochures/Mazda2_Hatch_Specs.pdf"
+      - "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%202%20SEDAN%20SPEC%20-%201500CC.pdf"
+      - "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%203%20SEDAN%20SPEC%20-%201500CC.pdf"
+      - "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-3%20SPEC%20-%201500CC.pdf"
+      - "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-5%20SPEC%20-%202000CC.pdf"
+      - "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-60%20SPEC%20-%202500CC.pdf"
+      - "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20BT%2050%20SPEC%20-%201900CC%20&%203000CC.pdf"
+      - "https://www.mazdalanka.lk/cx5-detail.html"
+      - "https://www.mazdalanka.lk/cx60-detail.html"
