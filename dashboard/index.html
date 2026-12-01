@@ -2990,11 +2990,12 @@
 
   /* ===== LANDING: letters emerge from behind the SUV ===== */
   body.intro .drive-stage .hero-3d { animation: none; }
-  .hero-3d .ch { display: inline-block; transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease; }
-  .hero-3d .t2 .ch { background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero-3d .ch.pre { opacity: 0; transform: translateX(-70px) scale(0.72); filter: blur(8px); }
-  .hero-3d .ch.pre.on { opacity: 1; transform: none; filter: none; }
-  @media (prefers-reduced-motion: reduce) { .hero-3d .ch.pre { opacity: 1; transform: none; filter: none; } }
+  .hero-3d .ch { display: inline-block; transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+  .hero-3d.split .t2, .hero-3d.split .t2 em { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #EAF6FF; -webkit-text-fill-color: #EAF6FF; }
+  .hero-3d.split .t2 em { color: #97D7FF; -webkit-text-fill-color: #97D7FF; }
+  .hero-3d .ch.pre { opacity: 0; transform: translateX(-70px) scale(0.72); }
+  .hero-3d .ch.pre.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .hero-3d .ch.pre { opacity: 1; transform: none; } }
 
   /* ===== LOGO: loader car in a dark tile ===== */
   .brand-mark use { pointer-events: none; }
@@ -3017,6 +3018,43 @@
   .steer:hover .sr-fg { stroke: #FFFFFF; }
   @media (max-width: 760px) { .steer { width: 78px; height: 78px; right: 14px; bottom: 14px; } .steer-wheel { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); } }
   @media print { .steer { display: none !important; } }
+
+  /* ===== LANDING: whole chapter images over a blurred copy ===== */
+  .car-slide::before { content: ""; position: absolute; inset: -40px; background: var(--img) center / cover no-repeat; filter: blur(30px) brightness(0.5) saturate(1.1); }
+  #evolution .car-slide img { position: relative; z-index: 1; object-fit: contain; }
+  @keyframes chapKen { from { transform: scale(1.04); } to { transform: scale(1); } }
+
+  /* ===== LANDING: SUV pass (right to left) ===== */
+  .lp-pass { position: relative; height: 190vh; background: #021520; }
+  .lp-pass-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: radial-gradient(120% 80% at 50% 72%, #0B3C56 0%, #031B29 60%, #021520 100%); }
+  .lp-pass-stage::after { content: ""; position: absolute; left: 0; right: 0; top: 70%; height: 2px; background: linear-gradient(90deg, transparent, rgba(151, 215, 255, 0.25), transparent); }
+  .lp-pass-white { position: absolute; top: 0; bottom: 0; right: 0; left: 100%; z-index: 1; background: #FFFFFF; box-shadow: -40px 0 80px rgba(255, 255, 255, 0.35); }
+  .lp-pass-rig { position: absolute; left: 50%; top: 54%; z-index: 2; width: min(62vw, 820px); aspect-ratio: 946 / 404; transform: translate(-50%, -50%); will-change: transform; }
+  .lp-pass-flip { position: relative; width: 100%; height: 100%; transform: scaleX(-1); }
+  @media (max-width: 760px) { .lp-pass { height: 150vh; } .lp-pass-rig { width: 88vw; } }
+
+  /* ===== LANDING: white brands section ===== */
+  .lp-brands-sec { background: #FFFFFF !important; border-top: none !important; }
+  .lp-brands-sec .lp-brands-title { color: #043248; }
+  .lp-brands-sec .lp-brands-sub { color: #4D6B80; }
+  .lp-brands-sec .lp-logo-card { background: #FFFFFF; border: 1px solid #DCE8F1; box-shadow: 0 12px 32px rgba(4, 50, 72, 0.08); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lp-brands-sec .lp-logo-card:hover { background: #F4F9FC; border-color: #086288; }
+  .lp-brands-sec .lp-logo-pill { box-shadow: 0 10px 26px rgba(4, 50, 72, 0.12); }
+  .lp-brands-sec .lp-logo-name { color: #043248; }
+  .lp-brands-sec .lp-logo-dist { color: #4D8DBA; }
+
+  /* ===== LANDING: transparent logo + footer ===== */
+  .brand-mark.bm-clear { outline: none; border-radius: 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
+  .lp-foot-grid { grid-template-columns: 1.6fr 1fr 1fr; }
+  @media (max-width: 860px) { .lp-foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .lp-foot-grid { grid-template-columns: 1fr; } }
+  .lp-foot-grid a.lp-foot-sandbox { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 99px; background: #FFFFFF; color: #043248; font-weight: 800; font-size: 13px; }
+  .lp-foot-grid a.lp-foot-sandbox:hover { background: #97D7FF; color: #031B29; }
+  .lp-foot-note { font-size: 12.5px; margin-top: 10px; color: rgba(225, 241, 252, 0.65); }
+  .lp-foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .lp-foot-bottom a { color: inherit; text-decoration: none; }
+  .lp-foot-bottom a:hover { color: #FFFFFF; }
+  .lp-foot-site { font-weight: 700; color: #97D7FF !important; }
 </style>
 </head>
 <body>
@@ -3277,11 +3315,10 @@
 <!-- ====================================================================== -->
 <div id="landing-mode">
   <nav class="lp-nav" id="lpNav">
-    <a class="brand" href="#top"><svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><use href="#dxLogoCar" x="4" y="20.5" width="56" height="23"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
+    <a class="brand" href="#top"><svg class="brand-mark bm-clear" width="62" height="26" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
     <div class="lp-links">
       <a href="#evolution">The Evolution</a>
       <a href="#lp-brands">Brands</a>
-      <a href="#lp-footer">Data Sources</a>
     </div>
     <div class="lp-actions">
       <button class="lp-signin" onclick="enterDashboard('overview')">Sign in</button>
@@ -3293,7 +3330,7 @@
   <aside id="lp-drawer">
     <div>
       <div class="lp-drawer-head">
-        <a class="brand" href="#top" onclick="toggleLpDrawer(false)"><svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><use href="#dxLogoCar" x="4" y="20.5" width="56" height="23"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
+        <a class="brand" href="#top" onclick="toggleLpDrawer(false)"><svg class="brand-mark bm-clear" width="56" height="23" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
         <button class="lp-drawer-close" onclick="toggleLpDrawer(false)" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="lp-drawer-nav">
@@ -3338,15 +3375,15 @@
   <!-- STICKY SPLIT-SCREEN SCROLLYTELLING -->
   <section id="evolution" class="scrolly-wrap">
     <div class="scrolly-left">
-      <div class="car-slide active" id="slide-0">
+      <div class="car-slide active" id="slide-0" style="--img:url('assets/cars/stage1_ice.jpg')">
         <img src="assets/cars/stage1_ice.jpg" alt="Petrol ICE Refueling Era">
         <div class="car-slide-overlay"></div>
       </div>
-      <div class="car-slide" id="slide-1">
+      <div class="car-slide" id="slide-1" style="--img:url('assets/cars/stage2_jeep.jpg')">
         <img src="assets/cars/stage2_jeep.jpg" alt="Modern Rugged Jeep SUV Boom">
         <div class="car-slide-overlay"></div>
       </div>
-      <div class="car-slide" id="slide-2">
+      <div class="car-slide" id="slide-2" style="--img:url('assets/cars/hero_suv.jpg')">
         <img src="assets/cars/hero_suv.jpg" alt="Pure EV Electric Mobility">
         <div class="ev-glow-ring"></div>
         <div class="car-slide-overlay"></div>
@@ -3408,26 +3445,36 @@
     </div>
   </section>
 
+  <!-- SUV drives back from right to left; the page turns white behind it before the brands -->
+  <section id="lp-pass" class="lp-pass" aria-hidden="true">
+    <div class="lp-pass-stage">
+      <div class="lp-pass-white" id="passWhite"></div>
+      <div class="lp-pass-rig" id="passRig">
+        <div class="lp-pass-flip">
+          <div class="drive-suv-shadow"></div>
+          <img class="drive-suv-body" src="assets/cars/hero_suv_body.webp" alt="">
+          <img class="drive-suv-wheel rear" id="passWheelR" src="assets/cars/hero_suv_wheel_rear.webp" alt="">
+          <img class="drive-suv-wheel front" id="passWheelF" src="assets/cars/hero_suv_wheel_front.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- OFFICIAL BRAND LOGOS CAROUSEL ON LANDING PAGE -->
   <section id="lp-brands" class="lp-brands-sec">
     <div class="lp-brands-inner">
-      <div class="lp-brands-kicker">MECE Market Coverage • Active 2026 Franchises</div>
       <h2 class="lp-brands-title">Brands Competing Across Sri Lanka</h2>
-      <p class="lp-brands-sub">Hover to pause or click any brand to unlock its distributor record, powertrain portfolio, and positioning inside the dashboard.</p>
+      <p class="lp-brands-sub">Click any brand to open its distributor record.</p>
     </div>
     <div class="carousel-viewport" id="brandCarouselViewport">
       <div class="carousel-track" id="lpLogoWall"></div>
-    </div>
-    <div class="carousel-controls">
-      <button class="car-ctrl-btn" onclick="nudgeCarousel(-1)">&larr; Slower / Reverse</button>
-      <button class="car-ctrl-btn" onclick="enterDashboard('registry')">View All 28 Distributors &rarr;</button>
     </div>
   </section>
 
   <footer class="lp-footer" id="lp-footer">
     <div class="lp-foot-grid">
       <div>
-        <a class="brand" href="#top"><svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><use href="#dxLogoCar" x="4" y="20.5" width="56" height="23"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
+        <a class="brand" href="#top"><svg class="brand-mark bm-clear" width="62" height="26" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg><span class="brand-word"><span class="bw-main">DRIVE<b>X</b></span><small>SL Auto Intelligence</small></span></a>
         <p>Executive positioning intelligence for Sri Lanka's brand-new vehicle market — 28 official distributors, 164 scored models and the SCALE strategy playbook in one portal.</p>
       </div>
       <div>
@@ -3437,20 +3484,14 @@
         <a href="#lp-brands">Brands</a>
       </div>
       <div>
-        <h5>Inside the Portal</h5>
-        <a onclick="enterDashboard('overview')">Executive Overview</a>
-        <a onclick="enterDashboard('companies')">Company Profiles</a>
-        <a onclick="enterDashboard('features')">Price vs. Features</a>
-        <a onclick="enterDashboard('ninebox')">9-Box Simulator</a>
-        <a onclick="enterDashboard('scale')">SCALE Strategy</a>
-      </div>
-      <div>
-        <h5>Data Sources</h5>
-        <div class="lp-foot-src">Department of Motor Traffic (DMT)<br>Central Bank of Sri Lanka (CBSL)<br>Dept. of Census &amp; Statistics (DCS)<br>Sri Lanka Customs • CSE annual reports</div>
+        <h5>Built by</h5>
+        <a class="lp-foot-sandbox" href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy &#8599;</a>
+        <p class="lp-foot-note">Executive coaching &amp; strategy, Colombo.</p>
       </div>
     </div>
     <div class="lp-foot-bottom">
-      <span>© 2026 Sandbox Consultancy Services (Pvt) Ltd</span>
+      <span>&copy; 2026 <a href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy Services (Pvt) Ltd</a></span>
+      <a class="lp-foot-site" href="https://sandbox.lk/" target="_blank" rel="noopener">sandbox.lk &#8599;</a>
     </div>
   </footer>
 </div>
@@ -6187,7 +6228,7 @@
         } else if (node.nodeType === 1) splitInto(node);
       });
     }
-    if (title) [...title.children].forEach(splitInto);
+    if (title) { [...title.children].forEach(splitInto); title.classList.add("split"); }
     let introDone = false;
     function revealAll() {
       letters.forEach((l, i) => setTimeout(() => l.classList.add("on"), i * 18));
@@ -6276,15 +6317,18 @@
     const RATIO = 0.45;            // degrees of wheel turn per pixel scrolled
     let angle = 0, dragging = false, lastA = 0;
     function loop() {
-      const pre = document.getElementById("preloader");
-      const show = !!land && !land.classList.contains("hidden") && (!pre || pre.classList.contains("hidden"));
+      const pre = document.getElementById("preloader"), ev = document.getElementById("evolution");
+      const er = ev ? ev.getBoundingClientRect() : null;
+      const mid = window.innerHeight * 0.5;
+      const inChapters = !!er && er.top < mid && er.bottom > mid;
+      const show = !!land && !land.classList.contains("hidden") && (!pre || pre.classList.contains("hidden")) && inChapters;
       box.classList.toggle("show", show);
       if (show) {
         const target = window.scrollY * RATIO;
         angle += (target - angle) * 0.16;
         wheel.style.transform = `rotate(${angle.toFixed(2)}deg)`;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (prog) prog.style.strokeDashoffset = (100 - (max > 0 ? window.scrollY / max * 100 : 0)).toFixed(2);
+        const pct = Math.min(1, Math.max(0, (mid - er.top) / er.height));
+        if (prog) prog.style.strokeDashoffset = (100 - pct * 100).toFixed(2);
       }
       requestAnimationFrame(loop);
     }
@@ -6305,6 +6349,37 @@
     box.addEventListener("pointercancel", up);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", steeringWheel); else steeringWheel();
+
+  // ==================== LANDING: SUV drives right-to-left after the chapters, white wipe behind it ====================
+  (function passDrive() {
+    const sec = document.getElementById("lp-pass"), rig = document.getElementById("passRig"), white = document.getElementById("passWhite");
+    const wr = document.getElementById("passWheelR"), wf = document.getElementById("passWheelF"), land = document.getElementById("landing-mode");
+    if (!sec || !rig || !white) return;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let ticking = false;
+    function frame() {
+      ticking = false;
+      if (land && land.classList.contains("hidden")) return;
+      const r = sec.getBoundingClientRect();
+      const total = sec.offsetHeight - window.innerHeight;
+      const p = clamp(-r.top / Math.max(1, total), 0, 1);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const W = window.innerWidth, rw = rig.offsetWidth;
+      const startX = W / 2 + rw / 2 + 40, endX = -(W / 2 + rw / 2 + 40);
+      const x = startX + (endX - startX) * e;
+      rig.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), -50%)`;
+      const deg = (startX - x) / Math.max(20, rw * (77 / 946)) * (180 / Math.PI);
+      const tf = `translate(-50%, -50%) rotate(${deg.toFixed(1)}deg)`;
+      if (wr) wr.style.transform = tf;
+      if (wf) wf.style.transform = tf;
+      const rr = rig.getBoundingClientRect();
+      white.style.left = clamp(rr.right - rr.width * 0.1, 0, W).toFixed(1) + "px";
+    }
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    frame();
+  })();
 
   // chapter section: wipe-in reveal when it enters the viewport
   (function evolutionReveal() {
