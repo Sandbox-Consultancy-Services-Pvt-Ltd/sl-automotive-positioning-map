@@ -2335,34 +2335,30 @@
   }
   .studio-stage-open:active { cursor: grabbing; }
   .studio-stage-open canvas { display: block; width: 100% !important; height: clamp(440px, 64vh, 600px) !important; }
+
+  /* RIGHT-SIDE FLOATING VERTICAL METALLIC PAINT PALETTE (BORDERLESS) */
+  .studio-right-swatches {
+    position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+    z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 0; background: transparent; border: none;
+  }
+  .studio-right-swatches .swatch-btn {
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 3px 10px rgba(4, 50, 72, 0.22);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .studio-right-swatches .swatch-btn:hover { transform: scale(1.18); }
+  .studio-right-swatches .swatch-btn.active {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 3px #086288, 0 4px 14px rgba(8, 98, 136, 0.38);
+  }
   @media (max-width: 640px) {
     .studio-stage-open, .studio-stage-open canvas { height: 340px !important; }
-  }
-
-  /* PHOTOREALISTIC HYPERCAR PRELOADER HERO */
-  .ld-hero-car-wrap {
-    position: relative; width: min(460px, 86vw); margin: 0 auto 4px auto;
-    display: flex; align-items: center; justify-content: center;
-    animation: ldCarReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .ld-hero-car-img {
-    width: 100%; height: auto; display: block; border-radius: 18px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 54%, #000 58%, transparent 100%);
-    mask-image: radial-gradient(ellipse 80% 74% at 50% 54%, #000 58%, transparent 100%);
-    filter: contrast(1.08) saturate(1.12);
-  }
-  .ld-headlight-pulse {
-    position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 56% 18% at 50% 58%, rgba(151, 215, 255, 0.28), transparent 70%);
-    animation: ldPulseGlow 2.1s ease-in-out infinite;
-  }
-  @keyframes ldCarReveal {
-    0% { opacity: 0; transform: scale(0.92) translateY(10px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  @keyframes ldPulseGlow {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 0.95; }
+    .studio-right-swatches {
+      position: static; transform: none; flex-direction: row; justify-content: center;
+      margin: 8px 0 4px 0; gap: 10px;
+    }
   }
   .veh-switch-row { flex-wrap: wrap; justify-content: center; }
   .studio-loader-pill {
@@ -2568,10 +2564,103 @@
 <!-- ==================== RAPID BRAND-FLASH PRELOADER ==================== -->
 <div id="preloader">
   <div class="ld-stage">
-    <div class="ld-hero-car-wrap">
-      <img src="assets/preloader-supercar.jpg" alt="DriveX Hypercar" class="ld-hero-car-img" />
-      <div class="ld-headlight-pulse"></div>
-    </div>
+    <div class="ld-beams"><i></i><i></i></div>
+    <svg class="ld-car" viewBox="0 0 460 195" width="330" height="140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="amberGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="5" result="b1"/>
+          <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="hyperBody" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8FA9BC"/>
+          <stop offset="22%" stop-color="#3A5B73"/>
+          <stop offset="58%" stop-color="#11293B"/>
+          <stop offset="100%" stop-color="#05111A"/>
+        </linearGradient>
+        <linearGradient id="hyperHood" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#B9D3E6" stop-opacity="0.9"/>
+          <stop offset="38%" stop-color="#4A708B" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#0B2233" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="hyperGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6BB8CC" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#1A4F66" stop-opacity="0.82"/>
+          <stop offset="100%" stop-color="#061924" stop-opacity="0.96"/>
+        </linearGradient>
+        <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#5B86A3" stop-opacity="0.35"/>
+          <stop offset="50%" stop-color="#F0FAFF" stop-opacity="0.96"/>
+          <stop offset="100%" stop-color="#5B86A3" stop-opacity="0.35"/>
+        </linearGradient>
+        <radialGradient id="amberCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFDF0"/>
+          <stop offset="45%" stop-color="#FFE07D"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Ground shadow -->
+      <ellipse cx="230" cy="178" rx="196" ry="11" fill="#01090F" opacity="0.82"/>
+
+      <!-- Rear fender scoops behind cabin -->
+      <path d="M98 78 C108 62, 128 60, 144 68 L138 86 L98 88 Z" fill="#1C394D" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M362 78 C352 62, 332 60, 316 68 L322 86 L362 88 Z" fill="#1C394D" stroke="#6E99B5" stroke-width="1"/>
+
+      <!-- Swept-back aerodynamic wing mirrors -->
+      <path d="M54 66 C60 59, 76 59, 86 65 L82 74 L60 73 C53 72, 51 69, 54 66 Z" fill="#2A4C63" stroke="#9AC0D9" stroke-width="1.1"/>
+      <path d="M84 71 L96 86" stroke="#183244" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M406 66 C400 59, 384 59, 374 65 L378 74 L400 73 C407 72, 409 69, 406 66 Z" fill="#2A4C63" stroke="#9AC0D9" stroke-width="1.1"/>
+      <path d="M376 71 L364 86" stroke="#183244" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- Roof air scoop -->
+      <path d="M204 20 C212 14, 248 14, 256 20 L252 30 L208 30 Z" fill="#0B2233" stroke="#A7CBE0" stroke-width="1.2"/>
+      <path d="M212 22 L248 22 L245 27 L215 27 Z" fill="#020B12"/>
+
+      <!-- Teardrop Cabin & Tinted Windshield + Racing Bucket Seats -->
+      <path d="M126 84 C144 36, 178 24, 230 24 C282 24, 316 36, 334 84 Z" fill="url(#hyperBody)" stroke="url(#rimHighlight)" stroke-width="1.6"/>
+      <path d="M138 80 C154 42, 184 32, 230 32 C276 32, 306 42, 322 80 Z" fill="url(#hyperGlass)"/>
+      <!-- Bucket seats silhouette inside cabin -->
+      <path d="M168 78 C170 54, 182 48, 194 52 C202 55, 206 66, 206 78 Z" fill="#081C29" opacity="0.65"/>
+      <path d="M292 78 C290 54, 278 48, 266 52 C258 55, 254 66, 254 78 Z" fill="#081C29" opacity="0.65"/>
+      <!-- Windshield wiper -->
+      <path d="M150 78 L216 74" stroke="#06141E" stroke-width="2.6" stroke-linecap="round"/>
+
+      <!-- Wide Sculpted Hypercar Body & Muscular Wheel Arches -->
+      <path d="M40 138 C42 96, 62 72, 92 72 C110 72, 126 84, 140 94 L320 94 C334 84, 350 72, 368 72 C398 72, 418 96, 420 138 L424 156 C424 166, 414 170, 396 170 L64 170 C46 170, 36 166, 36 156 Z" fill="url(#hyperBody)" stroke="url(#rimHighlight)" stroke-width="1.6"/>
+
+      <!-- Sculpted Metallic Center Hood & Deep NACA Hood Vents -->
+      <path d="M134 90 L326 90 L294 134 C264 142, 196 142, 166 134 Z" fill="url(#hyperHood)"/>
+      <path d="M148 94 L194 102 L186 116 L146 108 Z" fill="#041019" stroke="#6E99B5" stroke-width="1"/>
+      <path d="M312 94 L266 102 L274 116 L314 108 Z" fill="#041019" stroke="#6E99B5" stroke-width="1"/>
+      <!-- Glossy hood highlight reflections -->
+      <path d="M188 94 C202 114, 214 128, 230 130 C246 128, 258 114, 272 94" fill="none" stroke="#E2F4FF" stroke-width="2" opacity="0.48"/>
+      <circle cx="230" cy="130" r="6" fill="#041A29" stroke="#C4E5F8" stroke-width="1.3"/>
+      <circle cx="230" cy="130" r="2.5" fill="#97D7FF"/>
+
+      <!-- Aggressive Lower Front Grille & Carbon Splitter -->
+      <path d="M138 140 C166 134, 216 134, 226 142 L224 162 L130 162 Z" fill="#030D15" stroke="#4D8DBA" stroke-width="1.2"/>
+      <path d="M322 140 C294 134, 244 134, 234 142 L236 162 L330 162 Z" fill="#030D15" stroke="#4D8DBA" stroke-width="1.2"/>
+      <path d="M54 136 L116 146 L110 164 L50 160 Z" fill="#030D15" stroke="#366582" stroke-width="1"/>
+      <path d="M406 136 L344 146 L350 164 L410 160 Z" fill="#030D15" stroke="#366582" stroke-width="1"/>
+      <!-- Front Carbon Splitter Blade + Endplates -->
+      <path d="M34 156 L46 168 L134 164 L230 170 L326 164 L414 168 L426 156" fill="none" stroke="#A7D8F5" stroke-width="2" opacity="0.72"/>
+
+      <!-- Sharp Angular Headlight Housings + Crisp White DRL Blades + Warm Golden-Amber Glowing Lamps -->
+      <path d="M62 104 L148 122 L124 136 L68 126 Z" fill="#04101A" stroke="#85B9D6" stroke-width="1.2"/>
+      <path d="M398 104 L312 122 L336 136 L392 126 Z" fill="#04101A" stroke="#85B9D6" stroke-width="1.2"/>
+
+      <!-- Warm Golden-Amber Headlights Turning ON (uses existing .lamp blink+glow & .ld-beams!) -->
+      <g class="lamp" filter="url(#amberGlow)">
+        <!-- Left L-DRL + Dual Golden-Amber Projectors -->
+        <path d="M64 106 L74 126 L124 134" fill="none" stroke="#FFF4CC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="86" cy="116" rx="11" ry="6.5" fill="url(#amberCore)"/>
+        <ellipse cx="108" cy="122" rx="7.5" ry="5" fill="#FFD147"/>
+        <!-- Right L-DRL + Dual Golden-Amber Projectors -->
+        <path d="M396 106 L386 126 L336 134" fill="none" stroke="#FFF4CC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="374" cy="116" rx="11" ry="6.5" fill="url(#amberCore)"/>
+        <ellipse cx="352" cy="122" rx="7.5" ry="5" fill="#FFD147"/>
+      </g>
+    </svg>
     <div class="ld-road"></div>
   </div>
   <div class="ld-word"><span style="--i:0">D</span><span style="--i:1">R</span><span style="--i:2">I</span><span style="--i:3">V</span><span style="--i:4">E</span><span class="x" style="--i:6">X</span></div>
@@ -2984,22 +3073,11 @@
         </div>
 
         <div class="ov-below-fold">
-        <!-- BORDERLESS REAL 3D CAR & MOTORBIKE + BOTTOM PAINT SWATCHES -->
+        <!-- BORDERLESS REAL 3D CAR & MOTORBIKE + RIGHT-SIDE PAINT PALETTE -->
         <div class="studio-3d-open">
           <div class="studio-stage-open" id="car3dStage">
             <div class="studio-loader-pill" id="car3dLoader">Loading 3D Model...</div>
-          </div>
-
-          <div class="studio-bottom-bar">
-            <div class="veh-switch-row">
-              <button class="active" onclick="switch3DVehicle('ferrari', this)">Ferrari 458</button>
-              <button onclick="switch3DVehicle('urus', this)">Lamborghini Urus</button>
-              <button onclick="switch3DVehicle('bmw', this)">BMW M4</button>
-              <button onclick="switch3DVehicle('tesla', this)">Tesla Model 3</button>
-              <button onclick="switch3DVehicle('gixxer', this)">Suzuki Gixxer</button>
-              <button onclick="switch3DVehicle('nmax', this)">Yamaha NMAX</button>
-            </div>
-            <div class="swatch-row-clean" id="carSwatchGrid">
+            <div class="studio-right-swatches" id="carSwatchGrid">
               <button class="swatch-btn active" style="background:#086288;" onclick="setCar3DColor('#086288',this)" title="Ocean Steel Blue"></button>
               <button class="swatch-btn" style="background:#C8102E;" onclick="setCar3DColor('#C8102E',this)" title="Crimson Red"></button>
               <button class="swatch-btn" style="background:#141C26;" onclick="setCar3DColor('#141C26',this)" title="Obsidian Black"></button>
@@ -3007,6 +3085,18 @@
               <button class="swatch-btn" style="background:#047857;" onclick="setCar3DColor('#047857',this)" title="Racing Green"></button>
               <button class="swatch-btn" style="background:#F8FAFC;" onclick="setCar3DColor('#F8FAFC',this)" title="Pearl White"></button>
               <button class="swatch-btn" style="background:#D97706;" onclick="setCar3DColor('#D97706',this)" title="Solar Gold"></button>
+            </div>
+          </div>
+
+          <div class="studio-bottom-bar">
+            <div class="veh-switch-row">
+              <button class="active" onclick="switch3DVehicle('ferrari', this)">Ferrari 458</button>
+              <button onclick="switch3DVehicle('aventador', this)">Lamborghini Aventador</button>
+              <button onclick="switch3DVehicle('urus', this)">Lamborghini Urus</button>
+              <button onclick="switch3DVehicle('bmw', this)">BMW M4</button>
+              <button onclick="switch3DVehicle('tesla', this)">Tesla Model 3</button>
+              <button onclick="switch3DVehicle('gixxer', this)">Suzuki Gixxer</button>
+              <button onclick="switch3DVehicle('nmax', this)">Yamaha NMAX</button>
             </div>
             <div class="studio-micro-hint">Drag to rotate 360&deg; &bull; Scroll to zoom</div>
           </div>
@@ -5906,39 +5996,50 @@
       isCarPaint: (n, mn) => n.includes("body") || mn.includes("body"),
       isGlass: (n, mn) => n.includes("glass") || mn.includes("glass")
     },
+    aventador: {
+      label: "Lamborghini Aventador",
+      url: "https://cdn.jsdelivr.net/gh/moizahmad418/aventador-3d-configurator@main/src/static/assets/aventador/model.glb",
+      targetSize: 4.55,
+      hideMesh: (n, mn) => mn.includes("shadow") || n.includes("shadow"),
+      isCarPaint: (n, mn) => mn.includes("mt_body") || mn.includes("mirrorcover") || mn.includes("body"),
+      isGlass: (n, mn) => mn.includes("glass") || mn.includes("windscreen")
+    },
     urus: {
       label: "Lamborghini Urus",
       url: "https://cdn.jsdelivr.net/gh/ersurajsingh/ProductConfigurator-Threejs@main/public/lambo.glb",
       targetSize: 4.45,
-      isCarPaint: (n, mn) => mn === "whitecar" || n.includes("body"),
+      isCarPaint: (n, mn) => mn === "whitecar" || mn.includes("body") || n.includes("body"),
       isGlass: (n, mn) => mn === "glass" || mn.includes("lightsglass")
     },
     bmw: {
       label: "BMW M4 Competition",
       url: "https://cdn.jsdelivr.net/gh/lukaizj/car-mod-saas@main/public/models/bmw-m4.web.glb",
-      targetSize: 4.4,
-      isCarPaint: (n, mn) => mn.includes("body") || n.includes("body"),
+      targetSize: 4.45,
+      isCarPaint: (n, mn) => mn.includes("body") || mn.includes("livery") || n.includes("body"),
       isGlass: (n, mn) => mn.includes("window") || mn.includes("glass")
     },
     tesla: {
       label: "Tesla Model 3 EV",
       url: "https://cdn.jsdelivr.net/gh/lukaizj/car-mod-saas@main/public/models/tesla-model3.web.glb",
-      targetSize: 4.4,
-      isCarPaint: (n, mn) => mn.startsWith("primary") || mn.includes("satin_red") || mn.includes("body"),
+      targetSize: 4.45,
+      isCarPaint: (n, mn) => mn.startsWith("primary") || mn.includes("satin_red") || mn.includes("putih") || mn.includes("body"),
       isGlass: (n, mn) => mn.includes("glass") || mn.includes("window")
     },
     gixxer: {
       label: "Suzuki Gixxer 150",
       url: "https://cdn.jsdelivr.net/gh/SantiMarin07/garaje-3d@main/modelos/Gixxer150_piezas.glb",
       targetSize: 3.65,
-      isCarPaint: (n, mn) => mn === "paint" || mn === "accent",
-      isGlass: () => false
+      isCarPaint: (n, mn) => ["paint", "accent", "tail", "cover", "coverf", "coverr", "gloss", "green", "camo"].includes(mn) || n.includes("guardabarro") || n.includes("tanque") || n.includes("carenado"),
+      isGlass: (n, mn) => mn === "glassc" || mn === "visor"
     },
     nmax: {
       label: "Yamaha NMAX",
       url: "https://cdn.jsdelivr.net/gh/ampolperlada/bike-blueprint@main/public/models/nmax_motorbike/scene.gltf",
       targetSize: 3.55,
-      isCarPaint: (n, mn) => mn === "material.001" || mn === "material.003" || mn === "material.005",
+      isCarPaint: (n, mn, col) => {
+        if (mn.startsWith("material.")) return true;
+        return !!(col && (col.r + col.g + col.b) > 0.42 && !(col.r > 0.7 && col.g < 0.25 && col.b < 0.25));
+      },
       isGlass: () => false
     }
   };
@@ -5963,6 +6064,16 @@
       cfg.url,
       gltf => {
         const root = type === "ferrari" ? (gltf.scene.children[0] || gltf.scene) : gltf.scene;
+        root.traverse(obj => {
+          if (!obj.isMesh || !obj.material) return;
+          const n = (obj.name || "").toLowerCase();
+          const mn = (obj.material.name || "").toLowerCase();
+          if (cfg.hideMesh && cfg.hideMesh(n, mn)) { obj.visible = false; return; }
+          const col = obj.material.color || null;
+          if (cfg.isCarPaint(n, mn, col)) { obj.material = car3dBodyMat; }
+          else if (cfg.isGlass(n, mn)) { obj.material = glassMat; }
+        });
+
         const box = new THREE.Box3().setFromObject(root);
         const size = new THREE.Vector3();
         box.getSize(size);
@@ -5972,14 +6083,6 @@
         const center = new THREE.Vector3();
         box2.getCenter(center);
         root.position.set(-center.x, -box2.min.y + 0.04, -center.z);
-
-        root.traverse(obj => {
-          if (!obj.isMesh || !obj.material) return;
-          const n = (obj.name || "").toLowerCase();
-          const mn = (obj.material.name || "").toLowerCase();
-          if (cfg.isCarPaint(n, mn)) { obj.material = car3dBodyMat; }
-          else if (cfg.isGlass(n, mn)) { obj.material = glassMat; }
-        });
 
         car3dModels[type] = root;
         root.visible = (car3dActiveType === type);
