@@ -14,7 +14,9 @@ DEFAULTS = {
     "discovery": ["sitemap", "wp_rest", "rss", "links"],
     "link_depth": 2,                # "links" discovery: follow the home page navigation this many levels...
     "link_cap": 30,                 # ...fetching at most this many pages
-    "tavily_map_limit": 100,        # pages per Tavily map call (about 1 credit per 10 pages)
+    "tavily_map_limit": 50,         # pages per Tavily map call (live: about 1 credit per 5 pages at depth 2)
+    "tavily_map_depth": 2,          # how deep Tavily explores (default of the API is 1, which finds very little on app-style sites)
+    "tavily_map_days": 30,          # a site is mapped at most once per this many days (credits!)
     "max_pages": None,              # crawl budget: fetch at most this many pages per run (never-fetched, shallow pages first); the rest wait for the next run
     "limit": None,                  # test mode: process at most N pages and N files per source (python -m mi run --limit N)
     "min_delay": 1.5,
@@ -109,7 +111,7 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
             cfg["discovery"] = list(cfg["discovery"]) + ["tavily_map"]
     if entry.get("discovery"):
         cfg["discovery"] = [str(m) for m in entry["discovery"]]
-    for k in ("max_pages", "link_depth", "link_cap", "tavily_map_limit"):
+    for k in ("max_pages", "link_depth", "link_cap", "tavily_map_limit", "tavily_map_depth", "tavily_map_days"):
         if entry.get(k) is not None:
             cfg[k] = int(entry[k])
     # explicit URLs are fetched as "seeds". With a profile (hand-tuned site) only the extras are seeded, so existing behaviour is unchanged;

@@ -57,7 +57,9 @@ def set_enabled(sid, enabled: bool, path=None, profile_dir=PROFILE_DIR):
 # ---------------------------------------------------------------- adding sources / URLs
 BLOCKED_HOSTS = ("facebook.com", "instagram.com", "linkedin.com", "youtube.com", "youtu.be", "twitter.com", "x.com", "tiktok.com",
                  "pinterest.com", "wikipedia.org", "whatsapp.com", "google.com", "bing.com",
-                 "riyasewana.com", "ikman.lk", "patpat.lk", "carsmart.lk", "motorguide.lk")   # social / reference / used-car sites
+                 "riyasewana.com", "ikman.lk", "patpat.lk", "carsmart.lk", "motorguide.lk",
+                 "tavily.com", "crunchbase.com", "zoominfo.com", "dnb.com", "bloomberg.com", "reuters.com", "glassdoor.com", "indeed.com",
+                 "yahoo.com", "forbes.com", "wikimedia.org")   # social / reference / company-database / used-car sites
 
 
 def id_from_url(url, taken=()):
@@ -143,7 +145,8 @@ def add_extra_url(sid, url, path=None, profile_dir=PROFILE_DIR):
 
 def candidates_from_search(results, name, limit=5):
     """Rank Tavily search results into distinct candidate websites (site root + why), dropping social/used-car/reference hosts."""
-    toks = [t for t in re.split(r"\W+", name.lower()) if len(t) > 2 and t not in ("lanka", "motors", "private", "limited", "ltd", "pvt", "sri")]
+    toks = [t for t in re.split(r"\W+", name.lower()) if len(t) > 2 and t not in ("lanka", "motors", "motor", "private", "limited", "ltd", "pvt", "sri", "corporation", "corp", "company", "group", "holdings",
+                                                                                      "automobile", "automobiles", "automotive", "automakers", "industries", "inc", "global", "the")]
     best = {}
     for r in results:
         p = urlsplit(r.get("url") or "")

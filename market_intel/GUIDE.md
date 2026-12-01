@@ -30,7 +30,11 @@ Check it works: `python -m pytest tests -q` (about 80 tests, offline, no network
 and for `mi prices`. Never commit `.env` (it is git-ignored).
 Every `go` / `run` **checks the key first** (a free call): a rejected key (HTTP 401) is reported in red/yellow and Tavily is skipped for that run, so you are never
 left with silently empty results. Tavily use is capped at 900 credits per month by default (free plan = 1,000; change with `TAVILY_MONTHLY_CAP` in `.env`).
-Where Tavily is used: mapping a site's pages (about 1 credit per 10 pages), extracting JavaScript-only pages, and looking up company names.
+Where Tavily is used: **mapping** a site's pages (about 1 credit per 5 URLs at depth 2; each site is mapped at most once per 30 days and stays inside its `scope`),
+**extracting** JavaScript-only pages (the Markdown is cleaned: images, tracking pixels and link syntax are removed before it is stored), and **looking up company names**.
+Live example: mapping `global.toyota/en/` found the investor-relations, newsroom and sustainability pages (20 URLs for 4 credits).
+**The key in `market_intel/.env` must be a key Tavily accepts.** An MCP connection in Claude has its own key and does *not* help the pipeline: the pipeline calls Tavily
+itself, so copy the working key into `.env`. Quick free check: see the one-liner in section 7 (Troubleshooting).
 
 ## 2. The daily workflow
 
@@ -312,6 +316,7 @@ A teammate who pulls gets the cleaned data immediately. The raw DB and PDFs are 
 | Garbled characters (`â€“`) in PowerShell | Only display; the files are valid UTF-8. Open them in VS Code. |
 | Source returns almost nothing | Probably JavaScript-rendered: set a valid `TAVILY_API_KEY`, or add the site's key pages with `add-url`. |
 | `Tavily REJECTED the API key (HTTP 401)` | The key in `.env` is invalid or revoked. Create a new one at https://app.tavily.com and replace the value. |
+| Check the Tavily key without spending credits | `python -c "from mi import cli; from mi.tavily import Tavily; from mi.db import connect; import tempfile; cli.load_env(); t=Tavily(connect(tempfile.mkdtemp()+'/t.sqlite')); print(t.verify()[1])"` prints `Tavily key accepted: N of 1000 credits used` or `REJECTED`. "missing API key" from Tavily means no key was sent; "missing or invalid" means the key reached Tavily and was refused. |
 | `N URL(s) ... robots.txt forbids bots` | The site tells crawlers not to fetch those URLs. We obey it. (A CDN that answers `403 AccessDenied` for robots.txt just has no robots.txt and is crawled.) |
 | Want a quick safe trial of a site | `python -m mi run --source <id> --limit 10 --db $TMP/db.sqlite --out $TMP/ds` (use any temp folder). |
 

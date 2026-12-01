@@ -3,11 +3,12 @@ with the credits Tavily reports (include_usage=true). Docs: https://docs.tavily.
 (extract: 1 credit / 5 URLs basic, 2 / 5 advanced; map: 1 / 10 pages; failed URLs not billed)."""
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
 from mi.db import now
+from mi.mdclean import clean_markdown
 
 API = "https://api.tavily.com"
 
@@ -88,12 +89,26 @@ class Tavily:
             chunk = urls[i:i + 20]
             data = self._post("extract", {"urls": chunk, "extract_depth": depth, "format": "markdown"}, len(chunk))
             for item in (data or {}).get("results", []):
-                out[item["url"]] = item.get("raw_content") or ""
+                out[item["url"]] = clean_markdown(item.get("raw_content") or "")
         return out
 
-    def map(self, url: str, limit: int = 100) -> list[str]:
-        data = self._post("map", {"url": url, "limit": limit}, 1)
+    def map(self, url: str, limit: int = 50, select_paths=None, max_depth=None) -> list[str]:
+        """Map a site. `select_paths` (regexes such as '/en/.*') keeps it inside a section; `max_depth` 2 finds far more than the default 1
+        (live: global.toyota/en/ gave IR, newsroom and sustainability pages; about 1 credit per 5 URLs at depth 2)."""
+        body = {"url": url, "limit": limit}
+        if select_paths:
+            body["select_paths"] = list(select_paths)
+        if max_depth:
+            body["max_depth"] = int(max_depth)
+        data = self._post("map", body, 1)
+        self.con.execute("UPDATE api_calls SET detail=detail||? WHERE id=(SELECT MAX(id) FROM api_calls)", (f" {url}",))   # so recent_map can find it
         return list((data or {}).get("results", []))
+
+    def recent_map(self, url: str, days: float = 30) -> bool:
+        """True when this site was mapped successfully within `days`: a map costs credits and a site's structure rarely changes."""
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return bool(self.con.execute("SELECT 1 FROM api_calls WHERE provider='tavily' AND endpoint='map' AND ok=1 AND detail LIKE ? AND ts>=? LIMIT 1",
+                                     (f"% {url}", cutoff)).fetchone())
 
     def search(self, query: str, max_results: int = 5, exclude_domains=None, topic: str = "general") -> list[dict]:
         """Basic search (1 credit). Returns result dicts: url, title, content, score, published_date (if any)."""

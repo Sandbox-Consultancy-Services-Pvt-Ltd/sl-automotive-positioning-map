@@ -145,7 +145,7 @@ class Pipeline:
             elif m == "links":
                 found += dsc.links(self.f, base, self.errors, c["allowed_domains"], c.get("link_depth", 2), c.get("link_cap", 30))
             elif m == "tavily_map" and self.tav and self.tav.enabled:
-                found += [dsc.Disc(normalize(u), "tavily_map") for u in self.tav.map(base, limit=c.get("tavily_map_limit", 100))]
+                found += self._tavily_map(base)
             if len(found) > before:
                 self.discovery_ok = True
         merged: dict[str, dsc.Disc] = {}
@@ -170,6 +170,18 @@ class Pipeline:
         for u, d in merged.items():
             d.via = ",".join(sorted(vias[u]))
         return list(merged.values()), totals
+
+    def _tavily_map(self, base):
+        """Tavily site map, at most once per `tavily_map_days` (default 30) per site: it costs credits. In between, the URLs it found earlier are
+        re-offered so they are not counted as missing and removed."""
+        c = self.cfg
+        if self.tav.recent_map(base, c.get("tavily_map_days", 30)):
+            return [dsc.Disc(r[0], "tavily_map") for r in self.con.execute(
+                "SELECT url FROM source_pages WHERE source_id=? AND discovered_via LIKE '%tavily_map%'", (self.sid,))]
+        scope = c.get("scope")
+        urls = self.tav.map(base, limit=c.get("tavily_map_limit", 50), max_depth=c.get("tavily_map_depth", 2),
+                            select_paths=[scope.rstrip("/") + "/.*"] if scope else None)
+        return [dsc.Disc(normalize(u), "tavily_map") for u in urls]
 
     def register(self, discovered):
         """Upsert source_pages for html pages; excluded URLs are recorded with a reason, never silently dropped."""
