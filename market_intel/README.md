@@ -11,7 +11,34 @@ Chatbot/RAG is **out of scope**; `content_blocks` stores heading-level, hashed, 
 4. Unchanged run ⇒ zero page downloads (one cheap HEAD per hint-less file). Every `verify_interval_hours` pages are re-fetched anyway as a safety net.
 5. **Tavily** (optional, `TAVILY_API_KEY`) is a batched fallback only for pages that return thin/JS-only content; every call + credits (`include_usage`) is logged in `api_calls`.
 
-## Quick start (the whole pipeline)
+## The simple way: one list, one command
+1. Put everything you find in **[`inbox.txt`](inbox.txt)**, one per line: websites, page/PDF links, or company names. No need to tidy it
+   (duplicates, `www`/`http` differences, tracking params, e-mails, notes and junk are ignored automatically).
+2. Run (from `market_intel/`):
+```powershell
+$env:PYTHONPATH = "src"
+python -m mi go
+```
+`go` reads the inbox, registers only what is new, collects from every enabled source, cleans, de-duplicates and writes the final data to
+**`datasets/`** (the only thing you commit). Re-running is safe: known entries are skipped and unchanged pages are not downloaded again.
+A company **name** is looked up with Tavily (needs `TAVILY_API_KEY`) and accepted only if the site's domain contains a word of the name;
+otherwise it is listed as `needs a URL` and never guessed. Real report for a deliberately messy list:
+```
+INBOX inbox.txt: 16 line(s) -> 7 unique entries  (4 duplicate(s) ignored)
+  + new source  tata_lk                  https://www.tata.lk/
+  + new source  ceylonmotors_lk          https://www.ceylonmotors.lk/
+      (name 'Ceylon Motors' -> https://www.ceylonmotors.lk/)
+  + 3 extra page/PDF URL(s) added
+  = already known: toyota_lk, Toyota Lanka
+  - ignored line 8 'contact: info@tata.lk': not a website or a company name
+  - ignored line 12 'ftp://old.lk/file': unsupported link type ftp://
+  - ignored line 13 'http://192.168.1.4/admin': not a website or a company name
+  - ignored line 14 'localhost:8000': not a website or a company name
+  - ignored line 15 '-----': not a website or a company name
+  ? needs a URL: 'Unknown Co' (no website whose domain matches the name: add its URL (closest: random-blog.com))
+```
+
+## Step by step (optional, for finer control)
 ```bash
 cd market_intel
 pip install -r requirements.txt

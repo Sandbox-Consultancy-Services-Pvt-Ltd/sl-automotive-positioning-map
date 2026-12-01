@@ -1,4 +1,4 @@
-"""CLI:  python -m mi <command> [--source id]   (run status sources add add-url probe enable disable | baseline monitor report audit schedule | specs prices qa publish check fetch-files)"""
+"""CLI:  python -m mi <command> [--source id]   (go run status sources add add-url probe enable disable | baseline monitor report audit schedule | specs prices qa publish check fetch-files)"""
 import argparse
 import os
 import sys
@@ -90,6 +90,21 @@ def schedule_cmd(a):
         except Exception as e:   # keep the loop alive; details are in runs / url_events
             print("run failed:", type(e).__name__, e, file=sys.stderr)
         time.sleep(every * 60)
+
+
+def go_cmd(a):
+    """THE command: read inbox.txt -> register new sites -> collect -> clean -> publish datasets/."""
+    from mi import inbox
+    path = Path(a.inbox)
+    if not path.exists():
+        raise RegistryError(f"{path} not found: create it and list websites / company names, one per line")
+    con = connect(a.db)
+    tav = Tavily(con)
+    rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind)
+    print(inbox.format_report(rep, path.name))
+    a.all = True
+    print()
+    return run_cmd(a)
 
 
 def run_cmd(a):
@@ -213,10 +228,11 @@ def main(argv=None):
     load_env()
     ap = argparse.ArgumentParser(prog="mi")
     ap.add_argument("cmd", choices=["baseline", "monitor", "report", "audit", "schedule", "specs", "prices", "qa", "publish", "check", "fetch-files",
-                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status"])
+                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go"])
     ap.add_argument("target", nargs="?", help="enable/disable: source id | add: URL or company name | add-url: URL")
     ap.add_argument("--name", help="add: display name")
     ap.add_argument("--kind", default="official_company", help="add: official_company|distributor|marketplace|news")
+    ap.add_argument("--inbox", default=str(ROOT / "inbox.txt"), help="go: the list of websites/names to collect from")
     ap.add_argument("--all", action="store_true", help="run: every enabled source in sources.yaml")
     ap.add_argument("--dry-run", action="store_true", help="run: probe only, collect nothing")
     ap.add_argument("-q", "--quiet", action="store_true", help="run: warnings + final line only")
@@ -230,6 +246,8 @@ def main(argv=None):
     try:
         if a.cmd in ("sources", "enable", "disable", "status"):
             return registry_cmd(a)
+        if a.cmd == "go":
+            return go_cmd(a)
         if a.cmd == "run":
             return run_cmd(a)
         if a.cmd == "schedule":

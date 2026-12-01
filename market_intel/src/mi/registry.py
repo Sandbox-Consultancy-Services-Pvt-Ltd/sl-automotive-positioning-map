@@ -139,8 +139,10 @@ def candidates_from_search(results, name, limit=5):
         host = (p.hostname or "").lower().removeprefix("www.")
         if not host or any(host == b or host.endswith("." + b) for b in BLOCKED_HOSTS):
             continue
-        score = float(r.get("score") or 0) + (0.3 if host.endswith(".lk") else 0) + (0.3 if any(t in host for t in toks) else 0)
+        match = any(t in host for t in toks)
+        score = float(r.get("score") or 0) + (0.3 if host.endswith(".lk") else 0) + (0.3 if match else 0)
         if host not in best or score > best[host][0]:
-            best[host] = (score, f"{p.scheme}://{p.netloc}/", (r.get("title") or "").strip()[:80])
+            best[host] = (score, f"{p.scheme}://{p.netloc}/", (r.get("title") or "").strip()[:80], match)
     ranked = sorted(best.items(), key=lambda kv: -kv[1][0])[:limit]
-    return [{"host": h, "url": u, "title": t, "score": round(sc, 2)} for h, (sc, u, t) in ranked]
+    # name_match: the domain itself contains a word of the company name -> safe to accept without asking
+    return [{"host": h, "url": u, "title": t, "score": round(sc, 2), "name_match": m} for h, (sc, u, t, m) in ranked]

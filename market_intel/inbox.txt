@@ -1,0 +1,8 @@
+# INBOX: dump everything you find here, one per line. No need to tidy it.
+#   - a website or a page/PDF link:      https://www.tata.lk/      or just      tata.lk
+#   - a company name (looked up for you): Ceylon Motors
+# Duplicates, www/http differences, blank lines, notes and junk are ignored automatically.
+# Then run:   python -m mi go
+# (Looking up names needs TAVILY_API_KEY in .env; without it, put the website URL instead.)
+
+https://www.toyota.lk/
