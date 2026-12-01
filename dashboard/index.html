@@ -2752,6 +2752,107 @@
   @media (max-width: 900px) { .sheet-frame { height: 460px; } }
 
 
+
+  /* ===== CEO LENS: compare block, scoreboard, 4-card brief ===== */
+  #ov-pane-ceo #hs-overview { margin: 0 0 6px 0 !important; }
+  #ov-pane-ceo .ceo-logo-strip { margin: 0 0 4px 0 !important; }
+  .ceo-compare {
+    background: #FFFFFF; border-radius: 20px; box-shadow: var(--soft); padding: 18px 20px 12px 20px;
+    margin: 0 0 22px 0; transition: box-shadow 0.3s;
+  }
+  .ceo-compare.flash { animation: ccFlash 0.9s ease; }
+  @keyframes ccFlash { 0% { box-shadow: 0 0 0 0 rgba(8, 98, 136, 0.55); } 100% { box-shadow: 0 0 0 14px rgba(8, 98, 136, 0); } }
+  .ceo-compare-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .ceo-compare-head h3 { font-size: 17px; font-weight: 800; color: #043248; margin: 0; }
+  .ceo-compare-head h3 em { font-style: normal; font-size: 12px; font-weight: 800; color: #4D8DBA; margin: 0 6px; text-transform: uppercase; }
+  .ceo-compare-hint { font-size: 11.5px; color: #6B8496; }
+  .ceo-compare-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: center; }
+  .cc-a { color: #086288; } .cc-b { color: #4D8DBA; }
+  .ceo-score { background: #F4F9FC; border-radius: 16px; padding: 14px 16px; }
+  .cs-verdict { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .cs-verdict b { font-size: 30px; font-weight: 800; line-height: 1; }
+  .cs-verdict b:first-child { color: #086288; } .cs-verdict b:last-child { color: #4D8DBA; text-align: right; }
+  .cs-verdict span { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #043248; }
+  .cs-verdict i { display: none; }
+  .cs-names { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+  .cs-names span { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cs-names span:last-child { text-align: right; }
+  .cs-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid #DCE8F1; font-size: 12.5px; }
+  .cs-row span { font-size: 10.5px; font-weight: 700; color: #6B8496; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; }
+  .cs-row b { font-weight: 700; color: #4D6B80; }
+  .cs-row b:last-child { text-align: right; }
+  .cs-row b.win { color: #043248; font-weight: 800; }
+  .cs-row b.win::after { content: " \25B2"; font-size: 9px; color: #086288; }
+  #ceoActionGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ceo-act-stat { font-size: 26px; font-weight: 800; line-height: 1.05; margin: 8px 0 6px 0; color: #FFFFFF; letter-spacing: -0.02em; }
+  #ceoBriefPanel .ceo-act-card h5 { font-size: 14px; }
+  @media (max-width: 1200px) { #ceoActionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .ceo-compare-body { grid-template-columns: 1fr; }
+    #ceoActionGrid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== COMPANY PROFILES: one-page sections, model tiles, slide-in drawer ===== */
+  .co-secnav {
+    position: sticky; top: 74px; z-index: 20; display: inline-flex; gap: 4px; padding: 5px; margin: 18px 0 6px 0;
+    background: #FFFFFF; border-radius: 99px; box-shadow: var(--soft);
+  }
+  .co-secnav button { border: none; background: transparent; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #086288; cursor: pointer; }
+  .co-secnav button:hover { background: #E6F3FB; }
+  .co-sec { margin-top: 18px; scroll-margin-top: 140px; }
+  .co-sec-h { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #4D8DBA; margin: 6px 0 12px 0; }
+  .co-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .co-tile {
+    display: flex; flex-direction: column; background: #FFFFFF; border-radius: 16px; overflow: hidden; cursor: pointer;
+    box-shadow: var(--soft); transition: transform 0.18s, box-shadow 0.18s; outline: none; min-width: 0;
+  }
+  .co-tile:hover, .co-tile:focus-visible { transform: translateY(-3px); box-shadow: var(--soft-hover); }
+  .co-tile.active { box-shadow: 0 0 0 3px #086288, var(--soft-hover); }
+  .co-tile-photo { display: block; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #EEF5FA, #DCEAF4); }
+  .co-tile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .co-tile-body { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px 14px; }
+  .co-tile-name { font-size: 14px; font-weight: 800; color: #043248; }
+  .co-tile-meta { font-size: 11.5px; color: #6B8496; }
+  .co-tile-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; }
+  .co-tile-row b { font-size: 13px; color: #043248; }
+  .co-tile-score { font-size: 17px; font-weight: 800; color: #086288; }
+  .co-tile-score small { font-size: 11px; font-weight: 800; margin-left: 5px; }
+  .co-tile-score small.up { color: #086288; } .co-tile-score small.down { color: #4D8DBA; }
+
+  .md-back { position: fixed; inset: 0; z-index: 400; background: rgba(3, 27, 41, 0.45); opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+  .md-back.open { opacity: 1; visibility: visible; }
+  .md-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 401; width: min(620px, 100vw);
+    background: #FFFFFF; box-shadow: -24px 0 60px rgba(3, 27, 41, 0.28);
+    transform: translateX(104%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column;
+  }
+  .md-drawer.open { transform: none; }
+  .md-drawer-in { flex: 1; overflow-y: auto; padding: 18px 24px 28px 24px; }
+  body.md-lock { overflow: hidden; }
+  .mdd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: sticky; top: -18px; background: #FFFFFF; padding: 6px 0; z-index: 2; }
+  .mdd-step { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #4D6B80; }
+  .mdd-step button, .mdd-close {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D6E4EE; background: #FFFFFF; color: #043248;
+    display: grid; place-items: center; cursor: pointer; padding: 0; font-size: 20px; line-height: 1;
+  }
+  .mdd-step button:hover, .mdd-close:hover { background: #043248; color: #FFFFFF; border-color: #043248; }
+  .md-drawer .mp-photo { height: auto; aspect-ratio: 16 / 9; margin-bottom: 12px; }
+  .mdd-name { font-size: 22px; font-weight: 800; color: #043248; line-height: 1.2; }
+  .mdd-meta { font-size: 12.5px; color: #6B8496; margin: 4px 0 14px 0; }
+  .md-drawer .sheet-frame { height: calc(100vh - 330px); min-height: 420px; }
+
+  /* specificity overrides for the new CEO brief grid and model tiles */
+  #ov-pane-ceo #ceoBriefPanel #ceoActionGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1200px) { #ov-pane-ceo #ceoBriefPanel #ceoActionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { #ov-pane-ceo #ceoBriefPanel #ceoActionGrid { grid-template-columns: 1fr; } }
+  #coBody .co-tile .co-tile-photo { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+  #coBody .co-tile .co-tile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #coBody .co-tile .co-tile-name { font-size: 14px; font-weight: 800; color: #043248; line-height: 1.3; }
+  #coBody .co-tile .co-tile-meta { font-size: 11.5px; font-weight: 500; color: #6B8496; }
+  #coBody .co-tile .co-tile-row b { font-size: 13px; font-weight: 800; color: #043248; }
+  #coBody .co-tile .co-tile-score { font-size: 17px; font-weight: 800; color: #086288; }
+  #coBody .co-tile .co-tile-score small { font-size: 11px; font-weight: 800; margin-left: 5px; }
 </style>
 </head>
 <body>
@@ -3289,11 +3390,6 @@
 
         <!-- MODERN OPEN-CANVAS CEO LENS TAB (INSIDE OVERVIEW) -->
         <div id="ov-pane-ceo" class="ov-pane">
-          <div class="ov-brands-strip ceo-logo-strip" id="tour-brands">
-            <div class="ov-marquee-wrap">
-              <div class="ov-marquee-track" id="overviewBrandGrid"></div>
-            </div>
-          </div>
           <div class="hero-show" id="hs-overview">
             <div class="hs-slide active" style="--img:url('https://images.unsplash.com/photo-1780690165069-32978b08e556?auto=format&fit=crop&w=1800&q=80'); --pos:center 60%;">
               <div class="hs-bg"></div><div class="hs-shade"></div>
@@ -3337,15 +3433,20 @@
             </div>
           </div>
 
+          <div class="ov-brands-strip ceo-logo-strip" id="tour-brands">
+            <div class="ov-marquee-wrap">
+              <div class="ov-marquee-track" id="overviewBrandGrid"></div>
+            </div>
+          </div>
           <div class="ceo-matchup-strip">
             <div class="ceo-matchup-field">
-              <label for="ceoCompanySelect" class="ceo-matchup-kicker">Your Company Lens</label>
-              <select id="ceoCompanySelect" onchange="applyCeoLens()"></select>
+              <label for="ceoCompanySelect" class="ceo-matchup-kicker">Your company</label>
+              <select id="ceoCompanySelect" onchange="applyCeoLens(true)"></select>
             </div>
-            <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap Company & Rival">VS</button>
+            <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap the two companies" aria-label="Swap the two companies">VS</button>
             <div class="ceo-matchup-field">
-              <label for="ceoRivalSelect" class="ceo-matchup-kicker">Benchmark Against Rival</label>
-              <select id="ceoRivalSelect" onchange="renderCeoCompareChart()"></select>
+              <label for="ceoRivalSelect" class="ceo-matchup-kicker">Compare with</label>
+              <select id="ceoRivalSelect" onchange="renderCeoCompareChart(true)"></select>
             </div>
             <button class="ceo-brief-cta" onclick="exportBoardBrief()" title="Print / Save 1-Page CEO Brief">
               <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -3353,6 +3454,16 @@
             </button>
           </div>
 
+          <div class="ceo-compare" id="ceoCompare">
+            <div class="ceo-compare-head">
+              <h3 id="ceoCompareTitle">Head-to-head</h3>
+              <span class="ceo-compare-hint">Change either company and the chart updates</span>
+            </div>
+            <div class="ceo-compare-body">
+              <div id="ceoCompareChart" style="width:100%; height:340px;"></div>
+              <div class="ceo-score" id="ceoScoreboard"></div>
+            </div>
+          </div>
           <div class="ceo-metrics-ribbon" id="ceoKpiGrid">
             <div class="ceo-metric-col">
               <div class="ceo-metric-label">Active Models</div>
@@ -3382,20 +3493,11 @@
                 <div class="ceo-brief-title" id="ceoBriefTitle">CEO Decision Summary</div>
                 <div class="ceo-brief-sub" id="ceoBriefSub">Tailored portfolio blind spots, launch opportunity, and core moat priority.</div>
               </div>
-              <span class="badge dark" id="ceoBriefBadge">Executive Summary</span>
+              <span class="badge dark" id="ceoBriefBadge">Calculated from the model data</span>
             </div>
             <div class="ceo-action-grid" id="ceoActionGrid"></div>
           </div>
 
-          <div class="ceo-chart-open">
-            <div class="ceo-chart-open-head">
-              <div>
-                <h3 id="ceoCompareTitle">Head-to-Head 6-Pillar MECE Comparison</h3>
-                <p>Average vehicle capability score across all 6 MECE pillars compared directly against your selected rival.</p>
-              </div>
-            </div>
-            <div id="ceoCompareChart" style="width:100%; height:350px;"></div>
-          </div>
         </div><!-- /ov-pane-ceo -->
       </section>
 
@@ -4472,6 +4574,7 @@
     document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
     document.getElementById("view-" + id).classList.add("active");
     document.body.classList.toggle("ov-active", id === "overview");
+    if (id !== "companies" && typeof closeModelDrawer === "function") closeModelDrawer();
     if (btn) btn.classList.add("active");
     document.getElementById("topTitle").textContent = title;
     document.getElementById("topCrumb").textContent = crumb;
@@ -4945,30 +5048,72 @@
     set("ckNevSub", `${evC + hybC} of ${subset.length} models electrified`);
   }
 
-  function renderCeoCompareChart() {
+  // Keep the "Compare with" company different from "Your company"; default to the closest-priced rival.
+  function ensureCeoRival() {
+    const sel = document.getElementById("ceoCompanySelect"), riv = document.getElementById("ceoRivalSelect");
+    if (!sel || !riv) return;
+    [...riv.options].forEach(o => { o.disabled = o.value === sel.value; });
+    if (riv.value && riv.value !== sel.value) return;
+    // Most direct rival = the distributor with the most models within +/-20% of your prices
+    const mine = sel.value === "ALL" ? currentData : currentData.filter(d => d.Distributor === sel.value);
+    const overlap = dist => currentData.filter(o => o.Distributor === dist && mine.some(m => Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2)).length;
+    const dists = [...riv.options].map(o => o.value).filter(v => v !== sel.value).sort((a, b) => overlap(b) - overlap(a));
+    if (dists[0]) riv.value = dists[0];
+  }
+
+  function renderCeoCompareChart(flash) {
     const el = document.getElementById("ceoCompareChart");
     if (!el) return;
-    const mineName = activeCeoCompany === "ALL" ? "Market Average (All 28)" : activeCeoCompany;
+    ensureCeoRival();
+    const mineName = activeCeoCompany === "ALL" ? "Market average" : activeCeoCompany;
     const rivalName = document.getElementById("ceoRivalSelect")?.value || "John Keells CG Auto";
     const mine = activeCeoCompany === "ALL" ? currentData : currentData.filter(d => d.Distributor === activeCeoCompany);
     const rival = currentData.filter(d => d.Distributor === rivalName);
-
-    const avg = (arr, k) => arr.length ? +(arr.reduce((s, d) => s + d[k], 0) / arr.length).toFixed(1) : 0;
+    const avg = (arr, k) => arr.length ? +(arr.reduce((s, d) => s + +d[k], 0) / arr.length).toFixed(1) : 0;
     const keys = ["Comfort", "Performance", "Safety_ADAS", "Tech_OTA", "Efficiency", "AfterSales"];
-    const labels = ["Comfort & Cabin", "Performance", "Safety & ADAS", "Tech & OTA", "Efficiency & Range", "After-Sales Moat"];
-
+    const labels = ["Comfort", "Performance", "Safety & ADAS", "Tech & OTA", "Efficiency", "After-Sales"];
+    const a = keys.map(k => avg(mine, k)), b = keys.map(k => avg(rival, k));
     const tEl = document.getElementById("ceoCompareTitle");
-    if (tEl) tEl.textContent = `Head-to-Head MECE Benchmark: ${mineName} vs. ${rivalName}`;
-
-    Plotly.newPlot("ceoCompareChart", [
-      { x: labels, y: keys.map(k => avg(mine, k)), name: mineName, type: "bar", marker: { color: "#086288" }, text: keys.map(k => avg(mine, k)), textposition: "outside" },
-      { x: labels, y: keys.map(k => avg(rival, k)), name: rivalName, type: "bar", marker: { color: "#97D7FF", line: { color: "#043248", width: 1 } }, text: keys.map(k => avg(rival, k)), textposition: "outside" }
+    if (tEl) tEl.innerHTML = `<span class="cc-a">${mineName}</span> <em>vs</em> <span class="cc-b">${rivalName}</span>`;
+    Plotly.react("ceoCompareChart", [
+      { x: labels, y: a, name: mineName, type: "bar", marker: { color: "#086288" }, text: a, textposition: "outside", cliponaxis: false },
+      { x: labels, y: b, name: rivalName, type: "bar", marker: { color: "#97D7FF", line: { color: "#043248", width: 1 } }, text: b, textposition: "outside", cliponaxis: false }
     ], {
       barmode: "group", paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: plotFont,
-      margin: { l: 44, r: 16, t: 28, b: 48 },
-      yaxis: { title: "MECE Score (0–100)", range: [0, 110], gridcolor: "rgba(4,50,72,0.08)" },
-      legend: { orientation: "h", y: 1.14 }
+      margin: { l: 40, r: 10, t: 30, b: 40 }, bargap: 0.28,
+      yaxis: { range: [0, 110], gridcolor: "rgba(4,50,72,0.08)", title: "Pillar score (0-100)" },
+      legend: { orientation: "h", y: 1.16 },
+      transition: { duration: 450, easing: "cubic-in-out" }
     }, { responsive: true, displaylogo: false });
+
+    const gapOfM = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const stat = arr => ({
+      n: arr.length,
+      price: arr.length ? arr.reduce((s, d) => s + d.Std_Price_Mn, 0) / arr.length : 0,
+      score: arr.length ? arr.reduce((s, d) => s + d.Feature_Score, 0) / arr.length : 0,
+      above: arr.length ? arr.filter(m => gapOfM(m) >= 0).length / arr.length * 100 : 0,
+      nev: arr.length ? arr.filter(m => m.Powertrain !== "ICE").length / arr.length * 100 : 0
+    });
+    const A = stat(mine), B = stat(rival);
+    const wonA = a.filter((v, i) => v > b[i]).length, wonB = b.filter((v, i) => v > a[i]).length;
+    const row = (label, va, vb, fa, better) => {
+      const wa = better === "high" ? va > vb : better === "low" ? va < vb : false;
+      const wb = better === "high" ? vb > va : better === "low" ? vb < va : false;
+      return `<div class="cs-row"><b class="${wa ? "win" : ""}">${fa(va)}</b><span>${label}</span><b class="${wb ? "win" : ""}">${fa(vb)}</b></div>`;
+    };
+    const sb = document.getElementById("ceoScoreboard");
+    if (sb) sb.innerHTML = `
+      <div class="cs-verdict"><b>${wonA}</b><span>pillars won</span><i>of 6</i><b>${wonB}</b></div>
+      <div class="cs-names"><span class="cc-a">${mineName}</span><span class="cc-b">${rivalName}</span></div>
+      ${row("Models", A.n, B.n, v => v, "none")}
+      ${row("Avg price", A.price, B.price, v => "LKR " + v.toFixed(1) + "M", "low")}
+      ${row("Avg score", A.score, B.score, v => v.toFixed(1), "high")}
+      ${row("Above frontier", A.above, B.above, v => Math.round(v) + "%", "high")}
+      ${row("EV + Hybrid", A.nev, B.nev, v => Math.round(v) + "%", "high")}`;
+    if (flash) {
+      const box = document.getElementById("ceoCompare");
+      if (box) { box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash"); }
+    }
   }
 
   function swapCeoMatchup() {
@@ -4978,10 +5123,10 @@
     const prevComp = sel.value;
     sel.value = riv.value;
     riv.value = prevComp;
-    applyCeoLens();
+    applyCeoLens(true);
   }
 
-  function applyCeoLens() {
+  function applyCeoLens(flash) {
     const sel = document.getElementById("ceoCompanySelect");
     if (!sel) return;
     activeCeoCompany = sel.value;
@@ -4989,7 +5134,7 @@
     if (typeof markLensBrand === "function") markLensBrand();
     updateCeoKpis();
     renderCeoDecisionBrief();
-    renderCeoCompareChart();
+    renderCeoCompareChart(flash);
     if (document.getElementById("view-features").classList.contains("active")) applyPfFilters();
     if (document.getElementById("view-ninebox").classList.contains("active")) applyFilters();
     if (document.getElementById("view-companies").classList.contains("active")) {
@@ -4997,74 +5142,75 @@
     }
   }
 
+  // CEO War-Room Brief: four cards calculated from the 164-model dataset for the selected company.
   function renderCeoDecisionBrief() {
     const titleEl = document.getElementById("ceoBriefTitle");
     const subEl = document.getElementById("ceoBriefSub");
     const gridEl = document.getElementById("ceoActionGrid");
     if (!gridEl) return;
+    const all = currentData;
+    const gapOfM = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const sign = v => (v >= 0 ? "+" : "") + v.toFixed(1);
+    const card = (cls, tag, st, h, p) => `<div class="ceo-act-card ${cls}"><div class="ceo-act-tag">${tag}</div><div class="ceo-act-stat">${st}</div><h5>${h}</h5><p>${p}</p></div>`;
+    const gaps = detectAutoGaps(all).slice().sort((a, b) => a.count - b.count);
 
     if (activeCeoCompany === "ALL") {
-      titleEl.textContent = "Proactive CEO Decision Radar — Market-Wide Executive Lens";
-      subEl.textContent = "Select any distributor from the Company dropdown above (e.g., United Motors, DIMO, Toyota) for tailored blind spots and launch moves.";
-      gridEl.innerHTML = `
-        <div class="ceo-act-card go">
-          <div class="ceo-act-tag">Launch Opportunity</div>
-          <h5>Capture the LKR 10M–17.5M Hybrid Gap</h5>
-          <p>Only 2 models compete in Budget Hybrids despite massive buyer anxiety over EV charging outside Colombo. Ideal H2 entry for legacy distributors.</p>
-        </div>
-        <div class="ceo-act-card warn">
-          <div class="ceo-act-tag">Competitive Threat</div>
-          <h5>BYD &amp; Tata EVs Compressing ICE Margins</h5>
-          <p>BYD captured 48.8% of Oct '26 brand-new cars while Tata Tiago.ev (Rs 8.7M) &amp; BYD ATTO 1 (Rs 9.3M) undercut entry petrol cars on total cost of ownership.</p>
-        </div>
-        <div class="ceo-act-card">
-          <div class="ceo-act-tag">Board Priority</div>
-          <h5>Convert H1 Cashflow Into H2 NEV Franchises</h5>
-          <p>Audited CSE revenue surged (DIMO Rs 103.6B, UNIMO Rs 52.4B). Allocate 20% capital now to secure NEV/Hybrid models before 2027 tariff adjustments.</p>
-        </div>
-      `;
+      const g0 = gaps[0];
+      const vd = {};
+      all.forEach(m => { if (gapOfM(m) >= 3.5) vd[m.Distributor] = (vd[m.Distributor] || 0) + 1; });
+      const lead = Object.entries(vd).sort((a, b) => b[1] - a[1])[0] || ["—", 0];
+      const nev = all.filter(m => m.Powertrain !== "ICE").length;
+      const over = all.filter(m => gapOfM(m) <= -3.5).length;
+      titleEl.textContent = "CEO War-Room Brief — whole market";
+      subEl.textContent = `${all.length} models from ${new Set(all.map(m => m.Distributor)).size} distributors. Pick your company above for a tailored brief.`;
+      gridEl.innerHTML =
+        card("go", "Launch opportunity", `${g0.count} rivals`, g0.title, `${g0.pt} at LKR ${g0.x0}M–${g0.x1}M: ${g0.count ? `only ${g0.count} ${g0.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g0.y0}+ today.`) +
+        card("warn", "Value leader", `${lead[1]} models`, lead[0], `Has the most models scoring 3.5+ pts above the Value Frontier — the most features per rupee.`) +
+        card("", "Electrification", `${Math.round(nev / all.length * 100)}%`, "EV + Hybrid share of the line-up", `${nev} of ${all.length} models. BYD took 48.8% of brand-new cars in Oct 2026 (JB Securities).`) +
+        card("warn", "Pricing risk", `${over} models`, "Priced above their features", `Score 3.5+ pts below the Value Frontier — exposed when cheaper, better-equipped rivals arrive.`);
       return;
     }
 
-    const mine = currentData.filter(d => d.Distributor === activeCeoCompany);
-    const evC = mine.filter(d => d.Powertrain === "EV").length;
-    const hybC = mine.filter(d => d.Powertrain === "Hybrid").length;
-    const iceC = mine.filter(d => d.Powertrain === "ICE").length;
-    const avgP = mine.length ? (mine.reduce((a, b) => a + parseFloat(b.Std_Price_Mn), 0) / mine.length).toFixed(1) : "N/A";
-    const avgF = mine.length ? (mine.reduce((a, b) => a + b.Feature_Score, 0) / mine.length).toFixed(1) : "N/A";
+    const dist = activeCeoCompany;
+    const mine = all.filter(d => d.Distributor === dist);
+    const n = mine.length;
+    if (!n) { gridEl.innerHTML = ""; return; }
+    const ev = mine.filter(m => m.Powertrain === "EV").length, hy = mine.filter(m => m.Powertrain === "Hybrid").length, ice = mine.filter(m => m.Powertrain === "ICE").length;
+    const avgP = mine.reduce((a, m) => a + m.Std_Price_Mn, 0) / n, avgS = mine.reduce((a, m) => a + m.Feature_Score, 0) / n;
+    const above = mine.filter(m => gapOfM(m) >= 0).length;
+    titleEl.textContent = `CEO War-Room Brief — ${dist}`;
+    subEl.textContent = `${n} models (${ice} ICE · ${hy} Hybrid · ${ev} EV) · avg LKR ${avgP.toFixed(1)}M · avg score ${avgS.toFixed(1)} · ${above} of ${n} on or above the Value Frontier`;
 
-    titleEl.textContent = `CEO War-Room Brief — ${activeCeoCompany}`;
-    subEl.textContent = `Active Portfolio: ${mine.length} models (${iceC} ICE • ${hybC} Hybrid • ${evC} EV) | Avg Price: LKR ${avgP}M | Avg MECE Feature Score: ${avgF}/100`;
+    // 1. Blind spot
+    const worst = [...mine].sort((a, b) => gapOfM(a) - gapOfM(b))[0];
+    const under25 = mine.some(m => m.Std_Price_Mn <= 25);
+    let blind;
+    if (!ev) blind = card("warn", "Blind spot", "0 EV", "No electric model", `EVs are ${all.filter(m => m.Powertrain === "EV").length} of ${all.length} tracked models and pay the lower 60% luxury tax.`);
+    else if (!hy && ice) blind = card("warn", "Blind spot", "0 Hybrid", "No hybrid bridge", `Buyers unsure about charging have no in-between option; ${all.filter(m => m.Powertrain === "Hybrid" && m.Std_Price_Mn <= 25).length} rival hybrids sell at LKR 25M or less.`);
+    else if (!under25) blind = card("warn", "Blind spot", "0 under 25M", "Premium-only line-up", `No model at LKR 25M or less, where ${all.filter(m => m.Std_Price_Mn <= 25).length} of ${all.length} models compete.`);
+    else if (gapOfM(worst) < 0) blind = card("warn", "Blind spot", sign(gapOfM(worst)), `${worst.Model} is overpriced`, `It scores ${Math.abs(gapOfM(worst)).toFixed(1)} pts below the Value Frontier at LKR ${worst.Std_Price_Mn.toFixed(1)}M.`);
+    else blind = card("warn", "Blind spot", "None", "No obvious gap", "Every model sits on or above the Value Frontier.");
 
-    let blindSpot = evC === 0
-      ? `Zero EV exposure (${evC} EVs) while EVs capture 48.8% of new-car demand and enjoy the 60% luxury tax advantage.`
-      : (hybC === 0
-        ? `Zero Hybrid bridge models (${hybC} Hybrids)—missing outstation buyers hesitant about pure-EV charging.`
-        : `Balanced ${evC} EV + ${hybC} Hybrid mix; focus on defending Rs 15M–25M Mid-Range SUV share against Jetour & BYD.`);
+    // 2. Biggest threat: strongest higher-scoring rival within +/-20% of one of your prices
+    let top = null, pressured = 0;
+    mine.forEach(m => {
+      const r = all.filter(o => o.Distributor !== dist && Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2 && o.Feature_Score > m.Feature_Score)
+        .sort((x, y) => y.Feature_Score - x.Feature_Score)[0];
+      if (r) { pressured++; const d = r.Feature_Score - m.Feature_Score; if (!top || d > top.d) top = { m, r, d }; }
+    });
+    const threat = top
+      ? card("", "Biggest threat", `${pressured}/${n}`, `${top.r.Brand} ${top.r.Model} vs your ${top.m.Model}`, `${top.r.Distributor} scores ${top.d.toFixed(1)} pts higher at LKR ${top.r.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival within ±20% of price.`)
+      : card("", "Biggest threat", `0/${n}`, "No stronger rival nearby", "No rival scores higher within ±20% of any of your prices.");
 
-    let launchBet = evC === 0
-      ? `Introduce a LKR 12M–17M Hybrid or EV SUV (Target MECE Score 83+) to leapfrog directly into Sri Lanka's highest-growth white space.`
-      : `Target the Executive EV Gap (LKR 24M–36M, Score 85+) where competition is thin between mass Chinese EVs and Rs 39M+ Mercedes EQ.`;
+    // 3. Launch bet: the thinnest white-space band you are not already in
+    const g = gaps.find(x => !mine.some(m => m.Powertrain === x.pt && m.Std_Price_Mn >= x.x0 && m.Std_Price_Mn <= x.x1)) || gaps[0];
+    const bet = card("go", "Launch bet", `${g.count} rivals`, g.title, `${g.pt} at LKR ${g.x0}M–${g.x1}M: ${g.count ? `${g.count} ${g.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g.y0}+ today.`);
 
-    let defendMove = `Leverage your islandwide service network & resale trust to bundle 5-year battery/service warranties—countering new entrants' thin after-sales footprints.`;
+    // 4. Strength to defend
+    const best = [...mine].sort((a, b) => gapOfM(b) - gapOfM(a))[0];
+    const strength = card("go", "Strength", sign(gapOfM(best)), `Lead with the ${best.Model}`, `Your best value: ${best.Feature_Score.toFixed(1)} score at LKR ${best.Std_Price_Mn.toFixed(1)}M, ${gapOfM(best) >= 0 ? "above" : "below"} the Value Frontier.`);
 
-    gridEl.innerHTML = `
-      <div class="ceo-act-card warn">
-        <div class="ceo-act-tag">Critical Blind Spot</div>
-        <h5>${evC === 0 ? "Urgent EV Portfolio Gap" : (hybC === 0 ? "Missing Hybrid Bridge" : "Mid-Range Margin Defense")}</h5>
-        <p>${blindSpot}</p>
-      </div>
-      <div class="ceo-act-card go">
-        <div class="ceo-act-tag">Recommended Launch Bet</div>
-        <h5>Proactive White-Space Move</h5>
-        <p>${launchBet}</p>
-      </div>
-      <div class="ceo-act-card">
-        <div class="ceo-act-tag">Defend Core Moat</div>
-        <h5>Monetize Service &amp; Trust Advantage</h5>
-        <p>${defendMove}</p>
-      </div>
-    `;
+    gridEl.innerHTML = blind + threat + bet + strength;
   }
 
   function runWhatIfSim() {
@@ -5529,9 +5675,13 @@
     document.getElementById("nav-companies").click();
     openCompany(i < 0 ? 0 : i);
   }
-  function setCoTab(t) { coTab = t; renderProfileBody(); }
+  function setCoTab(t) { coTab = t; coJump({ overview: "coSecOverview", models: "coSecModels", signals: "coSecSignals" }[t] || "coSecOverview"); }
+  function coJump(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+  }
   function setCoPt(pt) { coPt = pt; coModel = null; renderProfileBody(); }
-  function pickModel(k) { coModel = k; renderProfileBody(); }
+  function pickModel(k) { const i = coDrawerList.findIndex(m => m.Model === k); if (i >= 0) openModelDrawer(i); }
 
   function coModels() {
     const c = companyProfiles[coIdx];
@@ -5587,8 +5737,82 @@
   // Official spec sheets per model (Brand|Model). e = 1 when the distributor's site allows an inline preview.
   // f = specs extracted from distributor brochures (vehicle_specs.csv), highest-confidence value per spec.
   const SPEC_SHEETS = {"Ashok Leyland|Dost+ Light Truck":{"u":"https://lal.lk/trucks/dost-plus/","e":1},"Ashok Leyland|Viking Passenger Bus":{"u":"https://lal.lk/buses-2/viking/","e":1},"BAW|E7 EV":{"u":"https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf","e":0},"BAW|E7 Pro EV":{"u":"https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf","e":0},"BAW|M8 REEV":{"u":"https://www.brownsev.com/pdfs/new/m8-brochure-new.pdf","e":0},"BYD|ATTO 1 Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf","e":0},"BYD|ATTO 1 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf","e":0},"BYD|ATTO 3 EVO Advanced":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Performance":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Superior":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|RACCO Advanced":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|RACCO Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|RACCO Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|SEALION 5 Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SEALION 5 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SEALION 6 Superior":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-6-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SHARK 6 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Shark-4Page-BYD-Brochure-October.pdf","e":0},"Changan|Lumin EV":{"u":"https://deepal.lk/models/lumin/","e":1},"Deepal|E07 Multi-Utility EV":{"u":"https://deepal.lk/models/e07/","e":1},"Deepal|L07 EV Sedan":{"u":"https://deepal.lk/models/l07/","e":1},"Deepal|S05 EV":{"u":"https://deepal.lk/models/s05/","e":1},"Deepal|S05 REEV":{"u":"https://deepal.lk/models/s05/","e":1},"Deepal|S07 EV SUV":{"u":"https://deepal.lk/models/s07/","e":1},"Dongfeng|007":{"u":"https://euromotors.lk/dongfeng-007.html","e":1},"Dongfeng|Box":{"u":"https://euromotors.lk/dongfeng-box.html","e":1},"Dongfeng|Vigo":{"u":"https://euromotors.lk/dongfeng-vigo.html","e":1},"GWM|Haval H6":{"u":"https://www.gwmsrilanka.lk/vehicles/haval-h6","e":0},"GWM|Haval H6 GT":{"u":"https://www.gwmsrilanka.lk/vehicles/haval-h6-gt","e":0},"GWM|Ora 5":{"u":"https://www.gwmsrilanka.lk/vehicles/ora-5","e":0},"GWM|Tank 300":{"u":"https://www.gwmsrilanka.lk/vehicles/tank-300","e":0},"GWM|Tank 500":{"u":"https://www.gwmsrilanka.lk/vehicles/tank-500","e":0},"Hyundai|Creta":{"u":"https://hyundaisrilanka.lk/vehicle/creta","e":0},"Hyundai|Grand i10":{"u":"https://hyundaisrilanka.lk/vehicle/grand-i10","e":0},"Hyundai|Ioniq 5 EV":{"u":"https://hyundaisrilanka.lk/vehicle/ioniq-5","e":0},"Hyundai|Tucson":{"u":"https://hyundaisrilanka.lk/vehicle/tucson","e":0},"Isuzu|D-Max 4x4 Double Cab":{"u":"https://www.sathosamotorsplc.com/d-max.php","e":1},"Isuzu|N-Series Commercial Truck":{"u":"https://www.sathosamotorsplc.com/n-series.php","e":1},"JAC|T9 Double Cab":{"u":"https://euromotors.lk/jac-t9.html","e":1},"JAECOO|J5 HEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/Jaecoo-J5-HEV.pdf","e":1},"JAECOO|J6":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J6-Spec_compressed.pdf","e":1},"JAECOO|J7 PHEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J7-PHEV-Spec_compressed.pdf","e":1},"JAECOO|J8":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J8-Spec_compressed.pdf","e":1},"JAECOO|J8 PHEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/11/J8-PHEV-SPEC_compressed.pdf","e":1},"JMEV|EV3 City Hatchback":{"u":"https://gsevo.com/vehicles/jmev-ev3/","e":1},"JMEV|EVEasy EWind EV":{"u":"https://gsevo.com/vehicles/jmev-eveasy/","e":1},"Jetour|T1":{"u":"https://euromotors.lk/jetour-t1.html","e":1},"Jetour|T2":{"u":"https://euromotors.lk/jetour-t2.html","e":1},"Kaiyi|X3 Pro EV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/08/KAIYI-X3-Pro-July-16-2026-_compressed.pdf","e":1},"Kaiyi|eVibe e04":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/KAIYI-eVibe-Spec-Sheet_compressed.pdf","e":1},"Kia|EV5 Long Range":{"u":"https://www.kia.lk/product/ev5/","e":1},"Kia|EV5 Standard Range":{"u":"https://www.kia.lk/product/ev5/","e":1},"Kia|Sonet GTX+":{"u":"https://www.kia.lk/product/sonet/","e":1},"Kia|Sonet HTX":{"u":"https://www.kia.lk/product/sonet/","e":1},"Kia|Sportage Turbo-Hybrid":{"u":"https://www.kia.lk/product/sportage/","e":1},"Land Rover|Defender 110 P300":{"u":"https://www.landrover.lk/defender/27my/defender-110/overview","e":0},"Land Rover|Defender 110 P400e PHEV":{"u":"https://www.landrover.lk/defender/27my/defender-110/overview","e":0},"Land Rover|Range Rover Evoque":{"u":"https://www.landrover.lk/range-rover/27my/range-rover-evoque/overview","e":0},"Land Rover|Range Rover Sport":{"u":"https://www.landrover.lk/range-rover/27my/range-rover-sport/overview","e":0},"MG|HS Hybrid+":{"u":"https://mgsrilanka.lk/models/mg-hs-hybrid","e":1},"MG|HS Plug-In Hybrid":{"u":"https://mgsrilanka.lk/models/mg-hs-plug-in-hybrid","e":1},"MG|MG4 Electric":{"u":"https://mgsrilanka.lk/models/mg-4-electric","e":1},"MG|MG4 Urban EV":{"u":"https://mgsrilanka.lk/models/mg4-urban-ev","e":1},"MG|S5 EV":{"u":"https://mgsrilanka.lk/models/mg-s5-ev","e":1},"MG|S9 PHEV":{"u":"https://mgsrilanka.lk/models/mg-s9-phev/","e":1},"MG|U9":{"u":"https://mgsrilanka.lk/models/mg-u9","e":1},"MG|ZS Hybrid+":{"u":"https://mgsrilanka.lk/models/mg-zs-hybrid","e":1},"MG|ZS MCE":{"u":"https://mgsrilanka.lk/models/mg-zs-mce","e":1},"Mahindra|Bolero MaXX HD 1.7T":{"u":"https://mahindrasrilanka.lk/mahindra-bolero-maxx-hd-1-7t/","e":1},"Mahindra|Bolero MaXX Pik-Up City 1.5T":{"u":"https://mahindrasrilanka.lk/mahindra-bolero-maxx-pik-up-city/","e":1},"Mahindra|Pik-Up Single Cab S6 4x4":{"u":"https://mahindrasrilanka.lk/single-cab/","e":1},"Mahindra|XUV 3XO 1.2 AX5 AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mahindra|XUV 3XO 1.2 AX7L AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mahindra|XUV 3XO 1.2 MX3 AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mazda|CX-5 Signature":{"u":"https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-5%20SPEC%20-%202000CC.pdf","e":1},"Mazda|Mazda3 Skyactiv-G":{"u":"https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%203%20SEDAN%20SPEC%20-%201500CC.pdf","e":1},"Mercedes-Benz|C-Class C 180":{"u":"https://www.mercedes-benz.lk/models/c-class-w206-806-2/","e":0},"Mercedes-Benz|CLA 180":{"u":"https://www.mercedes-benz.lk/models/cla-c178-806-2/","e":0},"Mercedes-Benz|E-Class E 200 Exclusive":{"u":"https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/","e":0},"Mercedes-Benz|E-Class E 300":{"u":"https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/","e":0},"Mercedes-Benz|G-Class G 500":{"u":"https://www.mercedes-benz.lk/models/g-class-w465/","e":0},"Mercedes-Benz|GLA 200 Progressive":{"u":"https://www.mercedes-benz.lk/models/gla-fl-806-2/","e":0},"Mercedes-Benz|GLB":{"u":"https://www.mercedes-benz.lk/models/glb-x248/","e":0},"Mercedes-Benz|GLE":{"u":"https://www.mercedes-benz.lk/models/gle-suv-v167-fl/","e":0},"Mercedes-Benz|GLS 450 4MATIC":{"u":"https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/","e":0},"Mercedes-Benz|Mercedes-AMG G 63":{"u":"https://www.mercedes-benz.lk/models/g-class-w465/","e":0},"Mercedes-Benz|Mercedes-Maybach GLS 600":{"u":"https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/","e":0},"Mercedes-Benz|Mercedes-Maybach S 580 4MATIC":{"u":"https://www.mercedes-benz.lk/models/mercedes-maybach-s-class/","e":0},"Mercedes-Benz|S-Class":{"u":"https://www.mercedes-benz.lk/models/s-class-w223-fl/","e":0},"Mercedes-Benz|V-Class V 220 d":{"u":"https://www.mercedes-benz.lk/models/v-class-fl/","e":0},"Mitsubishi|Xforce / Outlander Sport":{"u":"https://www.unitedmotors.lk/united-motors-lanka-introduces-latest-mitsubishi-outlander-sport-to-sri-lanka","e":0},"Nissan|Magnite Accenta 1.0 AT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite N-Connecta 1.0 Turbo CVT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite Tekna+ 1.0 AT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite Tekna+ 1.0 Turbo CVT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"OMODA|C5":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C5-Spec_compressed.pdf","e":1},"OMODA|C9":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C9-Spec_compressed.pdf","e":1},"OMODA|E5":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-E5-Spec_compressed.pdf","e":1},"Porsche|911 Carrera":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/911/configure","e":0},"Porsche|Cayenne 3.0 V6":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure","e":0},"Porsche|Macan 2.0T":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/macan/configure","e":0},"Porsche|Taycan Electric":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure","e":0},"SRM|T3 EV Truck":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/SRM-T3-EV-Silent-Sales-Person_compressed.pdf","e":1},"SRM|X30L EV Cargo Van":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-Cargo-Silent-Sales-Person_compressed.pdf","e":1},"SRM|X30L EV Passenger Van":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-9-Seater-Silent-Sales-Person_compressed.pdf","e":1},"Suzuki|Fronx Mild-Hybrid":{"u":"https://www.suzuki.lk/vehicles/fronx-auto/","e":0},"Tata|Nexon.ev Creative":{"u":"https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php","e":0},"Tata|Nexon.ev Empowered+":{"u":"https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php","e":0},"Tata|Tiago.ev":{"u":"https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php","e":0},"Toyota|Corolla Cross Hybrid":{"u":"https://www.toyota.lk/vehicle-model/corolla-cross/","e":1,"f":{"specs":[["Airbags","7","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["Wheels","16 in","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",4]],"feats":[["Hybrid system","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["Leather seats","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",3],["Surround view camera","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",4]]}},"Toyota|Hilux Double Cab":{"u":"https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf","e":1,"f":{"specs":[["Engine","2755 cc","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Power","204 hp","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",6],["Torque","500 Nm","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Gears","6-speed","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",6],["Screen","12.3 in","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",4]],"feats":[["Android Auto","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Apple CarPlay","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Electric parking brake","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Leather seats","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",4],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",3],["Vehicle stability control","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Wireless charger","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7]]}},"Toyota|Raize 1.0T":{"u":"https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf","e":1,"f":{"specs":[["Engine","998 cc","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Gears","5-speed","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Screen","7 in","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",7]],"feats":[["Android Auto","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Apple CarPlay","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Hill assist control","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Leather seats","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",3],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",2],["Parking sensors","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Push start","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",3],["Sunroof","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Surround view camera","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",11],["Vehicle stability control","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",4]]}},"Toyota|Wigo":{"u":"https://www.toyota.lk/wp-content/uploads/2024/06/Toyota-Wigo-2025_compressed.pdf","e":1},"Volkswagen|Taigun 1.0 TSI":{"u":"https://www.volkswagen.lk/en/models/taigun.html","e":0},"Volkswagen|Virtus 1.0 TSI":{"u":"https://www.volkswagen.lk/en/models/virtus-chrome.html","e":0},"Wuling|Binguo EV":{"u":"https://www.brownsev.com/pdfs/new/binguo-brochure.pdf","e":0},"Wuling|Cloud EV":{"u":"https://www.brownsev.com/pdfs/new/cloud-brochure-new-april.pdf","e":0},"Wuling|Darion EV":{"u":"https://www.brownsev.com/pdfs/new/wuling-darion-ev-flyer.pdf","e":0},"Wuling|Darion Plug-in Hybrid":{"u":"https://www.brownsev.com/pdfs/new/wuling-darion-phef-flyer.pdf","e":0},"Wuling|Eksion Plug-in Hybrid":{"u":"https://www.brownsev.com/pdfs/new/wuling-eksion-phev-flyer.pdf","e":0}};
-  let coDetailTab = "score";
-  function setCoDetailTab(t) { coDetailTab = t; renderProfileBody(); }
+  let coDetailTab = "score", coDrawerList = [], coDrawerIdx = 0;
+  function setCoDetailTab(t) { coDetailTab = t; renderModelDrawer(); }
+
+  // Model detail drawer (slides in from the right in Company Profiles)
+  function openModelDrawer(i) {
+    coDrawerIdx = i;
+    renderModelDrawer();
+    const d = document.getElementById("mdDrawer");
+    d.classList.add("open");
+    d.setAttribute("aria-hidden", "false");
+    document.getElementById("mdBack").classList.add("open");
+    document.body.classList.add("md-lock");
+  }
+  function closeModelDrawer() {
+    const d = document.getElementById("mdDrawer");
+    if (!d || !d.classList.contains("open")) return;
+    d.classList.remove("open");
+    d.setAttribute("aria-hidden", "true");
+    document.getElementById("mdBack").classList.remove("open");
+    document.body.classList.remove("md-lock");
+    document.querySelectorAll(".co-tile.active").forEach(t => t.classList.remove("active"));
+    setTimeout(() => { if (!d.classList.contains("open")) document.getElementById("mdDrawerIn").innerHTML = ""; }, 320);
+  }
+  function stepModelDrawer(dir) {
+    if (!coDrawerList.length) return;
+    coDrawerIdx = (coDrawerIdx + dir + coDrawerList.length) % coDrawerList.length;
+    renderModelDrawer();
+  }
+  function renderModelDrawer() {
+    const el = document.getElementById("mdDrawerIn"), m = coDrawerList[coDrawerIdx];
+    if (!el || !m) return;
+    const g = m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const pillars = [["Comfort & Cabin", m.Comfort], ["Performance", m.Performance], ["Safety & ADAS", m.Safety_ADAS], ["Tech & OTA", m.Tech_OTA], ["Efficiency & Range", m.Efficiency], ["After-Sales", m.AfterSales]];
+    const t = coDetailTab;
+    const specGrid = m.Engine_Battery ? `
+      <div class="spec-sec-hdr">Technical specifications</div>
+      <div class="spec-grid">
+        <div class="spec-cell"><div class="spec-k">Engine / Battery</div><div class="spec-v">${m.Engine_Battery}</div></div>
+        <div class="spec-cell"><div class="spec-k">Power / Torque</div><div class="spec-v">${m.Power_Torque}</div></div>
+        <div class="spec-cell"><div class="spec-k">Transmission</div><div class="spec-v">${m.Transmission}</div></div>
+        <div class="spec-cell"><div class="spec-k">Range / Economy</div><div class="spec-v">${m.Range_Fuel}</div></div>
+        <div class="spec-cell"><div class="spec-k">Seating &amp; Clearance</div><div class="spec-v">${m.Seats_GC}</div></div>
+        <div class="spec-cell"><div class="spec-k">Warranty</div><div class="spec-v">${m.Warranty}</div></div>
+        <div class="spec-cell full"><div class="spec-k">Safety &amp; ADAS</div><div class="spec-v">${m.Safety_Specs}</div></div>
+      </div>` : "";
+    el.innerHTML = `
+      <div class="mdd-top">
+        <div class="mdd-step">
+          <button onclick="stepModelDrawer(-1)" aria-label="Previous model"><svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <span>${coDrawerIdx + 1} / ${coDrawerList.length}</span>
+          <button onclick="stepModelDrawer(1)" aria-label="Next model"><svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        <button class="mdd-close" onclick="closeModelDrawer()" aria-label="Close">&times;</button>
+      </div>
+      ${t === "sheet" ? "" : modelPhotoHTML(m)}
+      <div class="mdd-name">${m.Brand} ${m.Model}</div>
+      <div class="mdd-meta">${m.Powertrain} &middot; ${m.Body_Type} &middot; ${m.Distributor}</div>
+      <div class="co-md-row">
+        <div><b>LKR ${m.Std_Price_Mn.toFixed(2)}M</b><span>Brand-new price</span></div>
+        <div><b>${m.Feature_Score.toFixed(1)}</b><span>MECE score / 100</span></div>
+        <div><b class="${g >= 0 ? "up" : "down"}">${g >= 0 ? "+" : ""}${g.toFixed(1)}</b><span>vs. Value Frontier</span></div>
+      </div>
+      <div class="md-tabs" role="tablist">${[["score", "Scorecard"], ["specs", "Specs"], ["sheet", "Spec sheet"]].map(([k, l]) => `<button class="${t === k ? "active" : ""}" onclick="setCoDetailTab('${k}')">${l}</button>`).join("")}</div>
+      ${t === "score" ? pillars.map(([k, v]) => `<div class="co-pillar"><span>${k}</span><div class="track"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("") : ""}
+      ${t === "specs" ? specFactsHTML(m) + specGrid : ""}
+      ${t === "sheet" ? specSheetHTML(m) : ""}`;
+    el.scrollTop = 0;
+    document.querySelectorAll(".co-tile").forEach((tile, i) => tile.classList.toggle("active", i === coDrawerIdx));
+  }
+  document.addEventListener("keydown", e => {
+    const d = document.getElementById("mdDrawer");
+    if (!d || !d.classList.contains("open")) return;
+    if (e.key === "Escape") closeModelDrawer();
+    else if (e.key === "ArrowRight") stepModelDrawer(1);
+    else if (e.key === "ArrowLeft") stepModelDrawer(-1);
+  });
   function specSheetHTML(m) {
     const ss = SPEC_SHEETS[m.Brand + "|" + m.Model];
     const docIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>`;
@@ -5624,12 +5848,11 @@
     const fin = c.fin ? companyFin[c.fin] : null;
     const press = pressSignals[c.name];
     const signals = [outlook, quad, fin, offer, press].filter(Boolean).length + 1;
-    const tabs = [["overview", "Overview"], ["models", `Models${n ? ` (${n})` : ""}`], ["signals", `Market Signals (${signals})`]];
-    let body = "";
+    let secOverview = "", secModels = "", secSignals = "";
 
-    if (coTab === "overview") {
+    {
       const prices = models.map(m => m.Std_Price_Mn);
-      body = `
+      secOverview = `
         <div class="co-grid">
           <div class="card co-overview">
             <div class="card-title">Company Overview</div>
@@ -5637,7 +5860,7 @@
             ${n ? `
               <div class="co-sub-h">Powertrain mix</div>
               <div class="co-mix">${["EV", "Hybrid", "ICE"].map(pt => cnt(pt) ? `<i style="width:${cnt(pt) / n * 100}%;background:${PT_COLOR[pt]}" title="${pt}: ${cnt(pt)}"></i>` : "").join("")}</div>
-              <div class="co-legend">${["EV", "Hybrid", "ICE"].map(pt => `<button onclick="coTab='models';setCoPt('${pt}')" style="--c:${PT_COLOR[pt]}">${pt} ${cnt(pt)}</button>`).join("")}</div>
+              <div class="co-legend">${["EV", "Hybrid", "ICE"].map(pt => `<button onclick="setCoPt('${pt}');coJump('coSecModels')" style="--c:${PT_COLOR[pt]}">${pt} ${cnt(pt)}</button>`).join("")}</div>
               <div class="co-sub-h">Price ladder (LKR M, 18% VAT)</div>
               <div class="co-ladder">
                 ${models.slice().sort((a, b) => a.Std_Price_Mn - b.Std_Price_Mn).map(m => {
@@ -5655,55 +5878,27 @@
         </div>`;
     }
 
-    if (coTab === "models") {
-      if (!n) body = `<div class="card"><div class="co-empty">No scored models yet for ${c.name}. Its record comes from the verified 28-distributor registry.</div></div>`;
-      else {
-        const list = models.filter(m => coPt === "ALL" || m.Powertrain === coPt).sort((a, b) => b.Feature_Score - a.Feature_Score);
-        const sel = list.find(m => m.Model === coModel) || list[0];
-        const gap = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
-        const pillars = sel ? [["Comfort & Cabin", sel.Comfort], ["Performance", sel.Performance], ["Safety & ADAS", sel.Safety_ADAS], ["Tech & OTA", sel.Tech_OTA], ["Efficiency & Range", sel.Efficiency], ["After-Sales", sel.AfterSales]] : [];
-        body = `
-          <div class="co-pt-filter">${["ALL", "EV", "Hybrid", "ICE"].map(pt => `<button class="${coPt === pt ? "active" : ""}" onclick="setCoPt('${pt}')">${pt === "ALL" ? `All (${n})` : `${pt} (${cnt(pt)})`}</button>`).join("")}</div>
-          <div class="co-grid models">
-            <div class="co-model-list">
-              ${list.map(m => `
-                <button class="co-model ${sel && m.Model === sel.Model ? "active" : ""}" onclick="pickModel('${m.Model.replace(/'/g, "\\'")}')">
-                  ${modelThumbHTML(m)}
-                  <span class="co-model-main"><span class="co-model-name">${m.Brand} ${m.Model}</span><span class="co-model-meta">${m.Powertrain} • ${m.Body_Type} • LKR ${m.Std_Price_Mn.toFixed(2)}M</span></span>
-                  <span class="co-model-score">${m.Feature_Score.toFixed(1)}<small class="${gap(m) >= 0 ? "up" : "down"}">${gap(m) >= 0 ? "+" : ""}${gap(m).toFixed(1)}</small></span>
-                </button>`).join("") || `<div class="co-empty">No ${coPt} models for this distributor.</div>`}
-            </div>
-            ${sel ? `<div class="card co-model-detail ${coDetailTab === "sheet" ? "sheet-on" : ""}">
-              ${modelPhotoHTML(sel)}
-              <div class="co-md-name">${sel.Brand} ${sel.Model}</div>
-              <div class="co-md-row">
-                <div><b>LKR ${sel.Std_Price_Mn.toFixed(2)}M</b><span>Brand-new price</span></div>
-                <div><b>${sel.Feature_Score.toFixed(1)}</b><span>MECE score / 100</span></div>
-                <div><b class="${gap(sel) >= 0 ? "up" : "down"}">${gap(sel) >= 0 ? "+" : ""}${gap(sel).toFixed(1)}</b><span>vs. Value Frontier</span></div>
-              </div>
-              <div class="md-tabs" role="tablist">${[["score", "Scorecard"], ["specs", "Specs"], ["sheet", "Spec sheet"]].map(([k, l]) => `<button class="${coDetailTab === k ? "active" : ""}" onclick="setCoDetailTab('${k}')">${l}</button>`).join("")}</div>
-              ${coDetailTab === "score" ? pillars.map(([k, v]) => `<div class="co-pillar"><span>${k}</span><div class="track"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("") : ""}
-              ${coDetailTab === "sheet" ? specSheetHTML(sel) : ""}
-              ${coDetailTab === "specs" ? specFactsHTML(sel) : ""}
-              ${coDetailTab === "specs" && sel.Engine_Battery ? `
-                <div class="spec-sec-hdr">Technical specifications</div>
-                <div class="spec-grid">
-                  <div class="spec-cell"><div class="spec-k">Engine / Battery</div><div class="spec-v">${sel.Engine_Battery}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Power / Torque</div><div class="spec-v">${sel.Power_Torque}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Transmission</div><div class="spec-v">${sel.Transmission}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Range / Economy</div><div class="spec-v">${sel.Range_Fuel}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Seating &amp; Clearance</div><div class="spec-v">${sel.Seats_GC}</div></div>
-                  <div class="spec-cell"><div class="spec-k">Warranty</div><div class="spec-v">${sel.Warranty}</div></div>
-                  <div class="spec-cell full"><div class="spec-k">Safety &amp; ADAS</div><div class="spec-v">${sel.Safety_Specs}</div></div>
-                </div>` : ""}
-            </div>` : ""}
-          </div>`;
-      }
+    {
+      const list = models.filter(m => coPt === "ALL" || m.Powertrain === coPt).sort((a, b) => b.Feature_Score - a.Feature_Score);
+      coDrawerList = list;
+      const gap = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+      const img = m => { const p = MODEL_PHOTOS[`${m.Brand}|${m.Model}`]; return p ? `<span class="co-tile-photo"><img src="${p[0]}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>` : `<span class="co-tile-photo none"></span>`; };
+      secModels = !n ? `<div class="card"><div class="co-empty">No scored models yet for ${c.name}. Its record comes from the verified 28-distributor registry.</div></div>` : `
+        <div class="co-pt-filter">${["ALL", "EV", "Hybrid", "ICE"].map(pt => `<button class="${coPt === pt ? "active" : ""}" onclick="setCoPt('${pt}')">${pt === "ALL" ? `All (${n})` : `${pt} (${cnt(pt)})`}</button>`).join("")}</div>
+        <div class="co-tiles">${list.map((m, i) => `
+          <div class="co-tile" role="button" tabindex="0" onclick="openModelDrawer(${i})" onkeydown="if(event.key==='Enter')openModelDrawer(${i})">
+            ${img(m)}
+            <span class="co-tile-body">
+              <span class="co-tile-name">${m.Brand} ${m.Model}</span>
+              <span class="co-tile-meta">${m.Powertrain} &bull; ${m.Body_Type}</span>
+              <span class="co-tile-row"><b>LKR ${m.Std_Price_Mn.toFixed(1)}M</b><span class="co-tile-score">${m.Feature_Score.toFixed(1)}<small class="${gap(m) >= 0 ? "up" : "down"}">${gap(m) >= 0 ? "+" : ""}${gap(m).toFixed(1)}</small></span></span>
+            </span>
+          </div>`).join("") || `<div class="co-empty">No ${coPt} models for this distributor.</div>`}</div>`;
     }
 
-    if (coTab === "signals") {
+    {
       const finMax = fin ? Math.max(...fin.map(f => f[1])) : 1;
-      body = `<div class="co-sig-grid">
+      secSignals = `<div class="co-sig-grid">
         ${outlook ? `<div class="co-sig"><h5>Analyst outlook</h5><span class="badge dark">${outlook.label}</span><p>${outlook.text}</p></div>` : ""}
         ${quad ? `<div class="co-sig"><h5>Innovator benchmark (${quad.seg})</h5>
             <div class="co-qbar"><span>Ability to execute</span><div class="track"><i style="width:${quad.exec / 5 * 100}%"></i></div><b>${quad.exec.toFixed(2)}</b></div>
@@ -5717,9 +5912,12 @@
       </div>`;
     }
 
+    const nav = [["coSecOverview", "Overview"], ["coSecModels", `Models${n ? ` (${n})` : ""}`], ["coSecSignals", `Market Signals (${signals})`]];
     document.getElementById("coBody").innerHTML = `
-      <div class="co-tabs">${tabs.map(([k, l]) => `<button class="${coTab === k ? "active" : ""}" onclick="setCoTab('${k}')">${l}</button>`).join("")}</div>
-      <div class="co-tab-body">${body}</div>`;
+      <div class="co-secnav">${nav.map(([id, l]) => `<button onclick="coJump('${id}')">${l}</button>`).join("")}</div>
+      <section class="co-sec" id="coSecOverview">${secOverview}</section>
+      <section class="co-sec" id="coSecModels"><h3 class="co-sec-h">Models</h3>${secModels}</section>
+      <section class="co-sec" id="coSecSignals"><h3 class="co-sec-h">Market signals</h3>${secSignals}</section>`;
   }
 
   document.addEventListener("keydown", e => {
@@ -6675,5 +6873,7 @@
     unlockDashboard(savedView, "", true);
   }
 </script>
+<div class="md-back" id="mdBack" onclick="closeModelDrawer()"></div>
+<aside class="md-drawer" id="mdDrawer" role="dialog" aria-label="Model details" aria-hidden="true"><div class="md-drawer-in" id="mdDrawerIn"></div></aside>
 </body>
 </html>
