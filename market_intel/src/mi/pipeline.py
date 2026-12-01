@@ -398,7 +398,8 @@ class Pipeline:
         extractors = self.cfg["extractors"]
         if "*" in extractors and extractors.get(p["category"]) != "vehicle":
             # auto mode: no hand-written category rules, so every page is examined and kept only when it really is a vehicle page
-            out = extract_vehicle_auto(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links, p["kind"])
+            out = extract_vehicle_auto(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links, p["kind"],
+                                       prices=self.cfg.get("source_type") != "manufacturer")
             if out:
                 self._store_vehicle(p, doc_id, *out)
             self._page_pdf_links = getattr(self, "_page_pdf_links", set()) | set(cl.pdf_links)

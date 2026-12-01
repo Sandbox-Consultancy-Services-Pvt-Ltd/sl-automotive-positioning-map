@@ -167,6 +167,28 @@ def curate_prices(con, ids=None):
     return out
 
 
+def merge_same_model(recs):
+    """One row per (source, model_key): several pages of the same model (overview, features, variants) become one record. The most complete
+    row is kept, its empty fields are filled from the others, and brochure links are united. Order of first appearance is preserved."""
+    groups = {}
+    for p in recs:
+        groups.setdefault((p["source_id"], p["model_key"]), []).append(p)
+    out = []
+    for rows in groups.values():
+        if len(rows) == 1:
+            out.append(rows[0])
+            continue
+        rows = sorted(rows, key=lambda r: (-sum(1 for v in r.values() if v not in (None, "", [], {})), r["source_url"] or ""))
+        best = dict(rows[0])
+        for other in rows[1:]:
+            for k, v in other.items():
+                if best.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
+                    best[k] = v
+        best["brochure_urls"] = sorted({u for r in rows for u in (r.get("brochure_urls") or [])})
+        out.append(best)
+    return out
+
+
 def curate_vehicles(con, ids=None, only_sid=None):
     """Vehicle rows. `only_sid` limits them to one source BEFORE boilerplate removal and duplicate-key flags, so those are per source."""
     ids = ids or {}
@@ -178,6 +200,7 @@ def curate_vehicles(con, ids=None, only_sid=None):
         recs.append(p)
     if only_sid is not None:
         recs = [p for p in recs if p["source_id"] == only_sid]
+    recs = merge_same_model(recs)
     # a text repeated on most vehicle rows is a site-wide disclaimer, not a description
     common = Counter(clean_text(p.get("description")) for p in recs if p.get("description"))
     boiler = {t for t, n in common.items() if t and len(recs) >= 3 and n / len(recs) > 0.5}

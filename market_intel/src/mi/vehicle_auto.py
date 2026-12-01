@@ -14,14 +14,19 @@ from mi.datasets.prices import parse_amounts
 from mi.datasets.specs import extract_page
 from mi.extract import VehicleRecord
 
-EXTRACTOR_VERSION = "2026-12-01.2"   # bump when detection logic changes: stored pages are then re-read once on the next run
+EXTRACTOR_VERSION = "2026-12-02.1"   # bump when detection logic changes: stored pages are then re-read once on the next run
 MIN_SPEC_KINDS = 3
 PRICE_RANGE = (1_000_000, 150_000_000)
 NUMERIC_KINDS = {"engine_displacement_cc", "engine_displacement_l", "power_kw", "power_hp", "torque_nm", "battery_kwh", "range_km",
                  "fuel_tank_l", "seating_capacity", "transmission_speeds", "airbags", "wheel_inch", "display_inch"}
 NEWS_KINDS = {"post", "news", "article", "attachment", "story"}
-NEWS_URL = re.compile(r"/(?:news|blog|blogs|press|media-centre|articles?|stories|events?|offers?|promotions?|careers?|"
-                      r"tag|category|author)/|/20\d\d/\d\d/", re.I)
+NEWS_URL = re.compile(r"/(?:news|newsroom|blog|blogs|press|media-centre|articles?|stories|events?|offers?|promotions?|careers?|"
+                      r"tag|category|author|ir|investors?|sustainability|corporate|company|about-us|csr|esg|recruit|"
+                      r"annual-reports?|financials?)/|/20\d\d/\d\d/", re.I)
+# sub-pages of ONE model's page (/tata-curvv/features/): never a model of their own, they fold into the parent
+SUBPAGES = {"features", "feature", "gallery", "variants", "variant", "colours", "colors", "interior", "exterior", "accessories",
+            "automobiles", "certified pre owned", "certified pre-owned", "cpo", "specs", "specifications", "technology", "safety",
+            "performance", "dimensions", "videos", "360 view", "design", "price", "prices", "pricing", "overview", "brochure", "brochures"}
 
 # canonical name -> aliases (lower case). Longest alias is tried first.
 BRANDS = {
@@ -96,7 +101,8 @@ def clean_model_name(title: str, brand: str | None):
     name = re.sub(r"\s+", " ", name).strip(" -–—|:")
     if len(name) < 2 or len(name) > 40 or len(name.split()) > 6:                # a headline ("AMW expands ... showroom"), not a model
         return None
-    if name.lower() in GENERIC_TITLES or _norm(name) == _norm(brand or ""):
+    low_name = re.sub(r"[-_]+", " ", name.lower())
+    if low_name in GENERIC_TITLES or low_name in SUBPAGES or _norm(name) == _norm(brand or "") or re.search(r"\bcertified pre[- ]?owned\b|\bcpo\b", low_name):
         return None
     return name.title() if name.isupper() and len(name) > 4 and name.replace(" ", "").isalpha() else name   # "YARIS CROSS" yes, "E6 EV" no
 
@@ -104,6 +110,8 @@ def clean_model_name(title: str, brand: str | None):
 def name_from_url(url: str):
     """Fallback when the page title is generic ("Model overview"): the slug after /models/, /product/, /vehicle/ ... or the page file name."""
     segs = [s for s in urlsplit(url).path.split("/") if s]
+    while len(segs) > 1 and re.sub(r"[-_]+", " ", segs[-1].lower()) in SUBPAGES:      # /tata-curvv/features/ -> the model is tata-curvv
+        segs = segs[:-1]
     seg = None
     for i, s in enumerate(segs[:-1]):
         if re.fullmatch(r"(?:product|products|vehicle|vehicles|vehicle-model|models?|cars?|ice|ev|utility-vehicles)", s, re.I):
@@ -148,13 +156,13 @@ def spec_kinds(text: str) -> dict:
     return found
 
 
-def extract_vehicle_auto(company, cfg_brand, url, title, text, pdf_links, kind=None):
+def extract_vehicle_auto(company, cfg_brand, url, title, text, pdf_links, kind=None, prices=True):
     """-> (VehicleRecord, payload_json) or None when the page is not a vehicle page we can attribute to a brand."""
     if (kind or "").lower() in NEWS_KINDS or NEWS_URL.search(urlsplit(url).path + "/"):
         return None
     brand = infer_brand(cfg_brand, title, url)
     model = (clean_model_name(title, brand) or name_from_url(url)) if brand else None
-    if not brand or not model or model.lower() in GENERIC_TITLES:
+    if not brand or not model or model.lower() in GENERIC_TITLES or model.lower() in SUBPAGES:
         return None
     found = spec_kinds(text)
     # accept when the page states hard specs, OR it is a model-detail URL with at least one spec or a brochure,
@@ -175,7 +183,8 @@ def extract_vehicle_auto(company, cfg_brand, url, title, text, pdf_links, kind=N
     body = next((b for b, pat in BODY if re.search(pat, body_src, re.I)), None)
     cc = found.get("engine_displacement_cc")
     tq = re.search(r"(\d{2,4})\s?N\.?m\b(?:\s*@\s*[\d,\-–\s]+\s*rpm)?", text, re.I)
-    amounts = [a for a in parse_amounts(text) if PRICE_RANGE[0] <= a <= PRICE_RANGE[1]]
+    # prices only for Sri Lankan sites: a global maker's site quotes JPY / CNY / INR / EUR, and "Rs." on an Indian page is rupees, not LKR
+    amounts = [a for a in parse_amounts(text) if PRICE_RANGE[0] <= a <= PRICE_RANGE[1]] if prices else []
     price = min(amounts) if amounts else None
     desc = next((ln for ln in text.split("\n") if len(ln) > 80), None)
     try:

@@ -20,7 +20,7 @@ def parse_amounts(text: str):
         elif unit.startswith("lakh") or unit == "lkh":
             v *= 100_000
         if v >= 500_000:
-            out.append(v)
+            out.append(float(round(v)))   # "8.19 Mn" is 8190000, not 8189999.999999999
     return out
 
 
