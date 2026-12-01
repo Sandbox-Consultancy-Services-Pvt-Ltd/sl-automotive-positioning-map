@@ -1,5 +1,8 @@
 """Per-source YAML config with defaults. Adding a website = adding one YAML file."""
+import ipaddress
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -26,6 +29,103 @@ DEFAULTS = {
     "brand": None,
     "use_tavily_fallback": True,
 }
+
+
+ROOT = Path(__file__).resolve().parents[2]            # market_intel/
+REGISTRY_PATH = ROOT / "sources.yaml"
+PROFILE_DIR = ROOT / "config" / "sources"
+KINDS = ("official_company", "distributor", "marketplace", "news")
+EXTRACTORS = ("vehicle",)                              # names accepted in a registry entry's `extract:`
+_ID = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
+
+
+class RegistryError(ValueError):
+    pass
+
+
+def _check_url(url, where):
+    p = urlsplit(str(url))
+    host = (p.hostname or "").lower()
+    if p.scheme not in ("http", "https") or not host:
+        raise RegistryError(f"{where}: '{url}' must be an http(s) URL with a host")
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        ip = None
+    if host == "localhost" or host.endswith(".local") or (ip and not ip.is_global):
+        raise RegistryError(f"{where}: '{url}' points to a private/local address")
+    return host
+
+
+def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
+    """Merge DEFAULTS < profile yaml < registry entry into the dict the Pipeline expects (validated)."""
+    sid = entry.get("id")
+    if not isinstance(sid, str) or not _ID.match(sid):
+        raise RegistryError(f"source id {sid!r} must be lowercase letters/digits/underscore (e.g. toyota_lk)")
+    where = f"source '{sid}'"
+    urls, extra = list(entry.get("urls") or []), list(entry.get("extra_urls") or [])
+    if not urls:
+        raise RegistryError(f"{where}: needs at least one URL in `urls`")
+    hosts = [_check_url(u, f"{where} urls") for u in urls] + [_check_url(u, f"{where} extra_urls") for u in extra]
+    kind = entry.get("kind", "official_company")
+    if kind not in KINDS:
+        raise RegistryError(f"{where}: kind '{kind}' must be one of {', '.join(KINDS)}")
+    bad = [x for x in (entry.get("extract") or []) if x not in EXTRACTORS]
+    if bad:
+        raise RegistryError(f"{where}: unknown extractor(s) {bad}; available: {', '.join(EXTRACTORS)}")
+    prof = {}
+    if entry.get("profile"):
+        pp = Path(profile_dir) / f"{entry['profile']}.yaml"
+        if not pp.exists():
+            raise RegistryError(f"{where}: profile file {pp} not found")
+        prof = yaml.safe_load(pp.read_text(encoding="utf-8")) or {}
+    cfg = {**DEFAULTS, **prof}
+    cfg.update({"id": sid, "name": entry.get("name") or prof.get("name") or sid, "base_url": urls[0],
+                "urls": urls, "extra_urls": extra, "source_type": kind if "kind" in entry else cfg["source_type"],
+                "enabled": bool(entry.get("enabled", True)), "profile": entry.get("profile")})
+    for k in ("brand", "company"):
+        if entry.get(k):
+            cfg[k] = entry[k]
+    cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (entry.get("extract") or [])}}
+    # explicit URLs are fetched as "seeds". With a profile (hand-tuned site) only the extras are seeded, so existing behaviour is unchanged;
+    # without one the start URLs are seeded too, which makes a site with no sitemap/REST/RSS still work.
+    cfg["seed_urls"] = extra + (urls[1:] if prof else urls)
+    if cfg["seed_urls"] and "seeds" not in cfg["discovery"]:
+        cfg["discovery"] = list(cfg["discovery"]) + ["seeds"]
+    doms = [h[4:] if h.startswith("www.") else h for h in hosts]
+    cfg["allowed_domains"] = sorted(set(list(prof.get("allowed_domains") or []) + doms))
+    return cfg
+
+
+def load_registry(path=None, profile_dir=PROFILE_DIR) -> list:
+    """All sources in sources.yaml as merged cfg dicts; raises RegistryError with a precise message on bad input."""
+    path = Path(path or REGISTRY_PATH)
+    if not path.exists():
+        raise RegistryError(f"registry {path} not found")
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out, seen, names = [], set(), {}
+    for i, entry in enumerate(data.get("sources") or []):
+        if not isinstance(entry, dict):
+            raise RegistryError(f"sources[{i}] must be a mapping")
+        cfg = build_source_cfg(entry, profile_dir)
+        if cfg["id"] in seen:
+            raise RegistryError(f"duplicate source id '{cfg['id']}'")
+        seen.add(cfg["id"])
+        if cfg["name"] in names:   # the database identifies a source by NAME: two entries sharing one would overwrite each other's pages
+            raise RegistryError(f"sources '{names[cfg['name']]}' and '{cfg['id']}' have the same name '{cfg['name']}'; names must be unique")
+        names[cfg["name"]] = cfg["id"]
+        out.append(cfg)
+    return out
+
+
+def get_source(ident: str, path=None, profile_dir=PROFILE_DIR) -> dict:
+    """Resolve `--source`: a registry id, or (legacy) a path to a single source yaml file."""
+    if Path(ident).suffix in (".yaml", ".yml") and Path(ident).exists():
+        return load_source(ident)
+    for c in load_registry(path, profile_dir):
+        if c["id"] == ident:
+            return c
+    raise RegistryError(f"unknown source '{ident}'. Known: {', '.join(c['id'] for c in load_registry(path, profile_dir)) or 'none'}")
 
 
 def load_source(path) -> dict:

@@ -1,0 +1,41 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 42,
+      "sha256": "5cd6fdaa5d1e9a78125fd3734c939428e605aa7e4c3f4e848649f63bbfb2166c"
+    },
+    "pages_index.csv": {
+      "rows": 232,
+      "sha256": "23b4bb61d9ce910c75a976ca31128a39763f20ed8ea9a10a5316c0c50fa597e3"
+    },
+    "price_evidence.csv": {
+      "rows": 25,
+      "sha256": "c66a9b86d241f7b83fde6b5fbfdb61d964f97439a1e9b512600a9c3808e3748f"
+    },
+    "qa_rejects.csv": {
+      "rows": 3,
+      "sha256": "7d511c5e6deb1082d3a98d81ddb215e4247e7efa7c28e1f6f4b53f5aadfc96c4"
+    },
+    "vehicle_specs.csv": {
+      "rows": 175,
+      "sha256": "7fc87e4da051d706bfefea9c641524bcd186d7962ac44db530e5cd8db39dea21"
+    },
+    "vehicle_specs_resolved.csv": {
+      "rows": 153,
+      "sha256": "8652ffb7b149927183322a6f9e3bb7f887585dc0d00129d899e17c724605a51b"
+    },
+    "vehicles.csv": {
+      "rows": 19,
+      "sha256": "5ad00365438400d0c2652f6355e2e197e521bcb5ab93cb84158b511d6a4f60e0"
+    }
+  },
+  "generated_at": "2026-12-01T05:17:22Z",
+  "notes": {
+    "removed_boilerplate_descriptions": [
+      "The images and content have been sourced globally and may differ from your local specifications."
+    ],
+    "specs_status": "agreed=one value; resolved=unique best by confidence then #sources; conflict=tie, value left blank, see alternatives"
+  },
+  "schema_version": 2,
+  "source": "Toyota Lanka"
+}

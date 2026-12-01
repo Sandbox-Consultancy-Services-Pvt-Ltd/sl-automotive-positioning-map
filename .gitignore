@@ -26,7 +26,10 @@ desktop.ini
 # Private personal notes (never push)
 private_notes/
 
-# market_intel collector (local DB, downloaded files, secrets)
+# market_intel collector: raw DB + downloaded PDFs + secrets stay local.
+# The cleaned, shared snapshot is market_intel/datasets/ (tracked) -> regenerate with `python -m mi publish`.
 market_intel/data/
-.env
+# legacy output folder, superseded by datasets/
 market_intel/exports/
+.env
+.pytest_cache/

@@ -110,3 +110,12 @@ def site():
 @pytest.fixture
 def con(tmp_path):
     return connect(tmp_path / "t.sqlite")
+
+
+@pytest.fixture(autouse=True)
+def _hermetic_env(monkeypatch):
+    """No test may see a real API key or read the developer's .env: cli.main() calls load_env(), which would otherwise
+    enable Tavily and send fake-site URLs to the real API (spending credits)."""
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    import mi.cli
+    monkeypatch.setattr(mi.cli, "load_env", lambda: None)

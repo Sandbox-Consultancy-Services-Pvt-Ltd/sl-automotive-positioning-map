@@ -1,6 +1,7 @@
 # market_intel — generic incremental web-data collector
 
 Collects accurate, versioned data from websites into SQLite (`data/mi.sqlite`, git-ignored). First source: Toyota Lanka.
+**What is shared in git:** only the small cleaned snapshot in [`datasets/`](datasets/README.md) (~150 KB, with a data dictionary). The raw DB and the ~250 MB of PDFs stay local and are regenerable.
 Chatbot/RAG is **out of scope**; `content_blocks` stores heading-level, hashed, chunk-ready text so RAG can be added later.
 
 ## How it keeps cost and noise low
@@ -10,23 +11,60 @@ Chatbot/RAG is **out of scope**; `content_blocks` stores heading-level, hashed, 
 4. Unchanged run ⇒ zero page downloads (one cheap HEAD per hint-less file). Every `verify_interval_hours` pages are re-fetched anyway as a safety net.
 5. **Tavily** (optional, `TAVILY_API_KEY`) is a batched fallback only for pages that return thin/JS-only content; every call + credits (`include_usage`) is logged in `api_calls`.
 
-## Run
+## Quick start (the whole pipeline)
 ```bash
 cd market_intel
 pip install -r requirements.txt
-set PYTHONPATH=src            # PowerShell: $env:PYTHONPATH="src"
-python -m mi baseline         # first crawl (polite: 1.5 s/request)
-python -m mi monitor          # incremental run
-python -m mi report           # per-run counts + Tavily usage
-python -m mi audit            # completeness audit: single-method URLs, exclusions + reasons
-python -m mi schedule         # loop every interval_min (default 180); run under a service/Task Scheduler
-python -m pytest tests -q     # 13 tests on a fake site (no network)
-```
-Copy `.env.example` to `.env` to add a Tavily key (never commit it).
+set PYTHONPATH=src                          # PowerShell: $env:PYTHONPATH="src"
 
-## Add another website
-Copy `config/sources/toyota_lk.yaml`, change `name`, `base_url`, `allowed_domains`, `discovery` (e.g. `[sitemap, rss]`,
-`tavily_map` if the site has none), `exclude_patterns`, `category_rules`. Custom extractors go in `src/mi/extract.py`.
+python -m mi sources                        # 1. what we collect from (sources.yaml)
+python -m mi add https://example.lk/        # 2. add a website   (or: python -m mi add "Company Name"  -> Tavily lookup, you confirm)
+python -m mi add-url https://example.lk/brochure.pdf --source example_lk   #    add one page / PDF you found by hand
+python -m mi probe --source example_lk      # 3. look first: robots, sitemap, feeds, JS-only warning (downloads no site pages)
+python -m mi run --source example_lk        # 4. collect -> extract -> dedupe -> clean/QA -> publish, with a live report  (--all = every enabled source)
+python -m mi status                         # last run per source + dataset sizes
+git add market_intel/datasets && git commit # 5. share: the CSV diff shows exactly what changed
+```
+`run` flags: `--dry-run` (probe only) · `-q` (warnings + final line) · `-v` (every URL outcome) · `--with-text` (also write page text, ~0.4 MB).
+`run` picks `baseline` the first time and `monitor` afterwards; unchanged data means zero page downloads and an empty git diff.
+
+### What the terminal shows
+Real output from the offline test site (5 pages, 1 PDF, 2 pages with identical content); a real site just has bigger numbers:
+```
+=== fake  Fake Shop  (baseline) ===
+[1/6] DISCOVER sitemap 5 → 5 unique URLs (0 found by >1 method, 0 PDFs listed; more are found via page links) · excluded 1 (login 1) · not available: rss, wp_rest
+[2/6] FETCH    pages new 3 · duplicate 1  |  files new 1  |  10 HTTP requests
+[3/6] EXTRACT  pages by type: general 3 · vehicle 1  |  PDFs 1: 1 with text  |  records: vehicle 1
+[4/6] DEDUPE   same URL via several methods 0 · pages with identical content at another URL 1 · identical PDFs 0  (each kept once; the alias is remembered)
+
+=== all sources ===
+[5/6] CLEAN/QA specs 0→0 (0 duplicates collapsed, 0 rejected) · prices 0→0 (0 rejected, 0 ranges kept) · spec conflicts 0, auto-resolved 0
+[6/6] PUBLISH  datasets/  vehicles 1 · specs_resolved 0 · specs 0 · prices 0 · rejects 0 · pages 5 · files 1  →  changed: files_manifest.csv, pages_index.csv, price_evidence.csv, qa_rejects.csv, vehicle_specs.csv, vehicle_specs_resolved.csv, vehicles.csv
+
+DONE in 0m00s · 1 source(s) ok · 0 warning(s) · Tavily 0 calls / 0 credits · next: git add market_intel/datasets && git commit
+```
+Problems are printed as `! warning` lines (nothing discovered, >10% failed fetches, scanned PDFs, spec conflicts…), also in `-q` mode.
+Nothing is dropped silently: excluded URLs keep their reason, rejected rows go to `datasets/qa_rejects.csv`, duplicates are counted per layer.
+
+### Add a place / company
+Everything lives in **[`sources.yaml`](sources.yaml)** (one entry per website; edit by hand or with `mi add`). Fields: `id`, `name`, `kind`
+(`official_company | distributor | marketplace | news`), `urls`, `extra_urls`, `extract: [vehicle]` (optional structured extractor), `profile`
+(optional tuning file `config/sources/<profile>.yaml`: exclude patterns, category rules), `enabled`.
+A site with no profile runs in auto mode (sitemap + RSS + WordPress API when present, plus your `urls` as seeds). **Structured specs/prices exist
+only for vehicles** (`extract: [vehicle]`); other sites still produce cleaned pages, PDFs and the page/file indexes. New extractors go in `src/mi/extract.py`.
+`mi add "Name"` costs 1 Tavily search, lists candidates (social / used-car sites filtered out) and saves **only after you confirm**
+(`--yes N` for scripts; without a terminal it never saves unconfirmed). Hosts are validated (http/https, no private addresses) and every fetch
+still passes the domain allowlist, SSRF check and robots.txt.
+
+### Other commands
+```bash
+python -m mi baseline | monitor | report | audit | schedule   # lower-level steps (single source), schedule = loop every interval_min
+python -m mi specs | prices                                    # prices spends Tavily credits, so it is not part of `run`
+python -m mi qa | publish | check | fetch-files                # QA only | clean+write datasets/ | verify datasets/ | restore PDFs (per-source allowlist)
+python -m pytest tests -q                                      # 69 tests on a fake site (no network)
+```
+Notes: `name` in `sources.yaml` is the database key (unique; renaming starts a fresh baseline). Auto mode does **not** follow links: a site with no sitemap/RSS/WordPress API yields only the URLs you list (`probe` warns). `schedule` runs the same full pipeline unattended.
+Never commit `data/` or `.env` (copy `.env.example` to `.env` for the optional Tavily key). `datasets/` is the only thing shared: see [datasets/README.md](datasets/README.md).
 
 ## Database (SQLite, unique constraints make ingestion idempotent)
 `sources` · `source_pages` (UQ source+url; hints, etag, hash, status, miss_count) · `documents` (UQ page+version; history kept, `change_summary` diff)
