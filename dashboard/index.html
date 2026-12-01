@@ -9,7 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <style>
   :root {
     --deep: #086288;
@@ -2316,51 +2319,71 @@
     .ov-below-fold { margin: 0 -14px; padding: 14px 14px 24px 14px; }
   }
 
-  /* INTERACTIVE 3D CAR STUDIO & LIVE PAINT CONFIGURATOR */
-  .studio-3d-card {
-    background: #031B29; color: #FFFFFF; border: 1px solid #0E4B68;
-    border-radius: 14px; overflow: hidden; margin-top: 18px;
-    display: grid; grid-template-columns: 1.45fr 0.55fr;
+  /* BORDERLESS REAL 3D CAR SHOWCASE + BOTTOM SWATCHES + DOUBLE-CLICK SIDE INSPECTOR */
+  .studio-3d-open {
+    position: relative; margin: 22px 0 8px 0; padding: 0;
+    background: transparent; border: none; box-shadow: none;
+    overflow: hidden;
   }
-  @media (max-width: 980px) { .studio-3d-card { grid-template-columns: 1fr; } }
-  .studio-stage {
-    position: relative; min-height: 360px; background: radial-gradient(circle at 50% 42%, #0A3F5C 0%, #031B29 72%);
+  .studio-stage-open {
+    position: relative; width: 100%; height: 430px;
     cursor: grab; user-select: none; touch-action: pan-y;
+    display: flex; align-items: center; justify-content: center;
   }
-  .studio-stage:active { cursor: grabbing; }
-  .studio-stage canvas { display: block; width: 100% !important; height: 360px !important; }
-  .studio-hud-top {
-    position: absolute; top: 16px; left: 20px; z-index: 4; pointer-events: none;
+  .studio-stage-open:active { cursor: grabbing; }
+  .studio-stage-open canvas { display: block; width: 100% !important; height: 430px !important; }
+  @media (max-width: 640px) {
+    .studio-stage-open, .studio-stage-open canvas { height: 320px !important; }
   }
-  .studio-kicker {
-    display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase;
-    color: #97D7FF; background: rgba(8, 98, 136, 0.45); border: 1px solid rgba(151, 215, 255, 0.3);
-    padding: 3px 9px; border-radius: 5px; margin-bottom: 5px;
+  .studio-loader-pill {
+    position: absolute; z-index: 3; font-size: 12px; font-weight: 600; color: #086288;
+    background: #FFFFFF; border: 1px solid #DCE7EF; padding: 7px 14px; border-radius: 99px;
+    box-shadow: 0 2px 10px rgba(4, 50, 72, 0.08); pointer-events: none; transition: opacity 0.3s;
   }
-  .studio-hud-title { font-size: 18px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; }
-  .studio-drag-hint {
-    position: absolute; bottom: 14px; left: 20px; z-index: 4; pointer-events: none;
-    font-size: 11px; font-weight: 600; color: rgba(151, 215, 255, 0.8);
+  .studio-loader-pill.done { opacity: 0; }
+
+  .studio-bottom-bar {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    margin-top: -8px; position: relative; z-index: 4;
   }
-  .studio-controls {
-    padding: 22px 22px; background: #042538; border-left: 1px solid #0E4B68;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  .swatch-row-clean {
+    display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; justify-content: center;
   }
-  .studio-ctrl-lbl { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #97D7FF; margin-bottom: 8px; }
-  .swatch-grid { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 10px; }
   .swatch-btn {
-    width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25);
-    cursor: pointer; transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    width: 30px; height: 30px; border-radius: 50%; border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(4, 50, 72, 0.18);
+    cursor: pointer; transition: transform 0.16s, box-shadow 0.16s;
   }
-  .swatch-btn:hover { transform: scale(1.12); }
-  .swatch-btn.active { border-color: #FFFFFF; box-shadow: 0 0 0 3px #97D7FF; transform: scale(1.1); }
-  .swatch-name { font-size: 13px; font-weight: 700; color: #FFFFFF; }
-  .studio-toggle-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .studio-pill {
-    padding: 6px 12px; border-radius: 7px; border: 1px solid #1C5D7D;
-    background: #06354E; color: #D7ECF9; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  .swatch-btn:hover { transform: scale(1.16); }
+  .swatch-btn.active { box-shadow: 0 0 0 2.5px #086288, 0 4px 12px rgba(8, 98, 136, 0.32); transform: scale(1.14); }
+  .studio-micro-hint { font-size: 11px; color: #6B8294; font-weight: 500; }
+
+  /* SLIDE-IN SIDE COMPONENT INSPECTOR (ON DOUBLE-CLICK) */
+  .part-drawer {
+    position: absolute; top: 24px; right: 16px; width: 292px; max-width: calc(100% - 32px);
+    z-index: 15; background: #FFFFFF; border: 1px solid #C8DCE9; border-top: 3.5px solid #086288;
+    border-radius: 12px; padding: 16px 18px;
+    box-shadow: 0 14px 36px rgba(4, 50, 72, 0.16);
+    transform: translateX(120%); opacity: 0; pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
   }
-  .studio-pill.active, .studio-pill:hover { background: #97D7FF; color: #031B29; border-color: #97D7FF; }
+  .part-drawer.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+  .part-drawer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .part-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #4D8DBA; }
+  .part-title { font-size: 15.5px; font-weight: 800; color: #043248; line-height: 1.25; }
+  .part-close {
+    width: 26px; height: 26px; border-radius: 6px; border: 1px solid #DCE7EF;
+    background: #F5F8FA; color: #043248; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .part-close:hover { background: #E6F3FA; }
+  .part-desc { font-size: 11.8px; color: #526A7C; line-height: 1.5; margin-bottom: 10px; }
+  .part-specs { display: flex; flex-direction: column; gap: 6px; }
+  .part-spec-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 11.4px; padding: 6px 9px; border-radius: 7px; background: #F5F9FC; border: 1px solid #E3EDF4;
+  }
+  .part-spec-row span { color: #5A7184; font-weight: 600; }
+  .part-spec-row b { color: #043248; font-weight: 700; text-align: right; }
 
 </style>
 </head>
@@ -2819,39 +2842,37 @@
           </div>
         </div>
 
-        <!-- INTERACTIVE 3D CAR STUDIO (360° ROTATE + LIVE METALLIC PAINT SWITCHER) -->
-        <div class="studio-3d-card">
-          <div class="studio-stage" id="car3dStage">
-            <div class="studio-hud-top">
-              <div class="studio-kicker">Interactive 3D Showroom • WebGL Studio</div>
-              <div class="studio-hud-title">DriveX Concept EV-SUV — Live Paint Configurator</div>
-            </div>
-            <div class="studio-drag-hint">Drag to rotate 360&deg; • Select a metallic finish on the right</div>
+        <!-- BORDERLESS REAL 3D CAR + BOTTOM PAINT SWATCHES + DOUBLE-CLICK SIDE INSPECTOR -->
+        <div class="studio-3d-open">
+          <div class="studio-stage-open" id="car3dStage">
+            <div class="studio-loader-pill" id="car3dLoader">Loading 3D Model...</div>
           </div>
-          <div class="studio-controls">
-            <div>
-              <div class="studio-ctrl-lbl">Exterior Metallic Paint</div>
-              <div class="swatch-grid" id="carSwatchGrid">
-                <button class="swatch-btn active" style="background:#086288;" onclick="setCar3DColor('#086288','Ocean Steel Blue',this)" title="Ocean Steel Blue"></button>
-                <button class="swatch-btn" style="background:#D9E4EC;" onclick="setCar3DColor('#D9E4EC','Glacier Silver',this)" title="Glacier Silver"></button>
-                <button class="swatch-btn" style="background:#161F2A;" onclick="setCar3DColor('#161F2A','Obsidian Black',this)" title="Obsidian Black"></button>
-                <button class="swatch-btn" style="background:#B91C1C;" onclick="setCar3DColor('#B91C1C','Crimson Red',this)" title="Crimson Red"></button>
-                <button class="swatch-btn" style="background:#047857;" onclick="setCar3DColor('#047857','Emerald Racing Green',this)" title="Emerald Racing Green"></button>
-                <button class="swatch-btn" style="background:#F8FAFC;" onclick="setCar3DColor('#F8FAFC','Pearl White',this)" title="Pearl White"></button>
-                <button class="swatch-btn" style="background:#D97706;" onclick="setCar3DColor('#D97706','Solar Copper',this)" title="Solar Copper"></button>
+
+          <div class="part-drawer" id="partDrawer">
+            <div class="part-drawer-top">
+              <div>
+                <div class="part-kicker" id="partKicker">COMPONENT INSPECTOR</div>
+                <div class="part-title" id="partTitle">Exterior Bodywork</div>
               </div>
-              <div class="swatch-name" id="carColorName">Ocean Steel Blue</div>
+              <button class="part-close" onclick="closePartDrawer()" aria-label="Close">
+                <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
             </div>
-            <div>
-              <div class="studio-ctrl-lbl">Showroom Controls</div>
-              <div class="studio-toggle-row">
-                <button class="studio-pill active" id="btnSpin3D" onclick="toggleCarSpin(this)">Auto-Rotate: ON</button>
-                <button class="studio-pill" onclick="resetCarView()">Reset Angle</button>
-              </div>
+            <p class="part-desc" id="partDesc"></p>
+            <div class="part-specs" id="partSpecs"></div>
+          </div>
+
+          <div class="studio-bottom-bar">
+            <div class="swatch-row-clean" id="carSwatchGrid">
+              <button class="swatch-btn active" style="background:#086288;" onclick="setCar3DColor('#086288',this)" title="Ocean Steel Blue"></button>
+              <button class="swatch-btn" style="background:#C8102E;" onclick="setCar3DColor('#C8102E',this)" title="Crimson Red"></button>
+              <button class="swatch-btn" style="background:#141C26;" onclick="setCar3DColor('#141C26',this)" title="Obsidian Black"></button>
+              <button class="swatch-btn" style="background:#D8E2EA;" onclick="setCar3DColor('#D8E2EA',this)" title="Glacier Silver"></button>
+              <button class="swatch-btn" style="background:#047857;" onclick="setCar3DColor('#047857',this)" title="Racing Green"></button>
+              <button class="swatch-btn" style="background:#F8FAFC;" onclick="setCar3DColor('#F8FAFC',this)" title="Pearl White"></button>
+              <button class="swatch-btn" style="background:#D97706;" onclick="setCar3DColor('#D97706',this)" title="Solar Gold"></button>
             </div>
-            <div style="font-size:11.5px; color:#A8CBE0; line-height:1.5; border-top:1px solid #0E4B68; padding-top:12px;">
-              Real-time 3D WebGL physical clearcoat shader with interactive 360&deg; camera orbit—ready to showcase distributor models in client showrooms.
-            </div>
+            <div class="studio-micro-hint">Drag to rotate 360&deg; &bull; Double-click any part of the car to inspect specs</div>
           </div>
         </div>
         </div><!-- /ov-below-fold -->
@@ -5690,119 +5711,164 @@
   }
 
 
-  // ==================== INTERACTIVE 3D CAR STUDIO (THREE.JS) ====================
-  let car3dBodyMat = null, car3dGroup = null, car3dSpin = true, car3dRotY = 0.58, car3dRotX = 0.08;
+  // ==================== REAL 3D CAR STUDIO (THREE.JS GLB + RAYCASTER INSPECTOR) ====================
+  let car3dBodyMat = null, car3dPivot = null, car3dWheels = [], car3dSpin = true, car3dRotY = 0.62, car3dRotX = 0.05;
+
+  const CAR_PART_INFO = {
+    body: {
+      kicker: "EXTERIOR & AERODYNAMICS",
+      title: "Sculpted Metallic Bodywork",
+      desc: "Multi-coat metallic clearcoat over lightweight aluminium spaceframe engineered for low drag and high torsional rigidity.",
+      specs: [["Finish", "Physical Clearcoat"], ["Drag Coeff.", "0.33 Cd Active Aero"], ["Chassis", "Bonded Alloy Spaceframe"], ["MECE Pillar", "Performance & Comfort"]]
+    },
+    wheel: {
+      kicker: "WHEELS & BRAKING",
+      title: "Forged Alloy Wheels & Brakes",
+      desc: "20-inch forged performance alloys paired with ventilated carbon-ceramic rotors and high-grip radial tires.",
+      specs: [["Wheel Spec", "20" Forged Alloy"], ["Braking", "Carbon-Ceramic Discs"], ["Stability", "ABS / ESC / Torque Vec."], ["MECE Pillar", "Safety & Performance"]]
+    },
+    glass: {
+      kicker: "CABIN & VISIBILITY",
+      title: "Panoramic Glass & Safety Cell",
+      desc: "Acoustic laminated UV-cut glass enclosing a high-strength passenger safety cell with integrated ADAS camera array.",
+      specs: [["Glazing", "Acoustic UV-Cut"], ["Safety Rating", "5-Star Structure"], ["Sensors", "Forward ADAS Radar/Cam"], ["MECE Pillar", "Safety & Comfort"]]
+    },
+    interior: {
+      kicker: "COCKPIT & INFOTAINMENT",
+      title: "Driver-Focused Cabin & Tech",
+      desc: "Ergonomic sport seating, digital telemetry cluster, dual-zone climate control, and connected infotainment interface.",
+      specs: [["Cluster", "Full Digital Cockpit"], ["Climate", "Dual-Zone Automatic"], ["Connectivity", "CarPlay / OTA Ready"], ["MECE Pillar", "In-Car Tech & Comfort"]]
+    },
+    trim: {
+      kicker: "LIGHTING & POWERTRAIN",
+      title: "LED Matrix Optics & Trim",
+      desc: "Adaptive high-intensity LED lighting signature with aerodynamic intake ducting and carbon-composite lower trim.",
+      specs: [["Headlights", "Adaptive LED Matrix"], ["Aero Trim", "Carbon-Composite"], ["Efficiency", "Active Intake Cooling"], ["MECE Pillar", "Tech & Efficiency"]]
+    }
+  };
+
+  function openPartDrawer(partKey) {
+    const info = CAR_PART_INFO[partKey] || CAR_PART_INFO.body;
+    document.getElementById("partKicker").textContent = info.kicker;
+    document.getElementById("partTitle").textContent = info.title;
+    document.getElementById("partDesc").textContent = info.desc;
+    document.getElementById("partSpecs").innerHTML = info.specs.map(([k, v]) =>
+      `<div class="part-spec-row"><span>${k}</span><b>${v}</b></div>`
+    ).join("");
+    document.getElementById("partDrawer").classList.add("open");
+  }
+  function closePartDrawer() {
+    const d = document.getElementById("partDrawer");
+    if (d) d.classList.remove("open");
+  }
+
   function initCar3DStudio() {
     const stage = document.getElementById("car3dStage");
-    if (!stage || typeof THREE === "undefined" || stage.dataset.init) return;
+    if (!stage || typeof THREE === "undefined" || !THREE.GLTFLoader || stage.dataset.init) return;
     stage.dataset.init = "1";
 
-    const w = stage.clientWidth || 680, h = 360;
+    const w = stage.clientWidth || 820, h = stage.clientHeight || 430;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
-    camera.position.set(0, 1.85, 6.4);
-    camera.lookAt(0, 0.55, 0);
+    const camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 100);
+    camera.position.set(0, 1.38, 5.1);
+    camera.lookAt(0, 0.48, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
+    renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.08;
     stage.appendChild(renderer.domElement);
 
-    // Studio Lighting
-    scene.add(new THREE.AmbientLight(0xdbeeff, 0.75));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
-    keyLight.position.set(5, 8, 6);
-    keyLight.castShadow = true;
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x97d7ff, 1.15);
-    rimLight.position.set(-6, 4, -5);
-    scene.add(rimLight);
-    const fillLight = new THREE.PointLight(0x4d8dba, 0.9, 18);
-    fillLight.position.set(0, 3, 5);
-    scene.add(fillLight);
+    // Photorealistic Studio Environment Reflections
+    if (THREE.RoomEnvironment) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+    }
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const dir = new THREE.DirectionalLight(0xffffff, 1.15);
+    dir.position.set(5, 8, 5);
+    scene.add(dir);
 
-    // Reflective Showroom Turntable Floor
-    const floor = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.4, 3.6, 0.14, 64),
-      new THREE.MeshStandardMaterial({ color: 0x052538, metalness: 0.55, roughness: 0.25 })
-    );
-    floor.position.y = -0.07;
-    floor.receiveShadow = true;
-    scene.add(floor);
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(3.28, 3.36, 64),
-      new THREE.MeshBasicMaterial({ color: 0x97d7ff, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.01;
-    scene.add(ring);
+    car3dPivot = new THREE.Group();
+    scene.add(car3dPivot);
 
-    // Sculpted Modern EV-SUV 3D Model
-    car3dGroup = new THREE.Group();
+    // Soft realistic contact shadow under the car (no box!)
+    const shadowCanvas = document.createElement("canvas");
+    shadowCanvas.width = 256; shadowCanvas.height = 256;
+    const sctx = shadowCanvas.getContext("2d");
+    const grad = sctx.createRadialGradient(128, 128, 18, 128, 128, 120);
+    grad.addColorStop(0, "rgba(4, 34, 52, 0.42)");
+    grad.addColorStop(0.65, "rgba(4, 34, 52, 0.16)");
+    grad.addColorStop(1, "rgba(4, 34, 52, 0)");
+    sctx.fillStyle = grad; sctx.fillRect(0, 0, 256, 256);
+    const shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 5.4),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = 0.01;
+    car3dPivot.add(shadowPlane);
+
+    // Load real photorealistic 3D GLB car (Three.js official Ferrari 458 Italia)
     car3dBodyMat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color("#086288"),
-      metalness: 0.68, roughness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.08
+      metalness: 0.72, roughness: 0.22, clearcoat: 1.0, clearcoatRoughness: 0.05
     });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x061520, metalness: 0.2, roughness: 0.05, clearcoat: 1.0, transparent: true, opacity: 0.9 });
-    const trimMat = new THREE.MeshStandardMaterial({ color: 0x111922, metalness: 0.3, roughness: 0.55 });
-    const alloyMat = new THREE.MeshStandardMaterial({ color: 0xd8e6f0, metalness: 0.9, roughness: 0.15 });
-    const drlMat = new THREE.MeshBasicMaterial({ color: 0xe6f8ff });
-    const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2a3c });
-
-    // Lower sculpted body
-    const lower = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.72, 1.88), car3dBodyMat);
-    lower.position.set(0, 0.66, 0); lower.castShadow = true; car3dGroup.add(lower);
-
-    // Tapered front hood
-    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.24, 1.78), car3dBodyMat);
-    hood.position.set(1.36, 1.04, 0); hood.rotation.z = -0.09; car3dGroup.add(hood);
-
-    // Aerodynamic cabin greenhouse
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.62, 1.62), glassMat);
-    cabin.position.set(-0.28, 1.28, 0); car3dGroup.add(cabin);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.1, 1.56), car3dBodyMat);
-    roof.position.set(-0.32, 1.60, 0); car3dGroup.add(roof);
-
-    // Lower cladding & grille
-    const skirt = new THREE.Mesh(new THREE.BoxGeometry(4.18, 0.18, 1.94), trimMat);
-    skirt.position.set(0, 0.32, 0); car3dGroup.add(skirt);
-
-    // Full-width LED DRL & Taillight bar
-    const drl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.64), drlMat);
-    drl.position.set(2.04, 0.86, 0); car3dGroup.add(drl);
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 1.68), tailMat);
-    tail.position.set(-2.04, 0.88, 0); car3dGroup.add(tail);
-
-    // Side mirrors
-    [-0.96, 0.96].forEach(z => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.24), car3dBodyMat);
-      m.position.set(0.66, 1.12, z); car3dGroup.add(m);
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0b1a26, metalness: 0.25, roughness: 0.04, transmission: 0.72, transparent: true, opacity: 0.88
     });
 
-    // 4 Alloy Wheels with tires & hubs
-    const wheelCoords = [[1.32, 0.40, 0.94], [1.32, 0.40, -0.94], [-1.32, 0.40, 0.94], [-1.32, 0.40, -0.94]];
-    wheelCoords.forEach(([x, y, z]) => {
-      const wg = new THREE.Group();
-      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.28, 32), trimMat);
-      tire.rotation.x = Math.PI / 2; wg.add(tire);
-      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.30, 20), alloyMat);
-      rim.rotation.x = Math.PI / 2; wg.add(rim);
-      wg.position.set(x, y, z);
-      car3dGroup.add(wg);
-    });
+    const draco = new THREE.DRACOLoader();
+    draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/libs/draco/gltf/");
+    const loader = new THREE.GLTFLoader();
+    loader.setDRACOLoader(draco);
+    loader.load(
+      "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r147/examples/models/gltf/ferrari.glb",
+      gltf => {
+        const carModel = gltf.scene.children[0] || gltf.scene;
+        carModel.traverse(obj => {
+          if (!obj.isMesh) return;
+          const n = (obj.name || "").toLowerCase();
+          const mn = (obj.material && obj.material.name ? obj.material.name : "").toLowerCase();
+          if (n.includes("body") || mn.includes("body")) {
+            obj.material = car3dBodyMat;
+            obj.userData.part = "body";
+          } else if (n.includes("glass") || mn.includes("glass")) {
+            obj.material = glassMat;
+            obj.userData.part = "glass";
+          } else if (n.includes("wheel") || n.includes("rim") || n.includes("tire") || n.includes("brake") || mn.includes("tire") || mn.includes("rim")) {
+            obj.userData.part = "wheel";
+          } else if (n.includes("interior") || n.includes("seat") || n.includes("steering") || n.includes("leather") || mn.includes("leather")) {
+            obj.userData.part = "interior";
+          } else {
+            obj.userData.part = "trim";
+          }
+        });
+        ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"].forEach(wn => {
+          const wObj = carModel.getObjectByName(wn);
+          if (wObj) car3dWheels.push(wObj);
+        });
+        carModel.scale.setScalar(1.06);
+        car3dPivot.add(carModel);
+        const ld = document.getElementById("car3dLoader");
+        if (ld) ld.classList.add("done");
+      },
+      undefined,
+      () => {
+        const ld = document.getElementById("car3dLoader");
+        if (ld) ld.textContent = "3D Model Unavailable Offline";
+      }
+    );
 
-    scene.add(car3dGroup);
-
-    // Drag to rotate 360°
+    // 360° Drag Orbit
     let dragging = false, lastX = 0, lastY = 0;
     const onDown = (x, y) => { dragging = true; lastX = x; lastY = y; };
     const onMove = (x, y) => {
       if (!dragging) return;
-      car3dRotY += (x - lastX) * 0.01;
-      car3dRotX = Math.max(-0.12, Math.min(0.42, car3dRotX + (y - lastY) * 0.005));
+      car3dRotY += (x - lastX) * 0.009;
+      car3dRotX = Math.max(-0.06, Math.min(0.32, car3dRotX + (y - lastY) * 0.004));
       lastX = x; lastY = y;
     };
     const onUp = () => { dragging = false; };
@@ -5813,34 +5879,43 @@
     stage.addEventListener("touchmove", e => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     stage.addEventListener("touchend", onUp);
 
+    // Double-Click Raycaster to Inspect Car Components on the Side!
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    stage.addEventListener("dblclick", e => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(car3dPivot.children, true).filter(h => h.object !== shadowPlane);
+      if (hits.length) {
+        const part = hits[0].object.userData.part || "body";
+        openPartDrawer(part);
+      } else {
+        closePartDrawer();
+      }
+    });
+
     window.addEventListener("resize", () => {
-      const nw = stage.clientWidth || 680;
-      camera.aspect = nw / h;
+      const nw = stage.clientWidth || 820, nh = stage.clientHeight || 430;
+      camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
-      renderer.setSize(nw, h);
+      renderer.setSize(nw, nh);
     });
 
     (function animate() {
       requestAnimationFrame(animate);
-      if (car3dSpin && !dragging) car3dRotY += 0.0045;
-      car3dGroup.rotation.y = car3dRotY;
-      car3dGroup.rotation.x = car3dRotX;
+      if (car3dSpin && !dragging) car3dRotY += 0.0035;
+      car3dPivot.rotation.y = car3dRotY;
+      car3dPivot.rotation.x = car3dRotX;
       renderer.render(scene, camera);
     })();
   }
 
-  function setCar3DColor(hex, name, btn) {
+  function setCar3DColor(hex, btn) {
     if (car3dBodyMat) car3dBodyMat.color.set(hex);
-    const lbl = document.getElementById("carColorName");
-    if (lbl) lbl.textContent = name;
     document.querySelectorAll("#carSwatchGrid .swatch-btn").forEach(b => b.classList.toggle("active", b === btn));
   }
-  function toggleCarSpin(btn) {
-    car3dSpin = !car3dSpin;
-    btn.classList.toggle("active", car3dSpin);
-    btn.textContent = car3dSpin ? "Auto-Rotate: ON" : "Auto-Rotate: OFF";
-  }
-  function resetCarView() { car3dRotY = 0.58; car3dRotX = 0.08; }
 
   // Initial setup
   renderLandingLogoWall();
