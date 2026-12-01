@@ -90,7 +90,11 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
     for k in ("brand", "company"):
         if entry.get(k):
             cfg[k] = entry[k]
-    cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (entry.get("extract") or [])}}
+    wanted = entry.get("extract")                         # None = not stated in sources.yaml
+    if prof:
+        cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (wanted or [])}}
+    else:   # auto mode: every page is examined and becomes a vehicle record only if it really is a vehicle page. `extract: []` turns it off.
+        cfg["extractors"] = {"*": "vehicle"} if (wanted is None or "vehicle" in wanted) else {}
     if not prof:   # auto mode: also let Tavily map the site (uses free credits; skipped without a key or when the monthly cap is reached)
         cfg["discovery"] = list(cfg["discovery"]) + ["tavily_map"]
     # explicit URLs are fetched as "seeds". With a profile (hand-tuned site) only the extras are seeded, so existing behaviour is unchanged;

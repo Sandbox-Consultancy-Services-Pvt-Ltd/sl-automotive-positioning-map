@@ -23,7 +23,9 @@ NUM_PATTERNS = [
     ("seating_capacity", r"(?<![\d.])(\d{1,2})[\s-]*(?:seater|seats\b|passenger)", "seats", float, False),
     ("fuel_tank_l", r"(?<![\d.])(\d{2,3})\s?L(?:itres?)?\s+(?:fuel\s+)?tank", "L", float, False),
     ("battery_kwh", r"(?<![\d.])(\d{1,3}(?:\.\d+)?)\s?kWh", "kWh", float, False),
-    ("range_km", r"(?<![\d.])(\d{3,4})\s?km\b(?=[^.]{0,40}(?:range|wltp|nedc|charge))", "km", float, False),
+    # "570 km WLTP range" and "Driving range (WLTP)* 570 km"; never "kWh / 100km" (consumption) or "g/km"
+    ("range_km", r"(?<![\d./])(?<!/ )(\d{3,4})\s?km\b(?=[^.]{0,40}(?:range|wltp|nedc|charge))", "km", float, False),
+    ("range_km", r"\b(?:range|wltp|nedc)\b[^.\d]{0,25}?(?<![\d./])(\d{3,4})\s?km\b", "km", float, False),
     ("display_inch", r"(?<![\d.])(\d{1,2}(?:\.\d)?)[\s-]*(?:inch|\"|”)\s*(?:[\w-]+\s+){0,3}?(?:display|touch|screen|audio|multimedia|digital|cockpit|mid\b|multi-?information)", "inch", float, False),
     ("wheel_inch", r"(?<![\d.])(\d{2})[\s-]*(?:inch|\")\s*(?:alloy|wheels?)", "inch", float, False),
 ]
@@ -79,6 +81,8 @@ def extract_page(text: str):
                 num = conv(raw)
             except ValueError:
                 continue
+            if key == "power_kw" and re.search(r"charg|\bOBC\b|on[- ]board", flat[max(0, m.start() - 70): m.end() + 30], re.I):
+                key = "charging_kw"            # an on-board / DC charger rating is not the motor's power
             if key == "airbags" and not (1 <= num <= 14):
                 continue
             if key == "seating_capacity" and not (2 <= num <= 30):
@@ -115,22 +119,52 @@ def filename_model_guess(url: str, model_keys: set, aliases: dict | None = None)
     return best[0] if best else None
 
 
+def filename_model_matches(url: str, models: dict) -> list:
+    """models: {model_key: (brand, model)}. The models whose identifying words (brand and trim words such as 'Dynamic' removed) all appear
+    in the brochure's file name; only the most specific ones are returned. 'Atto-1-4Page-BYD-Brochure.pdf' -> BYD 'ATTO 1 (Dynamic)'."""
+    from mi.vehicle_auto import core_tokens, file_tokens
+    name = file_tokens(url)
+    best, out = 0, []
+    for mk, (brand, model) in models.items():
+        core = core_tokens(model, brand)
+        if core and core <= name:
+            n = sum(len(t) for t in core)
+            if n > best:
+                best, out = n, [mk]
+            elif n == best:
+                out.append(mk)
+    return sorted(out)
+
+
 def build_specs(con, source_id: int, log=print, aliases: dict | None = None) -> dict:
     import fitz
     linked = model_keys_for_files(con, source_id)
-    all_models = set(linked.values()) | {slug(f"{json.loads(r['payload']).get('brand') or ''} {json.loads(r['payload']).get('model') or ''}")
-                                         for r in con.execute("SELECT payload FROM extracted_records WHERE source_id=? AND record_type='vehicle' AND is_current=1", (source_id,))}
+    models = {}
+    for r in con.execute("SELECT payload FROM extracted_records WHERE source_id=? AND record_type='vehicle' AND is_current=1", (source_id,)):
+        pl = json.loads(r["payload"])
+        models[slug(f"{pl.get('brand') or ''} {pl.get('model') or ''}")] = (pl.get("brand"), pl.get("model"))
+    all_models = set(linked.values()) | set(models)
     stats = {"files": 0, "skipped_no_text": 0, "skipped_other": 0, "specs": 0, "unmapped": 0}
     files = con.execute("SELECT * FROM dataset_files WHERE source_id=? AND is_current=1 AND doc_type IN ('brochure','other','technical') "
                         "AND extraction_status='ok' AND local_path IS NOT NULL", (source_id,)).fetchall()
     for f in files:
+        # 1) the vehicle page links this very PDF (high)  2) alias / model name in the file name, Toyota rules (medium)
+        # 3) the model's identifying words are all in the file name (medium; low when one leaflet matches several models)
         mk, conf = linked.get(normalize(f["source_url"])), "high"
-        if not mk:
-            mk, conf = filename_model_guess(f["source_url"], all_models, aliases), "medium"
-        if not mk:
+        mks = [mk] if mk else []
+        if not mks:
+            g = filename_model_guess(f["source_url"], all_models, aliases)
+            mks, conf = ([g] if g else []), "medium"
+        if not mks:
+            mks, conf = filename_model_matches(f["source_url"], models), "medium"
+            if len(mks) > 1:   # one leaflet for several models cannot be stored under one model_key without guessing
+                log(f"  ambiguous file (matches {', '.join(mks)}): {f['file_name']}")
+                mks = []
+        if not mks:
             stats["unmapped"] += 1
-            log(f"  unmapped file (no model): {f['file_name']}")
+            log(f"  unmapped file (no unique model): {f['file_name']}")
             continue
+        mk = mks[0]
         stats["files"] += 1
         try:
             with fitz.open(f["local_path"]) as doc:

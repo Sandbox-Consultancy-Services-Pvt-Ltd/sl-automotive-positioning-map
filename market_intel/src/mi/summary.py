@@ -131,7 +131,7 @@ def fetch_summary(con, run_id, http_requests=None):
 
 
 # ------------------------------------------------------------------ stage 3
-def extract_summary(con, sid):
+def extract_summary(con, sid, spec_stats=None):
     cats = {r[0] or "general": r[1] for r in con.execute(
         "SELECT category,COUNT(*) FROM source_pages WHERE source_id=? AND status='active' GROUP BY 1", (sid,))}
     files = Counter()
@@ -145,6 +145,15 @@ def extract_summary(con, sid):
     pdf = f"{files.get('ok', 0)} with text" + (f" / {files['no_text_layer']} scanned (no text layer, needs OCR)" if files.get("no_text_layer") else "")
     line = f"pages by type: {counts(cats)}  |  PDFs {sum(files.values())}: {pdf}  |  records: {counts(recs)}"
     warns = []
+    if spec_stats:
+        line += f"  |  brochures matched to a model: {spec_stats['files']}" + (f", NOT matched: {spec_stats['unmapped']}" if spec_stats["unmapped"] else "")
+        if spec_stats["unmapped"]:
+            warns.append(f"{spec_stats['unmapped']} brochure PDF(s) could not be matched to a vehicle page, so no specs were taken from them "
+                         "(add the model page to the inbox, or the file name must contain the model name).")
+    vehicles = recs.get("vehicle", 0)
+    pages_n = sum(cats.values())
+    if "vehicle" not in recs and pages_n >= 20:
+        warns.append(f"{pages_n} pages collected but no vehicle pages recognised: this site may list specs only inside PDFs or JavaScript widgets.")
     if files.get("no_text_layer"):
         warns.append(f"{files['no_text_layer']} PDF(s) have no text layer, so nothing was extracted from them (OCR not enabled).")
     return line, warns

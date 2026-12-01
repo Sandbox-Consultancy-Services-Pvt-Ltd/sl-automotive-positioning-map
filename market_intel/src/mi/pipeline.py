@@ -16,6 +16,7 @@ from mi.db import now
 from mi.extract import extract_vehicle, record_hash
 from mi.safety import host_allowed
 from mi.urlnorm import normalize
+from mi.vehicle_auto import extract_vehicle_auto
 
 STALE_RUN_HOURS = 2
 
@@ -347,23 +348,34 @@ class Pipeline:
 
     # ---------- structured extraction ----------
     def after_document(self, p, doc_id, cl: Cleaned, h):
-        ex = self.cfg["extractors"].get(p["category"])
+        extractors = self.cfg["extractors"]
+        if "*" in extractors and extractors.get(p["category"]) != "vehicle":
+            # auto mode: no hand-written category rules, so every page is examined and kept only when it really is a vehicle page
+            out = extract_vehicle_auto(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links, p["kind"])
+            if out:
+                self._store_vehicle(p, doc_id, *out)
+            self._page_pdf_links = getattr(self, "_page_pdf_links", set()) | set(cl.pdf_links)
+            return
+        ex = extractors.get(p["category"])
         if ex == "vehicle":
             out = extract_vehicle(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links)
             if out:
-                rec, payload = out
-                rh = record_hash(payload)
-                with self._tx():
-                    self.con.execute("UPDATE extracted_records SET is_current=0 WHERE source_url=? AND record_type='vehicle' AND content_hash<>?", (p["url"], rh))
-                    self.con.execute(
-                        "INSERT OR IGNORE INTO extracted_records(source_id,document_id,record_type,payload,source_url,price,currency,price_type,price_observed_at,retrieved_at,content_hash,status,is_current) "
-                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1)",
-                        (self.sid, doc_id, "vehicle", payload, p["url"], rec.price, rec.currency, rec.price_type,
-                         now() if rec.price else None, now(), rh, "validated"))
-                    self.con.execute("UPDATE extracted_records SET is_current=1 WHERE source_url=? AND record_type='vehicle' AND content_hash=?", (p["url"], rh))
+                self._store_vehicle(p, doc_id, *out)
             else:
                 self.ev(p["url"], "extract_failed", "vehicle extractor produced no valid record")
         self._page_pdf_links = getattr(self, "_page_pdf_links", set()) | set(cl.pdf_links)
+
+    def _store_vehicle(self, p, doc_id, rec, payload):
+        """Versioned, idempotent storage of one validated vehicle record (an older record of the same URL is kept but no longer current)."""
+        rh = record_hash(payload)
+        with self._tx():
+            self.con.execute("UPDATE extracted_records SET is_current=0 WHERE source_url=? AND record_type='vehicle' AND content_hash<>?", (p["url"], rh))
+            self.con.execute(
+                "INSERT OR IGNORE INTO extracted_records(source_id,document_id,record_type,payload,source_url,price,currency,price_type,price_observed_at,retrieved_at,content_hash,status,is_current) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1)",
+                (self.sid, doc_id, "vehicle", payload, p["url"], rec.price, rec.currency, rec.price_type,
+                 now() if rec.price else None, now(), rh, "validated"))
+            self.con.execute("UPDATE extracted_records SET is_current=1 WHERE source_url=? AND record_type='vehicle' AND content_hash=?", (p["url"], rh))
 
     # ---------- files ----------
     def process_files(self, discovered):

@@ -212,6 +212,24 @@ Every row carries `source_id`. Column meanings, cleaning rules and known caveats
 **Cleaning applied automatically:** text normalised, exact duplicates collapsed, out-of-range values and hire/rental "prices" rejected,
 conflicting specs flagged (never guessed), price ranges kept, site-wide disclaimer text removed.
 
+## 4b. How vehicles, specs and prices are found (all sources, automatically)
+No per-site setup is needed. For every page a source collects, the pipeline decides whether it is a **vehicle page** and, if so, writes one row to `vehicles.csv`:
+- **Accepted when** the page states at least 3 different hard specs (engine cc, kW/hp, Nm, kWh, range, fuel tank, seats ...), **or** its URL is a model-detail URL
+  (`/product/x`, `/vehicle/x`, `/models/x` ...) and it states at least one spec or links a brochure, **or** it links a brochure whose file name carries the model
+  name (`Kia-EV5.pdf` for "EV5"). Dealer pages are mostly marketing text, so the brochure PDF is often the real source of specs.
+- **Never accepted:** home pages, index pages, services, blog/news posts (by page type or URL), headlines, and pages where the brand cannot be identified.
+- **Brand** comes from `sources.yaml`, else the page title, the URL, or the domain (`mazdalanka.lk` is Mazda). If it cannot be determined the page is skipped.
+- **Model name** is cleaned from the title (`KIA Carnival 1.6L TURBO HYBRID` becomes `Carnival`); a generic title falls back to the URL (`/models/macan/` is `Macan`).
+- **Price** only if the page states one between Rs 1 M and 150 M; with several, the lowest is used and `price_note` says so. Nothing is ever estimated.
+- **Specs** are read from the brochure PDFs and carry the PDF, page number and the sentence they came from. A brochure is matched to a model when the vehicle page
+  links it (high confidence) or the model's identifying words appear in the file name (medium; trim words like "Dynamic"/"Premium" are ignored).
+  A brochure that fits several models, or none, is **not** attached to a guess: the run reports `brochures NOT matched: N`.
+- **Charger ratings are separate:** `charging_kw` (on-board / DC charger) is never mixed into `power_kw` (motor).
+- **Known limits:** scanned PDFs without a text layer give no specs (no OCR); a brochure covering many variants yields several values per spec (`conflict` /
+  `resolved` rows); variant pages of one model (Atto 1 Dynamic / Premium) get separate keys.
+
+**Check a new site quickly:** `python -m mi run --source <id> --limit 15 --db <tmp>/db.sqlite --out <tmp>/ds`, then open `<tmp>/ds/vehicles.csv`.
+
 ## 5. What is and isn't in git
 | In git (share) | Local only (git-ignored) |
 |---|---|
@@ -228,14 +246,13 @@ A teammate who pulls gets the cleaned data immediately. The raw DB and PDFs are 
 - **Ctrl+C is safe.** The run is recorded as `interrupted`, nothing is published, and the same command continues next time.
 - **Routine:** `git pull` first, run `python -m mi go`, check the PUBLISH line and `git diff --stat datasets`, then commit and push soon after,
   so two people don't publish the same source from different databases.
-- **Only vehicle-extractor sources fill `vehicles`, `vehicle_specs*` and `price_evidence`** (today: Toyota). The other sources appear in
-  `pages_index.csv` and `files_manifest.csv` until a vehicle extractor is enabled for them.
+- **Vehicles, specs and prices are detected automatically** on every source (see section 4b). They are only as good as what the site publishes: check `quality_flags` and the `status` of `vehicle_specs_resolved.csv` before using a number.
 
 ## 6. Rules and limits
 - **Be polite.** One request every 1.5 s per site, robots.txt respected, only allowed domains, private/local addresses blocked. Don't weaken these.
 - **`name` in `sources.yaml` is the database key**: it must be unique and renaming a source starts a fresh baseline.
 - **Auto mode doesn't follow links.** A site with no sitemap, feed or WordPress API yields only the URLs you list; add its key pages.
-- **Structured specs and prices exist only for vehicle sources** (`extract: [vehicle]` plus a profile in `config/sources/`). Other sites produce cleaned pages, PDFs and the indexes.
+- **Vehicle detection is automatic but conservative** (section 4b). Switch it off for a source with `extract: []` in `sources.yaml`. Toyota keeps its hand-tuned profile in `config/sources/toyota_lk.yaml`.
 - Don't hand-edit `datasets/*.csv`; regenerate with `go` (or `python -m mi publish`). Run `check` if unsure.
 - Before pushing code changes: `python -m pytest tests -q` must pass. Tests never use real API keys or the network.
 - Chatbot/RAG is out of scope; the collector's job is accurate, complete, clean data.
