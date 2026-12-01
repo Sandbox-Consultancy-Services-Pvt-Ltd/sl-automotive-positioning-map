@@ -98,3 +98,74 @@ def test_two_sites_with_same_default_name_do_not_corrupt_registry(reg):
     p, prof = reg
     inbox.sync("https://abc.lk/\nhttps://abc.com/\n", p, prof)
     assert [c["name"] for c in load_registry(p, prof)] == ["Toyota Lanka", "Abc", "abc.com"]
+
+
+# ---------------- name + URL on one line, pages-only sites, Sri Lanka check for looked-up names
+def test_name_before_url_becomes_the_source_name_and_clashing_labels_fall_back(reg):
+    p, prof = reg
+    inbox.sync("John Keells CG Auto  https://www.jkcg.example.lk/   # BYD\nDIMO https://dimo.example.lk/\nDIMO https://dimo2.example.lk/\nhttps://plain.lk/\n", p, prof)
+    names = [c["name"] for c in load_registry(p, prof)]
+    assert names == ["Toyota Lanka", "John Keells CG Auto", "DIMO", "Dimo2", "Plain"]       # 2nd 'DIMO' clashed -> name from its domain
+
+
+def test_generic_first_subdomain_is_not_used_as_the_default_name(reg):
+    p, prof = reg
+    inbox.sync("https://cars.tatamotors.lk/\n", p, prof)
+    assert [c["name"] for c in load_registry(p, prof)][-1] == "Tatamotors"
+
+
+PORSCHE = """Eurocars  https://www.porsche.com/pap/_sri-lanka_/
+https://www.porsche.com/pap/_sri-lanka_/models/macan/configure
+https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure
+"""
+
+
+def test_site_listed_only_by_deep_links_is_collected_as_those_pages_only(reg):
+    """A global site (porsche.com) must never be crawled whole because the list only names Sri Lanka pages."""
+    p, prof = reg
+    rep = inbox.sync(PORSCHE, p, prof)
+    c = [x for x in load_registry(p, prof) if x["id"] == "porsche_com"][0]
+    assert c["name"] == "Eurocars" and c["scope"] == "/pap/_sri-lanka_/"
+    assert c["discovery"] == ["seeds"]                                           # no sitemap / WordPress / RSS crawl at all
+    assert c["base_url"] == "https://www.porsche.com/pap/_sri-lanka_/" and len(c["extra_urls"]) == 2
+    assert sorted(c["seed_urls"]) == sorted(c["extra_urls"] + c["urls"])
+    assert "[only the listed pages]" in inbox.format_report(rep)
+    again = inbox.sync(PORSCHE, p, prof)                                           # idempotent
+    assert again["new_sources"] == [] and again["new_urls"] == 0 and "porsche_com" in again["known"]
+
+
+def test_common_dir_of_pages():
+    assert inbox._common_dir(["https://a.lk/x/y/a", "https://a.lk/x/y/b/c"]) == "/x/y/"
+    assert inbox._common_dir(["https://a.lk/m/a", "https://a.lk/n/b"]) == "/"
+    assert inbox._common_dir(["https://a.lk/only"]) == "/"
+
+
+def test_bad_scope_is_rejected(tmp_path):
+    from mi.config import RegistryError, build_source_cfg
+    import pytest
+    with pytest.raises(RegistryError, match="scope must be a path"):
+        build_source_cfg({"id": "a_lk", "urls": ["https://a.lk/x"], "scope": "x/"})
+
+
+class UsTavily(FakeTavily):
+    """What a real search for the unidentified 'O'Reilly' would plausibly return."""
+    def search(self, q, max_results=5, exclude_domains=None, topic="general"):
+        self.queries.append(q)
+        return [{"url": "https://www.oreillyauto.com/", "title": "O'Reilly Auto Parts", "score": 0.95, "content": "US auto parts retailer"}]
+
+
+def test_name_lookup_never_accepts_a_non_sri_lankan_site(reg):
+    p, prof = reg
+    rep = inbox.sync("O'Reilly\n", p, prof, tavily=UsTavily())
+    assert [c["id"] for c in load_registry(p, prof)] == ["toyota_lk"]                # nothing was added
+    assert rep["unresolved"][0][0] == "O'Reilly" and "Sri Lankan" in rep["unresolved"][0][1] and "oreillyauto.com" in rep["unresolved"][0][1]
+
+
+def test_name_lookup_accepts_when_page_text_says_sri_lanka_even_on_a_dot_com(reg):
+    p, prof = reg
+
+    class T(FakeTavily):
+        def search(self, q, **kw):
+            return [{"url": "https://www.brownsev.com/", "title": "Browns EV", "score": 0.5, "content": "Browns EV, electric vehicles in Sri Lanka"}]
+    rep = inbox.sync("Browns EV\n", p, prof, tavily=T())
+    assert [c["id"] for c in load_registry(p, prof)] == ["toyota_lk", "brownsev_com"] and rep["names_resolved"]

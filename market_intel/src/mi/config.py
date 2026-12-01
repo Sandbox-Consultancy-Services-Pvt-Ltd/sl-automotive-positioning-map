@@ -92,6 +92,10 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
     cfg["seed_urls"] = extra + (urls[1:] if prof else urls)
     if cfg["seed_urls"] and "seeds" not in cfg["discovery"]:
         cfg["discovery"] = list(cfg["discovery"]) + ["seeds"]
+    if entry.get("scope"):   # pages-only source: fetch exactly the listed URLs, never crawl the rest of the (possibly global) site
+        if not str(entry["scope"]).startswith("/"):
+            raise RegistryError(f"{where}: scope must be a path starting with /, got {entry['scope']!r}")
+        cfg["scope"], cfg["discovery"], cfg["seed_urls"] = entry["scope"], ["seeds"], extra + urls
     doms = [h[4:] if h.startswith("www.") else h for h in hosts]
     cfg["allowed_domains"] = sorted(set(list(prof.get("allowed_domains") or []) + doms))
     return cfg
