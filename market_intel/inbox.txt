@@ -223,3 +223,134 @@ https://www.toyota.lk/vehicle-model/corolla-cross/              # Corolla Cross 
 
 # === 15. O'Reilly =================================================================
 O'Reilly                                                        # NOT IDENTIFIED: no SL brand-new distributor of this name found; confirm full name/URL
+
+# === 16. SPEC SHEETS and MODEL PAGES found 2026-12-01 (research list; URLs already above were skipped) ====
+# PDFs (brochures / spec sheets) are downloaded and read for specs; model pages are matched to them by name.
+# --- toyota.lk: 17 URL(s), 10 PDF(s)
+https://www.toyota.lk/wp-content/uploads/2024/06/rush-web.pdf
+https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf
+https://www.toyota.lk/vehicle-model/prius/
+https://www.toyota.lk/wp-content/uploads/2024/06/Toyota-Wigo-2025_compressed.pdf
+https://www.toyota.lk/wp-content/uploads/2024/07/Alphard-2025-E-Brochure_compressed.pdf
+https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf
+https://www.toyota.lk/vehicle-model/lite-ace/
+https://www.toyota.lk/wp-content/uploads/2024/06/hiace-brochure-page-view.pdf
+https://www.toyota.lk/wp-content/uploads/2024/07/Ace-leaflet.pdf
+https://www.toyota.lk/wp-content/uploads/2024/06/coaster-leaflet-single-page-1.pdf
+https://www.toyota.lk/vehicle-model/yaris-ativ/
+https://www.toyota.lk/vehicle-model/corolla/
+https://www.toyota.lk/vehicle-model/camry/
+https://www.toyota.lk/vehicle-model/rav4-2026/
+https://www.toyota.lk/wp-content/uploads/2024/07/LC250-Prado-E-Brochure.pdf
+https://www.toyota.lk/wp-content/uploads/2024/06/LC300-brochure.pdf
+https://www.toyota.lk/vehicle-model/fortuner/
+# --- mercedes-benz.lk: 6 URL(s), 0 PDF(s)
+https://www.mercedes-benz.lk/models/mercedes-maybach-s-class/
+https://www.mercedes-benz.lk/models/gle-coupe-fl-806-2/
+https://www.mercedes-benz.lk/models/amg-gt-4-door-x290-fl/
+https://www.mercedes-benz.lk/models/cle-coupe-c236-806-2/
+https://www.mercedes-benz.lk/models/cle-cabriolet-a236-806-2/
+https://www.mercedes-benz.lk/models/sl-roadster-r232-806-2/
+# --- gwmsrilanka.lk: 6 URL(s), 0 PDF(s)
+https://www.gwmsrilanka.lk/vehicles/haval-h6
+https://www.gwmsrilanka.lk/vehicles/haval-h6-gt
+https://www.gwmsrilanka.lk/vehicles/tank-300
+https://www.gwmsrilanka.lk/vehicles/tank-500
+https://www.gwmsrilanka.lk/vehicles/ora-5
+https://www.gwmsrilanka.lk/vehicles/haval-jolion-max
+# --- volkswagen.lk: 2 URL(s), 0 PDF(s)
+https://www.volkswagen.lk/en/models/taigun.html
+https://www.volkswagen.lk/en/models/virtus-chrome.html
+# --- johnkeellscgauto.com: 5 URL(s), 0 PDF(s)
+https://www.johnkeellscgauto.com/product/byd-atto-3-advanced/
+https://www.johnkeellscgauto.com/product/byd-atto-3-superior/
+https://www.johnkeellscgauto.com/product/byd-m6-standard-captain/
+https://www.johnkeellscgauto.com/product/byd-m6-superior/
+https://www.johnkeellscgauto.com/product/byd-m6-superior-captain/
+# --- deepal.lk: 5 URL(s), 0 PDF(s)
+https://deepal.lk/models/s07/
+https://deepal.lk/models/s05/
+https://deepal.lk/models/l07/
+https://deepal.lk/models/e07/
+https://deepal.lk/models/lumin/
+# --- gwm.lk: 2 URL(s), 0 PDF(s)
+https://gwm.lk/gwm-haval-jolion/index.html
+https://gwm.lk/
+# --- mahindrasrilanka.lk: 5 URL(s), 0 PDF(s)
+https://mahindrasrilanka.lk/mahindra-xuv-3xo/
+https://mahindrasrilanka.lk/double-cab/
+https://mahindrasrilanka.lk/single-cab/
+https://mahindrasrilanka.lk/mahindra-bolero-maxx-pik-up-city/
+https://mahindrasrilanka.lk/mahindra-bolero-maxx-hd-1-7t/
+# --- sathosamotorsplc.com: 5 URL(s), 0 PDF(s)
+https://www.sathosamotorsplc.com/d-max.php
+https://www.sathosamotorsplc.com/mu-x.php
+https://www.sathosamotorsplc.com/crew-cabs.php
+https://www.sathosamotorsplc.com/n-series.php
+https://www.sathosamotorsplc.com/f-series.php
+# --- landrover.lk: 8 URL(s), 0 PDF(s)
+https://www.landrover.lk/range-rover/27my/range-rover/overview
+https://www.landrover.lk/range-rover/27my/range-rover-sport/overview
+https://www.landrover.lk/range-rover/range-rover-velar/overview
+https://www.landrover.lk/range-rover/27my/range-rover-evoque/overview
+https://www.landrover.lk/defender/27my/defender-90/overview
+https://www.landrover.lk/defender/27my/defender-110/overview
+https://www.landrover.lk/defender/27my/defender-130/overview
+https://www.landrover.lk/defender/27my/defender-110/octa
+# --- gsevo.com: 4 URL(s), 0 PDF(s)
+https://gsevo.com/vehicles/jmev-eveasy/
+https://gsevo.com/vehicles/jmev-ewind/
+https://gsevo.com/vehicles/jmev-ev3/
+https://gsevo.com/vehicles/jmev-ev-2/
+# --- hayleysmobility.com: 3 URL(s), 3 PDF(s)
+https://www.hayleysmobility.com/wp-content/uploads/2026/04/SRM-T3-EV-Silent-Sales-Person_compressed.pdf
+https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-9-Seater-Silent-Sales-Person_compressed.pdf
+https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-Cargo-Silent-Sales-Person_compressed.pdf
+# --- mgsrilanka.lk: 9 URL(s), 0 PDF(s)
+https://mgsrilanka.lk/models/mg-zs-mce
+https://mgsrilanka.lk/models/mg-zs-hybrid
+https://mgsrilanka.lk/models/mg-hs-plug-in-hybrid
+https://mgsrilanka.lk/models/mg-hs-hybrid
+https://mgsrilanka.lk/models/mg-s9-phev/
+https://mgsrilanka.lk/models/mg-s5-ev
+https://mgsrilanka.lk/models/mg-4-electric
+https://mgsrilanka.lk/models/mg4-urban-ev
+https://mgsrilanka.lk/models/mg-u9
+# --- microcars.lk: 7 URL(s), 0 PDF(s)
+https://microcars.lk/sedans-hatchbacks/mg-5-2026/
+https://microcars.lk/sedans-hatchbacks/mg-5-2023/
+https://microcars.lk/sedans-hatchbacks/mg7/
+https://microcars.lk/sedans-hatchbacks/mg6-xline/
+https://microcars.lk/sports-cars/mg-cyberster/
+https://microcars.lk/electrified/torrex-evx/
+https://microcars.lk/coaches/higer-klq6126bqr/
+# --- lal.lk: 25 URL(s), 0 PDF(s)
+https://lal.lk/buses-2/luxura/
+https://lal.lk/bus/lynx-ac/
+https://lal.lk/bus/lynx-ac-2/
+https://lal.lk/bus/mitr-ac/
+https://lal.lk/bus/mitr-non-ac/
+https://lal.lk/buses-2/re-ule/
+https://lal.lk/buses-2/viking/
+https://lal.lk/buses-2/lynx-35/
+https://lal.lk/buses-2/double-decker/
+https://lal.lk/trucks/dost/
+https://lal.lk/trucks/dost-plus/
+https://lal.lk/trucks/partner/
+https://lal.lk/trucks/bada-dost/
+https://lal.lk/trucks/ecomet-1212/
+https://lal.lk/trucks/ecomet-1012/
+https://lal.lk/trucks/taurus-2518/
+https://lal.lk/trucks/tusker-super/
+https://lal.lk/trucks/ct1618/
+https://lal.lk/trucks/tipper-2518/
+https://lal.lk/trucks/u-4819/
+https://lal.lk/trucks/u-4923/
+https://lal.lk/evs/switch-eiv12/
+https://lal.lk/evs/switch-eiv22/
+https://lal.lk/evs/switch-iev3/
+https://lal.lk/evs/switch-iev4/
+# --- porsche.com: 1 URL(s), 0 PDF(s)
+https://www.porsche.com/pap/_sri-lanka_/models/cayenne/cayenne-coupe-electric-models/cayenne-turbo-coupe-electric/
+# --- chinalankamotors.com: 1 URL(s), 0 PDF(s)
+https://www.chinalankamotors.com/models

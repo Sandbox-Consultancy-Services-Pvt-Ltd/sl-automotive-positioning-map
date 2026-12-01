@@ -23,6 +23,23 @@ sources:
     extra_urls:
       - "https://www.toyota.lk/vehicle-model/yaris-cross/"
       - "https://www.toyota.lk/vehicle-model/corolla-cross/"
+      - "https://www.toyota.lk/wp-content/uploads/2024/06/rush-web.pdf"
+      - "https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf"
+      - "https://www.toyota.lk/vehicle-model/prius/"
+      - "https://www.toyota.lk/wp-content/uploads/2024/06/Toyota-Wigo-2025_compressed.pdf"
+      - "https://www.toyota.lk/wp-content/uploads/2024/07/Alphard-2025-E-Brochure_compressed.pdf"
+      - "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf"
+      - "https://www.toyota.lk/vehicle-model/lite-ace/"
+      - "https://www.toyota.lk/wp-content/uploads/2024/06/hiace-brochure-page-view.pdf"
+      - "https://www.toyota.lk/wp-content/uploads/2024/07/Ace-leaflet.pdf"
+      - "https://www.toyota.lk/wp-content/uploads/2024/06/coaster-leaflet-single-page-1.pdf"
+      - "https://www.toyota.lk/vehicle-model/yaris-ativ/"
+      - "https://www.toyota.lk/vehicle-model/corolla/"
+      - "https://www.toyota.lk/vehicle-model/camry/"
+      - "https://www.toyota.lk/vehicle-model/rav4-2026/"
+      - "https://www.toyota.lk/wp-content/uploads/2024/07/LC250-Prado-E-Brochure.pdf"
+      - "https://www.toyota.lk/wp-content/uploads/2024/06/LC300-brochure.pdf"
+      - "https://www.toyota.lk/vehicle-model/fortuner/"
 
   - id: johnkeellscgauto_com
     name: "John Keells CG Auto"
@@ -49,6 +66,11 @@ sources:
       - "https://www.johnkeellscgauto.com/product/byd-dolphin-dynamic-49/"
       - "https://www.johnkeellscgauto.com/product/byd-m6-standard/"
       - "https://www.johnkeellscgauto.com/product/byd-sealion-6-premium/"
+      - "https://www.johnkeellscgauto.com/product/byd-atto-3-advanced/"
+      - "https://www.johnkeellscgauto.com/product/byd-atto-3-superior/"
+      - "https://www.johnkeellscgauto.com/product/byd-m6-standard-captain/"
+      - "https://www.johnkeellscgauto.com/product/byd-m6-superior/"
+      - "https://www.johnkeellscgauto.com/product/byd-m6-superior-captain/"
 
   - id: dimolanka_com
     name: "DIMO"
@@ -77,6 +99,12 @@ sources:
       - "https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/"
       - "https://www.mercedes-benz.lk/models/g-class-w465/"
       - "https://www.mercedes-benz.lk/models/v-class-fl/"
+      - "https://www.mercedes-benz.lk/models/mercedes-maybach-s-class/"
+      - "https://www.mercedes-benz.lk/models/gle-coupe-fl-806-2/"
+      - "https://www.mercedes-benz.lk/models/amg-gt-4-door-x290-fl/"
+      - "https://www.mercedes-benz.lk/models/cle-coupe-c236-806-2/"
+      - "https://www.mercedes-benz.lk/models/cle-cabriolet-a236-806-2/"
+      - "https://www.mercedes-benz.lk/models/sl-roadster-r232-806-2/"
 
   - id: cars_tatamotors_lk
     name: "Tatamotors"
@@ -112,6 +140,9 @@ sources:
       - "https://www.hayleysmobility.com/wp-content/uploads/2026/08/KAIYI-X3-Pro-July-16-2026-_compressed.pdf"
       - "https://www.hayleysmobility.com/product/srm-t3-ev-truck/"
       - "https://www.hayleysmobility.com/product/srm-x30l-ev-passenger-van/"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/04/SRM-T3-EV-Silent-Sales-Person_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-9-Seater-Silent-Sales-Person_compressed.pdf"
+      - "https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-Cargo-Silent-Sales-Person_compressed.pdf"
 
   - id: euromotors_lk
     name: "Euro Motors"
@@ -141,6 +172,7 @@ sources:
       - "https://www.porsche.com/pap/_sri-lanka_/models/911/configure"
       - "https://www.porsche.com/pap/_sri-lanka_/models/panamera/configure"
       - "https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure"
+      - "https://www.porsche.com/pap/_sri-lanka_/models/cayenne/cayenne-coupe-electric-models/cayenne-turbo-coupe-electric/"
 
   - id: kia_lk
     name: "Kia Motors Lanka"
@@ -304,3 +336,177 @@ sources:
       - "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20BT%2050%20SPEC%20-%201900CC%20&%203000CC.pdf"
       - "https://www.mazdalanka.lk/cx5-detail.html"
       - "https://www.mazdalanka.lk/cx60-detail.html"
+
+  - id: gwmsrilanka_lk
+    name: "GWM Sri Lanka"
+    kind: official_company
+    urls:
+      - "https://www.gwmsrilanka.lk/vehicles/haval-h6"
+    scope: "/vehicles/"
+    enabled: true
+    extra_urls:
+      - "https://www.gwmsrilanka.lk/vehicles/haval-h6-gt"
+      - "https://www.gwmsrilanka.lk/vehicles/tank-300"
+      - "https://www.gwmsrilanka.lk/vehicles/tank-500"
+      - "https://www.gwmsrilanka.lk/vehicles/ora-5"
+      - "https://www.gwmsrilanka.lk/vehicles/haval-jolion-max"
+
+  - id: volkswagen_lk
+    name: "Volkswagen Sri Lanka"
+    kind: official_company
+    urls:
+      - "https://www.volkswagen.lk/en/models/taigun.html"
+    scope: "/en/models/"
+    enabled: true
+    extra_urls:
+      - "https://www.volkswagen.lk/en/models/virtus-chrome.html"
+
+  - id: deepal_lk
+    name: "Deepal Sri Lanka"
+    kind: official_company
+    urls:
+      - "https://deepal.lk/models/s07/"
+    scope: "/models/"
+    enabled: true
+    extra_urls:
+      - "https://deepal.lk/models/s05/"
+      - "https://deepal.lk/models/l07/"
+      - "https://deepal.lk/models/e07/"
+      - "https://deepal.lk/models/lumin/"
+
+  - id: gwm_lk
+    name: "GWM"
+    kind: official_company
+    urls:
+      - "https://gwm.lk/"
+    enabled: true
+    extra_urls:
+      - "https://gwm.lk/gwm-haval-jolion/index.html"
+
+  - id: mahindrasrilanka_lk
+    name: "Mahindra Sri Lanka"
+    kind: official_company
+    urls:
+      - "https://mahindrasrilanka.lk/mahindra-xuv-3xo/"
+    scope: "/"
+    enabled: true
+    extra_urls:
+      - "https://mahindrasrilanka.lk/double-cab/"
+      - "https://mahindrasrilanka.lk/single-cab/"
+      - "https://mahindrasrilanka.lk/mahindra-bolero-maxx-pik-up-city/"
+      - "https://mahindrasrilanka.lk/mahindra-bolero-maxx-hd-1-7t/"
+
+  - id: sathosamotorsplc_com
+    name: "Sathosa Motors"
+    kind: official_company
+    urls:
+      - "https://www.sathosamotorsplc.com/d-max.php"
+    scope: "/"
+    enabled: true
+    extra_urls:
+      - "https://www.sathosamotorsplc.com/mu-x.php"
+      - "https://www.sathosamotorsplc.com/crew-cabs.php"
+      - "https://www.sathosamotorsplc.com/n-series.php"
+      - "https://www.sathosamotorsplc.com/f-series.php"
+    brand: "Isuzu"
+
+  - id: landrover_lk
+    name: "Land Rover Sri Lanka"
+    kind: official_company
+    urls:
+      - "https://www.landrover.lk/range-rover/27my/range-rover/overview"
+    scope: "/"
+    enabled: true
+    extra_urls:
+      - "https://www.landrover.lk/range-rover/27my/range-rover-sport/overview"
+      - "https://www.landrover.lk/range-rover/range-rover-velar/overview"
+      - "https://www.landrover.lk/range-rover/27my/range-rover-evoque/overview"
+      - "https://www.landrover.lk/defender/27my/defender-90/overview"
+      - "https://www.landrover.lk/defender/27my/defender-110/overview"
+      - "https://www.landrover.lk/defender/27my/defender-130/overview"
+      - "https://www.landrover.lk/defender/27my/defender-110/octa"
+
+  - id: gsevo_com
+    name: "GS Evo"
+    kind: official_company
+    urls:
+      - "https://gsevo.com/vehicles/jmev-eveasy/"
+    scope: "/vehicles/"
+    enabled: true
+    extra_urls:
+      - "https://gsevo.com/vehicles/jmev-ewind/"
+      - "https://gsevo.com/vehicles/jmev-ev3/"
+      - "https://gsevo.com/vehicles/jmev-ev-2/"
+
+  - id: mgsrilanka_lk
+    name: "MG Sri Lanka"
+    kind: official_company
+    urls:
+      - "https://mgsrilanka.lk/models/mg-zs-mce"
+    scope: "/models/"
+    enabled: true
+    extra_urls:
+      - "https://mgsrilanka.lk/models/mg-zs-hybrid"
+      - "https://mgsrilanka.lk/models/mg-hs-plug-in-hybrid"
+      - "https://mgsrilanka.lk/models/mg-hs-hybrid"
+      - "https://mgsrilanka.lk/models/mg-s9-phev/"
+      - "https://mgsrilanka.lk/models/mg-s5-ev"
+      - "https://mgsrilanka.lk/models/mg-4-electric"
+      - "https://mgsrilanka.lk/models/mg4-urban-ev"
+      - "https://mgsrilanka.lk/models/mg-u9"
+
+  - id: microcars_lk
+    name: "Micro Cars"
+    kind: official_company
+    urls:
+      - "https://microcars.lk/sedans-hatchbacks/mg-5-2026/"
+    scope: "/"
+    enabled: true
+    extra_urls:
+      - "https://microcars.lk/sedans-hatchbacks/mg-5-2023/"
+      - "https://microcars.lk/sedans-hatchbacks/mg7/"
+      - "https://microcars.lk/sedans-hatchbacks/mg6-xline/"
+      - "https://microcars.lk/sports-cars/mg-cyberster/"
+      - "https://microcars.lk/electrified/torrex-evx/"
+      - "https://microcars.lk/coaches/higer-klq6126bqr/"
+
+  - id: lal_lk
+    name: "Lanka Ashok Leyland"
+    kind: official_company
+    urls:
+      - "https://lal.lk/buses-2/luxura/"
+    scope: "/"
+    enabled: true
+    extra_urls:
+      - "https://lal.lk/bus/lynx-ac/"
+      - "https://lal.lk/bus/lynx-ac-2/"
+      - "https://lal.lk/bus/mitr-ac/"
+      - "https://lal.lk/bus/mitr-non-ac/"
+      - "https://lal.lk/buses-2/re-ule/"
+      - "https://lal.lk/buses-2/viking/"
+      - "https://lal.lk/buses-2/lynx-35/"
+      - "https://lal.lk/buses-2/double-decker/"
+      - "https://lal.lk/trucks/dost/"
+      - "https://lal.lk/trucks/dost-plus/"
+      - "https://lal.lk/trucks/partner/"
+      - "https://lal.lk/trucks/bada-dost/"
+      - "https://lal.lk/trucks/ecomet-1212/"
+      - "https://lal.lk/trucks/ecomet-1012/"
+      - "https://lal.lk/trucks/taurus-2518/"
+      - "https://lal.lk/trucks/tusker-super/"
+      - "https://lal.lk/trucks/ct1618/"
+      - "https://lal.lk/trucks/tipper-2518/"
+      - "https://lal.lk/trucks/u-4819/"
+      - "https://lal.lk/trucks/u-4923/"
+      - "https://lal.lk/evs/switch-eiv12/"
+      - "https://lal.lk/evs/switch-eiv22/"
+      - "https://lal.lk/evs/switch-iev3/"
+      - "https://lal.lk/evs/switch-iev4/"
+
+  - id: chinalankamotors_com
+    name: "China Lanka Motors"
+    kind: official_company
+    urls:
+      - "https://www.chinalankamotors.com/models"
+    scope: "/"
+    enabled: true
