@@ -2385,6 +2385,21 @@
   .part-spec-row span { color: #5A7184; font-weight: 600; }
   .part-spec-row b { color: #043248; font-weight: 700; text-align: right; }
 
+
+  /* FRONT-VIEW CAR PRELOADER HEADLIGHT IGNITION + ENGINE START BUTTON */
+  .loader-car-front { margin-bottom: 10px; animation: carIdle 0.16s ease-in-out infinite alternate; }
+  @keyframes carIdle { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+  .drl-beam { animation: drlIgnite 1.2s ease-out forwards; }
+  @keyframes drlIgnite { 0% { opacity: 0.15; } 35% { opacity: 1; } 55% { opacity: 0.7; } 100% { opacity: 1; } }
+  .engine-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 13px; border-radius: 99px; border: 1px solid #B8D4E6;
+    background: #FFFFFF; color: #043248; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+    box-shadow: 0 2px 6px rgba(4, 50, 72, 0.08);
+  }
+  .engine-btn:hover { background: #086288; color: #FFFFFF; border-color: #086288; }
+
 </style>
 </head>
 <body>
@@ -2393,7 +2408,35 @@
 <div id="preloader">
   <div class="ld-stage">
     <div class="ld-beams"><i></i><i></i></div>
-    <svg class="ld-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF"/><path d="M120 8C95 8 73 13 59 23C49 30 41 38 35 47C46 44 62 41 80 41C96 41 110 44 120 50ZM6 29C16 28 29 32 40 39L35 46C24 40 14 35 6 29ZM27 46L39 48.5L36.5 54L25 51ZM29 57L64 60L73 75L45 77C38 71 32 64 29 57Z" fill="#FFFFFF" transform="translate(240 0) scale(-1 1)"/><path d="M68 25C82 15 99 11 116 11C101 13 86 19 77 31C74 29 71 27 68 25Z" fill="#04253A" opacity=".55"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629"/><path class="lamp" d="M37 50.5L74 51.5L72 55.5L39 54.5Z" fill="#FFC629" transform="translate(240 0) scale(-1 1)"/><path class="spark" d="M112.5 68l2-4 2 4-2 4zM123.5 68l2-4 2 4-2 4z" fill="#FFC629"/></svg>
+    <svg class="ld-car" viewBox="0 0 360 155" width="248" height="108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="ledGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="carSil" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1E445C"/>
+          <stop offset="55%" stop-color="#08283B"/>
+          <stop offset="100%" stop-color="#020E16"/>
+        </linearGradient>
+      </defs>
+      <path d="M98 62 C112 28, 140 20, 180 20 C220 20, 248 28, 262 62 Z" fill="url(#carSil)" stroke="#97D7FF" stroke-width="1.6" opacity="0.95"/>
+      <path d="M109 58 C120 33, 144 27, 180 27 C216 27, 240 33, 251 58 Z" fill="#031420" opacity="0.88"/>
+      <path d="M84 56 L101 58 L97 65 L80 62 Z" fill="#0B2E44" stroke="#97D7FF" stroke-width="1.2"/>
+      <path d="M276 56 L259 58 L263 65 L280 62 Z" fill="#0B2E44" stroke="#97D7FF" stroke-width="1.2"/>
+      <path d="M40 94 C42 74, 62 62, 98 60 L262 60 C298 62, 318 74, 320 94 L326 122 C326 130, 318 134, 308 134 L52 134 C42 134, 34 130, 34 122 Z" fill="url(#carSil)" stroke="#97D7FF" stroke-width="1.8"/>
+      <path d="M122 61 L138 92 M238 61 L222 92" stroke="#97D7FF" stroke-width="1.2" opacity="0.35"/>
+      <path class="lamp drl-beam" d="M52 88 L108 93 L98 99 L50 96 Z" fill="#FFF3C4" filter="url(#ledGlow)"/>
+      <path class="lamp drl-beam" d="M308 88 L252 93 L262 99 L310 96 Z" fill="#FFF3C4" filter="url(#ledGlow)"/>
+      <circle class="lamp drl-beam" cx="72" cy="92" r="4.5" fill="#97D7FF" filter="url(#ledGlow)"/>
+      <circle class="lamp drl-beam" cx="288" cy="92" r="4.5" fill="#97D7FF" filter="url(#ledGlow)"/>
+      <path d="M126 98 L234 98 L224 122 L136 122 Z" fill="#020E16" stroke="#4D8DBA" stroke-width="1.4"/>
+      <line x1="138" y1="106" x2="222" y2="106" stroke="#97D7FF" stroke-width="1" opacity="0.45"/>
+      <line x1="142" y1="114" x2="218" y2="114" stroke="#97D7FF" stroke-width="1" opacity="0.35"/>
+      <rect x="44" y="132" width="38" height="16" rx="5" fill="#020B12"/>
+      <rect x="278" y="132" width="38" height="16" rx="5" fill="#020B12"/>
+      <ellipse cx="180" cy="148" rx="132" ry="4" fill="#97D7FF" opacity="0.25"/>
+    </svg>
     <div class="ld-road"></div>
   </div>
   <div class="ld-word"><span style="--i:0">D</span><span style="--i:1">R</span><span style="--i:2">I</span><span style="--i:3">V</span><span style="--i:4">E</span><span class="x" style="--i:6">X</span></div>
@@ -2818,29 +2861,6 @@
             <div class="ov-marquee-track" id="overviewBrandGrid"></div>
           </div>
         </div>
-        <div class="ov-snap-grid">
-          <div class="card" style="margin-bottom:0;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-              <div>
-                <div class="card-title">Leading Distributors by Tracked Line-Up</div>
-                <div class="card-sub" style="margin-bottom:0;">Click any distributor to open its full Company Profile (EV · Hybrid · ICE mix).</div>
-              </div>
-              <button class="reset-btn" onclick="document.getElementById('nav-companies').click()">All 28 &rarr;</button>
-            </div>
-            <div class="ov-snap-list" id="ovTopDistList"></div>
-          </div>
-
-          <div class="card" style="margin-bottom:0;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-              <div>
-                <div class="card-title">Top Uncontested Market Gaps (Live Radar)</div>
-                <div class="card-sub" style="margin-bottom:0;">Underserved Sri Lankan Price &times; Powertrain cells auto-detected from 164 models.</div>
-              </div>
-              <button class="reset-btn" onclick="document.getElementById('nav-features').click()">Open Matrix &rarr;</button>
-            </div>
-            <div class="ov-snap-list" id="ovTopGapList"></div>
-          </div>
-        </div>
 
         <!-- BORDERLESS REAL 3D CAR + BOTTOM PAINT SWATCHES + DOUBLE-CLICK SIDE INSPECTOR -->
         <div class="studio-3d-open">
@@ -2871,6 +2891,10 @@
               <button class="swatch-btn" style="background:#047857;" onclick="setCar3DColor('#047857',this)" title="Racing Green"></button>
               <button class="swatch-btn" style="background:#F8FAFC;" onclick="setCar3DColor('#F8FAFC',this)" title="Pearl White"></button>
               <button class="swatch-btn" style="background:#D97706;" onclick="setCar3DColor('#D97706',this)" title="Solar Gold"></button>
+              <button class="engine-btn" onclick="playEngineStartSound()" title="Play realistic engine ignition &amp; rev sound">
+                <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                Start Engine
+              </button>
             </div>
             <div class="studio-micro-hint">Drag to rotate 360&deg; &bull; Double-click any part of the car to inspect specs</div>
           </div>
@@ -5711,6 +5735,77 @@
   }
 
 
+
+  // ==================== SYNTHESIZED ENGINE START & REV SOUND (WEB AUDIO API) ====================
+  function playEngineStartSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+
+      // Starter crank pulses (0.0s -> 0.45s) + Deep V8/Sport Ignition Roar & Idle (0.45s -> 2.1s)
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const sub = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc1.type = "sawtooth";
+      osc2.type = "triangle";
+      sub.type = "sine";
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(160, now);
+      filter.frequency.linearRampToValueAtTime(240, now + 0.4);
+      filter.frequency.exponentialRampToValueAtTime(920, now + 0.72);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 1.85);
+
+      // Starter crank -> Ignition flare -> Sporty idle settle
+      osc1.frequency.setValueAtTime(42, now);
+      osc1.frequency.linearRampToValueAtTime(52, now + 0.42);
+      osc1.frequency.exponentialRampToValueAtTime(165, now + 0.72);
+      osc1.frequency.exponentialRampToValueAtTime(74, now + 1.45);
+      osc1.frequency.linearRampToValueAtTime(62, now + 2.05);
+
+      osc2.frequency.setValueAtTime(84, now);
+      osc2.frequency.linearRampToValueAtTime(104, now + 0.42);
+      osc2.frequency.exponentialRampToValueAtTime(330, now + 0.72);
+      osc2.frequency.exponentialRampToValueAtTime(148, now + 1.45);
+      osc2.frequency.linearRampToValueAtTime(124, now + 2.05);
+
+      sub.frequency.setValueAtTime(32, now);
+      sub.frequency.exponentialRampToValueAtTime(95, now + 0.72);
+      sub.frequency.exponentialRampToValueAtTime(48, now + 2.05);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.12);
+      gain.gain.linearRampToValueAtTime(0.05, now + 0.25);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.38);
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.68);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 1.45);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 2.15);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      sub.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now); osc2.start(now); sub.start(now);
+      osc1.stop(now + 2.2); osc2.stop(now + 2.2); sub.stop(now + 2.2);
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 2400);
+    } catch (e) {}
+  }
+  // Play ignition once on first user gesture or login unlock
+  let enginePlayedOnce = false;
+  function triggerEngineOnce() {
+    if (enginePlayedOnce) return;
+    enginePlayedOnce = true;
+    playEngineStartSound();
+  }
+  window.addEventListener("pointerdown", triggerEngineOnce, { once: true });
+
   // ==================== REAL 3D CAR STUDIO (THREE.JS GLB + RAYCASTER INSPECTOR) ====================
   let car3dBodyMat = null, car3dPivot = null, car3dWheels = [], car3dSpin = true, car3dRotY = 0.62, car3dRotX = 0.05;
 
@@ -5867,10 +5962,14 @@
     const onDown = (x, y) => { dragging = true; lastX = x; lastY = y; };
     const onMove = (x, y) => {
       if (!dragging) return;
-      car3dRotY += (x - lastX) * 0.009;
-      car3dRotX = Math.max(-0.06, Math.min(0.32, car3dRotX + (y - lastY) * 0.004));
+      car3dRotY += (x - lastX) * 0.011;
+      car3dRotX += (y - lastY) * 0.011;
       lastX = x; lastY = y;
     };
+    stage.addEventListener("wheel", e => {
+      e.preventDefault();
+      camera.position.z = Math.max(3.2, Math.min(8.5, camera.position.z + e.deltaY * 0.004));
+    }, { passive: false });
     const onUp = () => { dragging = false; };
     stage.addEventListener("mousedown", e => onDown(e.clientX, e.clientY));
     window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
@@ -5908,6 +6007,8 @@
       if (car3dSpin && !dragging) car3dRotY += 0.0035;
       car3dPivot.rotation.y = car3dRotY;
       car3dPivot.rotation.x = car3dRotX;
+      const cosX = Math.cos(car3dRotX);
+      shadowPlane.visible = cosX > 0.2;
       renderer.render(scene, camera);
     })();
   }
@@ -5920,7 +6021,6 @@
   // Initial setup
   renderLandingLogoWall();
   renderOverviewBrands();
-  renderOverviewSnapshot();
   setTimeout(initCar3DStudio, 150);
   renderOutlooks();
   renderOfferings();
