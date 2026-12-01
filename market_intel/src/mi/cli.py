@@ -8,6 +8,7 @@ from pathlib import Path
 from mi import report
 from mi.config import RegistryError, get_source, load_registry
 from mi.db import connect
+from mi.envfile import load_env_file
 from mi.pipeline import Pipeline, RunLocked
 from mi.runner import make_fetcher
 from mi.ui import make_console
@@ -16,13 +17,26 @@ from mi.tavily import Tavily
 ROOT = Path(__file__).resolve().parents[2]  # market_intel/
 
 
+ENV_STATUS = {"found": False, "set": [], "empty": []}
+
+
 def load_env():
-    env = ROOT / ".env"
-    if env.exists():
-        for ln in env.read_text(encoding="utf-8").splitlines():
-            if "=" in ln and not ln.lstrip().startswith("#"):
-                k, v = ln.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip())
+    """Fill os.environ from market_intel/.env (tolerant of BOM, quotes, `export`, empty shell variables). See envfile.py."""
+    ENV_STATUS.update(load_env_file(ROOT / ".env"))
+
+
+def tavily_status(enabled: bool) -> str:
+    """One line telling the user whether Tavily is usable and, if not, exactly where we looked (never prints the key)."""
+    if enabled:
+        return "Tavily: API key found (company names can be looked up)"
+    where = ROOT / ".env"
+    if not ENV_STATUS["found"]:
+        why = f"{where} does not exist"
+    elif "TAVILY_API_KEY" in ENV_STATUS["empty"]:
+        why = f"TAVILY_API_KEY in {where} has no value"
+    else:
+        why = f"no TAVILY_API_KEY line in {where}"
+    return f"Tavily: NO API key found ({why}; shell variable also unset). Websites work without it; company names need it."
 
 
 def run_once(cfg, db_path, kind):
@@ -45,7 +59,7 @@ def default_source():
 
 def data_cmd(a):
     """Commands on the shared datasets/ folder (all sources): qa, publish, check, fetch-files."""
-    from mi.datasets.publish import build, check
+    from mi.datasets.publish import build, check, collected_here
     from mi.datasets.qa import run_qa
     from mi.datasets.restore import fetch_files
     reg = load_registry()
@@ -54,8 +68,9 @@ def data_cmd(a):
     elif a.cmd == "publish":     # raw DB -> QA -> cleaned, deterministic CSVs in datasets/ (the folder that is committed)
         con = connect(a.db)
         print("qa:", run_qa(con))
-        print("published:", build(con, a.out, source_name=", ".join(c["name"] for c in reg), with_text=a.with_text,
-                                  ids_by_name={c["name"]: c["id"] for c in reg}))
+        ids_by_name = {c["name"]: c["id"] for c in reg}
+        print("published:", build(con, a.out, source_name=", ".join(c["name"] for c in reg), with_text=a.with_text, ids_by_name=ids_by_name,
+                                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}))
     elif a.cmd == "check":
         problems = check(a.out)
         print("; ".join(problems) if problems else "datasets/ matches MANIFEST.json")
@@ -105,6 +120,7 @@ def go_cmd(a):
     console = make_console(a.quiet, a.verbose, a.plain)
     if not a.quiet:
         console.report(inbox.format_report(rep, path.name))
+        console.say(tavily_status(tav.enabled))
     a.all = True
     return run_cmd(a, console)
 
@@ -227,6 +243,15 @@ def resolve_name(a):
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except KeyboardInterrupt:
+        print(file=sys.stderr)
+        print("Stopped (Ctrl+C). Nothing was published; the run is recorded as interrupted. Run the same command again to continue.", file=sys.stderr)
+        return 130
+
+
+def _main(argv=None):
     for stream in (sys.stdout, sys.stderr):   # Windows consoles default to cp1252 and would crash on the arrows/dots used in reports
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")

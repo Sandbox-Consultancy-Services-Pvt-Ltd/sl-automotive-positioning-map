@@ -42,6 +42,7 @@ class Fetcher:
                                    headers={"User-Agent": user_agent, "Accept": "*/*"})
         self._robots: dict = {}
         self.request_count = 0
+        self.on_request = None          # optional callback(url) before every HTTP request (live progress)
 
     def close(self):
         self.client.close()
@@ -95,6 +96,8 @@ class Fetcher:
                     check_url(cur, self.allowed, self.allow_private)
                     self.limiter.wait(urlsplit(cur).netloc)
                     self.request_count += 1
+                    if self.on_request:
+                        self.on_request(cur)
                     r = self.client.request(method, cur, headers=hdr)
                     if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("location"):
                         cur = urljoin(cur, r.headers["location"])

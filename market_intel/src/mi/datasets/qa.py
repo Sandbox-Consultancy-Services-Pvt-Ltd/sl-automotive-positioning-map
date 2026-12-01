@@ -17,13 +17,13 @@ PRICE_RANGE = (1_000_000, 150_000_000)   # brand-new passenger/commercial vehicl
 def run_qa(con) -> dict:
     con.execute("DELETE FROM qa_rejects")
     n = {"spec_rejects": 0, "price_review": 0, "records_missing_provenance": 0}
-    for r in con.execute("SELECT id,model_key,spec_key,value_num,source_url,page,snippet FROM vehicle_specs WHERE value_num IS NOT NULL"):
+    for r in con.execute("SELECT id,source_id,model_key,spec_key,value_num,source_url,page,snippet FROM vehicle_specs WHERE value_num IS NOT NULL"):
         lo_hi = RANGES.get(r["spec_key"])
         if lo_hi and not (lo_hi[0] <= r["value_num"] <= lo_hi[1]):
             con.execute("INSERT INTO qa_rejects(dataset,ref,reason,payload,ts) VALUES('vehicle_specs',?,?,?,?)",
                         (str(r["id"]), f"{r['spec_key']}={r['value_num']} outside {lo_hi}", json.dumps(dict(r)), now()))
             n["spec_rejects"] += 1
-    for r in con.execute("SELECT id,model_key,amount_lkr,url,price_type,snippet FROM price_evidence WHERE amount_lkr IS NOT NULL"):
+    for r in con.execute("SELECT id,source_id,model_key,amount_lkr,url,price_type,snippet FROM price_evidence WHERE amount_lkr IS NOT NULL"):
         reason = None
         if HIRE.search(f"{r['url']} {(r['snippet'] or '')[:200]}"):
             reason = "vehicle hire/rental price, not a purchase price"

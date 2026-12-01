@@ -215,6 +215,18 @@ conflicting specs flagged (never guessed), price ranges kept, site-wide disclaim
 
 A teammate who pulls gets the cleaned data immediately. The raw DB and PDFs are regenerable: `go` rebuilds the DB, `fetch-files` restores PDFs.
 
+## 5b. Working as a team (read this before you publish)
+`datasets/` is built from **your local database**, and every developer has their own. To stop one person's publish from erasing another's data:
+- **You only replace the sources you have successfully collected on your machine.** Rows of every other source stay exactly as committed.
+  The PUBLISH line says so: `kept as committed (sources not collected on this machine): vehicles 19 · pages 436 ...`.
+- **A source you only partly collected (interrupted, failed) never overwrites** the committed rows of that source.
+- **A big drop is flagged:** if a file loses more than half of its rows you get a `! ... shrank from N to M rows` warning. Don't commit until you know why.
+- **Ctrl+C is safe.** The run is recorded as `interrupted`, nothing is published, and the same command continues next time.
+- **Routine:** `git pull` first, run `python -m mi go`, check the PUBLISH line and `git diff --stat datasets`, then commit and push soon after,
+  so two people don't publish the same source from different databases.
+- **Only vehicle-extractor sources fill `vehicles`, `vehicle_specs*` and `price_evidence`** (today: Toyota). The other sources appear in
+  `pages_index.csv` and `files_manifest.csv` until a vehicle extractor is enabled for them.
+
 ## 6. Rules and limits
 - **Be polite.** One request every 1.5 s per site, robots.txt respected, only allowed domains, private/local addresses blocked. Don't weaken these.
 - **`name` in `sources.yaml` is the database key**: it must be unique and renaming a source starts a fresh baseline.

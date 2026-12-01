@@ -117,8 +117,9 @@ class Pipeline:
                 status = "failed"
             if status == "ok":
                 self.con.execute("UPDATE sources SET last_success_at=? WHERE id=?", (now(), self.sid))
-        except Exception as e:  # keep lock table clean even on bugs
-            status, stats = "failed", {"error": f"{type(e).__name__}: {e}"}
+        except BaseException as e:  # incl. Ctrl+C: never record an unfinished run as "ok"; the finally below frees the run lock
+            status = "interrupted" if isinstance(e, KeyboardInterrupt) else "failed"
+            stats = {"error": f"{type(e).__name__}: {e}"}
             raise
         finally:
             self.con.execute("UPDATE runs SET status=?, finished_at=?, stats_json=? WHERE id=?",
