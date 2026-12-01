@@ -2580,26 +2580,12 @@
     -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 85%);
     mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 85%);
   }
-  .gm-scan {
-    position: absolute; top: 0; bottom: 0; left: 0; width: 38%; z-index: 1; pointer-events: none;
-    background: linear-gradient(90deg, transparent 0%, rgba(151, 215, 255, 0.05) 46%, rgba(151, 215, 255, 0.13) 50%, rgba(151, 215, 255, 0.05) 54%, transparent 100%);
-    animation: gmScan 11s linear infinite;
-  }
-  @keyframes gmScan { from { transform: translateX(-100%); } to { transform: translateX(330%); } }
 
   .gm-head { position: relative; z-index: 3; padding-right: 240px; }
-  .gm-kicker {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 10.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #97D7FF;
-  }
-  .gm-kicker i {
-    width: 7px; height: 7px; border-radius: 50%; background: #97D7FF;
-    box-shadow: 0 0 12px #97D7FF; animation: gmBlink 1.8s ease-in-out infinite;
-  }
   @keyframes gmBlink { 50% { opacity: 0.25; } }
   .gm-title {
     font-size: clamp(24px, 2.7vw, 40px); font-weight: 800; letter-spacing: -0.025em;
-    line-height: 1.08; margin: 10px 0 0 0; color: #FFFFFF;
+    line-height: 1.08; margin: 0; color: #FFFFFF;
   }
   .gm-title span {
     background: linear-gradient(90deg, #97D7FF, #E6F6FF);
@@ -2611,14 +2597,6 @@
   #gmDots circle { fill: rgba(151, 215, 255, 0.46); }
   .gm-land { fill: url(#gmDots); }
   .gm-land-glow { fill: rgba(8, 98, 136, 0.28); filter: url(#gmBlur); }
-  .gm-arc { fill: none; stroke: rgba(151, 215, 255, 0.16); stroke-width: 1.1; transition: opacity 0.35s, stroke 0.35s; }
-  .gm-arc-flow {
-    fill: none; stroke: #97D7FF; stroke-width: 1.6; stroke-linecap: round;
-    stroke-dasharray: 2 10; animation: gmFlow 1.5s linear infinite;
-    opacity: 0.5; transition: opacity 0.35s, stroke-width 0.35s, stroke 0.35s;
-  }
-  @keyframes gmFlow { to { stroke-dashoffset: -24; } }
-  .gm-particle { fill: #E6F6FF; transition: opacity 0.35s; }
   .gm-node { cursor: pointer; outline: none; transition: opacity 0.35s; }
   .gm-node .halo { fill: rgba(151, 215, 255, 0.14); transition: fill 0.3s; }
   .gm-node .core { fill: #97D7FF; stroke: #031B29; stroke-width: 2; transition: fill 0.3s; }
@@ -2633,11 +2611,6 @@
   .gm-node.is-active .core { fill: #FFFFFF; }
   .gm-node.is-active .halo { fill: rgba(151, 215, 255, 0.34); }
   .gm-hero.has-focus .gm-node:not(.is-active) { opacity: 0.55; }
-  .gm-hero.has-focus .gm-arc:not(.is-active),
-  .gm-hero.has-focus .gm-arc-flow:not(.is-active) { opacity: 0.2; }
-  .gm-hero.has-focus .gm-particle:not(.is-active) { opacity: 0.3; }
-  .gm-arc.is-active { stroke: rgba(151, 215, 255, 0.5); }
-  .gm-arc-flow.is-active { opacity: 1; stroke: #FFFFFF; stroke-width: 2.4; filter: drop-shadow(0 0 5px #97D7FF); }
   .gm-colombo .c-core { fill: #FFFFFF; stroke: #086288; stroke-width: 2.2; }
   .gm-colombo .c-ring {
     fill: none; stroke: #E6F6FF; stroke-width: 1.4;
@@ -2688,13 +2661,6 @@
     border-radius: 2px; background: #E6F6FF; animation: gmCue 1.8s ease-in-out infinite;
   }
   @keyframes gmCue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(13px); opacity: 0; } 100% { opacity: 0; } }
-  .gm-ticker { justify-self: end; text-align: right; min-height: 40px; }
-  .gm-ticker .t-k { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #97D7FF; font-weight: 800; }
-  .gm-ticker .t-v { font-size: 14px; font-weight: 600; color: #E6F6FF; margin-top: 4px; white-space: nowrap; }
-  .gm-ticker .t-v::after {
-    content: ""; display: inline-block; width: 7px; height: 14px; margin-left: 4px;
-    background: #97D7FF; vertical-align: -2px; animation: gmBlink 1s steps(1) infinite;
-  }
 
   @media (max-width: 900px) {
     .gm-hero { margin: -16px -14px 0 -14px; padding: 62px 16px 18px 16px; height: auto; min-height: calc(100svh - 58px); }
@@ -2704,27 +2670,87 @@
     .gm-card { position: relative; top: auto; width: 100%; margin-top: 12px; transform: none !important; }
     .gm-foot { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
     .gm-cue { display: none; }
-    .gm-ticker { justify-self: start; text-align: left; }
     .gm-stats { gap: 20px; }
     .gm-stat b { font-size: 22px; }
   }
 
-  /* SLIDESHOW + 3D BELOW THE MAP: normal flow (no sticky curtain, no scroll fade) */
-  #ov-pane-market #hs-overview {
-    position: relative !important; top: auto !important;
-    margin: 28px 0 0 0 !important; border-radius: 22px !important;
-    min-height: min(74vh, 620px) !important;
-    box-shadow: 0 22px 50px rgba(3, 27, 41, 0.22) !important;
-  }
-  #ov-pane-market #hs-overview .hs-content p { display: none; }
+  /* 3D SHOWROOM BELOW THE MAP */
   #ov-pane-market .ov-below-fold {
     box-shadow: none !important; min-height: 0 !important; background: transparent !important;
     margin: 0 !important; padding: 18px 0 10px 0 !important;
   }
-  @media (max-width: 900px) {
-    #ov-pane-market #hs-overview { margin: 18px 0 0 0 !important; min-height: 500px !important; }
-    #ov-pane-market .ov-below-fold { padding: 12px 0 8px 0 !important; }
+
+  /* MAP CARD: close button + hint */
+  .gmc-close {
+    position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid rgba(151, 215, 255, 0.3); background: rgba(255, 255, 255, 0.06); color: #E6F6FF;
+    font-size: 15px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0;
   }
+  .gmc-close:hover { background: #FFFFFF; color: #043248; }
+  .gmc-name { padding-right: 32px; }
+  .gm-hint {
+    position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); z-index: 3; pointer-events: none;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(151, 215, 255, 0.7);
+    transition: opacity 0.3s;
+  }
+  .gm-hero.has-focus .gm-hint { opacity: 0; }
+
+  /* CEO LENS: logo-only brand strip on top, slideshow under it */
+  #ov-pane-ceo .ceo-logo-strip { padding: 6px 0 14px 0 !important; margin: 0 0 6px 0 !important; background: transparent !important; box-shadow: none !important; border: none !important; }
+  #ov-pane-ceo .ov-marquee-track { gap: 56px !important; align-items: center; }
+  #ov-pane-ceo .ov-logo-item { position: relative; opacity: 0.72; padding: 10px 6px; border-radius: 14px; transition: opacity 0.2s, transform 0.2s, background 0.2s; }
+  #ov-pane-ceo .ov-logo-item:hover { opacity: 1; transform: translateY(-3px); }
+  #ov-pane-ceo .ov-logo-item.is-lens { opacity: 1; background: #E6F3FB; box-shadow: inset 0 0 0 2px #086288; }
+  #ov-pane-ceo .ov-logo-emblem { width: 92px !important; height: 64px !important; }
+  #ov-pane-ceo .ov-logo-item::after {
+    content: attr(data-tip); position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%);
+    white-space: nowrap; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #043248;
+    padding: 4px 9px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 5;
+  }
+  #ov-pane-ceo .ov-logo-item:hover::after { opacity: 1; }
+  #ov-pane-ceo .ov-marquee-wrap { padding-bottom: 26px; }
+  #hs-overview {
+    position: relative !important; top: auto !important; margin: 6px 0 22px 0 !important;
+    border-radius: 22px !important; min-height: 380px !important;
+    box-shadow: 0 18px 44px rgba(3, 27, 41, 0.2) !important;
+  }
+  #hs-overview .hs-content p { display: none; }
+  @media (max-width: 900px) {
+    #hs-overview { min-height: 420px !important; }
+    #ov-pane-ceo .ov-logo-emblem { width: 70px !important; height: 50px !important; }
+    #ov-pane-ceo .ov-marquee-track { gap: 34px !important; }
+  }
+
+  /* COMPANY PROFILE MODEL CARD: mini tabs + spec-sheet preview */
+  .md-tabs { display: flex; gap: 4px; background: #EEF5FA; border-radius: 99px; padding: 4px; margin: 14px 0 12px 0; }
+  .md-tabs button { flex: 1; border: none; background: transparent; padding: 7px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #4D6B80; cursor: pointer; white-space: nowrap; }
+  .md-tabs button.active { background: #FFFFFF; color: #043248; box-shadow: 0 2px 8px rgba(4, 50, 72, 0.12); }
+  .co-model-detail.sheet-on { position: static; }
+  .co-model-detail.sheet-on .mp-photo { display: none; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .sheet-src { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #043248; min-width: 0; }
+  .sheet-src span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4D6B80; font-weight: 600; }
+  .sheet-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; background: #086288; padding: 2px 8px; border-radius: 99px; flex: 0 0 auto; }
+  .sheet-open { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #FFFFFF; background: #043248; padding: 7px 12px; border-radius: 99px; text-decoration: none; white-space: nowrap; }
+  .sheet-open:hover { background: #086288; }
+  .sheet-frame { position: relative; height: 560px; border-radius: 14px; overflow: hidden; border: 1px solid #D6E4EE; background: #F4F8FB; }
+  .sheet-frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #FFFFFF; }
+  .sheet-frame .sheet-loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #4D6B80; pointer-events: none; }
+  .sheet-empty { text-align: center; padding: 34px 18px; border-radius: 14px; background: linear-gradient(160deg, #F4F9FC, #E8F2F9); border: 1px solid #D6E4EE; }
+  .sheet-empty svg { width: 46px; height: 46px; color: #086288; margin-bottom: 8px; }
+  .sheet-empty b { display: block; font-size: 14px; color: #043248; margin-bottom: 4px; }
+  .sheet-empty p { font-size: 12px; color: #526A7C; margin: 0 0 14px 0; }
+  .fact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 6px 0 10px 0; }
+  .fact { background: #F4F9FC; border: 1px solid #D6E4EE; border-radius: 12px; padding: 9px 10px; text-decoration: none; transition: border-color 0.15s; }
+  .fact:hover { border-color: #086288; }
+  .fact b { display: block; font-size: 15px; color: #043248; }
+  .fact span { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4D8DBA; }
+  .feat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .feat-chips a { font-size: 11.5px; font-weight: 600; color: #043248; background: #E6F3FB; border-radius: 99px; padding: 4px 10px; text-decoration: none; }
+  .feat-chips a::before { content: "\2713"; margin-right: 5px; color: #086288; font-weight: 800; }
+  .fact-note { font-size: 10.5px; color: #6B8496; }
+  @media (max-width: 900px) { .sheet-frame { height: 460px; } }
+
 
 </style>
 </head>
@@ -3200,9 +3226,7 @@
         <div id="ov-pane-market" class="ov-pane active">
         <!-- GLOBAL SUPPLY NETWORK MAP (OVERVIEW HERO) -->
         <div class="gm-hero" id="globalOriginHero">
-          <div class="gm-scan" aria-hidden="true"></div>
           <div class="gm-head">
-            <div class="gm-kicker"><i></i>Global supply network</div>
             <h1 class="gm-title">Where Sri Lanka&rsquo;s <span>new cars</span> come from</h1>
           </div>
           <div class="gm-stage" id="gmStage">
@@ -3214,7 +3238,6 @@
               </defs>
               <use href="#gmLandPath" class="gm-land-glow"/>
               <use href="#gmLandPath" class="gm-land"/>
-              <g id="gmArcs"></g>
               <g class="gm-colombo">
                 <circle class="c-ring" cx="859.6" cy="265.7" r="7"/>
                 <circle class="c-ring r2" cx="859.6" cy="265.7" r="7"/>
@@ -3224,54 +3247,11 @@
               <g id="gmNodes"></g>
             </svg>
             <div class="gm-card" id="gmCard" aria-live="polite"></div>
+            <div class="gm-hint">Click a country</div>
           </div>
           <div class="gm-foot">
             <div class="gm-stats" id="gmStats"></div>
-            <button class="gm-cue" onclick="document.getElementById('hs-overview').scrollIntoView({behavior:'smooth', block:'start'})" aria-label="Scroll to market highlights" title="Market highlights"><span></span></button>
-            <div class="gm-ticker" id="gmTicker"><div class="t-k">Tracing route</div><div class="t-v"></div></div>
-          </div>
-        </div>
-
-        <div class="hero-show" id="hs-overview">
-          <div class="hs-slide active" style="--img:url('https://images.unsplash.com/photo-1780690165069-32978b08e556?auto=format&fit=crop&w=1800&q=80'); --pos:center 60%;">
-            <div class="hs-bg"></div><div class="hs-shade"></div>
-            <div class="hs-content">
-              <div class="hs-kicker">Sri Lanka Automotive Positioning Intelligence • Nov 2026</div>
-              <h2>A <span>5x post-ban rebound</span> redefined by Chinese EVs</h2>
-              <p>After a five-year import suspension, Sri Lanka recorded <strong>360,117 new registrations</strong> on a $2.05B import bill, and <strong>BYD took 48.8%</strong> of brand-new cars in October 2026.</p>
-              <div class="hs-stats"><div><b>360,117</b><span>2025 registrations</span></div><div><b>$2.05 Bn</b><span>2025 import bill</span></div><div><b>48.8%</b><span>BYD new-car share</span></div></div>
-              <button class="hs-cta" onclick="document.getElementById('nav-features').click()">Open Price vs. Features →</button>
-            </div>
-          </div>
-          <div class="hs-slide" style="--img:url('https://images.unsplash.com/photo-1783309745350-74b8dc619ea5?auto=format&fit=crop&w=1800&q=80'); --pos:center 55%;">
-            <div class="hs-bg"></div><div class="hs-shade"></div>
-            <div class="hs-content">
-              <div class="hs-kicker">Colombo • Market Pulse</div>
-              <h2>Japanese share fell from <span>81% to 62%</span></h2>
-              <p>High fuel prices and 100%–120% ICE luxury taxes pushed buyers toward hybrids and EVs, while the 60% EV tax tier gave Chinese brands a structural price edge.</p>
-              <div class="hs-stats"><div><b>81% → 62%</b><span>Japan share 2019→2025</span></div><div><b>100–120%</b><span>ICE luxury tax</span></div><div><b>60%</b><span>EV luxury tax</span></div></div>
-              <button class="hs-cta" onclick="document.getElementById('nav-macro').click()">Explore Demand &amp; Macro →</button>
-            </div>
-          </div>
-          <div class="hs-slide" style="--img:url('https://images.unsplash.com/photo-1770319942638-a5989632f2ad?auto=format&fit=crop&w=1800&q=80'); --pos:center;">
-            <div class="hs-bg"></div><div class="hs-shade"></div>
-            <div class="hs-content">
-              <div class="hs-kicker">Apples-to-Apples Coverage • 164 Models</div>
-              <h2><span>164 brand-new models</span> scored on 6 MECE pillars</h2>
-              <p>Fourteen active distributors — DIMO's Mercedes-Benz EQ &amp; Tata EVs, United Motors, Toyota Lanka, Kia, Abans Hyundai, AMW, Euro Motors, BYD and more — plotted against the Market Value Frontier.</p>
-              <div class="hs-stats"><div><b>164</b><span>models scored</span></div><div><b>28</b><span>distributors</span></div><div><b>60 · 35 · 69</b><span>EV · Hybrid · ICE</span></div></div>
-              <button class="hs-cta" onclick="document.getElementById('nav-ninebox').click()">Launch 9-Box Simulator →</button>
-            </div>
-          </div>
-          <div class="hs-slide" style="--img:url('https://images.unsplash.com/photo-1650530579355-7ad9d4766043?auto=format&fit=crop&w=1800&q=80'); --pos:center 62%;">
-            <div class="hs-bg"></div><div class="hs-shade"></div>
-            <div class="hs-content">
-              <div class="hs-kicker">The SCALE Pathway • Strategic Execution</div>
-              <h2>Turning <span>market gaps</span> into a 70 / 20 / 10 playbook</h2>
-              <p>Blue Ocean Strategy Canvas, ERRC value innovation and Three Horizons capital allocation — defend legacy core profit while scaling NEVs.</p>
-              <div class="hs-stats"><div><b>70%</b><span>defend the core</span></div><div><b>20%</b><span>scale NEVs</span></div><div><b>10%</b><span>future bets</span></div></div>
-              <button class="hs-cta" onclick="document.getElementById('nav-scale').click()">Explore SCALE Strategy →</button>
-            </div>
+            <button class="gm-cue" onclick="document.getElementById('car3dStage').scrollIntoView({behavior:'smooth', block:'center'})" aria-label="Scroll to the 3D showroom" title="3D showroom"><span></span></button>
           </div>
         </div>
 
@@ -3309,16 +3289,51 @@
 
         <!-- MODERN OPEN-CANVAS CEO LENS TAB (INSIDE OVERVIEW) -->
         <div id="ov-pane-ceo" class="ov-pane">
-          <div class="ov-brands-strip" id="tour-brands">
-            <div class="ov-brands-head">
-              <div>
-                <h3>Key Market Players &amp; Official Brand Franchises</h3>
-                <p>Hover to pause or select any brand emblem to open its verified distributor profile.</p>
-              </div>
-              <button class="reset-btn" onclick="document.getElementById('nav-companies').click()">Browse All 28 Profiles &rarr;</button>
-            </div>
+          <div class="ov-brands-strip ceo-logo-strip" id="tour-brands">
             <div class="ov-marquee-wrap">
               <div class="ov-marquee-track" id="overviewBrandGrid"></div>
+            </div>
+          </div>
+          <div class="hero-show" id="hs-overview">
+            <div class="hs-slide active" style="--img:url('https://images.unsplash.com/photo-1780690165069-32978b08e556?auto=format&fit=crop&w=1800&q=80'); --pos:center 60%;">
+              <div class="hs-bg"></div><div class="hs-shade"></div>
+              <div class="hs-content">
+                <div class="hs-kicker">Sri Lanka Automotive Positioning Intelligence • Nov 2026</div>
+                <h2>A <span>5x post-ban rebound</span> redefined by Chinese EVs</h2>
+                <p>After a five-year import suspension, Sri Lanka recorded <strong>360,117 new registrations</strong> on a $2.05B import bill, and <strong>BYD took 48.8%</strong> of brand-new cars in October 2026.</p>
+                <div class="hs-stats"><div><b>360,117</b><span>2025 registrations</span></div><div><b>$2.05 Bn</b><span>2025 import bill</span></div><div><b>48.8%</b><span>BYD new-car share</span></div></div>
+                <button class="hs-cta" onclick="document.getElementById('nav-features').click()">Open Price vs. Features →</button>
+              </div>
+            </div>
+            <div class="hs-slide" style="--img:url('https://images.unsplash.com/photo-1783309745350-74b8dc619ea5?auto=format&fit=crop&w=1800&q=80'); --pos:center 55%;">
+              <div class="hs-bg"></div><div class="hs-shade"></div>
+              <div class="hs-content">
+                <div class="hs-kicker">Colombo • Market Pulse</div>
+                <h2>Japanese share fell from <span>81% to 62%</span></h2>
+                <p>High fuel prices and 100%–120% ICE luxury taxes pushed buyers toward hybrids and EVs, while the 60% EV tax tier gave Chinese brands a structural price edge.</p>
+                <div class="hs-stats"><div><b>81% → 62%</b><span>Japan share 2019→2025</span></div><div><b>100–120%</b><span>ICE luxury tax</span></div><div><b>60%</b><span>EV luxury tax</span></div></div>
+                <button class="hs-cta" onclick="document.getElementById('nav-macro').click()">Explore Demand &amp; Macro →</button>
+              </div>
+            </div>
+            <div class="hs-slide" style="--img:url('https://images.unsplash.com/photo-1770319942638-a5989632f2ad?auto=format&fit=crop&w=1800&q=80'); --pos:center;">
+              <div class="hs-bg"></div><div class="hs-shade"></div>
+              <div class="hs-content">
+                <div class="hs-kicker">Apples-to-Apples Coverage • 164 Models</div>
+                <h2><span>164 brand-new models</span> scored on 6 MECE pillars</h2>
+                <p>Fourteen active distributors — DIMO's Mercedes-Benz EQ &amp; Tata EVs, United Motors, Toyota Lanka, Kia, Abans Hyundai, AMW, Euro Motors, BYD and more — plotted against the Market Value Frontier.</p>
+                <div class="hs-stats"><div><b>164</b><span>models scored</span></div><div><b>28</b><span>distributors</span></div><div><b>60 · 35 · 69</b><span>EV · Hybrid · ICE</span></div></div>
+                <button class="hs-cta" onclick="document.getElementById('nav-ninebox').click()">Launch 9-Box Simulator →</button>
+              </div>
+            </div>
+            <div class="hs-slide" style="--img:url('https://images.unsplash.com/photo-1650530579355-7ad9d4766043?auto=format&fit=crop&w=1800&q=80'); --pos:center 62%;">
+              <div class="hs-bg"></div><div class="hs-shade"></div>
+              <div class="hs-content">
+                <div class="hs-kicker">The SCALE Pathway • Strategic Execution</div>
+                <h2>Turning <span>market gaps</span> into a 70 / 20 / 10 playbook</h2>
+                <p>Blue Ocean Strategy Canvas, ERRC value innovation and Three Horizons capital allocation — defend legacy core profit while scaling NEVs.</p>
+                <div class="hs-stats"><div><b>70%</b><span>defend the core</span></div><div><b>20%</b><span>scale NEVs</span></div><div><b>10%</b><span>future bets</span></div></div>
+                <button class="hs-cta" onclick="document.getElementById('nav-scale').click()">Explore SCALE Strategy →</button>
+              </div>
             </div>
           </div>
 
@@ -4114,14 +4129,31 @@
   }
 
   function renderOverviewBrands() {
-    const items = showcaseBrands.map(b => `
-      <div class="ov-logo-item" onclick="openCompanyByName('${b.search}')" title="${b.brand} — ${b.dist}">
+    const items = showcaseBrands.map(b => {
+      const d = (currentData.find(m => m.Brand === b.brand) || {}).Distributor || "";
+      return `
+      <div class="ov-logo-item" data-dist="${d}" data-tip="${b.brand} · ${b.dist}" onclick="pickLensBrand('${b.brand.replace(/'/g, "\\'")}', '${b.search}')" role="button" tabindex="0" aria-label="${b.brand}, ${b.dist}">
         <div class="ov-logo-emblem">${getLogoInner(b, b.brand, b.code)}</div>
-        <div class="ov-logo-title">${b.brand}</div>
-        <div class="ov-logo-sub">${b.dist}</div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
     document.getElementById("overviewBrandGrid").innerHTML = items + items;
+    markLensBrand();
+  }
+
+  // Click a logo on the CEO Lens tab: switch the company lens to that brand's distributor.
+  function pickLensBrand(brand, search) {
+    const d = (currentData.find(m => m.Brand === brand) || {}).Distributor;
+    const sel = document.getElementById("ceoCompanySelect");
+    if (!d || !sel || ![...sel.options].some(o => o.value === d)) { openCompanyByName(search); return; }
+    sel.value = sel.value === d ? "ALL" : d;
+    if (![...sel.options].some(o => o.value === sel.value)) sel.value = d;
+    applyCeoLens();
+    markLensBrand();
+  }
+  function markLensBrand() {
+    const sel = document.getElementById("ceoCompanySelect");
+    const v = sel ? sel.value : "";
+    document.querySelectorAll("#overviewBrandGrid .ov-logo-item").forEach(el => el.classList.toggle("is-lens", !!v && el.dataset.dist === v));
   }
 
 
@@ -4255,8 +4287,8 @@
   // ==================== INTERACTIVE 5-STEP GUIDED TOUR ====================
   const tourSteps = [
     { view: "overview", target: "#tour-nav", title: "Executive Sidebar Navigation", desc: "Switch seamlessly between Overview, the 9-Box Price Simulator, Gartner Magic Quadrant, SCALE Strategy, Macro Analytics, and all 28 Distributors." },
-    { view: "overview", target: "#hs-overview", title: "Headline Market Pulse", desc: "Instant boardroom metrics: 360,117 post-ban registrations, $2.05B import bill, BYD's 48.8% Oct 2026 new-car share, and Sri Lanka's EV luxury tax edge." },
-    { view: "overview", target: "#tour-brands", title: "Interactive Official Brand Grid", desc: "Click any automotive brand logo to jump directly to its verified Sri Lankan distributor and website status." },
+    { view: "overview", target: "#globalOriginHero", title: "Global Supply Map", desc: "Click any country to see how many of the tracked models come from it, its brands and their Sri Lankan distributors." },
+    { view: "overview", target: "#tour-brands", title: "CEO Lens Brands", desc: "Click a brand logo to switch the CEO Lens to its distributor." },
     { view: "features", target: "#tour-pf-filters", title: "Price vs. Features (MECE Matrix)", desc: "Compare all 164 brand-new models apples-to-apples across 6 MECE feature pillars, filter by EV/ICE/Hybrid, and click any model dot for its full scorecard." },
     { view: "ninebox", target: "#tour-sliders", title: "Live 9-Box Price Simulator", desc: "Drag the Budget and Mid-Range LKR sliders in real time to test how ICE, Hybrid, and EV models (including DIMO EVs & United Motors) shift across the 9 boxes." }
   ];
@@ -4280,6 +4312,11 @@
     setTimeout(() => {
       const el = document.querySelector(selector);
       if (!el) return;
+      const pane = el.closest(".ov-pane");
+      if (pane && !pane.classList.contains("active")) {
+        const ceo = pane.id === "ov-pane-ceo";
+        switchOvTab(ceo ? "ceo" : "market", document.getElementById(ceo ? "ovTabCeo" : "ovTabMarket"));
+      }
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => {
         const rect = el.getBoundingClientRect();
@@ -4864,6 +4901,8 @@
     document.getElementById("ov-pane-market").classList.toggle("active", tab === "market");
     document.getElementById("ov-pane-ceo").classList.toggle("active", tab === "ceo");
     if (tab === "ceo") {
+      const hs = document.getElementById("hs-overview");
+      if (hs && hs.restartShow) hs.restartShow();
       updateCeoKpis();
       renderCeoDecisionBrief();
       setTimeout(() => renderCeoCompareChart(), 30);
@@ -4947,6 +4986,7 @@
     if (!sel) return;
     activeCeoCompany = sel.value;
     try { localStorage.setItem("sl_auto_lens", activeCeoCompany); } catch (e) {}
+    if (typeof markLensBrand === "function") markLensBrand();
     updateCeoKpis();
     renderCeoDecisionBrief();
     renderCeoCompareChart();
@@ -5544,6 +5584,35 @@
     renderProfileBody();
   }
 
+  // Official spec sheets per model (Brand|Model). e = 1 when the distributor's site allows an inline preview.
+  // f = specs extracted from distributor brochures (vehicle_specs.csv), highest-confidence value per spec.
+  const SPEC_SHEETS = {"Ashok Leyland|Dost+ Light Truck":{"u":"https://lal.lk/trucks/dost-plus/","e":1},"Ashok Leyland|Viking Passenger Bus":{"u":"https://lal.lk/buses-2/viking/","e":1},"BAW|E7 EV":{"u":"https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf","e":0},"BAW|E7 Pro EV":{"u":"https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf","e":0},"BAW|M8 REEV":{"u":"https://www.brownsev.com/pdfs/new/m8-brochure-new.pdf","e":0},"BYD|ATTO 1 Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf","e":0},"BYD|ATTO 1 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf","e":0},"BYD|ATTO 3 EVO Advanced":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Performance":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|ATTO 3 EVO Superior":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf","e":0},"BYD|RACCO Advanced":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|RACCO Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|RACCO Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf","e":0},"BYD|SEALION 5 Dynamic":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SEALION 5 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SEALION 6 Superior":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-6-4Page-BYD-Brochure-October.pdf","e":0},"BYD|SHARK 6 Premium":{"u":"https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Shark-4Page-BYD-Brochure-October.pdf","e":0},"Changan|Lumin EV":{"u":"https://deepal.lk/models/lumin/","e":1},"Deepal|E07 Multi-Utility EV":{"u":"https://deepal.lk/models/e07/","e":1},"Deepal|L07 EV Sedan":{"u":"https://deepal.lk/models/l07/","e":1},"Deepal|S05 EV":{"u":"https://deepal.lk/models/s05/","e":1},"Deepal|S05 REEV":{"u":"https://deepal.lk/models/s05/","e":1},"Deepal|S07 EV SUV":{"u":"https://deepal.lk/models/s07/","e":1},"Dongfeng|007":{"u":"https://euromotors.lk/dongfeng-007.html","e":1},"Dongfeng|Box":{"u":"https://euromotors.lk/dongfeng-box.html","e":1},"Dongfeng|Vigo":{"u":"https://euromotors.lk/dongfeng-vigo.html","e":1},"GWM|Haval H6":{"u":"https://www.gwmsrilanka.lk/vehicles/haval-h6","e":0},"GWM|Haval H6 GT":{"u":"https://www.gwmsrilanka.lk/vehicles/haval-h6-gt","e":0},"GWM|Ora 5":{"u":"https://www.gwmsrilanka.lk/vehicles/ora-5","e":0},"GWM|Tank 300":{"u":"https://www.gwmsrilanka.lk/vehicles/tank-300","e":0},"GWM|Tank 500":{"u":"https://www.gwmsrilanka.lk/vehicles/tank-500","e":0},"Hyundai|Creta":{"u":"https://hyundaisrilanka.lk/vehicle/creta","e":0},"Hyundai|Grand i10":{"u":"https://hyundaisrilanka.lk/vehicle/grand-i10","e":0},"Hyundai|Ioniq 5 EV":{"u":"https://hyundaisrilanka.lk/vehicle/ioniq-5","e":0},"Hyundai|Tucson":{"u":"https://hyundaisrilanka.lk/vehicle/tucson","e":0},"Isuzu|D-Max 4x4 Double Cab":{"u":"https://www.sathosamotorsplc.com/d-max.php","e":1},"Isuzu|N-Series Commercial Truck":{"u":"https://www.sathosamotorsplc.com/n-series.php","e":1},"JAC|T9 Double Cab":{"u":"https://euromotors.lk/jac-t9.html","e":1},"JAECOO|J5 HEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/Jaecoo-J5-HEV.pdf","e":1},"JAECOO|J6":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J6-Spec_compressed.pdf","e":1},"JAECOO|J7 PHEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J7-PHEV-Spec_compressed.pdf","e":1},"JAECOO|J8":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J8-Spec_compressed.pdf","e":1},"JAECOO|J8 PHEV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/11/J8-PHEV-SPEC_compressed.pdf","e":1},"JMEV|EV3 City Hatchback":{"u":"https://gsevo.com/vehicles/jmev-ev3/","e":1},"JMEV|EVEasy EWind EV":{"u":"https://gsevo.com/vehicles/jmev-eveasy/","e":1},"Jetour|T1":{"u":"https://euromotors.lk/jetour-t1.html","e":1},"Jetour|T2":{"u":"https://euromotors.lk/jetour-t2.html","e":1},"Kaiyi|X3 Pro EV":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/08/KAIYI-X3-Pro-July-16-2026-_compressed.pdf","e":1},"Kaiyi|eVibe e04":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/KAIYI-eVibe-Spec-Sheet_compressed.pdf","e":1},"Kia|EV5 Long Range":{"u":"https://www.kia.lk/product/ev5/","e":1},"Kia|EV5 Standard Range":{"u":"https://www.kia.lk/product/ev5/","e":1},"Kia|Sonet GTX+":{"u":"https://www.kia.lk/product/sonet/","e":1},"Kia|Sonet HTX":{"u":"https://www.kia.lk/product/sonet/","e":1},"Kia|Sportage Turbo-Hybrid":{"u":"https://www.kia.lk/product/sportage/","e":1},"Land Rover|Defender 110 P300":{"u":"https://www.landrover.lk/defender/27my/defender-110/overview","e":0},"Land Rover|Defender 110 P400e PHEV":{"u":"https://www.landrover.lk/defender/27my/defender-110/overview","e":0},"Land Rover|Range Rover Evoque":{"u":"https://www.landrover.lk/range-rover/27my/range-rover-evoque/overview","e":0},"Land Rover|Range Rover Sport":{"u":"https://www.landrover.lk/range-rover/27my/range-rover-sport/overview","e":0},"MG|HS Hybrid+":{"u":"https://mgsrilanka.lk/models/mg-hs-hybrid","e":1},"MG|HS Plug-In Hybrid":{"u":"https://mgsrilanka.lk/models/mg-hs-plug-in-hybrid","e":1},"MG|MG4 Electric":{"u":"https://mgsrilanka.lk/models/mg-4-electric","e":1},"MG|MG4 Urban EV":{"u":"https://mgsrilanka.lk/models/mg4-urban-ev","e":1},"MG|S5 EV":{"u":"https://mgsrilanka.lk/models/mg-s5-ev","e":1},"MG|S9 PHEV":{"u":"https://mgsrilanka.lk/models/mg-s9-phev/","e":1},"MG|U9":{"u":"https://mgsrilanka.lk/models/mg-u9","e":1},"MG|ZS Hybrid+":{"u":"https://mgsrilanka.lk/models/mg-zs-hybrid","e":1},"MG|ZS MCE":{"u":"https://mgsrilanka.lk/models/mg-zs-mce","e":1},"Mahindra|Bolero MaXX HD 1.7T":{"u":"https://mahindrasrilanka.lk/mahindra-bolero-maxx-hd-1-7t/","e":1},"Mahindra|Bolero MaXX Pik-Up City 1.5T":{"u":"https://mahindrasrilanka.lk/mahindra-bolero-maxx-pik-up-city/","e":1},"Mahindra|Pik-Up Single Cab S6 4x4":{"u":"https://mahindrasrilanka.lk/single-cab/","e":1},"Mahindra|XUV 3XO 1.2 AX5 AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mahindra|XUV 3XO 1.2 AX7L AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mahindra|XUV 3XO 1.2 MX3 AT":{"u":"https://mahindrasrilanka.lk/mahindra-xuv-3xo/","e":1},"Mazda|CX-5 Signature":{"u":"https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-5%20SPEC%20-%202000CC.pdf","e":1},"Mazda|Mazda3 Skyactiv-G":{"u":"https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%203%20SEDAN%20SPEC%20-%201500CC.pdf","e":1},"Mercedes-Benz|C-Class C 180":{"u":"https://www.mercedes-benz.lk/models/c-class-w206-806-2/","e":0},"Mercedes-Benz|CLA 180":{"u":"https://www.mercedes-benz.lk/models/cla-c178-806-2/","e":0},"Mercedes-Benz|E-Class E 200 Exclusive":{"u":"https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/","e":0},"Mercedes-Benz|E-Class E 300":{"u":"https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/","e":0},"Mercedes-Benz|G-Class G 500":{"u":"https://www.mercedes-benz.lk/models/g-class-w465/","e":0},"Mercedes-Benz|GLA 200 Progressive":{"u":"https://www.mercedes-benz.lk/models/gla-fl-806-2/","e":0},"Mercedes-Benz|GLB":{"u":"https://www.mercedes-benz.lk/models/glb-x248/","e":0},"Mercedes-Benz|GLE":{"u":"https://www.mercedes-benz.lk/models/gle-suv-v167-fl/","e":0},"Mercedes-Benz|GLS 450 4MATIC":{"u":"https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/","e":0},"Mercedes-Benz|Mercedes-AMG G 63":{"u":"https://www.mercedes-benz.lk/models/g-class-w465/","e":0},"Mercedes-Benz|Mercedes-Maybach GLS 600":{"u":"https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/","e":0},"Mercedes-Benz|Mercedes-Maybach S 580 4MATIC":{"u":"https://www.mercedes-benz.lk/models/mercedes-maybach-s-class/","e":0},"Mercedes-Benz|S-Class":{"u":"https://www.mercedes-benz.lk/models/s-class-w223-fl/","e":0},"Mercedes-Benz|V-Class V 220 d":{"u":"https://www.mercedes-benz.lk/models/v-class-fl/","e":0},"Mitsubishi|Xforce / Outlander Sport":{"u":"https://www.unitedmotors.lk/united-motors-lanka-introduces-latest-mitsubishi-outlander-sport-to-sri-lanka","e":0},"Nissan|Magnite Accenta 1.0 AT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite N-Connecta 1.0 Turbo CVT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite Tekna+ 1.0 AT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"Nissan|Magnite Tekna+ 1.0 Turbo CVT":{"u":"https://www.nissanlk.com/nissan-magnite/","e":1},"OMODA|C5":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C5-Spec_compressed.pdf","e":1},"OMODA|C9":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C9-Spec_compressed.pdf","e":1},"OMODA|E5":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-E5-Spec_compressed.pdf","e":1},"Porsche|911 Carrera":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/911/configure","e":0},"Porsche|Cayenne 3.0 V6":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure","e":0},"Porsche|Macan 2.0T":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/macan/configure","e":0},"Porsche|Taycan Electric":{"u":"https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure","e":0},"SRM|T3 EV Truck":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/SRM-T3-EV-Silent-Sales-Person_compressed.pdf","e":1},"SRM|X30L EV Cargo Van":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-Cargo-Silent-Sales-Person_compressed.pdf","e":1},"SRM|X30L EV Passenger Van":{"u":"https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-9-Seater-Silent-Sales-Person_compressed.pdf","e":1},"Suzuki|Fronx Mild-Hybrid":{"u":"https://www.suzuki.lk/vehicles/fronx-auto/","e":0},"Tata|Nexon.ev Creative":{"u":"https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php","e":0},"Tata|Nexon.ev Empowered+":{"u":"https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php","e":0},"Tata|Tiago.ev":{"u":"https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php","e":0},"Toyota|Corolla Cross Hybrid":{"u":"https://www.toyota.lk/vehicle-model/corolla-cross/","e":1,"f":{"specs":[["Airbags","7","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["Wheels","16 in","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",4]],"feats":[["Hybrid system","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["Leather seats","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",2],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",3],["Surround view camera","https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",4]]}},"Toyota|Hilux Double Cab":{"u":"https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf","e":1,"f":{"specs":[["Engine","2755 cc","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Power","204 hp","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",6],["Torque","500 Nm","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Gears","6-speed","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",6],["Screen","12.3 in","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",4]],"feats":[["Android Auto","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Apple CarPlay","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Electric parking brake","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7],["Leather seats","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",4],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",3],["Vehicle stability control","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",18],["Wireless charger","https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",7]]}},"Toyota|Raize 1.0T":{"u":"https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf","e":1,"f":{"specs":[["Engine","998 cc","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Gears","5-speed","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Screen","7 in","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",7]],"feats":[["Android Auto","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Apple CarPlay","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Hill assist control","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Leather seats","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",3],["LED headlamps","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",2],["Parking sensors","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",2],["Push start","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",3],["Sunroof","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",10],["Surround view camera","https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",11],["Vehicle stability control","https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",4]]}},"Toyota|Wigo":{"u":"https://www.toyota.lk/wp-content/uploads/2024/06/Toyota-Wigo-2025_compressed.pdf","e":1},"Volkswagen|Taigun 1.0 TSI":{"u":"https://www.volkswagen.lk/en/models/taigun.html","e":0},"Volkswagen|Virtus 1.0 TSI":{"u":"https://www.volkswagen.lk/en/models/virtus-chrome.html","e":0},"Wuling|Binguo EV":{"u":"https://www.brownsev.com/pdfs/new/binguo-brochure.pdf","e":0},"Wuling|Cloud EV":{"u":"https://www.brownsev.com/pdfs/new/cloud-brochure-new-april.pdf","e":0},"Wuling|Darion EV":{"u":"https://www.brownsev.com/pdfs/new/wuling-darion-ev-flyer.pdf","e":0},"Wuling|Darion Plug-in Hybrid":{"u":"https://www.brownsev.com/pdfs/new/wuling-darion-phef-flyer.pdf","e":0},"Wuling|Eksion Plug-in Hybrid":{"u":"https://www.brownsev.com/pdfs/new/wuling-eksion-phev-flyer.pdf","e":0}};
+  let coDetailTab = "score";
+  function setCoDetailTab(t) { coDetailTab = t; renderProfileBody(); }
+  function specSheetHTML(m) {
+    const ss = SPEC_SHEETS[m.Brand + "|" + m.Model];
+    const docIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>`;
+    if (!ss || !ss.u) return `<div class="sheet-empty">${docIco}<b>No spec sheet linked yet</b><p>Add this model's official spec sheet link to the spreadsheet to preview it here.</p></div>`;
+    const host = ss.u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+    const isPdf = /\.pdf(\?|#|$)/i.test(ss.u);
+    const head = `<div class="sheet-head"><div class="sheet-src"><span class="sheet-badge">${isPdf ? "PDF" : "Web"}</span><span>${host}</span></div>
+      <a class="sheet-open" href="${ss.u}" target="_blank" rel="noopener noreferrer">Open full size &#8599;</a></div>`;
+    if (!ss.e) return `<div class="sheet-empty">${docIco}<b>${host} doesn't allow previews here</b><p>Open the official spec sheet in a new tab.</p><a class="sheet-open" href="${ss.u}" target="_blank" rel="noopener noreferrer">Open spec sheet &#8599;</a></div>`;
+    const frame = isPdf
+      ? `<iframe src="${ss.u}#view=FitH" title="${m.Brand} ${m.Model} spec sheet" loading="lazy" referrerpolicy="no-referrer" onload="const l=this.parentNode.querySelector('.sheet-loading'); if (l) l.remove();"></iframe>`
+      : `<iframe src="${ss.u}" title="${m.Brand} ${m.Model} spec sheet" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" onload="const l=this.parentNode.querySelector('.sheet-loading'); if (l) l.remove();"></iframe>`;
+    return head + `<div class="sheet-frame"><div class="sheet-loading">Loading spec sheet&hellip;</div>${frame}</div>`;
+  }
+  function specFactsHTML(m) {
+    const f = (SPEC_SHEETS[m.Brand + "|" + m.Model] || {}).f;
+    if (!f) return "";
+    const pg = (u, p) => u + (p ? "#page=" + p : "");
+    return `<div class="spec-sec-hdr">From the official brochure</div>
+      ${f.specs.length ? `<div class="fact-grid">${f.specs.map(([k, v, u, p]) => `<a class="fact" href="${pg(u, p)}" target="_blank" rel="noopener noreferrer" title="Brochure page ${p}"><b>${v}</b><span>${k}</span></a>`).join("")}</div>` : ""}
+      ${f.feats.length ? `<div class="feat-chips">${f.feats.map(([k, u, p]) => `<a href="${pg(u, p)}" target="_blank" rel="noopener noreferrer" title="Brochure page ${p}">${k}</a>`).join("")}</div>` : ""}
+      <div class="fact-note">Extracted automatically from the distributor's brochure; click any item to see its page.</div>`;
+  }
+
   function renderProfileBody() {
     const c = companyProfiles[coIdx];
     const models = coModels();
@@ -5604,18 +5673,20 @@
                   <span class="co-model-score">${m.Feature_Score.toFixed(1)}<small class="${gap(m) >= 0 ? "up" : "down"}">${gap(m) >= 0 ? "+" : ""}${gap(m).toFixed(1)}</small></span>
                 </button>`).join("") || `<div class="co-empty">No ${coPt} models for this distributor.</div>`}
             </div>
-            ${sel ? `<div class="card co-model-detail">
+            ${sel ? `<div class="card co-model-detail ${coDetailTab === "sheet" ? "sheet-on" : ""}">
               ${modelPhotoHTML(sel)}
-              <div class="co-sub-h">Model scorecard</div>
               <div class="co-md-name">${sel.Brand} ${sel.Model}</div>
               <div class="co-md-row">
                 <div><b>LKR ${sel.Std_Price_Mn.toFixed(2)}M</b><span>Brand-new price</span></div>
                 <div><b>${sel.Feature_Score.toFixed(1)}</b><span>MECE score / 100</span></div>
                 <div><b class="${gap(sel) >= 0 ? "up" : "down"}">${gap(sel) >= 0 ? "+" : ""}${gap(sel).toFixed(1)}</b><span>vs. Value Frontier</span></div>
               </div>
-              ${pillars.map(([k, v]) => `<div class="co-pillar"><span>${k}</span><div class="track"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("")}
-              ${sel.Engine_Battery ? `
-                <div class="spec-sec-hdr">Official Technical Specifications</div>
+              <div class="md-tabs" role="tablist">${[["score", "Scorecard"], ["specs", "Specs"], ["sheet", "Spec sheet"]].map(([k, l]) => `<button class="${coDetailTab === k ? "active" : ""}" onclick="setCoDetailTab('${k}')">${l}</button>`).join("")}</div>
+              ${coDetailTab === "score" ? pillars.map(([k, v]) => `<div class="co-pillar"><span>${k}</span><div class="track"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("") : ""}
+              ${coDetailTab === "sheet" ? specSheetHTML(sel) : ""}
+              ${coDetailTab === "specs" ? specFactsHTML(sel) : ""}
+              ${coDetailTab === "specs" && sel.Engine_Battery ? `
+                <div class="spec-sec-hdr">Technical specifications</div>
                 <div class="spec-grid">
                   <div class="spec-cell"><div class="spec-k">Engine / Battery</div><div class="spec-v">${sel.Engine_Battery}</div></div>
                   <div class="spec-cell"><div class="spec-k">Power / Torque</div><div class="spec-v">${sel.Power_Torque}</div></div>
@@ -6473,7 +6544,7 @@
       ["Perodua", "United Motors"], ["Proton", "David Pieris"]] }
   ];
   const GM_NS = "http://www.w3.org/2000/svg";
-  let gmActive = null, gmAutoTimer = null, gmUserHold = false, gmTypeTimer = null, gmOrder = [];
+  let gmActive = null;
 
   function gmEl(tag, attrs, parent) {
     const e = document.createElementNS(GM_NS, tag);
@@ -6487,10 +6558,9 @@
   }
 
   function renderGlobalOriginMap() {
-    const arcsG = document.getElementById("gmArcs"), nodesG = document.getElementById("gmNodes");
+    const nodesG = document.getElementById("gmNodes");
     const hero = document.getElementById("globalOriginHero");
-    if (!arcsG || !nodesG || !hero) return;
-    arcsG.innerHTML = "";
+    if (!nodesG || !hero) return;
     nodesG.innerHTML = "";
     const total = currentData.length || 1;
     OEM_ORIGINS.forEach(o => {
@@ -6501,18 +6571,6 @@
     });
     const maxM = Math.max(1, ...OEM_ORIGINS.map(o => o.models));
     OEM_ORIGINS.forEach(o => {
-      const dist = Math.hypot(GM_COLOMBO.x - o.x, GM_COLOMBO.y - o.y);
-      const cx = (o.x + GM_COLOMBO.x) / 2, cy = Math.min(o.y, GM_COLOMBO.y) - dist * 0.3;
-      const d = `M${o.x},${o.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${GM_COLOMBO.x},${GM_COLOMBO.y}`;
-      gmEl("path", { d, class: "gm-arc", "data-hub": o.id }, arcsG);
-      gmEl("path", { d, id: "gmArc-" + o.id, class: "gm-arc-flow", "data-hub": o.id }, arcsG);
-      const n = o.models ? Math.max(1, Math.round(o.share * 7)) : 0;
-      const dur = 2.4 + dist / 240;
-      for (let i = 0; i < n; i++) {
-        const c = gmEl("circle", { r: 2.3, class: "gm-particle", "data-hub": o.id }, arcsG);
-        const am = gmEl("animateMotion", { dur: dur.toFixed(2) + "s", repeatCount: "indefinite", begin: (-(i * dur / n)).toFixed(2) + "s" }, c);
-        gmEl("mpath", { href: "#gmArc-" + o.id }, am);
-      }
       const r = 4 + 7.5 * Math.sqrt(o.models / maxM);
       const g = gmEl("g", { class: "gm-node", "data-hub": o.id, tabindex: "0", role: "button", "aria-label": `${o.name}: ${o.models} models` }, nodesG);
       gmEl("circle", { cx: o.x, cy: o.y, r: (r * 2.1).toFixed(1), class: "halo" }, g);
@@ -6520,68 +6578,55 @@
       gmEl("circle", { cx: o.x, cy: o.y, r: r.toFixed(1), class: "ring r2" }, g);
       gmEl("circle", { cx: o.x, cy: o.y, r: r.toFixed(1), class: "core" }, g);
       gmEl("circle", { cx: o.x, cy: o.y, r: Math.max(15, r * 2.2).toFixed(1), class: "hit" }, g);
-      g.addEventListener("mouseenter", () => { gmUserHold = true; gmFocus(o.id); });
-      g.addEventListener("click", () => { gmUserHold = true; gmFocus(o.id); });
-      g.addEventListener("focus", () => { gmUserHold = true; gmFocus(o.id); });
+      g.addEventListener("click", e => { e.stopPropagation(); gmFocus(o.id); });
       g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gmFocus(o.id); } });
     });
     if (!hero.dataset.gmBound) {
       hero.dataset.gmBound = "1";
-      hero.addEventListener("mouseleave", () => { gmUserHold = false; });
-      const card = document.getElementById("gmCard");
-      if (card) card.addEventListener("mouseenter", () => { gmUserHold = true; });
+      const svg = document.getElementById("gmSvg");
+      if (svg) svg.addEventListener("click", () => gmClear());
+      document.addEventListener("keydown", e => { if (e.key === "Escape") gmClear(); });
     }
     gmRenderStats();
-    gmOrder = [...OEM_ORIGINS].sort((a, b) => b.models - a.models).map(o => o.id);
-    gmFocus(gmOrder[0]);
-    clearInterval(gmAutoTimer);
-    gmAutoTimer = setInterval(() => {
-      if (gmUserHold || document.hidden || !hero.offsetParent) return;
-      const rc = hero.getBoundingClientRect();
-      if (rc.bottom < 80 || rc.top > window.innerHeight) return;
-      gmFocus(gmOrder[(gmOrder.indexOf(gmActive) + 1) % gmOrder.length]);
-    }, 4200);
+    gmClear();
+  }
+
+  function gmClear() {
+    gmActive = null;
+    const hero = document.getElementById("globalOriginHero");
+    if (hero) {
+      hero.classList.remove("has-focus");
+      hero.querySelectorAll(".gm-node").forEach(el => el.classList.remove("is-active"));
+    }
+    const card = document.getElementById("gmCard");
+    if (card) card.classList.remove("show");
   }
 
   function gmFocus(id) {
     const hero = document.getElementById("globalOriginHero");
     const o = OEM_ORIGINS.find(x => x.id === id);
     if (!o || !hero) return;
-    const same = gmActive === id;
+    if (gmActive === id) { gmClear(); return; }
     gmActive = id;
     hero.classList.add("has-focus");
-    hero.querySelectorAll("[data-hub]").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-hub") === id));
-    if (same) return;
+    hero.querySelectorAll(".gm-node").forEach(el => el.classList.toggle("is-active", el.getAttribute("data-hub") === id));
     const card = document.getElementById("gmCard");
-    if (card) {
-      const pct = Math.round(o.share * 100);
-      const shown = o.brands.slice(0, 10);
-      const logos = shown.map(b => `<button class="gmc-logo" title="${b[0]} · ${b[1]}" aria-label="${b[0]}, ${b[1]}" onclick="openCompanyByName('${b[0]}')">${gmLogo(b[0])}</button>`).join("");
-      const more = o.brands.length > shown.length ? `<span class="gmc-more">+${o.brands.length - shown.length}</span>` : "";
-      card.innerHTML = `<div class="gmc-name">${o.name}<small>to Colombo</small></div>
-        <div class="gmc-num"><b>${o.models}</b><span>${o.models === 1 ? "model" : "models"} &middot; ${pct}% of the line-up</span></div>
-        <div class="gmc-bar"><i></i></div>
-        <div class="gmc-logos">${logos}${more}</div>
-        <div class="gmc-meta">${o.brands.length} brands &middot; ${o.dists} ${o.dists === 1 ? "distributor" : "distributors"}</div>`;
-      card.classList.add("show");
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const bar = card.querySelector(".gmc-bar i");
-        if (bar) bar.style.width = Math.max(2, pct) + "%";
-      }));
-    }
-    gmType(`${o.name} \u2192 Colombo \u00B7 ${o.models} models`);
-  }
-
-  function gmType(txt) {
-    const el = document.querySelector("#gmTicker .t-v");
-    if (!el) return;
-    clearInterval(gmTypeTimer);
-    let i = 0;
-    el.textContent = "";
-    gmTypeTimer = setInterval(() => {
-      el.textContent = txt.slice(0, ++i);
-      if (i >= txt.length) clearInterval(gmTypeTimer);
-    }, 24);
+    if (!card) return;
+    const pct = Math.round(o.share * 100);
+    const shown = o.brands.slice(0, 10);
+    const logos = shown.map(b => `<button class="gmc-logo" title="${b[0]} · ${b[1]}" aria-label="${b[0]}, ${b[1]}" onclick="openCompanyByName('${b[0]}')">${gmLogo(b[0])}</button>`).join("");
+    const more = o.brands.length > shown.length ? `<span class="gmc-more">+${o.brands.length - shown.length}</span>` : "";
+    card.innerHTML = `<button class="gmc-close" onclick="gmClear()" aria-label="Close">&times;</button>
+      <div class="gmc-name">${o.name}</div>
+      <div class="gmc-num"><b>${o.models}</b><span>${o.models === 1 ? "model" : "models"} &middot; ${pct}% of the line-up</span></div>
+      <div class="gmc-bar"><i></i></div>
+      <div class="gmc-logos">${logos}${more}</div>
+      <div class="gmc-meta">${o.brands.length} brands &middot; ${o.dists} ${o.dists === 1 ? "distributor" : "distributors"}</div>`;
+    card.classList.add("show");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const bar = card.querySelector(".gmc-bar i");
+      if (bar) bar.style.width = Math.max(2, pct) + "%";
+    }));
   }
 
   function gmRenderStats() {
