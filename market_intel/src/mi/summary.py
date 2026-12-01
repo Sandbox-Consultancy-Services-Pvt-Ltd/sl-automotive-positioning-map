@@ -1,0 +1,177 @@
+"""Terminal report for `mi run`: what was found, fetched, extracted, duplicated, rejected and published.
+
+Everything here is derived from the DB / the objects the pipeline already produces; nothing is estimated. Functions return
+plain strings so they can be unit-tested; `Console` only decides what is printed (quiet / normal / verbose)."""
+import re
+import sys
+from collections import Counter
+
+STAGES = 6
+DOT = " · "
+
+
+def counts(d, order=None, skip_zero=True) -> str:
+    keys = order or sorted(d, key=lambda k: -d[k])
+    return DOT.join(f"{k} {d[k]}" for k in keys if d.get(k) or not skip_zero) or "none"
+
+
+def short_reason(r: str | None) -> str:
+    r = re.sub(r"^pattern\s*", "", r or "unknown")
+    r = re.sub(r"[\\^$()?]|\[\?&\]", "", r)
+    return r.strip("/ ")[:28] or "unknown"
+
+
+def is_file_event(event, reason) -> bool:
+    reason = reason or ""
+    return event in ("new_file", "updated_file") or reason.startswith("file") or bool(re.match(r"v\d+ ", reason))
+
+
+class Console:
+    """quiet: only warnings + final line | normal: one line per stage | verbose: also every per-URL outcome."""
+
+    def __init__(self, quiet=False, verbose=False, out=None):
+        self.quiet, self.verbose, self.out = quiet, verbose, out or sys.stdout
+
+    def say(self, text):
+        if not self.quiet:
+            print(text, file=self.out, flush=True)
+
+    def stage(self, n, name, scope, text):
+        self.say(f"[{n}/{STAGES}] {name:<8} {scope + '  ' if scope else ''}{text}")
+
+    def warn(self, text):
+        print(f"  ! {text}", file=self.out, flush=True)
+
+    def event(self, url, event, reason):
+        if self.verbose and event not in ("discovered_new",):
+            print(f"      {event:<13} {url}  {('(' + reason + ')') if reason else ''}", file=self.out, flush=True)
+
+    def final(self, text, ok=True, warnings=0):
+        print(text, file=self.out, flush=True)
+
+    # --- hooks used by the pretty console; no-ops here so plain/log output is unchanged
+    def header(self, text):
+        self.say("")
+        self.say(f"=== {text} ===")
+
+    def report(self, text):
+        print(text, file=self.out, flush=True)
+
+    def begin(self, label):
+        pass
+
+    def end(self):
+        pass
+
+    def progress(self, phase, done, total, url=""):
+        pass
+
+
+# ------------------------------------------------------------------ stage 1
+def discover_summary(con, sid, discovered, errors=()):
+    """-> (line, warnings)"""
+    methods = Counter(m for d in discovered for m in d.via.split(","))
+    multi = sum(1 for d in discovered if "," in d.via)
+    pdfs = sum(1 for d in discovered if d.kind == "pdf" or d.url.lower().split("?")[0].endswith(".pdf"))
+    excl = Counter(short_reason(r["exclude_reason"]) for r in con.execute(
+        "SELECT exclude_reason FROM source_pages WHERE source_id=? AND status='excluded'", (sid,)))
+    by = ", ".join(f"{m} {n}" for m, n in sorted(methods.items(), key=lambda x: -x[1])) or "no method returned anything"
+    line = f"{by} → {len(discovered)} unique URLs ({multi} found by >1 method, {pdfs} PDFs listed; more are found via page links)"
+    if excl:
+        line += f" · excluded {sum(excl.values())} ({', '.join(f'{k} {v}' for k, v in excl.most_common(3))})"
+    warns, na = [], []
+    for e in errors:   # a 404 on an optional entry point (no feed / not WordPress) is normal, not a problem
+        if "http 404" in e and e.startswith(("sitemap ", "rss ", "wp_rest types")):
+            na.append(e.split()[0].rstrip(":"))
+        else:
+            warns.append(f"discovery: {e}")
+    if na:
+        line += f" · not available: {', '.join(sorted(set(na)))}"
+    if not discovered:
+        warns.insert(0, "nothing discovered: no sitemap/feed/API answered and no seed URLs. Try `mi probe`, or add pages with `mi add-url`.")
+    return line, warns[:4]
+
+
+# ------------------------------------------------------------------ stage 2
+def fetch_summary(con, run_id, http_requests=None):
+    pages, files, removed = Counter(), Counter(), 0
+    for r in con.execute("SELECT event,reason FROM url_events WHERE run_id=?", (run_id,)):
+        e, why = r["event"], r["reason"]
+        if e in ("discovered_new", "excluded"):
+            continue
+        if e == "removed":
+            removed += 1
+        elif is_file_event(e, why):
+            files[{"new_file": "new", "updated_file": "updated", "skipped_dup": "duplicate"}.get(e, e)] += 1
+        else:
+            pages[{"skipped_dup": "duplicate"}.get(e, e)] += 1
+    order = ["new", "updated", "unchanged", "duplicate", "failed", "extract_failed"]
+    line = f"pages {counts(pages, order) if pages else 'none fetched'}  |  files {counts(files, order) if files else 'none'}"
+    if removed:
+        line += f"  |  removed {removed}"
+    if http_requests is not None:
+        line += f"  |  {http_requests} HTTP requests"
+    warns = []
+    total = sum(pages.values()) + sum(files.values())
+    failed = pages["failed"] + files["failed"]
+    if failed and total and failed / total > 0.1:
+        warns.append(f"{failed} of {total} fetches failed ({failed * 100 // total}%): see `mi report` / `url_events`; failed fetches never overwrite good data.")
+    return line, warns
+
+
+# ------------------------------------------------------------------ stage 3
+def extract_summary(con, sid):
+    cats = {r[0] or "general": r[1] for r in con.execute(
+        "SELECT category,COUNT(*) FROM source_pages WHERE source_id=? AND status='active' GROUP BY 1", (sid,))}
+    files = Counter()
+    for r in con.execute("SELECT extraction_status FROM dataset_files WHERE source_id=? AND is_current=1", (sid,)):
+        st = r[0] or "?"
+        files["duplicate" if st.startswith("duplicate_of") else st] += 1
+    recs = {r[0]: r[1] for r in con.execute("SELECT record_type,COUNT(*) FROM extracted_records WHERE source_id=? AND is_current=1 GROUP BY 1", (sid,))}
+    specs = con.execute("SELECT COUNT(*) FROM vehicle_specs WHERE source_id=? AND is_current=1", (sid,)).fetchone()[0]
+    if specs:
+        recs["specs"] = specs
+    pdf = f"{files.get('ok', 0)} with text" + (f" / {files['no_text_layer']} scanned (no text layer, needs OCR)" if files.get("no_text_layer") else "")
+    line = f"pages by type: {counts(cats)}  |  PDFs {sum(files.values())}: {pdf}  |  records: {counts(recs)}"
+    warns = []
+    if files.get("no_text_layer"):
+        warns.append(f"{files['no_text_layer']} PDF(s) have no text layer, so nothing was extracted from them (OCR not enabled).")
+    return line, warns
+
+
+# ------------------------------------------------------------------ stage 4
+def dedupe_summary(con, sid, discovered=None):
+    same = con.execute("SELECT COUNT(*) FROM document_aliases a JOIN source_pages p ON p.id=a.page_id WHERE p.source_id=?", (sid,)).fetchone()[0]
+    pdf = con.execute("SELECT COUNT(*) FROM dataset_files WHERE source_id=? AND is_current=1 AND extraction_status LIKE 'duplicate_of%'", (sid,)).fetchone()[0]
+    parts = {"same URL via several methods": sum(1 for d in discovered if "," in d.via) if discovered else None,
+             "pages with identical content at another URL": same, "identical PDFs": pdf}
+    return DOT.join(f"{k} {v}" for k, v in parts.items() if v is not None) + "  (each kept once; the alias is remembered)"
+
+
+# ------------------------------------------------------------------ stages 5-6 (global)
+def clean_summary(rep: dict):
+    """-> (line, warnings) from publish.build(report=...)."""
+    sp, pr = rep["spec_status"], []
+    dup = rep["specs_raw"] - rep["specs_rejected"] - rep["specs_out"]
+    bits = [f"specs {rep['specs_raw']}→{rep['specs_out']} ({max(dup, 0)} duplicates collapsed, {rep['specs_rejected']} rejected)",
+            f"prices {rep['prices_raw']}→{rep['prices_out']} ({rep['prices_rejected']} rejected, {rep['price_ranges']} ranges kept)"]
+    if rep["reject_reasons"]:
+        bits.append("rejected for: " + ", ".join(f"{k} {v}" for k, v in sorted(rep["reject_reasons"].items(), key=lambda x: -x[1])))
+    bits.append(f"spec conflicts {sp.get('conflict', 0)}, auto-resolved {sp.get('resolved', 0)}")
+    if rep["boilerplate_blanked"]:
+        bits.append(f"site-wide disclaimer removed ({rep['boilerplate_blanked']})")
+    warns = []
+    if sp.get("conflict"):
+        warns.append(f"{sp['conflict']} spec conflict(s) need a human decision: filter vehicle_specs_resolved.csv by status=conflict.")
+    if rep["vehicles_flagged"]:
+        warns.append(f"{rep['vehicles_flagged']} vehicle row(s) carry quality_flags (see datasets/README.md).")
+    return DOT.join(bits), warns
+
+
+def publish_summary(rep: dict, out_dir):
+    rows = rep["rows"]
+    names = {"vehicles.csv": "vehicles", "vehicle_specs_resolved.csv": "specs_resolved", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices",
+             "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files"}
+    line = f"{out_dir}  " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
+    ch = rep["changed_files"]
+    return line + ("  →  changed: " + ", ".join(ch) if ch else "  →  no changes (git diff will be empty)")

@@ -1,0 +1,140 @@
+"""inbox.txt -> sources.yaml.  The ONE place you dump what you found: URLs, company names, duplicates, junk, notes.
+
+Rules (so you never have to tidy the list):
+  * blank lines and `# comments` are ignored; emails and e-mail-like text are ignored
+  * a line with a web address -> that site; bare domains (abc.lk) work; the site root becomes the source
+  * a deeper link (a page or PDF) is kept as an extra URL of its site; every other path part is dropped
+  * the same site / page / name written twice, with or without www / http / trailing slash / tracking params, counts once
+  * a line with no address is a company NAME: looked up with Tavily; accepted only if the domain contains a word of the
+    name, otherwise reported as "needs a URL" (never guessed). Needs TAVILY_API_KEY.
+  * sites/names already registered are not added again
+Re-running is safe (idempotent): known entries are reported as known and nothing is searched twice."""
+import re
+from urllib.parse import urlsplit
+
+from mi import registry
+from mi.config import PROFILE_DIR, REGISTRY_PATH, RegistryError, _check_url, load_registry
+from mi.urlnorm import normalize
+
+_URL = re.compile(r"(?:https?://)?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d+)?(?:/[^\s,;<>\"']*)?", re.I)
+
+
+def host_key(url_or_host: str) -> str:
+    h = urlsplit(url_or_host if "//" in url_or_host else "//" + url_or_host).hostname or ""
+    return h.lower().removeprefix("www.")
+
+
+def parse(text: str):
+    """-> (entries, stats). entries: [('url', url, line_no) | ('name', text, line_no)] in file order, duplicates already removed."""
+    entries, seen, stats = [], set(), {"lines": 0, "duplicates": 0, "ignored": []}
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.split("#", 1)[0].strip().strip(",;")
+        if not line:
+            continue
+        stats["lines"] += 1
+        line = re.sub(r"\S+@\S+", " ", line).strip()                      # drop e-mail addresses
+        bad = [x for x in re.findall(r"([a-z][a-z0-9+.-]*)://", line, re.I) if x.lower() not in ("http", "https")]
+        if bad:
+            stats["ignored"].append((n, raw.strip()[:40], f"unsupported link type {bad[0]}://"))
+            continue
+        urls = [m.group(0).rstrip(".,;)") for m in _URL.finditer(line)]
+        if urls:
+            for u in urls:
+                u = u if u.lower().startswith(("http://", "https://")) else "https://" + u
+                nu = urlsplit(normalize(u))      # same page regardless of scheme, www, case, trailing slash, #fragment, tracking params
+                key = ("url", host_key(u), nu.path.rstrip("/"), nu.query)
+                if key in seen:
+                    stats["duplicates"] += 1
+                else:
+                    seen.add(key)
+                    entries.append(("url", u, n))
+        elif re.fullmatch(r"[\w&.' ()-]{3,60}", line) and re.search(r"[a-z]{3}", line, re.I):   # a plausible company name
+            key = ("name", re.sub(r"\s+", " ", line).lower())
+            if key in seen:
+                stats["duplicates"] += 1
+            else:
+                seen.add(key)
+                entries.append(("name", re.sub(r"\s+", " ", line), n))
+        else:
+            stats["ignored"].append((n, raw.strip()[:40], "not a website or a company name"))
+    return entries, stats
+
+
+def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company") -> dict:
+    """Apply an inbox to sources.yaml. Returns a report dict (see format_report)."""
+    path = path or REGISTRY_PATH
+    entries, st = parse(text)
+    rep = {"lines": st["lines"], "unique": len(entries), "duplicates": st["duplicates"], "ignored": list(st["ignored"]),
+           "new_sources": [], "new_urls": 0, "known": [], "unresolved": [], "names_resolved": []}
+
+    def cfgs():
+        return load_registry(path, profile_dir)
+
+    def known_hosts():
+        return {host_key(u): c["id"] for c in cfgs() for u in c["urls"] + c["extra_urls"]}
+
+    # 1) group web addresses by site
+    sites = {}
+    for kind_, val, n in entries:
+        if kind_ != "url":
+            continue
+        try:
+            _check_url(val, f"line {n}")
+        except RegistryError as e:
+            rep["ignored"].append((n, val[:40], str(e).split(": ", 1)[-1][:60]))
+            continue
+        p = urlsplit(val)
+        s = sites.setdefault(host_key(val), {"root": f"{p.scheme}://{p.netloc}/", "extras": []})
+        if p.path not in ("", "/"):
+            s["extras"].append(normalize(val))
+    for host, s in sites.items():
+        sid = known_hosts().get(host)
+        if sid:
+            rep["known"].append(sid)
+        else:
+            sid = registry.add_source(s["root"], kind=kind, path=path, profile_dir=profile_dir)
+            rep["new_sources"].append((sid, s["root"]))
+        for u in s["extras"]:
+            if registry.add_extra_url(sid, u, path, profile_dir):
+                rep["new_urls"] += 1
+    # 2) names
+    have_names = {c["name"].lower() for c in cfgs()} | {c["id"] for c in cfgs()}
+    for kind_, val, n in entries:
+        if kind_ != "name":
+            continue
+        if val.lower() in have_names:
+            rep["known"].append(val)
+            continue
+        if tavily is None or not tavily.enabled:
+            rep["unresolved"].append((val, "no TAVILY_API_KEY: add its website URL instead"))
+            continue
+        res = tavily.search(f"{val} official website Sri Lanka", max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
+        cands = registry.candidates_from_search(res, val)
+        top = next((c for c in cands if c["name_match"]), None)
+        if top is None:
+            rep["unresolved"].append((val, "no website whose domain matches the name: add its URL" + (f" (closest: {cands[0]['host']})" if cands else "")))
+        elif top["host"] in known_hosts():
+            rep["known"].append(f"{val} (= {known_hosts()[top['host']]})")
+        else:
+            sid = registry.add_source(top["url"], name=val, kind=kind, path=path, profile_dir=profile_dir)
+            rep["new_sources"].append((sid, top["url"]))
+            rep["names_resolved"].append((val, top["url"]))
+    return rep
+
+
+def format_report(rep: dict, inbox_name="inbox.txt") -> str:
+    out = [f"INBOX {inbox_name}: {rep['lines']} line(s) -> {rep['unique']} unique entr{'y' if rep['unique'] == 1 else 'ies'}"
+           + (f"  ({rep['duplicates']} duplicate(s) ignored)" if rep["duplicates"] else "")]
+    for sid, url in rep["new_sources"]:
+        out.append(f"  + new source  {sid:<24} {url}")
+    for name, url in rep["names_resolved"]:
+        out.append(f"      (name '{name}' -> {url})")
+    if rep["new_urls"]:
+        out.append(f"  + {rep['new_urls']} extra page/PDF URL(s) added")
+    if rep["known"]:
+        out.append(f"  = already known: {', '.join(dict.fromkeys(rep['known']))}")
+    for n, text, why in rep["ignored"]:
+        out.append(f"  - ignored line {n} '{text}': {why}")
+    for name, why in rep["unresolved"]:
+        out.append(f"  ? needs a URL: '{name}' ({why})")
+    return "\n".join(out)

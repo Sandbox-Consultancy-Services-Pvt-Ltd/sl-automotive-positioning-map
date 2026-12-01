@@ -28,6 +28,11 @@ def norm_ts(ts):
     return f"{m.group(1)}T{m.group(2)}" if m else ts[:19]
 
 
+def seeds(urls):
+    """Explicit URLs from the registry (`urls`/`extra_urls`): works for sites with no sitemap/REST/RSS and for one-off PDFs."""
+    return [Disc(normalize(u), "seeds", "pdf" if u.lower().split("?")[0].endswith(".pdf") else None) for u in urls]
+
+
 def sitemap(fetcher, base_url, errors, sitemap_url=None, depth=0):
     out = []
     start = sitemap_url or base_url.rstrip("/") + "/sitemap_index.xml"
@@ -106,7 +111,7 @@ def wp_rest(fetcher, base_url, errors, skip_types=SKIP_TYPES, per_page=100):
             sep = "&" if "?" in rb else "?"
             rr = fetcher.get(f"{api}/{rb}{sep}per_page={per_page}&page={page}&_fields={fields}")
             if not rr.ok:
-                if not (rr.status_code == 400 and page > 1):
+                if not (rr.status == 400 and page > 1):
                     errors.append(f"wp_rest {rb} p{page}: {rr.error}")
                 break
             if total is None:

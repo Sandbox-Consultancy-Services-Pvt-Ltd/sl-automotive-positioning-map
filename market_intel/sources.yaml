@@ -1,0 +1,22 @@
+# Registry of everything we collect from.  ONE place to add companies / websites / pages.
+#
+#   python -m mi sources                     list what is here
+#   python -m mi add https://example.lk/     add a website  (or:  python -m mi add "Company Name")
+#   python -m mi add-url <url> --source id   add one page / PDF to an existing source
+#   python -m mi run --source <id>           collect -> clean -> publish datasets/
+#
+# Fields:  id (unique, lowercase_underscore) | name | kind: official_company|distributor|marketplace|news
+#          urls: start URLs (first = site root) | extra_urls: one-off pages/PDFs found by hand
+#          extract: [vehicle] optional structured extractors | profile: optional tuning file in config/sources/<profile>.yaml
+#          brand | enabled (default true)
+#   NOTE: `name` is the database key and must be unique. Renaming a source later starts a fresh baseline and orphans its old history.
+sources:
+  - id: toyota_lk
+    name: Toyota Lanka
+    brand: Toyota
+    kind: official_company
+    urls:
+      - https://www.toyota.lk/
+    extract: [vehicle]
+    profile: toyota_lk
+    enabled: true

@@ -1,0 +1,4 @@
+# Tracked datasets are generated with LF endings so regenerating never creates whitespace-only diffs
+market_intel/datasets/*.csv text eol=lf
+market_intel/datasets/*.json text eol=lf
+market_intel/datasets/*.jsonl text eol=lf
