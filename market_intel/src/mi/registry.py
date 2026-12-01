@@ -7,7 +7,8 @@ from urllib.parse import urlsplit
 
 import yaml
 
-from mi.config import PROFILE_DIR, REGISTRY_PATH, RegistryError, load_registry
+from mi import config as _config
+from mi.config import PROFILE_DIR, REGISTRY_PATH, RegistryError, load_registry  # noqa: F401  (REGISTRY_PATH kept for backwards compatibility)
 from mi.urlnorm import normalize
 
 
@@ -29,7 +30,7 @@ def _entry_span(lines, sid):
 
 
 def _transaction(path, mutate, profile_dir=PROFILE_DIR):
-    path = Path(path or REGISTRY_PATH)
+    path = Path(path or _config.REGISTRY_PATH)
     original = path.read_text(encoding="utf-8")
     lines = original.splitlines()
     mutate(lines)
@@ -39,6 +40,20 @@ def _transaction(path, mutate, profile_dir=PROFILE_DIR):
     except Exception:
         path.write_text(original, encoding="utf-8", newline="\n")
         raise
+
+
+def set_field(sid, key, value, path=None, profile_dir=PROFILE_DIR):
+    """Set one scalar field of a source in the registry text, e.g. set_field('sathosamotorsplc_com', 'brand', 'Isuzu'). Re-validated like every edit."""
+    def mutate(lines):
+        s, e = _entry_span(lines, sid)
+        pad = " " * (len(lines[s]) - len(lines[s].lstrip()) + 2)
+        text = f"{pad}{key}: {json.dumps(value, ensure_ascii=False)}"
+        for i in range(s + 1, e):
+            if re.match(rf"^\s*{re.escape(key)}:", lines[i]):
+                lines[i] = text
+                return
+        lines.insert(e, text)
+    _transaction(path, mutate, profile_dir)
 
 
 def set_enabled(sid, enabled: bool, path=None, profile_dir=PROFILE_DIR):
@@ -56,7 +71,9 @@ def set_enabled(sid, enabled: bool, path=None, profile_dir=PROFILE_DIR):
 # ---------------------------------------------------------------- adding sources / URLs
 BLOCKED_HOSTS = ("facebook.com", "instagram.com", "linkedin.com", "youtube.com", "youtu.be", "twitter.com", "x.com", "tiktok.com",
                  "pinterest.com", "wikipedia.org", "whatsapp.com", "google.com", "bing.com",
-                 "riyasewana.com", "ikman.lk", "patpat.lk", "carsmart.lk", "motorguide.lk")   # social / reference / used-car sites
+                 "riyasewana.com", "ikman.lk", "patpat.lk", "carsmart.lk", "motorguide.lk",
+                 "tavily.com", "crunchbase.com", "zoominfo.com", "dnb.com", "bloomberg.com", "reuters.com", "glassdoor.com", "indeed.com",
+                 "yahoo.com", "forbes.com", "wikimedia.org")   # social / reference / company-database / used-car sites
 
 
 def id_from_url(url, taken=()):
@@ -73,9 +90,9 @@ def _same(a, b):
     return normalize(a) == normalize(b)
 
 
-def add_source(url, name=None, kind="official_company", brand=None, sid=None, scope=None, path=None, profile_dir=PROFILE_DIR):
+def add_source(url, name=None, kind="official_company", brand=None, sid=None, scope=None, crawl=False, path=None, profile_dir=PROFILE_DIR):
     """Append a new website to sources.yaml. Returns the new id. Refuses a site whose root is already registered."""
-    path = Path(path or REGISTRY_PATH)
+    path = Path(path or _config.REGISTRY_PATH)
     existing = load_registry(path, profile_dir)
     for c in existing:
         if any(_same(url, u) for u in c["urls"] + c["extra_urls"]):
@@ -94,9 +111,14 @@ def add_source(url, name=None, kind="official_company", brand=None, sid=None, sc
     lines += [f"    kind: {kind}", "    urls:", f"      - {json.dumps(url)}"]
     if scope:   # pages-only source: just the listed URLs, no site-wide discovery
         lines.append(f"    scope: {json.dumps(scope)}")
+        if crawl:   # crawl below the path (bounded by max_pages) instead of collecting only the listed pages
+            lines.append("    crawl: true")
     lines.append("    enabled: true")
 
     def mutate(ls):
+        for i, ln in enumerate(ls):
+            if re.match(r"^sources:\s*\[\s*\]\s*(#.*)?$", ln):      # an empty inline list cannot be followed by items
+                ls[i] = "sources:"
         while ls and not ls[-1].strip():
             ls.pop()
         ls.extend(lines)
@@ -106,7 +128,7 @@ def add_source(url, name=None, kind="official_company", brand=None, sid=None, sc
 
 def add_extra_url(sid, url, path=None, profile_dir=PROFILE_DIR):
     """Add one page/PDF to a source's extra_urls. Returns False if it is already registered (no change)."""
-    path = Path(path or REGISTRY_PATH)
+    path = Path(path or _config.REGISTRY_PATH)
     cfg = next((c for c in load_registry(path, profile_dir) if c["id"] == sid), None)
     if cfg is None:
         raise RegistryError(f"unknown source '{sid}'")
@@ -137,7 +159,8 @@ def add_extra_url(sid, url, path=None, profile_dir=PROFILE_DIR):
 
 def candidates_from_search(results, name, limit=5):
     """Rank Tavily search results into distinct candidate websites (site root + why), dropping social/used-car/reference hosts."""
-    toks = [t for t in re.split(r"\W+", name.lower()) if len(t) > 2 and t not in ("lanka", "motors", "private", "limited", "ltd", "pvt", "sri")]
+    toks = [t for t in re.split(r"\W+", name.lower()) if len(t) > 2 and t not in ("lanka", "motors", "motor", "private", "limited", "ltd", "pvt", "sri", "corporation", "corp", "company", "group", "holdings",
+                                                                                      "automobile", "automobiles", "automotive", "automakers", "industries", "inc", "global", "the")]
     best = {}
     for r in results:
         p = urlsplit(r.get("url") or "")

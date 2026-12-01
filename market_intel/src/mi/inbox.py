@@ -13,7 +13,8 @@ import re
 from urllib.parse import urlsplit
 
 from mi import registry
-from mi.config import PROFILE_DIR, REGISTRY_PATH, RegistryError, _check_url, load_registry
+from mi import config as _config
+from mi.config import PROFILE_DIR, RegistryError, _check_url, load_registry
 from mi.urlnorm import normalize
 
 _URL = re.compile(r"(?:https?://)?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d+)?(?:/[^\s,;<>\"']*)?", re.I)
@@ -52,7 +53,7 @@ def parse(text: str):
                 else:
                     seen.add(key)
                     entries.append(("url", u, n))
-        elif re.fullmatch(r"[\w&.' ()-]{3,60}", line) and re.search(r"[a-z]{3}", line, re.I):   # a plausible company name
+        elif re.fullmatch(r"(?:[^\W_]|[&.' ()-]){3,60}", line) and re.search(r"[a-z]{3}", line, re.I):   # a plausible company name (no underscores: "Spec_Sheet_URL" is a column header)
             key = ("name", re.sub(r"\s+", " ", line).lower())
             if key in seen:
                 stats["duplicates"] += 1
@@ -78,9 +79,14 @@ def _common_dir(urls) -> str:
     return "/" + "/".join(common) + ("/" if common else "")
 
 
-def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company") -> dict:
+<<<<<<< HEAD
+def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company", no_tavily_reason=None,
+         local=True, crawl_scoped=False) -> dict:
+=======
+def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="official_company", no_tavily_reason=None) -> dict:
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     """Apply an inbox to sources.yaml. Returns a report dict (see format_report)."""
-    path = path or REGISTRY_PATH
+    path = path or _config.REGISTRY_PATH
     entries, st = parse(text)
     rep = {"lines": st["lines"], "unique": len(entries), "duplicates": st["duplicates"], "ignored": list(st["ignored"]),
            "new_sources": [], "new_urls": 0, "known": [], "unresolved": [], "names_resolved": []}
@@ -111,10 +117,10 @@ def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="offic
     def new_source(url, host, scope=None):
         name = st["labels"].get(host)
         try:
-            return registry.add_source(url, name=name, kind=kind, scope=scope, path=path, profile_dir=profile_dir)
+            return registry.add_source(url, name=name, kind=kind, scope=scope, crawl=bool(scope and crawl_scoped), path=path, profile_dir=profile_dir)
         except RegistryError as e:
             if name and "same name" in str(e):          # two sites with the same label: fall back to a name from the domain
-                return registry.add_source(url, kind=kind, scope=scope, path=path, profile_dir=profile_dir)
+                return registry.add_source(url, kind=kind, scope=scope, crawl=bool(scope and crawl_scoped), path=path, profile_dir=profile_dir)
             raise
 
     for host, s in sites.items():
@@ -129,7 +135,7 @@ def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="offic
             else:
                 # only deep links were listed: collect JUST those pages (never the whole, possibly global, site)
                 sid = new_source(pages[0], host, scope=_common_dir(pages))
-                rep["new_sources"].append((sid, pages[0] + "   [only the listed pages]"))
+                rep["new_sources"].append((sid, pages[0] + ("   [crawl below this path]" if crawl_scoped else "   [only the listed pages]")))
                 pages = pages[1:]
             for u in pages:
                 if registry.add_extra_url(sid, u, path, profile_dir):
@@ -145,13 +151,13 @@ def sync(text: str, path=None, profile_dir=PROFILE_DIR, tavily=None, kind="offic
             rep["known"].append(val)
             continue
         if tavily is None or not tavily.enabled:
-            rep["unresolved"].append((val, "no TAVILY_API_KEY: add its website URL instead"))
+            rep["unresolved"].append((val, no_tavily_reason or "no TAVILY_API_KEY: add its website URL instead"))
             continue
-        res = tavily.search(f"{val} official website Sri Lanka", max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
+        res = tavily.search(f"{val} official website" + (" Sri Lanka" if local else " global"), max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
         cands = registry.candidates_from_search(res, val)
-        top = next((c for c in cands if c["name_match"] and c["sl_match"]), None)      # domain has a word of the name AND it is Sri Lankan
+        top = next((c for c in cands if c["name_match"] and (c["sl_match"] or not local)), None)      # domain has a word of the name (AND is Sri Lankan, for the local track)
         if top is None:
-            rep["unresolved"].append((val, "no Sri Lankan website whose domain matches the name: add its URL" + (f" (closest: {cands[0]['host']})" if cands else "")))
+            rep["unresolved"].append((val, ("no Sri Lankan website" if local else "no website") + " whose domain matches the name: add its URL" + (f" (closest: {cands[0]['host']})" if cands else "")))
         elif top["host"] in known_hosts():
             rep["known"].append(f"{val} (= {known_hosts()[top['host']]})")
         else:

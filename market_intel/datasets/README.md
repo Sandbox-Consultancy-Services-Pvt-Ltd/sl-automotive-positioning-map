@@ -1,3 +1,13 @@
+# datasets/: published data (committed, generated)
+
+Two independent tracks, each in its own folder, never mixed: `distributors/` (local dealers and brand sites in Sri Lanka) and `manufacturers/` (the global makers).
+**Start with [CATALOG.md](CATALOG.md)**: a generated map of every file, row count and source. Everything below applies to each track folder.
+Do not edit any of it by hand: run `python -m mi go` (distributors) or `python -m mi go --track manufacturers`.
+
+`sources.csv` (one row per registered source): `source_id, name, kind, group, country, brands_declared` (from the registry), `brands_found` (brands of the vehicle pages
+actually found), `website, enabled, pages, files, vehicles, spec_rows, price_rows` (what is published for it, so sources with no data stand out).
+
+---
 # datasets/ — what the collector has found (committed, ~150 KB)
 
 Cleaned, deterministic snapshot of the local collector DB. **Generated — don't edit by hand**; run
@@ -30,6 +40,12 @@ so two sources disagreeing about the same model show up as a `conflict`.
 - `agreed` – every source gives the same value.
 - `resolved` – values differ; one has strictly higher confidence / more sources. **Check `alternatives`: different trims often differ legitimately.**
 - `conflict` – tie; `value_text` is intentionally blank, candidates are in `alternatives`. Needs a human decision.
+
+## Spec keys
+Numeric specs: `engine_displacement_cc`, `engine_displacement_l`, `power_kw` (motor/engine), `power_hp`, `torque_nm`, `battery_kwh`, `range_km`, `charging_kw`
+(on-board / DC charger rating, kept apart from motor power), `fuel_tank_l`, `seating_capacity`, `transmission_speeds`, `airbags`, `display_inch`, `wheel_inch`;
+yes/no features are `feature:<name>`. Vehicles, specs and prices are detected automatically for every source (GUIDE.md section 4b); `vehicles.price` is only
+filled when the page states a price.
 
 ## Known data caveats
 - `vehicles.quality_flags = slug_model_mismatch`: toyota.lk's `/vehicle-model/ace/` page is itself titled "HIACE", so that row is keyed

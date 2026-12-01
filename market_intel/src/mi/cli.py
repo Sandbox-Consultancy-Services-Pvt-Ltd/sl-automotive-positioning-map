@@ -7,7 +7,10 @@ from pathlib import Path
 
 from mi import report
 from mi.config import RegistryError, get_source, load_registry
+from mi import tracks
+from mi.catalog import write_catalog
 from mi.db import connect
+from mi.envfile import load_env_file
 from mi.pipeline import Pipeline, RunLocked
 from mi.runner import make_fetcher
 from mi.ui import make_console
@@ -16,13 +19,26 @@ from mi.tavily import Tavily
 ROOT = Path(__file__).resolve().parents[2]  # market_intel/
 
 
+ENV_STATUS = {"found": False, "set": [], "empty": []}
+
+
 def load_env():
-    env = ROOT / ".env"
-    if env.exists():
-        for ln in env.read_text(encoding="utf-8").splitlines():
-            if "=" in ln and not ln.lstrip().startswith("#"):
-                k, v = ln.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip())
+    """Fill os.environ from market_intel/.env (tolerant of BOM, quotes, `export`, empty shell variables). See envfile.py."""
+    ENV_STATUS.update(load_env_file(ROOT / ".env"))
+
+
+def tavily_status(enabled: bool) -> str:
+    """One line telling the user whether Tavily is usable and, if not, exactly where we looked (never prints the key)."""
+    if enabled:
+        return "Tavily: API key found (company names can be looked up)"
+    where = ROOT / ".env"
+    if not ENV_STATUS["found"]:
+        why = f"{where} does not exist"
+    elif "TAVILY_API_KEY" in ENV_STATUS["empty"]:
+        why = f"TAVILY_API_KEY in {where} has no value"
+    else:
+        why = f"no TAVILY_API_KEY line in {where}"
+    return f"Tavily: NO API key found ({why}; shell variable also unset). Websites work without it; company names need it."
 
 
 def run_once(cfg, db_path, kind):
@@ -45,7 +61,7 @@ def default_source():
 
 def data_cmd(a):
     """Commands on the shared datasets/ folder (all sources): qa, publish, check, fetch-files."""
-    from mi.datasets.publish import build, check
+    from mi.datasets.publish import build, check, collected_here
     from mi.datasets.qa import run_qa
     from mi.datasets.restore import fetch_files
     reg = load_registry()
@@ -54,8 +70,17 @@ def data_cmd(a):
     elif a.cmd == "publish":     # raw DB -> QA -> cleaned, deterministic CSVs in datasets/ (the folder that is committed)
         con = connect(a.db)
         print("qa:", run_qa(con))
-        print("published:", build(con, a.out, source_name=", ".join(c["name"] for c in reg), with_text=a.with_text,
-                                  ids_by_name={c["name"]: c["id"] for c in reg}))
+        ids_by_name = {c["name"]: c["id"] for c in reg}
+        print("published:", build(con, a.out, source_name=", ".join(c["name"] for c in reg), with_text=a.with_text, ids_by_name=ids_by_name,
+<<<<<<< HEAD
+                                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}, sources_meta=reg))
+        if Path(a.out).name in tracks.TRACKS:
+            write_catalog(Path(a.out).parent)
+    elif a.cmd == "catalog":
+        print("written:", write_catalog(Path(a.out).parent))
+=======
+                                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}))
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     elif a.cmd == "check":
         problems = check(a.out)
         print("; ".join(problems) if problems else "datasets/ matches MANIFEST.json")
@@ -101,10 +126,22 @@ def go_cmd(a):
         raise RegistryError(f"{path} not found: create it and list websites / company names, one per line")
     con = connect(a.db)
     tav = Tavily(con)
-    rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind)
+    verdict, vmsg = tav.verify() if tav.enabled else (False, tavily_status(False))
+    if verdict is False:
+        tav.key = ""                                   # rejected or missing: do not waste calls on it this run
+    rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind,
+<<<<<<< HEAD
+                     no_tavily_reason=vmsg if verdict is False else None, local=a.tr.local, crawl_scoped=a.tr.crawl_scoped)
+=======
+                     no_tavily_reason=vmsg if verdict is False else None)
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     console = make_console(a.quiet, a.verbose, a.plain)
     if not a.quiet:
         console.report(inbox.format_report(rep, path.name))
+        console.say(vmsg)
+    elif verdict is False:
+        console.warn(vmsg)
+    a.announced_tavily = True
     a.all = True
     return run_cmd(a, console)
 
@@ -120,6 +157,8 @@ def run_cmd(a, console=None):
             raise RegistryError("no enabled sources; add one with: python -m mi add https://site.lk/")
     else:
         cfgs = [get_source(a.source or default_source())]
+    for c in cfgs:
+        c["limit"] = a.limit
     if a.dry_run:                                   # look, don't collect
         for c in cfgs:
             f = make_fetcher(c)
@@ -128,7 +167,7 @@ def run_cmd(a, console=None):
             finally:
                 f.close()
         return 0
-    res = run_sources(cfgs, a.db, a.out, console, with_text=a.with_text)
+    res = run_sources(cfgs, a.db, a.out, console, with_text=a.with_text, announced_tavily=getattr(a, "announced_tavily", False))
     return 0 if res["ok"] else 1
 
 
@@ -205,7 +244,7 @@ def resolve_name(a):
     tav = Tavily(con)
     if not tav.enabled:
         raise RegistryError("looking up a name needs TAVILY_API_KEY in .env; or pass the website URL instead: python -m mi add https://site.lk/")
-    res = tav.search(f"{a.target} official website Sri Lanka", max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
+    res = tav.search(f"{a.target} official website" + (" Sri Lanka" if a.tr.local else " global"), max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
     cands = registry.candidates_from_search(res, a.target)
     if not cands:
         print(f"no candidate websites found for '{a.target}'. Pass the URL instead: python -m mi add https://...")
@@ -227,6 +266,15 @@ def resolve_name(a):
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except KeyboardInterrupt:
+        print(file=sys.stderr)
+        print("Stopped (Ctrl+C). Nothing was published; the run is recorded as interrupted. Run the same command again to continue.", file=sys.stderr)
+        return 130
+
+
+def _main(argv=None):
     for stream in (sys.stdout, sys.stderr):   # Windows consoles default to cp1252 and would crash on the arrows/dots used in reports
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -235,23 +283,28 @@ def main(argv=None):
     load_env()
     ap = argparse.ArgumentParser(prog="mi")
     ap.add_argument("cmd", choices=["baseline", "monitor", "report", "audit", "schedule", "specs", "prices", "qa", "publish", "check", "fetch-files",
-                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go"])
+                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog"])
     ap.add_argument("target", nargs="?", help="enable/disable: source id | add: URL or company name | add-url: URL")
     ap.add_argument("--name", help="add: display name")
-    ap.add_argument("--kind", default="official_company", help="add: official_company|distributor|marketplace|news")
-    ap.add_argument("--inbox", default=str(ROOT / "inbox.txt"), help="go: the list of websites/names to collect from")
+    ap.add_argument("--track", default=tracks.DEFAULT, help="which pipeline: " + " | ".join(tracks.TRACKS) + " (each has its own list, database and datasets folder)")
+    ap.add_argument("--kind", default=None, help="add: official_company|distributor|manufacturer|marketplace|news (default: the track's kind)")
+    ap.add_argument("--inbox", default=None, help="go: the list of websites/names to collect from (default: the track's inbox)")
     ap.add_argument("--all", action="store_true", help="run: every enabled source in sources.yaml")
     ap.add_argument("--dry-run", action="store_true", help="run: probe only, collect nothing")
+    ap.add_argument("--limit", type=int, metavar="N", help="run/go: TEST MODE, process at most N pages and N files per source")
     ap.add_argument("--plain", action="store_true", help="run/go: plain text output (no colours, bars or spinners)")
     ap.add_argument("-q", "--quiet", action="store_true", help="run: warnings + final line only")
     ap.add_argument("-v", "--verbose", action="store_true", help="run: also print every URL outcome")
     ap.add_argument("--yes", type=int, metavar="N", help="add <name>: accept candidate N without prompting")
     ap.add_argument("--source", default=None, help="registry id from sources.yaml (default: the only enabled source)")
-    ap.add_argument("--db", default=str(ROOT / "data/mi.sqlite"))
-    ap.add_argument("--out", default=str(ROOT / "datasets"), help="publish/check/fetch-files: tracked datasets folder")
+    ap.add_argument("--db", default=None, help="database file (default: the track's)")
+    ap.add_argument("--out", default=None, help="publish/check/fetch-files: tracked datasets folder (default: the track's)")
     ap.add_argument("--with-text", action="store_true", help="publish: also write page_text.jsonl (~0.4 MB, off by default)")
     a = ap.parse_args(argv)
     try:
+        paths = tracks.activate(a.track)                 # selects this track's registry; fills the defaults below
+        a.tr = paths["track"]
+        a.db, a.out, a.inbox, a.kind = a.db or str(paths["db"]), a.out or str(paths["out"]), a.inbox or str(paths["inbox"]), a.kind or a.tr.kind
         if a.cmd in ("sources", "enable", "disable", "status"):
             return registry_cmd(a)
         if a.cmd == "go":
@@ -260,7 +313,7 @@ def main(argv=None):
             return run_cmd(a)
         if a.cmd == "schedule":
             return schedule_cmd(a)
-        if a.cmd in ("qa", "publish", "check", "fetch-files"):
+        if a.cmd in ("qa", "publish", "check", "fetch-files", "catalog"):
             return data_cmd(a)
         if a.cmd in ("add", "add-url"):
             return add_cmd(a)

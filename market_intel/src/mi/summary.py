@@ -4,6 +4,7 @@ Everything here is derived from the DB / the objects the pipeline already produc
 plain strings so they can be unit-tested; `Console` only decides what is printed (quiet / normal / verbose)."""
 import re
 import sys
+from urllib.parse import urlsplit
 from collections import Counter
 
 STAGES = 6
@@ -66,9 +67,12 @@ class Console:
     def progress(self, phase, done, total, url=""):
         pass
 
+    def note(self, text):
+        pass
+
 
 # ------------------------------------------------------------------ stage 1
-def discover_summary(con, sid, discovered, errors=()):
+def discover_summary(con, sid, discovered, errors=(), expects_more=False):
     """-> (line, warnings)"""
     methods = Counter(m for d in discovered for m in d.via.split(","))
     multi = sum(1 for d in discovered if "," in d.via)
@@ -81,26 +85,35 @@ def discover_summary(con, sid, discovered, errors=()):
         line += f" · excluded {sum(excl.values())} ({', '.join(f'{k} {v}' for k, v in excl.most_common(3))})"
     warns, na = [], []
     for e in errors:   # a 404 on an optional entry point (no feed / not WordPress) is normal, not a problem
-        if "http 404" in e and e.startswith(("sitemap ", "rss ", "wp_rest types")):
-            na.append(e.split()[0].rstrip(":"))
+        if re.search(r"http (401|403|404)", e) and e.startswith(("sitemap ", "rss ", "wp_rest")):
+            na.append("wp_rest (some private post types)" if e.startswith("wp_rest") and not e.startswith("wp_rest types") else e.split()[0].rstrip(":"))
         else:
             warns.append(f"discovery: {e}")
     if na:
         line += f" · not available: {', '.join(sorted(set(na)))}"
     if not discovered:
         warns.insert(0, "nothing discovered: no sitemap/feed/API answered and no seed URLs. Try `mi probe`, or add pages with `mi add-url`.")
+    elif expects_more and len(discovered) <= 3:
+        warns.insert(0, f"only {len(discovered)} URL(s) found although the whole site was searched: it is probably a JavaScript app or blocks crawlers. "
+                        "A valid TAVILY_API_KEY can map and extract such sites; otherwise list its key pages by hand.")
     return line, warns[:4]
 
 
 # ------------------------------------------------------------------ stage 2
+<<<<<<< HEAD
+def fetch_summary(con, run_id, http_requests=None, deferred=0):
+=======
 def fetch_summary(con, run_id, http_requests=None):
-    pages, files, removed = Counter(), Counter(), 0
-    for r in con.execute("SELECT event,reason FROM url_events WHERE run_id=?", (run_id,)):
-        e, why = r["event"], r["reason"]
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
+    pages, files, removed, robots = Counter(), Counter(), 0, Counter()
+    for r in con.execute("SELECT event,reason,url FROM url_events WHERE run_id=?", (run_id,)):
+        e, why, url = r["event"], r["reason"], r["url"]
         if e in ("discovered_new", "excluded"):
             continue
         if e == "removed":
             removed += 1
+        elif "blocked by robots.txt" in (why or ""):
+            robots[urlsplit(url).hostname or "?"] += 1
         elif is_file_event(e, why):
             files[{"new_file": "new", "updated_file": "updated", "skipped_dup": "duplicate"}.get(e, e)] += 1
         else:
@@ -109,9 +122,19 @@ def fetch_summary(con, run_id, http_requests=None):
     line = f"pages {counts(pages, order) if pages else 'none fetched'}  |  files {counts(files, order) if files else 'none'}"
     if removed:
         line += f"  |  removed {removed}"
+    if robots:
+        line += f"  |  blocked by robots.txt {sum(robots.values())}"
+<<<<<<< HEAD
+    if deferred:
+        line += f"  |  deferred by crawl budget {deferred}"
+=======
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
     if http_requests is not None:
         line += f"  |  {http_requests} HTTP requests"
     warns = []
+    if robots:
+        warns.append(f"{sum(robots.values())} URL(s) were not downloaded because the site's robots.txt forbids bots "
+                     f"({', '.join(f'{h} {n}' for h, n in robots.most_common(3))}). We respect robots.txt; ask the site owner or add the data by hand.")
     total = sum(pages.values()) + sum(files.values())
     failed = pages["failed"] + files["failed"]
     if failed and total and failed / total > 0.1:
@@ -120,7 +143,7 @@ def fetch_summary(con, run_id, http_requests=None):
 
 
 # ------------------------------------------------------------------ stage 3
-def extract_summary(con, sid):
+def extract_summary(con, sid, spec_stats=None):
     cats = {r[0] or "general": r[1] for r in con.execute(
         "SELECT category,COUNT(*) FROM source_pages WHERE source_id=? AND status='active' GROUP BY 1", (sid,))}
     files = Counter()
@@ -134,6 +157,19 @@ def extract_summary(con, sid):
     pdf = f"{files.get('ok', 0)} with text" + (f" / {files['no_text_layer']} scanned (no text layer, needs OCR)" if files.get("no_text_layer") else "")
     line = f"pages by type: {counts(cats)}  |  PDFs {sum(files.values())}: {pdf}  |  records: {counts(recs)}"
     warns = []
+<<<<<<< HEAD
+    if spec_stats and recs.get("vehicle"):   # brochure matching only means something for a source that has vehicle pages
+=======
+    if spec_stats:
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
+        line += f"  |  brochures matched to a model: {spec_stats['files']}" + (f", NOT matched: {spec_stats['unmapped']}" if spec_stats["unmapped"] else "")
+        if spec_stats["unmapped"]:
+            warns.append(f"{spec_stats['unmapped']} brochure PDF(s) could not be matched to a vehicle page, so no specs were taken from them "
+                         "(add the model page to the inbox, or the file name must contain the model name).")
+    vehicles = recs.get("vehicle", 0)
+    pages_n = sum(cats.values())
+    if "vehicle" not in recs and pages_n >= 20:
+        warns.append(f"{pages_n} pages collected but no vehicle pages recognised: this site may list specs only inside PDFs or JavaScript widgets.")
     if files.get("no_text_layer"):
         warns.append(f"{files['no_text_layer']} PDF(s) have no text layer, so nothing was extracted from them (OCR not enabled).")
     return line, warns
@@ -161,6 +197,9 @@ def clean_summary(rep: dict):
     if rep["boilerplate_blanked"]:
         bits.append(f"site-wide disclaimer removed ({rep['boilerplate_blanked']})")
     warns = []
+    for name, old, new in rep.get("shrunk", []):
+        warns.append(f"{name} shrank from {old} to {new} rows. If that is not intended, this machine probably has an incomplete database: "
+                     "rows of sources it did not collect are kept, but its own sources lost data.")
     if sp.get("conflict"):
         warns.append(f"{sp['conflict']} spec conflict(s) need a human decision: filter vehicle_specs_resolved.csv by status=conflict.")
     if rep["vehicles_flagged"]:
@@ -171,7 +210,10 @@ def clean_summary(rep: dict):
 def publish_summary(rep: dict, out_dir):
     rows = rep["rows"]
     names = {"vehicles.csv": "vehicles", "vehicle_specs_resolved.csv": "specs_resolved", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices",
-             "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files"}
+             "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files", "sources.csv": "sources"}
     line = f"{out_dir}  " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
+    kept = {k[:-4]: v for k, v in (rep.get("carried") or {}).items() if v}
+    if kept:
+        line += "  |  kept as committed (sources not collected on this machine): " + DOT.join(f"{k} {v}" for k, v in kept.items())
     ch = rep["changed_files"]
     return line + ("  →  changed: " + ", ".join(ch) if ch else "  →  no changes (git diff will be empty)")

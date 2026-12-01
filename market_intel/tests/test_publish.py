@@ -129,7 +129,11 @@ def test_rows_carry_registry_source_id_across_two_sources(con, tmp_path):
     specs = {r["model_key"]: r["source_id"] for r in rows(tmp_path / "vehicle_specs.csv")}
     pages = {r["url"]: r["source_id"] for r in rows(tmp_path / "pages_index.csv")}
     assert specs == {"m1": "acme_lk", "m2": "beta_lk"} and set(pages.values()) == {"acme_lk", "beta_lk"}
-    assert json.loads((tmp_path / "MANIFEST.json").read_text())["schema_version"] == 2
+<<<<<<< HEAD
+    assert json.loads((tmp_path / "MANIFEST.json").read_text())["schema_version"] == 4
+=======
+    assert json.loads((tmp_path / "MANIFEST.json").read_text())["schema_version"] == 3
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
 
 
 def test_fetch_files_can_be_limited_to_one_source(tmp_path):
@@ -145,3 +149,14 @@ def test_fetch_files_can_be_limited_to_one_source(tmp_path):
                 transport=httpx.MockTransport(lambda r: httpx.Response(404) if r.url.path == "/robots.txt" else httpx.Response(200, content=body)))
     s = fetch_files(f, m, tmp_path / "files", log=lambda *_: None, source_id="acme_lk")
     assert s["downloaded"] == 1 and s["failed"] == 0                    # beta's file (other domain) was never attempted
+
+
+def test_slug_flag_accepts_brand_prefixed_slugs_but_still_catches_a_wrong_page_title(con, tmp_path):
+    cases = [("BYD", "ATTO 1 (Dynamic)", "byd-atto-1-dynamic"), ("BYD", "DOLPHIN (Dynamic-49)", "byd-dolphin-dynamic-49"), ("Kia", "Seltos", "seltos-2026"),
+             ("Toyota", "Hiace", "ace")]                                      # the real toyota.lk case: the /ace/ page is titled HIACE
+    for brand, model, slug_ in cases:
+        con.execute("INSERT INTO extracted_records(record_type,payload,source_url,retrieved_at,is_current) VALUES('vehicle',?,?,?,1)",
+                    (json.dumps({"brand": brand, "model": model, "description": ""}), f"https://s.lk/product/{slug_}/", "2026-01-01T00:00:00Z"))
+    build(con, tmp_path)
+    flags = {r["model"]: r["quality_flags"] for r in rows(tmp_path / "vehicles.csv")}
+    assert flags == {"ATTO 1 (Dynamic)": "", "DOLPHIN (Dynamic-49)": "", "Seltos": "", "Hiace": "slug_model_mismatch"}

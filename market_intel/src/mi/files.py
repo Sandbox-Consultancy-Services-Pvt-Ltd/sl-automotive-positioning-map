@@ -10,7 +10,7 @@ from mi.db import now
 DOC_TYPES = [
     ("brochure", r"brochure|catalog|leaflet|e-brochure"),
     ("warranty", r"warranty"),
-    ("report", r"annual|report|financial"),
+    ("report", r"annual|report|financial|integrated|sustainab|factbook|fact-book|esg|results|presentation|earnings|investor"),
     ("technical", r"spec|technical|manual|datasheet|data-sheet"),
     ("form", r"form|application|t&c|terms|consent|enquiry"),
 ]

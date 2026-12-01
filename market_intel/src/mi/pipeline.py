@@ -16,6 +16,11 @@ from mi.db import now
 from mi.extract import extract_vehicle, record_hash
 from mi.safety import host_allowed
 from mi.urlnorm import normalize
+<<<<<<< HEAD
+from mi import vehicle_auto
+=======
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
+from mi.vehicle_auto import extract_vehicle_auto
 
 STALE_RUN_HOURS = 2
 
@@ -99,6 +104,7 @@ class Pipeline:
     # ---------- main ----------
     def run(self) -> dict:
         self.sid = self._source_id()
+        self.reextract = self._extractor_outdated()
         self._acquire()
         status, stats = "ok", {}
         try:
@@ -117,8 +123,17 @@ class Pipeline:
                 status = "failed"
             if status == "ok":
                 self.con.execute("UPDATE sources SET last_success_at=? WHERE id=?", (now(), self.sid))
-        except Exception as e:  # keep lock table clean even on bugs
-            status, stats = "failed", {"error": f"{type(e).__name__}: {e}"}
+<<<<<<< HEAD
+                # A source that was up to date (or brand new) is simply recorded. One that was outdated is recorded only after a COMPLETE pass
+                # (no --limit, nothing deferred by the crawl budget), otherwise some stored pages would still carry the old extraction.
+                if "*" in (self.cfg.get("extractors") or {}) and (not self.reextract or (not self.cfg.get("limit") and not self.budget_deferred)):
+                    self.con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                                     (f"extractor:{self.sid}", vehicle_auto.EXTRACTOR_VERSION))
+=======
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
+        except BaseException as e:  # incl. Ctrl+C: never record an unfinished run as "ok"; the finally below frees the run lock
+            status = "interrupted" if isinstance(e, KeyboardInterrupt) else "failed"
+            stats = {"error": f"{type(e).__name__}: {e}"}
             raise
         finally:
             self.con.execute("UPDATE runs SET status=?, finished_at=?, stats_json=? WHERE id=?",
@@ -140,15 +155,25 @@ class Pipeline:
                 found += dsc.rss(self.f, base, self.errors)
             elif m == "seeds":
                 found += dsc.seeds(c.get("seed_urls") or [])
+            elif m == "links":
+                found += dsc.links(self.f, base, self.errors, c["allowed_domains"], c.get("link_depth", 2), c.get("link_cap", 30))
             elif m == "tavily_map" and self.tav and self.tav.enabled:
-                found += [dsc.Disc(normalize(u), "tavily_map") for u in self.tav.map(base)]
+<<<<<<< HEAD
+                found += self._tavily_map(base)
+=======
+                found += [dsc.Disc(normalize(u), "tavily_map") for u in self.tav.map(base, limit=c.get("tavily_map_limit", 100))]
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
             if len(found) > before:
                 self.discovery_ok = True
         merged: dict[str, dsc.Disc] = {}
         vias: dict[str, set] = {}
+        scope, home = c.get("scope"), (urlsplit(base).hostname or "").lower()
         for d in found:
             if not host_allowed(urlsplit(d.url).hostname or "", c["allowed_domains"]):
                 continue
+            u = urlsplit(d.url)
+            if scope and (u.hostname or "").lower() == home and d.kind != "pdf" and not u.path.lower().endswith(".pdf") and not u.path.startswith(scope):
+                continue   # a scoped source never leaves its path (pages of the same host outside it are ignored, PDFs are kept)
             vias.setdefault(d.url, set()).add(d.via)
             cur = merged.get(d.url)
             if cur is None:
@@ -162,6 +187,18 @@ class Pipeline:
         for u, d in merged.items():
             d.via = ",".join(sorted(vias[u]))
         return list(merged.values()), totals
+
+    def _tavily_map(self, base):
+        """Tavily site map, at most once per `tavily_map_days` (default 30) per site: it costs credits. In between, the URLs it found earlier are
+        re-offered so they are not counted as missing and removed."""
+        c = self.cfg
+        if self.tav.recent_map(base, c.get("tavily_map_days", 30)):
+            return [dsc.Disc(r[0], "tavily_map") for r in self.con.execute(
+                "SELECT url FROM source_pages WHERE source_id=? AND discovered_via LIKE '%tavily_map%'", (self.sid,))]
+        scope = c.get("scope")
+        urls = self.tav.map(base, limit=c.get("tavily_map_limit", 50), max_depth=c.get("tavily_map_depth", 2),
+                            select_paths=[scope.rstrip("/") + "/.*"] if scope else None)
+        return [dsc.Disc(normalize(u), "tavily_map") for u in urls]
 
     def register(self, discovered):
         """Upsert source_pages for html pages; excluded URLs are recorded with a reason, never silently dropped."""
@@ -199,7 +236,18 @@ class Pipeline:
                         self.con.execute("UPDATE source_pages SET miss_count=? WHERE id=?", (mc, r["id"]))
 
     # ---------- page processing ----------
+    def _extractor_outdated(self) -> bool:
+        """True when this source uses automatic vehicle detection and its stored pages were last read by an older extractor version.
+        Improving the extractor would otherwise never reach pages whose content has not changed."""
+        if "*" not in (self.cfg.get("extractors") or {}):
+            return False
+        row = self.con.execute("SELECT value FROM meta WHERE key=?", (f"extractor:{self.sid}",)).fetchone()
+        has_pages = self.con.execute("SELECT 1 FROM source_pages WHERE source_id=? AND last_hash IS NOT NULL LIMIT 1", (self.sid,)).fetchone()
+        return bool(has_pages) and (row is None or row[0] != vehicle_auto.EXTRACTOR_VERSION)
+
     def _needs_fetch(self, p):
+        if getattr(self, "reextract", False):
+            return True, "extractor upgraded: page is re-read once"
         hint = self._hints.get(p["url"])
         if p["last_hash"] is None:
             return True, "new page"
@@ -215,6 +263,17 @@ class Pipeline:
 
     def process_pages(self):
         pages = self.con.execute("SELECT * FROM source_pages WHERE source_id=? AND status IN ('active','error') ORDER BY id", (self.sid,)).fetchall()
+<<<<<<< HEAD
+        self.budget_deferred = 0
+        mx = self.cfg.get("max_pages")
+        if mx and len(pages) > mx:                     # crawl budget: never-fetched pages first, then the shallowest paths
+            order = sorted(pages, key=lambda p: (p["last_hash"] is not None, urlsplit(p["url"]).path.count("/"), p["id"]))
+            self.budget_deferred = sum(1 for p in order[mx:] if p["last_hash"] is None)   # only pages never fetched are really 'deferred'
+            pages = order[:mx]
+=======
+>>>>>>> dd2f7674cd5ad3cbfdeb4c2a63e7b34ecacda158
+        if self.cfg.get("limit"):                      # test mode (--limit N): look at only the first N pages
+            pages = pages[:self.cfg["limit"]]
         thin = []
         for i, p in enumerate(pages):
             self._progress("pages", i, len(pages), p["url"])
@@ -271,6 +330,12 @@ class Pipeline:
 
     # ---------- versioning ----------
     def store_page(self, p, cl: Cleaned, via, meta):
+        self._pending_reextract = None
+        self._store_page(p, cl, via, meta)
+        if self._pending_reextract and getattr(self, "reextract", False):   # unchanged content, but a newer extractor must look at it again
+            self.after_document(p, self._pending_reextract, cl, cl.hash)
+
+    def _store_page(self, p, cl: Cleaned, via, meta):
         h = cl.hash
         hint = self._hints.get(p["url"])
         with self._tx():
@@ -281,6 +346,7 @@ class Pipeline:
             if cur and cur["content_hash"] == h:
                 self.con.execute(upd, args)
                 self.ev(p["url"], "unchanged", "content hash identical")
+                self._pending_reextract = cur["id"]
                 return
             alias_row = self.con.execute("SELECT * FROM document_aliases WHERE page_id=?", (p["id"],)).fetchone()
             if alias_row and alias_row["content_hash"] == h and cur is None:
@@ -342,23 +408,34 @@ class Pipeline:
 
     # ---------- structured extraction ----------
     def after_document(self, p, doc_id, cl: Cleaned, h):
-        ex = self.cfg["extractors"].get(p["category"])
+        extractors = self.cfg["extractors"]
+        if "*" in extractors and extractors.get(p["category"]) != "vehicle":
+            # auto mode: no hand-written category rules, so every page is examined and kept only when it really is a vehicle page
+            out = extract_vehicle_auto(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links, p["kind"])
+            if out:
+                self._store_vehicle(p, doc_id, *out)
+            self._page_pdf_links = getattr(self, "_page_pdf_links", set()) | set(cl.pdf_links)
+            return
+        ex = extractors.get(p["category"])
         if ex == "vehicle":
             out = extract_vehicle(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links)
             if out:
-                rec, payload = out
-                rh = record_hash(payload)
-                with self._tx():
-                    self.con.execute("UPDATE extracted_records SET is_current=0 WHERE source_url=? AND record_type='vehicle' AND content_hash<>?", (p["url"], rh))
-                    self.con.execute(
-                        "INSERT OR IGNORE INTO extracted_records(source_id,document_id,record_type,payload,source_url,price,currency,price_type,price_observed_at,retrieved_at,content_hash,status,is_current) "
-                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1)",
-                        (self.sid, doc_id, "vehicle", payload, p["url"], rec.price, rec.currency, rec.price_type,
-                         now() if rec.price else None, now(), rh, "validated"))
-                    self.con.execute("UPDATE extracted_records SET is_current=1 WHERE source_url=? AND record_type='vehicle' AND content_hash=?", (p["url"], rh))
+                self._store_vehicle(p, doc_id, *out)
             else:
                 self.ev(p["url"], "extract_failed", "vehicle extractor produced no valid record")
         self._page_pdf_links = getattr(self, "_page_pdf_links", set()) | set(cl.pdf_links)
+
+    def _store_vehicle(self, p, doc_id, rec, payload):
+        """Versioned, idempotent storage of one validated vehicle record (an older record of the same URL is kept but no longer current)."""
+        rh = record_hash(payload)
+        with self._tx():
+            self.con.execute("UPDATE extracted_records SET is_current=0 WHERE source_url=? AND record_type='vehicle' AND content_hash<>?", (p["url"], rh))
+            self.con.execute(
+                "INSERT OR IGNORE INTO extracted_records(source_id,document_id,record_type,payload,source_url,price,currency,price_type,price_observed_at,retrieved_at,content_hash,status,is_current) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1)",
+                (self.sid, doc_id, "vehicle", payload, p["url"], rec.price, rec.currency, rec.price_type,
+                 now() if rec.price else None, now(), rh, "validated"))
+            self.con.execute("UPDATE extracted_records SET is_current=1 WHERE source_url=? AND record_type='vehicle' AND content_hash=?", (p["url"], rh))
 
     # ---------- files ----------
     def process_files(self, discovered):
@@ -370,6 +447,8 @@ class Pipeline:
             u = normalize(u)
             if host_allowed(urlsplit(u).hostname or "", self.cfg["allowed_domains"]):
                 cands.setdefault(u, None)
+        if self.cfg.get("limit"):
+            cands = dict(sorted(cands.items())[:self.cfg["limit"]])
         FileProcessor(self).run(cands)
 
     # ---------- reporting ----------

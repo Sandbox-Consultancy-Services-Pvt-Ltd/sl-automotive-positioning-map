@@ -30,6 +30,13 @@ class FetchResult:
         return self.content.decode("utf-8", errors="replace")
 
 
+def _is_missing_file_error(r) -> bool:
+    """Object-storage CDNs (S3, DigitalOcean Spaces, ...) answer 403 AccessDenied / NoSuchKey for ANY key that does not exist,
+    including robots.txt. That is "no robots.txt" (RFC 9309: unavailable => no restrictions), not a ban."""
+    body = (r.text or "")[:400]
+    return "xml" in (r.headers.get("content-type") or "").lower() and ("<Code>AccessDenied</Code>" in body or "<Code>NoSuchKey</Code>" in body)
+
+
 class Fetcher:
     def __init__(self, allowed_domains, user_agent="MarketIntelBot/0.1", min_delay=1.5, timeout=20.0,
                  retries=3, backoff=1.0, allow_private=False, respect_robots=True, transport=None,
@@ -42,6 +49,7 @@ class Fetcher:
                                    headers={"User-Agent": user_agent, "Accept": "*/*"})
         self._robots: dict = {}
         self.request_count = 0
+        self.on_request = None          # optional callback(url) before every HTTP request (live progress)
 
     def close(self):
         self.client.close()
@@ -61,8 +69,8 @@ class Fetcher:
                 if r.status_code == 200:
                     rp.parse(r.text.splitlines())
                     self._robots[key] = rp
-                elif r.status_code in (401, 403):
-                    rp.disallow_all = True
+                elif r.status_code in (401, 403) and not _is_missing_file_error(r):
+                    rp.disallow_all = True               # ambiguous denial (firewall, login wall): stay conservative
                     self._robots[key] = rp
                 else:
                     self._robots[key] = None  # no robots.txt => allowed
@@ -95,6 +103,8 @@ class Fetcher:
                     check_url(cur, self.allowed, self.allow_private)
                     self.limiter.wait(urlsplit(cur).netloc)
                     self.request_count += 1
+                    if self.on_request:
+                        self.on_request(cur)
                     r = self.client.request(method, cur, headers=hdr)
                     if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("location"):
                         cur = urljoin(cur, r.headers["location"])
