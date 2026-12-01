@@ -2400,6 +2400,19 @@
   }
   .engine-btn:hover { background: #086288; color: #FFFFFF; border-color: #086288; }
 
+
+  .veh-switch-row {
+    display: inline-flex; gap: 4px; padding: 3px; border-radius: 99px;
+    background: #E6F0F7; border: 1px solid #C8DCE9; margin-bottom: 4px;
+  }
+  .veh-switch-row button {
+    border: none; background: transparent; padding: 6px 16px; border-radius: 99px;
+    font-size: 12px; font-weight: 700; color: #36576E; cursor: pointer; transition: 0.16s;
+  }
+  .veh-switch-row button.active {
+    background: #043248; color: #FFFFFF; box-shadow: 0 2px 6px rgba(4, 50, 72, 0.18);
+  }
+
 </style>
 </head>
 <body>
@@ -2408,34 +2421,65 @@
 <div id="preloader">
   <div class="ld-stage">
     <div class="ld-beams"><i></i><i></i></div>
-    <svg class="ld-car" viewBox="0 0 360 155" width="248" height="108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg class="ld-car" viewBox="0 0 420 180" width="286" height="124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <filter id="ledGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="5" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        <filter id="ledGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="5.5" result="b1"/>
+          <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
-        <linearGradient id="carSil" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#1E445C"/>
-          <stop offset="55%" stop-color="#08283B"/>
-          <stop offset="100%" stop-color="#020E16"/>
+        <linearGradient id="bodyMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#275673"/>
+          <stop offset="35%" stop-color="#0B334B"/>
+          <stop offset="75%" stop-color="#041A29"/>
+          <stop offset="100%" stop-color="#020C14"/>
         </linearGradient>
+        <linearGradient id="glassTint" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#173D54" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#020E17" stop-opacity="0.96"/>
+        </linearGradient>
+        <linearGradient id="chromeLine" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4D8DBA" stop-opacity="0.2"/>
+          <stop offset="50%" stop-color="#E2F6FF" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#4D8DBA" stop-opacity="0.2"/>
+        </linearGradient>
+        <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#97D7FF" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#97D7FF" stop-opacity="0"/>
+        </radialGradient>
       </defs>
-      <path d="M98 62 C112 28, 140 20, 180 20 C220 20, 248 28, 262 62 Z" fill="url(#carSil)" stroke="#97D7FF" stroke-width="1.6" opacity="0.95"/>
-      <path d="M109 58 C120 33, 144 27, 180 27 C216 27, 240 33, 251 58 Z" fill="#031420" opacity="0.88"/>
-      <path d="M84 56 L101 58 L97 65 L80 62 Z" fill="#0B2E44" stroke="#97D7FF" stroke-width="1.2"/>
-      <path d="M276 56 L259 58 L263 65 L280 62 Z" fill="#0B2E44" stroke="#97D7FF" stroke-width="1.2"/>
-      <path d="M40 94 C42 74, 62 62, 98 60 L262 60 C298 62, 318 74, 320 94 L326 122 C326 130, 318 134, 308 134 L52 134 C42 134, 34 130, 34 122 Z" fill="url(#carSil)" stroke="#97D7FF" stroke-width="1.8"/>
-      <path d="M122 61 L138 92 M238 61 L222 92" stroke="#97D7FF" stroke-width="1.2" opacity="0.35"/>
-      <path class="lamp drl-beam" d="M52 88 L108 93 L98 99 L50 96 Z" fill="#FFF3C4" filter="url(#ledGlow)"/>
-      <path class="lamp drl-beam" d="M308 88 L252 93 L262 99 L310 96 Z" fill="#FFF3C4" filter="url(#ledGlow)"/>
-      <circle class="lamp drl-beam" cx="72" cy="92" r="4.5" fill="#97D7FF" filter="url(#ledGlow)"/>
-      <circle class="lamp drl-beam" cx="288" cy="92" r="4.5" fill="#97D7FF" filter="url(#ledGlow)"/>
-      <path d="M126 98 L234 98 L224 122 L136 122 Z" fill="#020E16" stroke="#4D8DBA" stroke-width="1.4"/>
-      <line x1="138" y1="106" x2="222" y2="106" stroke="#97D7FF" stroke-width="1" opacity="0.45"/>
-      <line x1="142" y1="114" x2="218" y2="114" stroke="#97D7FF" stroke-width="1" opacity="0.35"/>
-      <rect x="44" y="132" width="38" height="16" rx="5" fill="#020B12"/>
-      <rect x="278" y="132" width="38" height="16" rx="5" fill="#020B12"/>
-      <ellipse cx="180" cy="148" rx="132" ry="4" fill="#97D7FF" opacity="0.25"/>
+      <!-- Studio Floor Light Reflection -->
+      <ellipse cx="210" cy="166" rx="178" ry="9" fill="url(#floorGlow)"/>
+      <!-- Wide Front Tires -->
+      <rect x="44" y="128" width="46" height="36" rx="8" fill="#03090E" stroke="#183A50" stroke-width="1.2"/>
+      <rect x="330" y="128" width="46" height="36" rx="8" fill="#03090E" stroke="#183A50" stroke-width="1.2"/>
+      <!-- Sculpted Cabin & Windshield -->
+      <path d="M114 70 C130 30, 162 20, 210 20 C258 20, 290 30, 306 70 Z" fill="url(#bodyMetal)" stroke="url(#chromeLine)" stroke-width="1.5"/>
+      <path d="M126 66 C139 36, 166 28, 210 28 C254 28, 281 36, 294 66 Z" fill="url(#glassTint)"/>
+      <path d="M148 34 C178 30, 242 30, 272 34" stroke="#97D7FF" stroke-width="1.2" opacity="0.45" fill="none"/>
+      <!-- Aerodynamic Side Mirrors -->
+      <path d="M90 61 C96 56, 108 58, 114 64 L109 72 L92 69 C88 68, 87 64, 90 61 Z" fill="#0B334B" stroke="#7AC4EA" stroke-width="1.1"/>
+      <path d="M330 61 C324 56, 312 58, 306 64 L311 72 L328 69 C332 68, 333 64, 330 61 Z" fill="#0B334B" stroke="#7AC4EA" stroke-width="1.1"/>
+      <!-- Main Sculpted Front Body & Wheel Arches -->
+      <path d="M38 112 C40 84, 66 68, 112 66 L308 66 C354 68, 380 84, 382 112 L386 138 C386 146, 378 150, 366 150 L54 150 C42 150, 34 146, 34 138 Z" fill="url(#bodyMetal)" stroke="url(#chromeLine)" stroke-width="1.7"/>
+      <!-- Muscular Hood Power Dome Lines -->
+      <path d="M138 68 L160 100 M282 68 L260 100" stroke="#97D7FF" stroke-width="1.3" opacity="0.42" fill="none"/>
+      <path d="M112 72 Q210 82 308 72" stroke="#E2F6FF" stroke-width="0.9" opacity="0.28" fill="none"/>
+      <!-- Twin Iconic Kidney / Performance Grille -->
+      <path d="M158 100 C166 96, 198 96, 206 101 L204 126 C194 129, 166 128, 156 122 Z" fill="#020B12" stroke="#6EBCE6" stroke-width="1.4"/>
+      <path d="M262 100 C254 96, 222 96, 214 101 L216 126 C226 129, 254 128, 264 122 Z" fill="#020B12" stroke="#6EBCE6" stroke-width="1.4"/>
+      <!-- Center Brand Roundel -->
+      <circle cx="210" cy="91" r="6" fill="#042235" stroke="#97D7FF" stroke-width="1.3"/>
+      <circle cx="210" cy="91" r="2.6" fill="#97D7FF"/>
+      <!-- Aggressive Lower Bumper Air Intakes & Carbon Splitter -->
+      <path d="M56 122 L124 124 L118 140 L52 138 Z" fill="#020B12" stroke="#2D6A8E" stroke-width="1"/>
+      <path d="M364 122 L296 124 L302 140 L368 138 Z" fill="#020B12" stroke="#2D6A8E" stroke-width="1"/>
+      <path d="M132 134 L288 134 L282 144 L138 144 Z" fill="#020B12" stroke="#2D6A8E" stroke-width="1"/>
+      <line x1="60" y1="150" x2="360" y2="150" stroke="#97D7FF" stroke-width="1.6" opacity="0.55"/>
+      <!-- Twin Angel-Eye Matrix LED Headlights (Left & Right) -->
+      <path class="lamp drl-beam" d="M54 98 L132 103 L126 112 L52 109 Z" fill="#061D2C" stroke="#97D7FF" stroke-width="1"/>
+      <path class="lamp drl-beam" d="M366 98 L288 103 L294 112 L368 109 Z" fill="#061D2C" stroke="#97D7FF" stroke-width="1"/>
+      <path class="lamp drl-beam" d="M58 106 L94 108 L102 102 M104 108 L126 109 L131 104" stroke="#F0FAFF" stroke-width="3.2" stroke-linecap="round" fill="none" filter="url(#ledGlow)"/>
+      <path class="lamp drl-beam" d="M362 106 L326 108 L318 102 M316 108 L294 109 L289 104" stroke="#F0FAFF" stroke-width="3.2" stroke-linecap="round" fill="none" filter="url(#ledGlow)"/>
     </svg>
     <div class="ld-road"></div>
   </div>
@@ -2862,27 +2906,17 @@
           </div>
         </div>
 
-        <!-- BORDERLESS REAL 3D CAR + BOTTOM PAINT SWATCHES + DOUBLE-CLICK SIDE INSPECTOR -->
+        <!-- BORDERLESS REAL 3D CAR & MOTORBIKE + BOTTOM PAINT SWATCHES -->
         <div class="studio-3d-open">
           <div class="studio-stage-open" id="car3dStage">
             <div class="studio-loader-pill" id="car3dLoader">Loading 3D Model...</div>
           </div>
 
-          <div class="part-drawer" id="partDrawer">
-            <div class="part-drawer-top">
-              <div>
-                <div class="part-kicker" id="partKicker">COMPONENT INSPECTOR</div>
-                <div class="part-title" id="partTitle">Exterior Bodywork</div>
-              </div>
-              <button class="part-close" onclick="closePartDrawer()" aria-label="Close">
-                <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
-            <p class="part-desc" id="partDesc"></p>
-            <div class="part-specs" id="partSpecs"></div>
-          </div>
-
           <div class="studio-bottom-bar">
+            <div class="veh-switch-row">
+              <button class="active" id="btnVehCar" onclick="switch3DVehicle('car', this)">3D Sports Car</button>
+              <button id="btnVehBike" onclick="switch3DVehicle('bike', this)">3D Motorbike</button>
+            </div>
             <div class="swatch-row-clean" id="carSwatchGrid">
               <button class="swatch-btn active" style="background:#086288;" onclick="setCar3DColor('#086288',this)" title="Ocean Steel Blue"></button>
               <button class="swatch-btn" style="background:#C8102E;" onclick="setCar3DColor('#C8102E',this)" title="Crimson Red"></button>
@@ -2891,12 +2925,8 @@
               <button class="swatch-btn" style="background:#047857;" onclick="setCar3DColor('#047857',this)" title="Racing Green"></button>
               <button class="swatch-btn" style="background:#F8FAFC;" onclick="setCar3DColor('#F8FAFC',this)" title="Pearl White"></button>
               <button class="swatch-btn" style="background:#D97706;" onclick="setCar3DColor('#D97706',this)" title="Solar Gold"></button>
-              <button class="engine-btn" onclick="playEngineStartSound()" title="Play realistic engine ignition &amp; rev sound">
-                <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                Start Engine
-              </button>
             </div>
-            <div class="studio-micro-hint">Drag to rotate 360&deg; &bull; Double-click any part of the car to inspect specs</div>
+            <div class="studio-micro-hint">Drag to rotate 360&deg; &bull; Scroll to zoom</div>
           </div>
         </div>
         </div><!-- /ov-below-fold -->
@@ -5734,127 +5764,81 @@
     }
   }
 
+  // ==================== REAL 3D VEHICLE STUDIO (SPORTS CAR + REAL MOTORBIKE GLB + 360° ORBIT) ====================
+  let car3dBodyMat = null, car3dPivot = null, car3dSpin = true, car3dRotY = 0.62, car3dRotX = 0.05;
+  let car3dActiveType = "car", car3dModels = { car: null, bike: null }, car3dLoaderRef = null;
 
-
-  // ==================== SYNTHESIZED ENGINE START & REV SOUND (WEB AUDIO API) ====================
-  function playEngineStartSound() {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
-      const now = ctx.currentTime;
-
-      // Starter crank pulses (0.0s -> 0.45s) + Deep V8/Sport Ignition Roar & Idle (0.45s -> 2.1s)
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const sub = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
-
-      osc1.type = "sawtooth";
-      osc2.type = "triangle";
-      sub.type = "sine";
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(160, now);
-      filter.frequency.linearRampToValueAtTime(240, now + 0.4);
-      filter.frequency.exponentialRampToValueAtTime(920, now + 0.72);
-      filter.frequency.exponentialRampToValueAtTime(280, now + 1.85);
-
-      // Starter crank -> Ignition flare -> Sporty idle settle
-      osc1.frequency.setValueAtTime(42, now);
-      osc1.frequency.linearRampToValueAtTime(52, now + 0.42);
-      osc1.frequency.exponentialRampToValueAtTime(165, now + 0.72);
-      osc1.frequency.exponentialRampToValueAtTime(74, now + 1.45);
-      osc1.frequency.linearRampToValueAtTime(62, now + 2.05);
-
-      osc2.frequency.setValueAtTime(84, now);
-      osc2.frequency.linearRampToValueAtTime(104, now + 0.42);
-      osc2.frequency.exponentialRampToValueAtTime(330, now + 0.72);
-      osc2.frequency.exponentialRampToValueAtTime(148, now + 1.45);
-      osc2.frequency.linearRampToValueAtTime(124, now + 2.05);
-
-      sub.frequency.setValueAtTime(32, now);
-      sub.frequency.exponentialRampToValueAtTime(95, now + 0.72);
-      sub.frequency.exponentialRampToValueAtTime(48, now + 2.05);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.11, now + 0.12);
-      gain.gain.linearRampToValueAtTime(0.05, now + 0.25);
-      gain.gain.linearRampToValueAtTime(0.12, now + 0.38);
-      gain.gain.linearRampToValueAtTime(0.28, now + 0.68);
-      gain.gain.exponentialRampToValueAtTime(0.08, now + 1.45);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 2.15);
-
-      osc1.connect(filter);
-      osc2.connect(filter);
-      sub.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc1.start(now); osc2.start(now); sub.start(now);
-      osc1.stop(now + 2.2); osc2.stop(now + 2.2); sub.stop(now + 2.2);
-      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 2400);
-    } catch (e) {}
-  }
-  // Play ignition once on first user gesture or login unlock
-  let enginePlayedOnce = false;
-  function triggerEngineOnce() {
-    if (enginePlayedOnce) return;
-    enginePlayedOnce = true;
-    playEngineStartSound();
-  }
-  window.addEventListener("pointerdown", triggerEngineOnce, { once: true });
-
-  // ==================== REAL 3D CAR STUDIO (THREE.JS GLB + RAYCASTER INSPECTOR) ====================
-  let car3dBodyMat = null, car3dPivot = null, car3dWheels = [], car3dSpin = true, car3dRotY = 0.62, car3dRotX = 0.05;
-
-  const CAR_PART_INFO = {
-    body: {
-      kicker: "EXTERIOR & AERODYNAMICS",
-      title: "Sculpted Metallic Bodywork",
-      desc: "Multi-coat metallic clearcoat over lightweight aluminium spaceframe engineered for low drag and high torsional rigidity.",
-      specs: [["Finish", "Physical Clearcoat"], ["Drag Coeff.", "0.33 Cd Active Aero"], ["Chassis", "Bonded Alloy Spaceframe"], ["MECE Pillar", "Performance & Comfort"]]
-    },
-    wheel: {
-      kicker: "WHEELS & BRAKING",
-      title: "Forged Alloy Wheels & Brakes",
-      desc: "20-inch forged performance alloys paired with ventilated carbon-ceramic rotors and high-grip radial tires.",
-      specs: [["Wheel Spec", "20-inch Forged Alloy"], ["Braking", "Carbon-Ceramic Discs"], ["Stability", "ABS / ESC / Torque Vec."], ["MECE Pillar", "Safety & Performance"]]
-    },
-    glass: {
-      kicker: "CABIN & VISIBILITY",
-      title: "Panoramic Glass & Safety Cell",
-      desc: "Acoustic laminated UV-cut glass enclosing a high-strength passenger safety cell with integrated ADAS camera array.",
-      specs: [["Glazing", "Acoustic UV-Cut"], ["Safety Rating", "5-Star Structure"], ["Sensors", "Forward ADAS Radar/Cam"], ["MECE Pillar", "Safety & Comfort"]]
-    },
-    interior: {
-      kicker: "COCKPIT & INFOTAINMENT",
-      title: "Driver-Focused Cabin & Tech",
-      desc: "Ergonomic sport seating, digital telemetry cluster, dual-zone climate control, and connected infotainment interface.",
-      specs: [["Cluster", "Full Digital Cockpit"], ["Climate", "Dual-Zone Automatic"], ["Connectivity", "CarPlay / OTA Ready"], ["MECE Pillar", "In-Car Tech & Comfort"]]
-    },
-    trim: {
-      kicker: "LIGHTING & POWERTRAIN",
-      title: "LED Matrix Optics & Trim",
-      desc: "Adaptive high-intensity LED lighting signature with aerodynamic intake ducting and carbon-composite lower trim.",
-      specs: [["Headlights", "Adaptive LED Matrix"], ["Aero Trim", "Carbon-Composite"], ["Efficiency", "Active Intake Cooling"], ["MECE Pillar", "Tech & Efficiency"]]
+  function load3DVehicle(type) {
+    if (!car3dPivot || !car3dLoaderRef) return;
+    car3dActiveType = type;
+    Object.entries(car3dModels).forEach(([k, m]) => { if (m) m.visible = (k === type); });
+    const ld = document.getElementById("car3dLoader");
+    if (car3dModels[type]) {
+      if (ld) ld.classList.add("done");
+      return;
     }
-  };
+    const label = type === "bike" ? "3D Motorbike" : "3D Sports Car";
+    if (ld) { ld.textContent = "Loading " + label + "..."; ld.classList.remove("done"); }
 
-  function openPartDrawer(partKey) {
-    const info = CAR_PART_INFO[partKey] || CAR_PART_INFO.body;
-    document.getElementById("partKicker").textContent = info.kicker;
-    document.getElementById("partTitle").textContent = info.title;
-    document.getElementById("partDesc").textContent = info.desc;
-    document.getElementById("partSpecs").innerHTML = info.specs.map(([k, v]) =>
-      `<div class="part-spec-row"><span>${k}</span><b>${v}</b></div>`
-    ).join("");
-    document.getElementById("partDrawer").classList.add("open");
+    const url = type === "bike"
+      ? "https://cdn.jsdelivr.net/gh/SantiMarin07/garaje-3d@main/modelos/Gixxer150_piezas.glb"
+      : "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r147/examples/models/gltf/ferrari.glb";
+
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0b1a26, metalness: 0.25, roughness: 0.04, transmission: 0.72, transparent: true, opacity: 0.88
+    });
+
+    car3dLoaderRef.load(
+      url,
+      gltf => {
+        const root = type === "car" ? (gltf.scene.children[0] || gltf.scene) : gltf.scene;
+        if (type === "car") {
+          root.traverse(obj => {
+            if (!obj.isMesh) return;
+            const n = (obj.name || "").toLowerCase();
+            const mn = (obj.material && obj.material.name ? obj.material.name : "").toLowerCase();
+            if (n.includes("body") || mn.includes("body")) { obj.material = car3dBodyMat; }
+            else if (n.includes("glass") || mn.includes("glass")) { obj.material = glassMat; }
+          });
+          root.scale.setScalar(1.06);
+        } else {
+          // Real Suzuki Gixxer 150 Sport Motorcycle — auto-scale & center cleanly
+          const box = new THREE.Box3().setFromObject(root);
+          const size = new THREE.Vector3();
+          box.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          root.scale.setScalar(3.55 / maxDim);
+          const box2 = new THREE.Box3().setFromObject(root);
+          const center = new THREE.Vector3();
+          box2.getCenter(center);
+          root.position.set(-center.x, -box2.min.y + 0.04, -center.z);
+
+          root.traverse(obj => {
+            if (!obj.isMesh || !obj.material) return;
+            const mn = (obj.material.name || "").toLowerCase();
+            if (mn === "paint" || mn === "accent") {
+              obj.material = car3dBodyMat;
+            }
+          });
+        }
+        car3dModels[type] = root;
+        root.visible = (car3dActiveType === type);
+        car3dPivot.add(root);
+        if (ld) ld.classList.add("done");
+      },
+      xhr => {
+        if (ld && xhr && xhr.total) {
+          const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
+          ld.textContent = "Loading " + label + "... " + pct + "%";
+        }
+      },
+      () => { if (ld) ld.textContent = "3D Model Unavailable Offline"; }
+    );
   }
-  function closePartDrawer() {
-    const d = document.getElementById("partDrawer");
-    if (d) d.classList.remove("open");
+
+  function switch3DVehicle(type, btn) {
+    document.querySelectorAll(".veh-switch-row button").forEach(b => b.classList.toggle("active", b === btn));
+    load3DVehicle(type);
   }
 
   function initCar3DStudio() {
@@ -5866,7 +5850,7 @@
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 100);
     camera.position.set(0, 1.38, 5.1);
-    camera.lookAt(0, 0.48, 0);
+    camera.lookAt(0, 0.52, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(w, h);
@@ -5876,7 +5860,6 @@
     renderer.toneMappingExposure = 1.08;
     stage.appendChild(renderer.domElement);
 
-    // Photorealistic Studio Environment Reflections
     if (THREE.RoomEnvironment) {
       const pmrem = new THREE.PMREMGenerator(renderer);
       scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
@@ -5889,7 +5872,6 @@
     car3dPivot = new THREE.Group();
     scene.add(car3dPivot);
 
-    // Soft realistic contact shadow under the car (no box!)
     const shadowCanvas = document.createElement("canvas");
     shadowCanvas.width = 256; shadowCanvas.height = 256;
     const sctx = shadowCanvas.getContext("2d");
@@ -5906,58 +5888,18 @@
     shadowPlane.position.y = 0.01;
     car3dPivot.add(shadowPlane);
 
-    // Load real photorealistic 3D GLB car (Three.js official Ferrari 458 Italia)
     car3dBodyMat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color("#086288"),
       metalness: 0.72, roughness: 0.22, clearcoat: 1.0, clearcoatRoughness: 0.05
     });
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b1a26, metalness: 0.25, roughness: 0.04, transmission: 0.72, transparent: true, opacity: 0.88
-    });
 
     const draco = new THREE.DRACOLoader();
     draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/libs/draco/gltf/");
-    const loader = new THREE.GLTFLoader();
-    loader.setDRACOLoader(draco);
-    loader.load(
-      "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r147/examples/models/gltf/ferrari.glb",
-      gltf => {
-        const carModel = gltf.scene.children[0] || gltf.scene;
-        carModel.traverse(obj => {
-          if (!obj.isMesh) return;
-          const n = (obj.name || "").toLowerCase();
-          const mn = (obj.material && obj.material.name ? obj.material.name : "").toLowerCase();
-          if (n.includes("body") || mn.includes("body")) {
-            obj.material = car3dBodyMat;
-            obj.userData.part = "body";
-          } else if (n.includes("glass") || mn.includes("glass")) {
-            obj.material = glassMat;
-            obj.userData.part = "glass";
-          } else if (n.includes("wheel") || n.includes("rim") || n.includes("tire") || n.includes("brake") || mn.includes("tire") || mn.includes("rim")) {
-            obj.userData.part = "wheel";
-          } else if (n.includes("interior") || n.includes("seat") || n.includes("steering") || n.includes("leather") || mn.includes("leather")) {
-            obj.userData.part = "interior";
-          } else {
-            obj.userData.part = "trim";
-          }
-        });
-        ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"].forEach(wn => {
-          const wObj = carModel.getObjectByName(wn);
-          if (wObj) car3dWheels.push(wObj);
-        });
-        carModel.scale.setScalar(1.06);
-        car3dPivot.add(carModel);
-        const ld = document.getElementById("car3dLoader");
-        if (ld) ld.classList.add("done");
-      },
-      undefined,
-      () => {
-        const ld = document.getElementById("car3dLoader");
-        if (ld) ld.textContent = "3D Model Unavailable Offline";
-      }
-    );
+    car3dLoaderRef = new THREE.GLTFLoader();
+    car3dLoaderRef.setDRACOLoader(draco);
+    load3DVehicle("car");
 
-    // 360° Drag Orbit
+    // Full 360° Free Orbit (Horizontal + Vertical Up/Down + Wheel Zoom)
     let dragging = false, lastX = 0, lastY = 0;
     const onDown = (x, y) => { dragging = true; lastX = x; lastY = y; };
     const onMove = (x, y) => {
@@ -5966,10 +5908,6 @@
       car3dRotX += (y - lastY) * 0.011;
       lastX = x; lastY = y;
     };
-    stage.addEventListener("wheel", e => {
-      e.preventDefault();
-      camera.position.z = Math.max(3.2, Math.min(8.5, camera.position.z + e.deltaY * 0.004));
-    }, { passive: false });
     const onUp = () => { dragging = false; };
     stage.addEventListener("mousedown", e => onDown(e.clientX, e.clientY));
     window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
@@ -5977,23 +5915,10 @@
     stage.addEventListener("touchstart", e => { if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     stage.addEventListener("touchmove", e => { if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
     stage.addEventListener("touchend", onUp);
-
-    // Double-Click Raycaster to Inspect Car Components on the Side!
-    const raycaster = new THREE.Raycaster();
-    const mouse = new THREE.Vector2();
-    stage.addEventListener("dblclick", e => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(car3dPivot.children, true).filter(h => h.object !== shadowPlane);
-      if (hits.length) {
-        const part = hits[0].object.userData.part || "body";
-        openPartDrawer(part);
-      } else {
-        closePartDrawer();
-      }
-    });
+    stage.addEventListener("wheel", e => {
+      e.preventDefault();
+      camera.position.z = Math.max(3.2, Math.min(8.5, camera.position.z + e.deltaY * 0.004));
+    }, { passive: false });
 
     window.addEventListener("resize", () => {
       const nw = stage.clientWidth || 820, nh = stage.clientHeight || 430;
@@ -6007,8 +5932,7 @@
       if (car3dSpin && !dragging) car3dRotY += 0.0035;
       car3dPivot.rotation.y = car3dRotY;
       car3dPivot.rotation.x = car3dRotX;
-      const cosX = Math.cos(car3dRotX);
-      shadowPlane.visible = cosX > 0.2;
+      shadowPlane.visible = Math.cos(car3dRotX) > 0.2;
       renderer.render(scene, camera);
     })();
   }
