@@ -2131,6 +2131,170 @@
     padding: 14px 18px; margin-bottom: 16px;
   }
 
+
+  /* OVERVIEW FULL-VIEWPORT HERO, TOP-RIGHT TABS, LARGER LOGOS & CRISP CEO DROPDOWNS */
+  .ov-subtabs-bar {
+    display: flex; justify-content: flex-end; align-items: center;
+    margin-bottom: 12px;
+  }
+  .ov-subtabs { margin-bottom: 0 !important; }
+  #ov-pane-market #hs-overview {
+    min-height: calc(100vh - 146px) !important;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    margin-bottom: 28px;
+    will-change: opacity, transform, filter;
+    transition: opacity 0.12s linear, transform 0.12s linear;
+  }
+  @media (max-width: 760px) {
+    #ov-pane-market #hs-overview { min-height: calc(100svh - 140px) !important; }
+  }
+  #ov-pane-market .ov-brands-strip {
+    padding: 34px 0 36px 0 !important;
+    margin-bottom: 26px !important;
+  }
+  #ov-pane-market .ov-marquee-track { gap: 58px !important; }
+  #ov-pane-market .ov-logo-emblem { width: 96px !important; height: 72px !important; }
+  #ov-pane-market .ov-logo-title { font-size: 13.5px !important; margin-top: 4px; }
+  #ov-pane-market .ov-logo-sub { font-size: 11px !important; }
+  @media (max-width: 640px) {
+    #ov-pane-market .ov-logo-emblem { width: 76px !important; height: 56px !important; }
+    #ov-pane-market .ov-marquee-track { gap: 38px !important; }
+  }
+  #ceoCompanySelect, #ceoRivalSelect, .ceo-simple-bar .ceo-lens-select {
+    color: #043248 !important;
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #B8D4E6 !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    height: 38px !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #043248 !important;
+  }
+  #ceoCompanySelect option, #ceoRivalSelect option {
+    color: #043248 !important;
+    background-color: #FFFFFF !important;
+  }
+
+
+  /* FULL-BLEED OVERVIEW HERO, EMBEDDED TOP-RIGHT TABS & EXTRA-LARGE LOGOS */
+  #view-overview { position: relative; }
+  #view-overview .ov-subtabs-bar {
+    position: absolute; top: 0; right: 0; z-index: 35;
+    margin: 0 !important; padding: 0 !important;
+  }
+  #view-overview.ov-on-market .ov-subtabs-bar {
+    top: 2px; right: 8px;
+  }
+  #view-overview.ov-on-market .ov-subtabs {
+    background: rgba(3, 27, 41, 0.62);
+    border: 1px solid rgba(151, 215, 255, 0.35);
+    backdrop-filter: blur(8px);
+  }
+  #view-overview.ov-on-market .ov-subtabs button { color: rgba(255, 255, 255, 0.86); }
+  #view-overview.ov-on-market .ov-subtabs button:hover { color: #FFFFFF; }
+  #view-overview.ov-on-market .ov-subtabs button.active {
+    background: #FFFFFF; color: #043248;
+  }
+  #ov-pane-ceo { padding-top: 52px; }
+
+  #ov-pane-market #hs-overview {
+    margin: -24px -28px 34px -28px !important;
+    border-radius: 0 !important;
+    min-height: calc(100vh - 64px) !important;
+    box-shadow: none !important;
+  }
+  #ov-pane-market #hs-overview .hs-slide {
+    display: flex; align-items: center;
+  }
+  #ov-pane-market #hs-overview .hs-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 72px 56px 96px 56px !important;
+    max-width: 680px !important;
+  }
+  #ov-pane-market #hs-overview .hs-content h2 {
+    font-size: clamp(32px, 3.6vw, 48px) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 14px !important;
+  }
+  #ov-pane-market #hs-overview .hs-content p {
+    font-size: 15px !important;
+    line-height: 1.62 !important;
+    margin-bottom: 24px !important;
+  }
+  #ov-pane-market #hs-overview .hs-stats {
+    gap: 28px !important;
+    margin-bottom: 26px !important;
+  }
+  #ov-pane-market #hs-overview .hs-cta { align-self: flex-start; }
+
+  @media (max-width: 900px) {
+    #ov-pane-market #hs-overview {
+      margin: -16px -14px 26px -14px !important;
+      min-height: calc(100svh - 60px) !important;
+    }
+    #ov-pane-market #hs-overview .hs-content {
+      padding: 76px 24px 86px 24px !important;
+    }
+    #view-overview.ov-on-market .ov-subtabs-bar { top: 4px; right: 4px; }
+  }
+
+  /* EXTRA-LARGE OFFICIAL BRAND LOGOS IN OVERVIEW */
+  #ov-pane-market .ov-brands-strip {
+    padding: 40px 0 44px 0 !important;
+    margin-bottom: 32px !important;
+  }
+  #ov-pane-market .ov-marquee-track { gap: 74px !important; }
+  #ov-pane-market .ov-logo-emblem { width: 124px !important; height: 88px !important; }
+  #ov-pane-market .ov-logo-title { font-size: 14.5px !important; margin-top: 6px; }
+  #ov-pane-market .ov-logo-sub { font-size: 11.5px !important; }
+  @media (max-width: 640px) {
+    #ov-pane-market .ov-logo-emblem { width: 92px !important; height: 66px !important; }
+    #ov-pane-market .ov-marquee-track { gap: 44px !important; }
+  }
+
+
+  /* ZERO-GAP BORDERLESS BRAND STRIP & LIVE EXECUTIVE SNAPSHOT (OVERVIEW) */
+  #ov-pane-market #hs-overview {
+    margin: -24px -28px 0 -28px !important;
+  }
+  @media (max-width: 900px) {
+    #ov-pane-market #hs-overview { margin: -16px -14px 0 -14px !important; }
+  }
+  #ov-pane-market .ov-brands-strip {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 16px 0 22px 0 !important;
+    margin: 0 0 18px 0 !important;
+  }
+  #ov-pane-market .ov-brands-head {
+    margin-bottom: 12px !important;
+  }
+  .ov-snap-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px;
+  }
+  @media (max-width: 960px) { .ov-snap-grid { grid-template-columns: 1fr; } }
+  .ov-snap-list { display: flex; flex-direction: column; gap: 10px; }
+  .ov-dist-row {
+    display: grid; grid-template-columns: 165px 1fr 48px; align-items: center; gap: 10px;
+    padding: 7px 10px; border-radius: 8px; cursor: pointer; transition: background 0.15s;
+  }
+  .ov-dist-row:hover { background: #EEF6FB; }
+  .ov-dist-name { font-size: 12.5px; font-weight: 700; color: #043248; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ov-dist-bar { height: 9px; border-radius: 99px; background: #E6F0F7; overflow: hidden; display: flex; }
+  .ov-dist-bar i { display: block; height: 100%; }
+  .ov-dist-cnt { font-size: 12px; font-weight: 800; color: #086288; text-align: right; font-variant-numeric: tabular-nums; }
+  .ov-gap-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 11px 13px; border-radius: 9px; background: #F5F9FC; border: 1px solid #D6E4EE;
+    border-left: 3.5px solid #086288; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .ov-gap-row:hover { background: #EEF6FB; border-color: #086288; }
+  .ov-gap-row h5 { font-size: 13px; font-weight: 700; color: #043248; margin-bottom: 2px; }
+  .ov-gap-row p { font-size: 11.4px; color: #526A7C; }
+
 </style>
 </head>
 <body>
@@ -2499,10 +2663,12 @@
     <div class="content">
 
       <!-- ==================== VIEW 0: EXECUTIVE OVERVIEW ==================== -->
-      <section id="view-overview" class="view active">
-        <div class="ov-subtabs" role="tablist">
-          <button class="active" id="ovTabMarket" onclick="switchOvTab('market', this)">Market Overview</button>
-          <button id="ovTabCeo" onclick="switchOvTab('ceo', this)">CEO Lens</button>
+      <section id="view-overview" class="view active ov-on-market">
+        <div class="ov-subtabs-bar">
+          <div class="ov-subtabs" role="tablist">
+            <button class="active" id="ovTabMarket" onclick="switchOvTab('market', this)">Market Overview</button>
+            <button id="ovTabCeo" onclick="switchOvTab('ceo', this)">CEO Lens</button>
+          </div>
         </div>
 
         <div id="ov-pane-market" class="ov-pane active">
@@ -2549,14 +2715,6 @@
           </div>
         </div>
 
-        <div class="kpi-grid" id="tour-kpis">
-          <div class="kpi"><div class="kpi-label">2025 Registrations</div><div class="kpi-val">360,117</div><div class="kpi-sub">Up ~5x from 74,410 (2024, DMT)</div></div>
-          <div class="kpi steel"><div class="kpi-label">2025 Import Bill</div><div class="kpi-val">$2.05 Bn</div><div class="kpi-sub">Central Bank of Sri Lanka (CBSL)</div></div>
-          <div class="kpi"><div class="kpi-label">BYD New-Car Share</div><div class="kpi-val">48.8%</div><div class="kpi-sub">221 of 453 brand-new cars (Oct '26)</div></div>
-          <div class="kpi steel"><div class="kpi-label">MECE Distributors</div><div class="kpi-val">28</div><div class="kpi-sub">100% Brand-New • 18% VAT Base</div></div>
-          <div class="kpi"><div class="kpi-label">EV Luxury Tax Tier</div><div class="kpi-val">60% vs 100%+</div><div class="kpi-sub">EV &gt;Rs 6M vs Petrol &gt;Rs 5M</div></div>
-        </div>
-
         <div class="ov-brands-strip" id="tour-brands">
           <div class="ov-brands-head">
             <div>
@@ -2569,40 +2727,27 @@
             <div class="ov-marquee-track" id="overviewBrandGrid"></div>
           </div>
         </div>
+        <div class="ov-snap-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <div>
+                <div class="card-title">Leading Distributors by Tracked Line-Up</div>
+                <div class="card-sub" style="margin-bottom:0;">Click any distributor to open its full Company Profile (EV · Hybrid · ICE mix).</div>
+              </div>
+              <button class="reset-btn" onclick="document.getElementById('nav-companies').click()">All 28 &rarr;</button>
+            </div>
+            <div class="ov-snap-list" id="ovTopDistList"></div>
+          </div>
 
-        <div class="grid-3">
-          <div class="visual-card" onclick="document.getElementById('nav-ninebox').click()">
-            <img class="visual-card-img" src="https://images.unsplash.com/photo-1709620435533-56483034bdd4?auto=format&fit=crop&w=900&q=75" alt="Toyota Land Cruiser on a beach" loading="lazy">
-            <div class="visual-card-body">
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
               <div>
-                <div class="visual-card-kicker">Interactive Simulator</div>
-                <h4>9-Box Product Positioning Map</h4>
-                <p>Adjust live Budget &amp; Mid-Range LKR price ceilings to spot overcrowded ICE SUV boxes and open EV white spaces.</p>
+                <div class="card-title">Top Uncontested Market Gaps (Live Radar)</div>
+                <div class="card-sub" style="margin-bottom:0;">Underserved Sri Lankan Price &times; Powertrain cells auto-detected from 164 models.</div>
               </div>
-              <div class="visual-card-cta">Open 9-Box Simulator &rarr;</div>
+              <button class="reset-btn" onclick="document.getElementById('nav-features').click()">Open Matrix &rarr;</button>
             </div>
-          </div>
-          <div class="visual-card" onclick="document.getElementById('nav-features').click()">
-            <img class="visual-card-img" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=75" alt="Porsche 911 on a mountain road" loading="lazy">
-            <div class="visual-card-body">
-              <div>
-                <div class="visual-card-kicker">NEW • MECE Model-Level Map</div>
-                <h4>Price vs. Features Positioning</h4>
-                <p>Apples-to-apples scoring of 164 brand-new models across 6 MECE feature pillars (Comfort, Safety, Performance, Tech, Efficiency, Service) to expose exact market gaps.</p>
-              </div>
-              <div class="visual-card-cta">Open Price vs. Features &rarr;</div>
-            </div>
-          </div>
-          <div class="visual-card" onclick="document.getElementById('nav-scale').click()">
-            <img class="visual-card-img" src="https://images.unsplash.com/photo-1615829386703-e2bb66a7cb7d?auto=format&fit=crop&w=900&q=75" alt="Electric car charging on a city street" loading="lazy">
-            <div class="visual-card-body">
-              <div>
-                <div class="visual-card-kicker">Executive Playbook</div>
-                <h4>The SCALE Pathway Suite</h4>
-                <p>Blue Ocean Strategy Canvas, ERRC Action Grid, Innovator's Dilemma, and 70/20/10 Three Horizons roadmap.</p>
-              </div>
-              <div class="visual-card-cta">View SCALE Strategy &rarr;</div>
-            </div>
+            <div class="ov-snap-list" id="ovTopGapList"></div>
           </div>
         </div>
         </div><!-- /ov-pane-market -->
@@ -3517,7 +3662,7 @@
   // ==================== INTERACTIVE 5-STEP GUIDED TOUR ====================
   const tourSteps = [
     { view: "overview", target: "#tour-nav", title: "Executive Sidebar Navigation", desc: "Switch seamlessly between Overview, the 9-Box Price Simulator, Gartner Magic Quadrant, SCALE Strategy, Macro Analytics, and all 28 Distributors." },
-    { view: "overview", target: "#tour-kpis", title: "Headline Market Pulse", desc: "Instant boardroom metrics: 360,117 post-ban registrations, $2.05B import bill, BYD's 48.8% Oct 2026 new-car share, and Sri Lanka's EV luxury tax edge." },
+    { view: "overview", target: "#hs-overview", title: "Headline Market Pulse", desc: "Instant boardroom metrics: 360,117 post-ban registrations, $2.05B import bill, BYD's 48.8% Oct 2026 new-car share, and Sri Lanka's EV luxury tax edge." },
     { view: "overview", target: "#tour-brands", title: "Interactive Official Brand Grid", desc: "Click any automotive brand logo to jump directly to its verified Sri Lankan distributor and website status." },
     { view: "features", target: "#tour-pf-filters", title: "Price vs. Features (MECE Matrix)", desc: "Compare all 164 brand-new models apples-to-apples across 6 MECE feature pillars, filter by EV/ICE/Hybrid, and click any model dot for its full scorecard." },
     { view: "ninebox", target: "#tour-sliders", title: "Live 9-Box Price Simulator", desc: "Drag the Budget and Mid-Range LKR sliders in real time to test how ICE, Hybrid, and EV models (including DIMO EVs & United Motors) shift across the 9 boxes." }
@@ -4121,6 +4266,7 @@
   function switchOvTab(tab, btn) {
     document.querySelectorAll(".ov-subtabs button").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
+    document.getElementById("view-overview").classList.toggle("ov-on-market", tab === "market");
     document.getElementById("ov-pane-market").classList.toggle("active", tab === "market");
     document.getElementById("ov-pane-ceo").classList.toggle("active", tab === "ceo");
     if (tab === "ceo") {
@@ -4215,7 +4361,7 @@
 
     if (activeCeoCompany === "ALL") {
       titleEl.textContent = "Proactive CEO Decision Radar — Market-Wide Executive Lens";
-      subEl.textContent = "Switch the CEO Lens dropdown in the topbar to any distributor (e.g., United Motors, DIMO, Toyota) for tailored blind spots and launch moves.";
+      subEl.textContent = "Select any distributor from the Company dropdown above (e.g., United Motors, DIMO, Toyota) for tailored blind spots and launch moves.";
       gridEl.innerHTML = `
         <div class="ceo-act-card go">
           <div class="ceo-act-tag">Launch Opportunity</div>
@@ -5397,9 +5543,51 @@
     btns.forEach(b => io.observe(document.getElementById(b.dataset.t)));
   })();
 
+
+  function renderOverviewSnapshot() {
+    const distEl = document.getElementById("ovTopDistList");
+    const gapEl = document.getElementById("ovTopGapList");
+    if (distEl) {
+      const byDist = {};
+      currentData.forEach(m => {
+        if (!byDist[m.Distributor]) byDist[m.Distributor] = { name: m.Distributor, ev: 0, hyb: 0, ice: 0, total: 0 };
+        byDist[m.Distributor].total++;
+        if (m.Powertrain === "EV") byDist[m.Distributor].ev++;
+        else if (m.Powertrain === "Hybrid") byDist[m.Distributor].hyb++;
+        else byDist[m.Distributor].ice++;
+      });
+      const top = Object.values(byDist).sort((a, b) => b.total - a.total).slice(0, 6);
+      const maxT = top[0]?.total || 1;
+      distEl.innerHTML = top.map(d => `
+        <div class="ov-dist-row" onclick="openCompanyByName('${d.name.split(' ')[0]}')" title="${d.name}: ${d.ev} EV, ${d.hyb} Hybrid, ${d.ice} ICE">
+          <div class="ov-dist-name">${d.name}</div>
+          <div class="ov-dist-bar">
+            ${d.ev ? `<i style="width:${(d.ev / maxT) * 100}%; background:#97D7FF;"></i>` : ""}
+            ${d.hyb ? `<i style="width:${(d.hyb / maxT) * 100}%; background:#4D8DBA;"></i>` : ""}
+            ${d.ice ? `<i style="width:${(d.ice / maxT) * 100}%; background:#043248;"></i>` : ""}
+          </div>
+          <div class="ov-dist-cnt">${d.total}</div>
+        </div>
+      `).join("");
+    }
+    if (gapEl && typeof detectAutoGaps === "function") {
+      const gaps = detectAutoGaps(currentData);
+      gapEl.innerHTML = gaps.map(g => `
+        <div class="ov-gap-row" onclick="document.getElementById('nav-features').click()">
+          <div>
+            <h5>${g.title}</h5>
+            <p>LKR ${g.x0}M–${g.x1}M • Target Score ${g.y0}+ (${g.pt})</p>
+          </div>
+          <span class="gap-pill">${g.count === 0 ? "OPEN" : g.count + " Rivals"}</span>
+        </div>
+      `).join("");
+    }
+  }
+
   // Initial setup
   renderLandingLogoWall();
   renderOverviewBrands();
+  renderOverviewSnapshot();
   renderOutlooks();
   renderOfferings();
   populateFilters(currentData);
