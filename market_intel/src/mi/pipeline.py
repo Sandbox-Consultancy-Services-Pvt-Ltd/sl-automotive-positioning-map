@@ -150,9 +150,13 @@ class Pipeline:
                 self.discovery_ok = True
         merged: dict[str, dsc.Disc] = {}
         vias: dict[str, set] = {}
+        scope, home = c.get("scope"), (urlsplit(base).hostname or "").lower()
         for d in found:
             if not host_allowed(urlsplit(d.url).hostname or "", c["allowed_domains"]):
                 continue
+            u = urlsplit(d.url)
+            if scope and (u.hostname or "").lower() == home and d.kind != "pdf" and not u.path.lower().endswith(".pdf") and not u.path.startswith(scope):
+                continue   # a scoped source never leaves its path (pages of the same host outside it are ignored, PDFs are kept)
             vias.setdefault(d.url, set()).add(d.via)
             cur = merged.get(d.url)
             if cur is None:
@@ -219,6 +223,12 @@ class Pipeline:
 
     def process_pages(self):
         pages = self.con.execute("SELECT * FROM source_pages WHERE source_id=? AND status IN ('active','error') ORDER BY id", (self.sid,)).fetchall()
+        self.budget_deferred = 0
+        mx = self.cfg.get("max_pages")
+        if mx and len(pages) > mx:                     # crawl budget: never-fetched pages first, then the shallowest paths
+            order = sorted(pages, key=lambda p: (p["last_hash"] is not None, urlsplit(p["url"]).path.count("/"), p["id"]))
+            self.budget_deferred = sum(1 for p in order[mx:] if p["last_hash"] is None)   # only pages never fetched are really 'deferred'
+            pages = order[:mx]
         if self.cfg.get("limit"):                      # test mode (--limit N): look at only the first N pages
             pages = pages[:self.cfg["limit"]]
         thin = []

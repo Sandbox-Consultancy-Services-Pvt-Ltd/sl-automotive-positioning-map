@@ -19,7 +19,7 @@ from pathlib import Path
 from mi.datasets.specs import slug
 from mi.db import now
 
-SCHEMA_VERSION = 3   # v2: source_id column; v3: qa_rejects.source_id + merge-safe publish (rows of sources not collected here are kept)
+SCHEMA_VERSION = 4   # v2: source_id column; v3: qa_rejects.source_id + merge-safe publish; v4: sources.csv master table, one folder per track
 CONF_RANK = {"high": 2, "medium": 1, "low": 0}
 
 COLUMNS = {
@@ -33,6 +33,8 @@ COLUMNS = {
     "qa_rejects": ["source_id", "dataset", "model_key", "spec_key", "value", "reason", "source_url", "snippet"],
     "pages_index": ["source_id", "url", "kind", "category", "status", "exclude_reason", "discovered_via", "first_seen", "last_modified",
                     "title", "content_hash", "n_versions"],
+    "sources": ["source_id", "name", "kind", "group", "country", "brands_declared", "brands_found", "website", "enabled",
+                "pages", "files", "vehicles", "spec_rows", "price_rows"],
     "files_manifest": ["source_id", "source_url", "file_name", "doc_type", "title", "published_at", "reporting_period", "size", "sha256",
                        "extraction_status", "duplicate_of"],
 }
@@ -41,7 +43,7 @@ SORT_KEYS = {
     "vehicles": ["source_url"], "vehicle_specs": ["model_key", "spec_key", "value_text", "source_url"],
     "vehicle_specs_resolved": ["model_key", "spec_key"], "price_evidence": ["model_key", "url", "amount_lkr", "price_type"],
     "qa_rejects": ["dataset", "model_key", "spec_key", "source_url", "value"], "pages_index": ["url"],
-    "files_manifest": ["source_url"],
+    "files_manifest": ["source_url"], "sources": ["source_id"],
 }
 
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​﻿]")
@@ -250,6 +252,25 @@ def _carried(out: Path, name: str, owned, keep) -> list:
         return [r for r in csv.DictReader(fh) if r.get("source_id") and r["source_id"] in keep and r["source_id"] not in owned]
 
 
+def sources_table(meta: list, data: dict) -> list:
+    """Master list of the track's sources: registry facts + what the published tables hold for each (so coverage gaps are visible).
+    Counted from the final, merged tables, hence identical on every machine."""
+    from collections import Counter as C
+    n = {t: C(r.get("source_id") for r in data[t]) for t in ("pages_index", "files_manifest", "vehicles", "vehicle_specs", "price_evidence")}
+    brands = defaultdict(set)
+    for v in data["vehicles"]:
+        if v.get("brand"):
+            brands[v["source_id"]].add(v["brand"])
+    out = []
+    for c in meta:
+        sid = c["id"]
+        out.append({"source_id": sid, "name": c["name"], "kind": c.get("source_type", ""), "group": c.get("group", ""), "country": c.get("country", ""),
+                    "brands_declared": ";".join(c.get("brands") or []), "brands_found": ";".join(sorted(brands[sid])), "website": c["base_url"],
+                    "enabled": "true" if c.get("enabled", True) else "false", "pages": n["pages_index"][sid], "files": n["files_manifest"][sid],
+                    "vehicles": n["vehicles"][sid], "spec_rows": n["vehicle_specs"][sid], "price_rows": n["price_evidence"][sid]})
+    return out
+
+
 def _write_csv(path: Path, name: str, rows: list) -> str:
     cols = COLUMNS[name]
     keys = SORT_KEYS[name]
@@ -270,7 +291,7 @@ def _write_text_jsonl(con, path: Path) -> str:
 
 
 def build(con, out_dir, source_name: str = "", with_text: bool = False, report: dict | None = None, ids_by_name: dict | None = None,
-          owned: set | None = None, keep_ids: set | None = None) -> dict:
+          owned: set | None = None, keep_ids: set | None = None, sources_meta: list | None = None) -> dict:
     """Write the curated datasets + MANIFEST.json into out_dir. Returns {file: row_count}. Call after qa.run_qa().
     If `report` (a dict) is given it is filled with cleaning metrics (rows in/out per rule, rejects, changed files) for the terminal summary."""
     out = Path(out_dir)
@@ -293,6 +314,8 @@ def build(con, out_dir, source_name: str = "", with_text: bool = False, report: 
             carried[f"{name}.csv"] = len(extra)
         specs = [r for r in specs if r["source_id"] in owned]
         data["vehicle_specs_resolved"] = resolve_specs(data["vehicle_specs"])
+    if sources_meta is not None:
+        data["sources"] = sources_table(sources_meta, data)
     files = {}
     for name, rows in data.items():
         files[f"{name}.csv"] = {"rows": len(rows), "sha256": _write_csv(out / f"{name}.csv", name, rows)}

@@ -1,6 +1,9 @@
 # market_intel — generic incremental web-data collector
 
 > **New here? Read [GUIDE.md](GUIDE.md)**: setup, every command, how to read the report, troubleshooting.
+>
+> Two separate tracks: **distributors** (local dealers; `inbox.txt`, `python -m mi go`) and **manufacturers** (global makers; `inbox_manufacturers.txt`, `python -m mi go --track manufacturers`).
+> Published data lives in `datasets/distributors/` and `datasets/manufacturers/`; `datasets/CATALOG.md` is the map of all of it.
 
 Collects accurate, versioned data from websites into SQLite (`data/mi.sqlite`, git-ignored). First source: Toyota Lanka.
 **What is shared in git:** only the small cleaned snapshot in [`datasets/`](datasets/README.md) (~150 KB, with a data dictionary). The raw DB and the ~250 MB of PDFs stay local and are regenerable.

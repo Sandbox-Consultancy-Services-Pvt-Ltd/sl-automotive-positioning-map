@@ -7,6 +7,8 @@ from pathlib import Path
 
 from mi import report
 from mi.config import RegistryError, get_source, load_registry
+from mi import tracks
+from mi.catalog import write_catalog
 from mi.db import connect
 from mi.envfile import load_env_file
 from mi.pipeline import Pipeline, RunLocked
@@ -70,7 +72,11 @@ def data_cmd(a):
         print("qa:", run_qa(con))
         ids_by_name = {c["name"]: c["id"] for c in reg}
         print("published:", build(con, a.out, source_name=", ".join(c["name"] for c in reg), with_text=a.with_text, ids_by_name=ids_by_name,
-                                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}))
+                                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}, sources_meta=reg))
+        if Path(a.out).name in tracks.TRACKS:
+            write_catalog(Path(a.out).parent)
+    elif a.cmd == "catalog":
+        print("written:", write_catalog(Path(a.out).parent))
     elif a.cmd == "check":
         problems = check(a.out)
         print("; ".join(problems) if problems else "datasets/ matches MANIFEST.json")
@@ -120,7 +126,7 @@ def go_cmd(a):
     if verdict is False:
         tav.key = ""                                   # rejected or missing: do not waste calls on it this run
     rep = inbox.sync(path.read_text(encoding="utf-8"), tavily=tav if tav.enabled else None, kind=a.kind,
-                     no_tavily_reason=vmsg if verdict is False else None)
+                     no_tavily_reason=vmsg if verdict is False else None, local=a.tr.local, crawl_scoped=a.tr.crawl_scoped)
     console = make_console(a.quiet, a.verbose, a.plain)
     if not a.quiet:
         console.report(inbox.format_report(rep, path.name))
@@ -230,7 +236,7 @@ def resolve_name(a):
     tav = Tavily(con)
     if not tav.enabled:
         raise RegistryError("looking up a name needs TAVILY_API_KEY in .env; or pass the website URL instead: python -m mi add https://site.lk/")
-    res = tav.search(f"{a.target} official website Sri Lanka", max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
+    res = tav.search(f"{a.target} official website" + (" Sri Lanka" if a.tr.local else " global"), max_results=10, exclude_domains=list(registry.BLOCKED_HOSTS))
     cands = registry.candidates_from_search(res, a.target)
     if not cands:
         print(f"no candidate websites found for '{a.target}'. Pass the URL instead: python -m mi add https://...")
@@ -269,11 +275,12 @@ def _main(argv=None):
     load_env()
     ap = argparse.ArgumentParser(prog="mi")
     ap.add_argument("cmd", choices=["baseline", "monitor", "report", "audit", "schedule", "specs", "prices", "qa", "publish", "check", "fetch-files",
-                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go"])
+                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog"])
     ap.add_argument("target", nargs="?", help="enable/disable: source id | add: URL or company name | add-url: URL")
     ap.add_argument("--name", help="add: display name")
-    ap.add_argument("--kind", default="official_company", help="add: official_company|distributor|marketplace|news")
-    ap.add_argument("--inbox", default=str(ROOT / "inbox.txt"), help="go: the list of websites/names to collect from")
+    ap.add_argument("--track", default=tracks.DEFAULT, help="which pipeline: " + " | ".join(tracks.TRACKS) + " (each has its own list, database and datasets folder)")
+    ap.add_argument("--kind", default=None, help="add: official_company|distributor|manufacturer|marketplace|news (default: the track's kind)")
+    ap.add_argument("--inbox", default=None, help="go: the list of websites/names to collect from (default: the track's inbox)")
     ap.add_argument("--all", action="store_true", help="run: every enabled source in sources.yaml")
     ap.add_argument("--dry-run", action="store_true", help="run: probe only, collect nothing")
     ap.add_argument("--limit", type=int, metavar="N", help="run/go: TEST MODE, process at most N pages and N files per source")
@@ -282,11 +289,14 @@ def _main(argv=None):
     ap.add_argument("-v", "--verbose", action="store_true", help="run: also print every URL outcome")
     ap.add_argument("--yes", type=int, metavar="N", help="add <name>: accept candidate N without prompting")
     ap.add_argument("--source", default=None, help="registry id from sources.yaml (default: the only enabled source)")
-    ap.add_argument("--db", default=str(ROOT / "data/mi.sqlite"))
-    ap.add_argument("--out", default=str(ROOT / "datasets"), help="publish/check/fetch-files: tracked datasets folder")
+    ap.add_argument("--db", default=None, help="database file (default: the track's)")
+    ap.add_argument("--out", default=None, help="publish/check/fetch-files: tracked datasets folder (default: the track's)")
     ap.add_argument("--with-text", action="store_true", help="publish: also write page_text.jsonl (~0.4 MB, off by default)")
     a = ap.parse_args(argv)
     try:
+        paths = tracks.activate(a.track)                 # selects this track's registry; fills the defaults below
+        a.tr = paths["track"]
+        a.db, a.out, a.inbox, a.kind = a.db or str(paths["db"]), a.out or str(paths["out"]), a.inbox or str(paths["inbox"]), a.kind or a.tr.kind
         if a.cmd in ("sources", "enable", "disable", "status"):
             return registry_cmd(a)
         if a.cmd == "go":
@@ -295,7 +305,7 @@ def _main(argv=None):
             return run_cmd(a)
         if a.cmd == "schedule":
             return schedule_cmd(a)
-        if a.cmd in ("qa", "publish", "check", "fetch-files"):
+        if a.cmd in ("qa", "publish", "check", "fetch-files", "catalog"):
             return data_cmd(a)
         if a.cmd in ("add", "add-url"):
             return add_cmd(a)

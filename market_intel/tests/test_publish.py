@@ -129,7 +129,7 @@ def test_rows_carry_registry_source_id_across_two_sources(con, tmp_path):
     specs = {r["model_key"]: r["source_id"] for r in rows(tmp_path / "vehicle_specs.csv")}
     pages = {r["url"]: r["source_id"] for r in rows(tmp_path / "pages_index.csv")}
     assert specs == {"m1": "acme_lk", "m2": "beta_lk"} and set(pages.values()) == {"acme_lk", "beta_lk"}
-    assert json.loads((tmp_path / "MANIFEST.json").read_text())["schema_version"] == 3
+    assert json.loads((tmp_path / "MANIFEST.json").read_text())["schema_version"] == 4
 
 
 def test_fetch_files_can_be_limited_to_one_source(tmp_path):

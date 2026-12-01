@@ -5,6 +5,8 @@ from pathlib import Path
 
 from mi import summary as sm
 from mi.config import load_registry
+from mi import tracks
+from mi.catalog import write_catalog
 from mi.datasets.publish import build, collected_here
 from mi.datasets.qa import run_qa
 from mi.db import connect
@@ -23,7 +25,7 @@ def has_data(con, cfg) -> bool:
 
 
 def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetcher_factory=make_fetcher, tavily_factory=None,
-                announced_tavily=False) -> dict:
+                announced_tavily=False, registry=None) -> dict:
     """Returns {"ok": bool, "run_ids": [...], "warnings": int, "report": {...}}. Never raises for a single bad source."""
     t0, con = time.time(), connect(db)
     run_ids, warnings, failed, report = [], 0, [], {}
@@ -59,12 +61,13 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
         def on_stage(name, p, info, cfg=cfg):
             console.end()                               # close the spinner / bar before printing the stage line
             if name == "discover":
-                line, w = sm.discover_summary(con, p.sid, info["discovered"], p.errors)
+                line, w = sm.discover_summary(con, p.sid, info["discovered"], p.errors,
+                                          expects_more=any(m in cfg["discovery"] for m in ("links", "sitemap", "wp_rest", "tavily_map")))
                 console.stage(1, "DISCOVER", "", line)
                 warn(w)
                 p._discovered = info["discovered"]
             elif name == "files":
-                line, w = sm.fetch_summary(con, p.run_id, p.f.request_count)
+                line, w = sm.fetch_summary(con, p.run_id, p.f.request_count, getattr(p, "budget_deferred", 0))
                 console.stage(2, "FETCH", "", line)
                 warn(w)
         pl.on_stage = on_stage
@@ -102,10 +105,12 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
         console.begin("Cleaning, de-duplicating and writing datasets")
         try:
             run_qa(con)
-            reg = load_registry()
+            reg = registry if registry is not None else load_registry()      # this track's whole registry (for sources.csv and carry-over)
             ids_by_name = {c["name"]: c["id"] for c in reg}
             build(con, out_dir, source_name=", ".join(c["name"] for c in reg), with_text=with_text, report=report, ids_by_name=ids_by_name,
-                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg})
+                  owned=collected_here(con, ids_by_name), keep_ids={c["id"] for c in reg}, sources_meta=reg)
+            if Path(out_dir).name in tracks.TRACKS:       # standard layout datasets/<track>/: refresh the catalog of all tracks
+                write_catalog(Path(out_dir).parent)
         finally:
             console.end()
         line, w = sm.clean_summary(report)

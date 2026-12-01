@@ -7,7 +7,8 @@ from urllib.parse import urlsplit
 
 import yaml
 
-from mi.config import PROFILE_DIR, REGISTRY_PATH, RegistryError, load_registry
+from mi import config as _config
+from mi.config import PROFILE_DIR, REGISTRY_PATH, RegistryError, load_registry  # noqa: F401  (REGISTRY_PATH kept for backwards compatibility)
 from mi.urlnorm import normalize
 
 
@@ -29,7 +30,7 @@ def _entry_span(lines, sid):
 
 
 def _transaction(path, mutate, profile_dir=PROFILE_DIR):
-    path = Path(path or REGISTRY_PATH)
+    path = Path(path or _config.REGISTRY_PATH)
     original = path.read_text(encoding="utf-8")
     lines = original.splitlines()
     mutate(lines)
@@ -73,9 +74,9 @@ def _same(a, b):
     return normalize(a) == normalize(b)
 
 
-def add_source(url, name=None, kind="official_company", brand=None, sid=None, scope=None, path=None, profile_dir=PROFILE_DIR):
+def add_source(url, name=None, kind="official_company", brand=None, sid=None, scope=None, crawl=False, path=None, profile_dir=PROFILE_DIR):
     """Append a new website to sources.yaml. Returns the new id. Refuses a site whose root is already registered."""
-    path = Path(path or REGISTRY_PATH)
+    path = Path(path or _config.REGISTRY_PATH)
     existing = load_registry(path, profile_dir)
     for c in existing:
         if any(_same(url, u) for u in c["urls"] + c["extra_urls"]):
@@ -94,9 +95,14 @@ def add_source(url, name=None, kind="official_company", brand=None, sid=None, sc
     lines += [f"    kind: {kind}", "    urls:", f"      - {json.dumps(url)}"]
     if scope:   # pages-only source: just the listed URLs, no site-wide discovery
         lines.append(f"    scope: {json.dumps(scope)}")
+        if crawl:   # crawl below the path (bounded by max_pages) instead of collecting only the listed pages
+            lines.append("    crawl: true")
     lines.append("    enabled: true")
 
     def mutate(ls):
+        for i, ln in enumerate(ls):
+            if re.match(r"^sources:\s*\[\s*\]\s*(#.*)?$", ln):      # an empty inline list cannot be followed by items
+                ls[i] = "sources:"
         while ls and not ls[-1].strip():
             ls.pop()
         ls.extend(lines)
@@ -106,7 +112,7 @@ def add_source(url, name=None, kind="official_company", brand=None, sid=None, sc
 
 def add_extra_url(sid, url, path=None, profile_dir=PROFILE_DIR):
     """Add one page/PDF to a source's extra_urls. Returns False if it is already registered (no change)."""
-    path = Path(path or REGISTRY_PATH)
+    path = Path(path or _config.REGISTRY_PATH)
     cfg = next((c for c in load_registry(path, profile_dir) if c["id"] == sid), None)
     if cfg is None:
         raise RegistryError(f"unknown source '{sid}'")

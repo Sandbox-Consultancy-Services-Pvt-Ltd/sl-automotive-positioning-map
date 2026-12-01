@@ -119,3 +119,15 @@ def _hermetic_env(monkeypatch):
     monkeypatch.delenv("TAVILY_API_KEY", raising=False)
     import mi.cli
     monkeypatch.setattr(mi.cli, "load_env", lambda: None)
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _real_registries_are_never_modified():
+    """Safety net: no test may change the developers' real registries (sources.yaml, manufacturers.yaml) or inbox lists."""
+    import hashlib
+    root = Path(__file__).resolve().parents[1]
+    files = [root / n for n in ("sources.yaml", "manufacturers.yaml", "inbox.txt", "inbox_manufacturers.txt")]
+    snap = lambda: {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files if f.exists()}
+    before = snap()
+    yield
+    assert snap() == before, "a test modified a real registry/inbox file: " + ", ".join(k for k in before if snap().get(k) != before[k])

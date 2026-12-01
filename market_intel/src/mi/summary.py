@@ -72,7 +72,7 @@ class Console:
 
 
 # ------------------------------------------------------------------ stage 1
-def discover_summary(con, sid, discovered, errors=()):
+def discover_summary(con, sid, discovered, errors=(), expects_more=False):
     """-> (line, warnings)"""
     methods = Counter(m for d in discovered for m in d.via.split(","))
     multi = sum(1 for d in discovered if "," in d.via)
@@ -93,11 +93,14 @@ def discover_summary(con, sid, discovered, errors=()):
         line += f" · not available: {', '.join(sorted(set(na)))}"
     if not discovered:
         warns.insert(0, "nothing discovered: no sitemap/feed/API answered and no seed URLs. Try `mi probe`, or add pages with `mi add-url`.")
+    elif expects_more and len(discovered) <= 3:
+        warns.insert(0, f"only {len(discovered)} URL(s) found although the whole site was searched: it is probably a JavaScript app or blocks crawlers. "
+                        "A valid TAVILY_API_KEY can map and extract such sites; otherwise list its key pages by hand.")
     return line, warns[:4]
 
 
 # ------------------------------------------------------------------ stage 2
-def fetch_summary(con, run_id, http_requests=None):
+def fetch_summary(con, run_id, http_requests=None, deferred=0):
     pages, files, removed, robots = Counter(), Counter(), 0, Counter()
     for r in con.execute("SELECT event,reason,url FROM url_events WHERE run_id=?", (run_id,)):
         e, why, url = r["event"], r["reason"], r["url"]
@@ -117,6 +120,8 @@ def fetch_summary(con, run_id, http_requests=None):
         line += f"  |  removed {removed}"
     if robots:
         line += f"  |  blocked by robots.txt {sum(robots.values())}"
+    if deferred:
+        line += f"  |  deferred by crawl budget {deferred}"
     if http_requests is not None:
         line += f"  |  {http_requests} HTTP requests"
     warns = []
@@ -145,7 +150,7 @@ def extract_summary(con, sid, spec_stats=None):
     pdf = f"{files.get('ok', 0)} with text" + (f" / {files['no_text_layer']} scanned (no text layer, needs OCR)" if files.get("no_text_layer") else "")
     line = f"pages by type: {counts(cats)}  |  PDFs {sum(files.values())}: {pdf}  |  records: {counts(recs)}"
     warns = []
-    if spec_stats:
+    if spec_stats and recs.get("vehicle"):   # brochure matching only means something for a source that has vehicle pages
         line += f"  |  brochures matched to a model: {spec_stats['files']}" + (f", NOT matched: {spec_stats['unmapped']}" if spec_stats["unmapped"] else "")
         if spec_stats["unmapped"]:
             warns.append(f"{spec_stats['unmapped']} brochure PDF(s) could not be matched to a vehicle page, so no specs were taken from them "
@@ -194,7 +199,7 @@ def clean_summary(rep: dict):
 def publish_summary(rep: dict, out_dir):
     rows = rep["rows"]
     names = {"vehicles.csv": "vehicles", "vehicle_specs_resolved.csv": "specs_resolved", "vehicle_specs.csv": "specs", "price_evidence.csv": "prices",
-             "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files"}
+             "qa_rejects.csv": "rejects", "pages_index.csv": "pages", "files_manifest.csv": "files", "sources.csv": "sources"}
     line = f"{out_dir}  " + DOT.join(f"{n} {rows[f]}" for f, n in names.items() if f in rows)
     kept = {k[:-4]: v for k, v in (rep.get("carried") or {}).items() if v}
     if kept:

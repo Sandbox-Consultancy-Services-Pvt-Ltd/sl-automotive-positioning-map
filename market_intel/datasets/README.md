@@ -1,3 +1,13 @@
+# datasets/: published data (committed, generated)
+
+Two independent tracks, each in its own folder, never mixed: `distributors/` (local dealers and brand sites in Sri Lanka) and `manufacturers/` (the global makers).
+**Start with [CATALOG.md](CATALOG.md)**: a generated map of every file, row count and source. Everything below applies to each track folder.
+Do not edit any of it by hand: run `python -m mi go` (distributors) or `python -m mi go --track manufacturers`.
+
+`sources.csv` (one row per registered source): `source_id, name, kind, group, country, brands_declared` (from the registry), `brands_found` (brands of the vehicle pages
+actually found), `website, enabled, pages, files, vehicles, spec_rows, price_rows` (what is published for it, so sources with no data stand out).
+
+---
 # datasets/ — what the collector has found (committed, ~150 KB)
 
 Cleaned, deterministic snapshot of the local collector DB. **Generated — don't edit by hand**; run

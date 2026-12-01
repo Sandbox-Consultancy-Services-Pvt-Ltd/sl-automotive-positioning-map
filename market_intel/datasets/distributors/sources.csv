@@ -1,0 +1,22 @@
+source_id,name,kind,group,country,brands_declared,brands_found,website,enabled,pages,files,vehicles,spec_rows,price_rows
+amwltd_com,AMW,official_company,,,,,https://www.amwltd.com/,true,1,0,0,0,0
+brownsev_com,Browns EV,official_company,,,,,https://www.brownsev.com/,true,122,16,0,0,0
+carmart_lk,Carmart,official_company,,,,,https://www.carmart.lk/,true,6,0,0,0,0
+cars_tatamotors_lk,Tatamotors,official_company,,,,,https://cars.tatamotors.lk/,true,8,0,0,0,0
+dimolanka_com,DIMO,official_company,,,,,https://www.dimolanka.com/,true,2,0,0,0,0
+euromotors_lk,Euro Motors,official_company,,,,,https://euromotors.lk/,true,7,0,0,0,0
+hayleysmobility_com,Hayleys Mobility,official_company,,,,,https://www.hayleysmobility.com/,true,3,0,0,0,0
+honda_lk,Stafford Motor,official_company,,,,,https://www.honda.lk/,true,1,14,0,0,0
+hyundaisrilanka_lk,Abans Auto,official_company,,,,,https://hyundaisrilanka.lk/,true,13,8,0,0,0
+johnkeellscgauto_com,John Keells CG Auto,official_company,,,,,https://www.johnkeellscgauto.com/,true,7,0,0,0,0
+kia_lk,Kia Motors Lanka,official_company,,,,,https://www.kia.lk/,true,13,0,0,0,0
+leapmotor_lk,Leapmotor,official_company,,,,,https://leapmotor.lk/,true,1,0,0,0,0
+mazdalanka_lk,Colonial Motors,official_company,,,,,https://www.mazdalanka.lk/,true,3,10,0,0,0
+mercedes_benz_lk,Mercedes Benz,official_company,,,,,https://www.mercedes-benz.lk/,true,12,0,0,0,0
+nissanlk_com,Nissanlk,official_company,,,,,https://www.nissanlk.com/,true,7,0,0,0,0
+peroduasl_lk,Peroduasl,official_company,,,,,https://www.peroduasl.lk/,true,15,5,0,0,0
+porsche_com,Eurocars,official_company,,,,,https://www.porsche.com/pap/_sri-lanka_/,true,7,0,0,0,0
+renault_lk,Renault,official_company,,,,,https://www.renault.lk/,true,36,14,0,0,0
+suzuki_lk,Suzuki,official_company,,,,,https://www.suzuki.lk/,true,6,0,0,0,0
+toyota_lk,Toyota Lanka,official_company,,,,Toyota,https://www.toyota.lk/,true,232,42,19,175,25
+unitedmotors_lk,United Motors Lanka,official_company,,,,,https://www.unitedmotors.lk/,true,166,53,0,0,0

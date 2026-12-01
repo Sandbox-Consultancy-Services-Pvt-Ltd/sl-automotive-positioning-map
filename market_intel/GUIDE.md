@@ -1,7 +1,7 @@
 # market_intel: developer guide
 
 Collects data from company websites, cleans and de-duplicates it, and publishes small CSV files that the whole team can use.
-**You edit one list, run one command, and use the files in `datasets/`.**
+**You edit one list, run one command, and use the files in `datasets/`.** Distributors (local dealers) and manufacturers (global makers) are two separate tracks, section 2b.
 
 ```
 inbox.txt  --(python -m mi go)-->  collect -> extract -> dedupe -> clean/QA -> publish  -->  datasets/*.csv  (committed to git)
@@ -39,7 +39,7 @@ Where Tavily is used: mapping a site's pages (about 1 credit per 10 pages), extr
 | 1 | Add what you found to **`inbox.txt`**, one per line (see below). |
 | 2 | `python -m mi go` |
 | 3 | Read the terminal report. Fix anything marked `!` or `?`. |
-| 4 | `git add market_intel/datasets market_intel/inbox.txt market_intel/sources.yaml` then commit and push. |
+| 4 | `git add market_intel/datasets market_intel/inbox.txt market_intel/sources.yaml` (and `inbox_manufacturers.txt`, `manufacturers.yaml` if you used that track) then commit and push. |
 
 ### What goes in `inbox.txt`
 ```
@@ -79,6 +79,45 @@ DONE in 0m41s · 1 source(s) ok · 2 warning(s) · Tavily 1 calls / 1 credits ·
 | `! N spec conflict(s)` | Sources disagree | Filter `vehicle_specs_resolved.csv` by `status=conflict`. |
 | `? needs a URL` | A name could not be matched to a site | Put its website in `inbox.txt`. |
 | `not available: rss, wp_rest` | The site has no feed or WordPress API | Normal, not an error. |
+
+## 2b. Two tracks: distributors and manufacturers (separate lists, databases and data)
+The pipeline runs as two independent **tracks**. They never share a list, a database or an output folder, so their data cannot mix.
+
+| | **distributors** (default) | **manufacturers** |
+|---|---|---|
+| Who | Local dealers, importers and brand sites in Sri Lanka | The global makers behind the brands (Toyota Motor, BYD, Kia Corporation ...) |
+| Your list | `inbox.txt` | `inbox_manufacturers.txt` |
+| Registry | `sources.yaml` | `manufacturers.yaml` |
+| Database + PDFs (git-ignored) | `data/mi.sqlite`, `data/files/` | `data/manufacturers/mi.sqlite`, `data/manufacturers/files/` |
+| Published data (in git) | `datasets/distributors/` | `datasets/manufacturers/` |
+| Run it | `python -m mi go` | `python -m mi go --track manufacturers` |
+
+Every command takes `--track <name>` (default `distributors`): `sources`, `status`, `add`, `run`, `publish`, `check`, `schedule`, `fetch-files` ...
+`--db`, `--out` and `--inbox` still override the track's paths.
+
+**How manufacturers differ** (global sites are huge, so they are bounded on purpose):
+- **A deep link means "crawl below this path".** `https://global.toyota/en/` crawls only `/en/`, never the other languages or the rest of the site.
+  A site root (`https://www.byd.com/`) crawls the whole site by following navigation (3 levels) and Tavily mapping; no giant sitemap downloads.
+- **Page budget: 300 pages per source per run**, new and shallow pages first; the rest is picked up on the next runs (the report says `deferred by crawl budget N`).
+  Change it with `max_pages:` in `manufacturers.yaml`.
+- **Name lookup is global** (no Sri Lanka check): `Toyota Motor Corporation` is accepted when the found domain contains a word of the name.
+- **What you get:** pages, PDFs (annual / sustainability / investor reports are typed `report`, brochures `brochure`), and vehicles, specs and prices wherever a page or
+  brochure states them (same automatic detection as for distributors, section 4b). Corporate sites often have few model pages: look at `sources.csv` first.
+- Optional master data in `manufacturers.yaml` (`country`, `group`, `brands`) shows up in `sources.csv`, which also lists what was actually found per source.
+
+**Where everything lives**
+```
+market_intel/
+  inbox.txt                 inbox_manufacturers.txt        <- you edit these (committed)
+  sources.yaml              manufacturers.yaml             <- registries (committed; `add` edits them)
+  data/                     (git-ignored: databases + downloaded PDFs, one folder per track)
+  datasets/                 (committed, generated: never edit by hand)
+    CATALOG.md              map of ALL published data, both tracks (auto-generated)
+    README.md               column dictionary
+    distributors/           sources.csv vehicles.csv vehicle_specs*.csv price_evidence.csv qa_rejects.csv pages_index.csv files_manifest.csv MANIFEST.json
+    manufacturers/          the same files, for manufacturers
+```
+Start with `datasets/CATALOG.md`: it lists every file, its row count and every source with how much data it has.
 
 ## 3. Command reference
 Always `python -m mi <command> [target] [options]`, from the `market_intel` folder with `PYTHONPATH=src` set.
@@ -126,6 +165,7 @@ Output options for `go` and `run`: `--plain` (no colours/bars/spinners), `-q` (w
 | `python -m mi prices --source <id>` | Search third-party price evidence for each vehicle model. **Spends Tavily credits**, so it is never part of `go`. Needs `TAVILY_API_KEY`. |
 | `python -m mi qa` | Quality rules only: flags out-of-range specs and bad prices into the `qa_rejects` table. |
 | `python -m mi publish` | QA + cleaning -> writes `datasets/*.csv` and `MANIFEST.json` from the current database. Add `--with-text` for page text. |
+| `python -m mi catalog` | Rewrite `datasets/CATALOG.md` (the map of all published data; also done after every publish). |
 | `python -m mi check` | Verify `datasets/` still matches `MANIFEST.json` (catches hand edits and partial commits). |
 | `python -m mi fetch-files` | Re-download the PDFs listed in `datasets/files_manifest.csv` into `data/files/` and verify each sha256. `--source <id>` for one source. |
 
@@ -145,7 +185,8 @@ Output options for `go` and `run`: `--plain` (no colours/bars/spinners), `-q` (w
 | `--kind <kind>` | `add` / `go`: `official_company`, `distributor`, `marketplace`, `news` | `official_company` |
 | `--yes <N>` | `add "Name"`: accept search candidate N without prompting | ask |
 | `--db <path>` | Database file | `data/mi.sqlite` |
-| `--out <folder>` | Folder for the published CSVs | `datasets/` |
+| `--out <folder>` | Folder for the published CSVs | the track's: `datasets/distributors/` or `datasets/manufacturers/` |
+| `--track <name>` | `distributors` or `manufacturers`: selects the list, registry, database and output folder | `distributors` |
 | `-h`, `--help` | Show all options | |
 
 ### 3.6 Exit codes (for scripts and CI)
@@ -194,12 +235,13 @@ python -m mi run --source <id> -v               # every URL outcome with its rea
 python -m mi schedule
 ```
 
-## 4. What you get: `datasets/`
-Small, cleaned, deterministic CSVs (about 150 KB). Rerunning on unchanged data gives an **empty git diff**.
+## 4. What you get: `datasets/<track>/`
+Small, cleaned, deterministic CSVs per track (about 150 KB each). Rerunning on unchanged data gives an **empty git diff**. `datasets/CATALOG.md` maps all of it.
 
 | File | Use it for |
 |---|---|
-| `vehicle_specs_resolved.csv` | **Start here.** One row per model and spec, with `status` agreed / resolved / conflict. |
+| `sources.csv` | The track's master list: who, kind, country, brands found, and how many pages / files / vehicles / specs / prices each source has (shows gaps). |
+| `vehicle_specs_resolved.csv` | **Start here for analysis.** One row per model and spec, with `status` agreed / resolved / conflict. |
 | `vehicles.csv` | One row per official model page. |
 | `vehicle_specs.csv` | Evidence behind the specs: PDF, page, snippet. |
 | `price_evidence.csv` | Prices with source and date; ranges keep low and high. |
@@ -233,7 +275,7 @@ No per-site setup is needed. For every page a source collects, the pipeline deci
 ## 5. What is and isn't in git
 | In git (share) | Local only (git-ignored) |
 |---|---|
-| `inbox.txt`, `sources.yaml`, `datasets/`, all code and tests | `data/` (raw SQLite DB, about 250 MB of PDFs), `.env`, `exports/` |
+| `inbox*.txt`, `sources.yaml`, `manufacturers.yaml`, `datasets/`, all code and tests | `data/` (raw SQLite databases and PDFs, one folder per track), `.env`, `exports/` |
 
 A teammate who pulls gets the cleaned data immediately. The raw DB and PDFs are regenerable: `go` rebuilds the DB, `fetch-files` restores PDFs.
 

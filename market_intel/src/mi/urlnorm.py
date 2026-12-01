@@ -2,7 +2,7 @@
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 TRACKING_PREFIXES = ("utm_",)
-TRACKING_KEYS = {"fbclid", "gclid", "msclkid", "mc_cid", "mc_eid", "_ga", "_gl", "igshid", "ref_src"}
+TRACKING_KEYS = {"fbclid", "gclid", "msclkid", "mc_cid", "mc_eid", "_ga", "_gl", "igshid", "ref_src", "padid"}   # padid: global.toyota "from" tracking
 
 
 def normalize(url: str, base: str | None = None) -> str:

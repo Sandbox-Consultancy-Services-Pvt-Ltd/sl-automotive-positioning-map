@@ -16,6 +16,10 @@
       "rows": 3,
       "sha256": "23d465d7e949806e03264010ce4a9c9b63254c3c3c967fcab90b58ddf1c50e9f"
     },
+    "sources.csv": {
+      "rows": 21,
+      "sha256": "4de3c717b53c56aa51123c1c9a941c96b08fcaef3092320078bbfdadc3b84d17"
+    },
     "vehicle_specs.csv": {
       "rows": 175,
       "sha256": "7fc87e4da051d706bfefea9c641524bcd186d7962ac44db530e5cd8db39dea21"
@@ -29,13 +33,13 @@
       "sha256": "5ad00365438400d0c2652f6355e2e197e521bcb5ab93cb84158b511d6a4f60e0"
     }
   },
-  "generated_at": "2026-12-01T07:27:00Z",
+  "generated_at": "2026-12-01T08:06:59Z",
   "notes": {
     "removed_boilerplate_descriptions": [
       "The images and content have been sourced globally and may differ from your local specifications."
     ],
     "specs_status": "agreed=one value; resolved=unique best by confidence then #sources; conflict=tie, value left blank, see alternatives"
   },
-  "schema_version": 3,
+  "schema_version": 4,
   "source": "Toyota Lanka, John Keells CG Auto, DIMO, Mercedes Benz, Tatamotors, Hayleys Mobility, Euro Motors, Eurocars, Kia Motors Lanka, AMW, Suzuki, Nissanlk, Renault, United Motors Lanka, Peroduasl, Abans Auto, Browns EV, Carmart, Leapmotor, Stafford Motor, Colonial Motors"
 }

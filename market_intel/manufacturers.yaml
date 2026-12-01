@@ -1,0 +1,14 @@
+# Registry of MANUFACTURERS (the global makers behind the brands). Separate from sources.yaml (local distributors/dealers):
+# own database (data/manufacturers/), own published data (datasets/manufacturers/).
+#
+#   python -m mi go --track manufacturers          read inbox_manufacturers.txt, collect, clean, publish
+#   python -m mi sources --track manufacturers     list what is here
+#   python -m mi add https://global.toyota/en/ --track manufacturers
+#
+# Fields: id (unique, lowercase_underscore) | name (unique: it is the database key) | kind: manufacturer
+#         urls: start URLs (first = where crawling starts) | extra_urls: one-off pages/PDFs
+#         scope: "/en/"  with  crawl: true   -> crawl BELOW this path only (never the rest of a huge global site)
+#         max_pages: pages fetched per run (default 300; new and shallow pages first, the rest on the next runs)
+#         country: headquarters country | group: parent group | brands: [Toyota, Lexus]   (optional master data, shown in sources.csv)
+#         extract: [] turns vehicle detection off | enabled (default true)
+sources:
