@@ -1,0 +1,38 @@
+# Brand -> parent group (the company that owns / controls the brand), used for the generated combined/brands.csv.
+#
+# IMPORTANT: every row is `verified: false`. They come from general industry knowledge, NOT from a collected source, and ownership changes
+# (mergers, sell-offs). Check a row against the maker's own investor page before relying on it, then set `verified: true` and add `source:`.
+# Add a brand by adding a line under its group; a brand not listed here simply has an empty parent group.
+verified: false
+groups:
+  Toyota Group: [Toyota, Lexus, Daihatsu, Hino]
+  Hyundai Motor Group: [Hyundai, Kia]
+  Volkswagen Group: [Volkswagen, Audi, Porsche, Skoda]
+  Mercedes-Benz Group: [Mercedes-Benz]
+  BMW Group: [BMW, Mini]
+  Stellantis: [Peugeot, Fiat, Jeep, Citroen]
+  Renault Group: [Renault]
+  Nissan: [Nissan]
+  Mitsubishi Motors: [Mitsubishi]
+  Honda: [Honda]
+  Suzuki: [Suzuki]
+  Mazda: [Mazda]
+  Subaru: [Subaru]
+  Isuzu: [Isuzu]
+  Ford: [Ford]
+  Tata Motors: [Tata, Land Rover, Jaguar]
+  Mahindra Group: [Mahindra]
+  Hinduja Group: [Ashok Leyland]
+  BYD Company: [BYD, Denza]
+  Geely Holding: [Geely, Zeekr, Volvo]
+  Chery Holding: [Chery, Omoda, Jaecoo, Jetour, Kaiyi]
+  Great Wall Motor: [GWM, Haval]
+  SAIC Motor: [MG, Wuling]
+  Changan Automobile: [Changan, Deepal]
+  Dongfeng Motor: [Dongfeng, DFSK]
+  JAC Group: [JAC]
+  BAIC Group: [BAW]
+  Perodua: [Perodua]
+  Leapmotor: [Leapmotor]
+  Tesla: [Tesla]
+  Xpeng: [Xpeng]

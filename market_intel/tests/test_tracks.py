@@ -26,11 +26,11 @@ def test_every_track_has_its_own_registry_inbox_database_and_folder(tmp_path):
 
 
 def test_activate_switches_the_registry_but_never_overrides_one_redirected_on_purpose(tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "REGISTRY_PATH", tmp_path / "sources.yaml")
+    monkeypatch.setattr(config, "REGISTRY_PATH", tmp_path / "registry" / "distributors.yaml")
     tracks.activate("manufacturers", tmp_path)
-    assert config.REGISTRY_PATH == tmp_path / "manufacturers.yaml"
+    assert config.REGISTRY_PATH == tmp_path / "registry" / "manufacturers.yaml"
     tracks.activate("distributors", tmp_path)
-    assert config.REGISTRY_PATH == tmp_path / "sources.yaml"
+    assert config.REGISTRY_PATH == tmp_path / "registry" / "distributors.yaml"
     custom = tmp_path / "elsewhere" / "my.yaml"
     monkeypatch.setattr(config, "REGISTRY_PATH", custom)
     tracks.activate("manufacturers", tmp_path)
@@ -38,10 +38,11 @@ def test_activate_switches_the_registry_but_never_overrides_one_redirected_on_pu
 
 
 def test_cli_track_selects_registry_and_default_paths(tmp_path, monkeypatch, capsys):
-    (tmp_path / "sources.yaml").write_text("sources:\n  - id: d_lk\n    name: Dealer\n    urls: [https://d.lk/]\n", encoding="utf-8")
-    (tmp_path / "manufacturers.yaml").write_text("sources:\n  - id: m_com\n    name: Maker\n    kind: manufacturer\n    urls: [https://m.com/]\n", encoding="utf-8")
+    (tmp_path / "registry").mkdir()
+    (tmp_path / "registry" / "distributors.yaml").write_text("sources:\n  - id: d_lk\n    name: Dealer\n    urls: [https://d.lk/]\n", encoding="utf-8")
+    (tmp_path / "registry" / "manufacturers.yaml").write_text("sources:\n  - id: m_com\n    name: Maker\n    kind: manufacturer\n    urls: [https://m.com/]\n", encoding="utf-8")
     monkeypatch.setattr(config, "ROOT", tmp_path)
-    monkeypatch.setattr(config, "REGISTRY_PATH", tmp_path / "sources.yaml")
+    monkeypatch.setattr(config, "REGISTRY_PATH", tmp_path / "registry" / "distributors.yaml")
     assert cli.main(["sources"]) == 0
     out = capsys.readouterr().out
     assert "d_lk" in out and "m_com" not in out

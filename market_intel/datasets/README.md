@@ -21,6 +21,8 @@ Not committed (too big / regenerable): the databases (`data/`), the PDFs (`pytho
 | `vehicle_specs_resolved.csv` | **one row per model × spec** | the table to analyse; see `status` below |
 | `vehicle_specs.csv` | one row per distinct model × spec × value | evidence behind the above: PDF url, page, snippet |
 | `price_evidence.csv` | one row per price found | prices with source + date; **never an official price unless `price_type=official_promo`** |
+| `price_history.csv` | one row per price observation | every price ever seen per model and trim, nothing overwritten: `amount_lkr`, `observed_at`, `is_current` (false = superseded), `basis` (vehicle_page or evidence) |
+| `brands.csv` (combined only) | one row per brand | who sells what: parent group (unverified), sources carrying it, models with specs and prices |
 | `qa_rejects.csv` | one row per excluded record | what was dropped and why (kept for review, not deleted) |
 | `pages_index.csv` | one row per URL discovered | coverage: every URL with its status/exclude reason |
 | `files_manifest.csv` | one row per PDF | url + sha256 so PDFs can be re-downloaded and verified |

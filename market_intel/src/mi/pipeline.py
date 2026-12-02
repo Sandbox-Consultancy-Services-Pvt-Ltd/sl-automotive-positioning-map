@@ -6,6 +6,7 @@ decides WHETHER anything changed. A failed fetch never touches the last good ver
 import json
 import re
 import sqlite3
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -19,7 +20,7 @@ from mi.urlnorm import normalize
 from mi import vehicle_auto
 from mi.vehicle_auto import extract_vehicle_auto
 
-STALE_RUN_HOURS = 2
+STALE_RUN_HOURS = 0.25   # a run silent for 15 min is dead (closed terminal, crash): the next start may take over at once; requests keep it alive
 
 
 class RunLocked(Exception):
@@ -31,11 +32,14 @@ def _dt(s):
 
 
 class Pipeline:
-    def __init__(self, con, cfg, fetcher, tavily=None, data_dir="data", kind="monitor"):
+    def __init__(self, con, cfg, fetcher, tavily=None, data_dir="data", kind="monitor", resume=False):
         self.con, self.cfg, self.f, self.tav = con, cfg, fetcher, tavily
+        self.resume = resume     # continue an unfinished run: reuse the stored page list, do not discover the site again
+        self._beat_at = 0.0
         self.data_dir, self.kind = Path(data_dir), kind
         self.run_id = None
         self.on_stage = None     # optional callback(stage, pipeline, info) for live progress: "discover" | "pages" | "files"
+        self.on_found = None     # optional callback(kind, text) when something new is found, e.g. ("vehicle", "BYD Atto 3")
         self.on_event = None     # optional callback(url, event, reason) for every per-URL outcome (verbose output)
         self.on_progress = None  # optional callback(phase, done, total, url) while pages/files are processed (progress bar + ETA)
         self.errors: list[str] = []
@@ -98,6 +102,12 @@ class Pipeline:
     def _heartbeat(self):
         self.con.execute("UPDATE runs SET heartbeat=? WHERE id=?", (now(), self.run_id))
 
+    def beat(self):
+        """Throttled heartbeat for long stretches without page work (discovery, big PDFs): at most one write every 30 s."""
+        if self.run_id and time.monotonic() - self._beat_at > 30:
+            self._beat_at = time.monotonic()
+            self._heartbeat()
+
     # ---------- main ----------
     def run(self) -> dict:
         self.sid = self._source_id()
@@ -138,6 +148,8 @@ class Pipeline:
     def discover(self):
         c, base, found, totals = self.cfg, self.cfg["base_url"], [], {}
         self.discovery_ok = False
+        if self.resume:       # the pages found last time are in the database; nothing is requested, no Tavily credit is spent
+            return [], {}
         for m in c["discovery"]:
             before = len(found)
             if m == "sitemap":
@@ -398,7 +410,8 @@ class Pipeline:
         extractors = self.cfg["extractors"]
         if "*" in extractors and extractors.get(p["category"]) != "vehicle":
             # auto mode: no hand-written category rules, so every page is examined and kept only when it really is a vehicle page
-            out = extract_vehicle_auto(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links, p["kind"])
+            out = extract_vehicle_auto(self.cfg["company"] or self.cfg["name"], self.cfg["brand"], p["url"], cl.title, cl.text, cl.pdf_links, p["kind"],
+                                       prices=self.cfg.get("source_type") != "manufacturer")
             if out:
                 self._store_vehicle(p, doc_id, *out)
             self._page_pdf_links = getattr(self, "_page_pdf_links", set()) | set(cl.pdf_links)
@@ -417,12 +430,14 @@ class Pipeline:
         rh = record_hash(payload)
         with self._tx():
             self.con.execute("UPDATE extracted_records SET is_current=0 WHERE source_url=? AND record_type='vehicle' AND content_hash<>?", (p["url"], rh))
-            self.con.execute(
+            cur = self.con.execute(
                 "INSERT OR IGNORE INTO extracted_records(source_id,document_id,record_type,payload,source_url,price,currency,price_type,price_observed_at,retrieved_at,content_hash,status,is_current) "
                 "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1)",
                 (self.sid, doc_id, "vehicle", payload, p["url"], rec.price, rec.currency, rec.price_type,
                  now() if rec.price else None, now(), rh, "validated"))
             self.con.execute("UPDATE extracted_records SET is_current=1 WHERE source_url=? AND record_type='vehicle' AND content_hash=?", (p["url"], rh))
+        if cur.rowcount and self.on_found:
+            self.on_found("vehicle", f"{rec.brand or ''} {rec.model or ''}".strip())
 
     # ---------- files ----------
     def process_files(self, discovered):
@@ -444,6 +459,10 @@ class Pipeline:
         s = {r["event"]: r["n"] for r in rows}
         s["discovered"] = self.con.execute("SELECT COUNT(*) n FROM source_pages WHERE source_id=?", (self.sid,)).fetchone()["n"]
         s["http_requests"] = self.f.request_count
+        s["budget_deferred"] = getattr(self, "budget_deferred", 0)     # pages left for the next run by the crawl budget
+        s["limited"] = bool(self.cfg.get("limit"))                      # a --limit test run never counts as complete
+        s["resumed"] = bool(self.resume)
+        s["extractor"] = vehicle_auto.EXTRACTOR_VERSION                 # a source is only skipped while this still matches (see resume.decide)
         t = self.con.execute("SELECT COUNT(*) n, COALESCE(SUM(credits),0) c FROM api_calls WHERE run_id=?", (self.run_id,)).fetchone()
         s["tavily_calls"], s["tavily_credits"] = t["n"], t["c"]
         return s

@@ -23,7 +23,7 @@ from pathlib import Path
 from mi.datasets.specs import slug
 from mi.db import now
 
-SCHEMA_VERSION = 5   # v2: source_id column; v3: qa_rejects.source_id; v4: sources.csv; v5: per-source shards (conflict-free) + generated combined/
+SCHEMA_VERSION = 6   # v2: source_id column; v3: qa_rejects.source_id; v4: sources.csv; v5: per-source shards (conflict-free) + generated combined/
 CONF_RANK = {"high": 2, "medium": 1, "low": 0}
 
 COLUMNS = {
@@ -34,11 +34,14 @@ COLUMNS = {
                       "page", "snippet", "extracted_at"],
     "vehicle_specs_resolved": ["model_key", "spec_key", "value_text", "value_num", "unit", "status", "n_candidates", "alternatives"],
     "price_evidence": ["source_id", "model_key", "price_type", "amount_lkr", "amount_lkr_max", "is_range", "published_at", "retrieved_at", "url", "snippet"],
+    "price_history": ["source_id", "model_key", "variant", "price_type", "amount_lkr", "amount_lkr_max", "currency", "basis", "observed_at",
+                      "source_url", "is_current"],
     "qa_rejects": ["source_id", "dataset", "model_key", "spec_key", "value", "reason", "source_url", "snippet"],
     "pages_index": ["source_id", "url", "kind", "category", "status", "exclude_reason", "discovered_via", "first_seen", "last_modified",
                     "title", "content_hash", "n_versions"],
     "sources": ["source_id", "name", "kind", "group", "country", "brands_declared", "brands_found", "website", "enabled",
                 "pages", "files", "vehicles", "spec_rows", "price_rows"],
+    "brands": ["brand", "parent_group", "group_verified", "sources", "n_models", "n_with_specs", "n_with_price"],
     "files_manifest": ["source_id", "source_url", "file_name", "doc_type", "title", "published_at", "reporting_period", "size", "sha256",
                        "extraction_status", "duplicate_of"],
 }
@@ -46,8 +49,9 @@ COLUMNS = {
 SORT_KEYS = {   # total orders (last key = source_id) so concatenating shards is deterministic
     "vehicles": ["source_url", "source_id"], "vehicle_specs": ["model_key", "spec_key", "value_text", "source_url", "page", "source_id"],
     "vehicle_specs_resolved": ["model_key", "spec_key"], "price_evidence": ["model_key", "url", "amount_lkr", "price_type", "source_id"],
+    "price_history": ["model_key", "variant", "observed_at", "basis", "source_url", "amount_lkr", "source_id"],
     "qa_rejects": ["dataset", "model_key", "spec_key", "source_url", "value", "source_id"], "pages_index": ["url", "source_id"],
-    "files_manifest": ["source_url", "source_id"], "sources": ["source_id"],
+    "files_manifest": ["source_url", "source_id"], "sources": ["source_id"], "brands": ["brand"],
 }
 
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​﻿]")
@@ -167,6 +171,28 @@ def curate_prices(con, ids=None):
     return out
 
 
+def merge_same_model(recs):
+    """One row per (source, model_key): several pages of the same model (overview, features, variants) become one record. The most complete
+    row is kept, its empty fields are filled from the others, and brochure links are united. Order of first appearance is preserved."""
+    groups = {}
+    for p in recs:
+        groups.setdefault((p["source_id"], p["model_key"]), []).append(p)
+    out = []
+    for rows in groups.values():
+        if len(rows) == 1:
+            out.append(rows[0])
+            continue
+        rows = sorted(rows, key=lambda r: (-sum(1 for v in r.values() if v not in (None, "", [], {})), r["source_url"] or ""))
+        best = dict(rows[0])
+        for other in rows[1:]:
+            for k, v in other.items():
+                if best.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
+                    best[k] = v
+        best["brochure_urls"] = sorted({u for r in rows for u in (r.get("brochure_urls") or [])})
+        out.append(best)
+    return out
+
+
 def curate_vehicles(con, ids=None, only_sid=None):
     """Vehicle rows. `only_sid` limits them to one source BEFORE boilerplate removal and duplicate-key flags, so those are per source."""
     ids = ids or {}
@@ -178,6 +204,7 @@ def curate_vehicles(con, ids=None, only_sid=None):
         recs.append(p)
     if only_sid is not None:
         recs = [p for p in recs if p["source_id"] == only_sid]
+    recs = merge_same_model(recs)
     # a text repeated on most vehicle rows is a site-wide disclaimer, not a description
     common = Counter(clean_text(p.get("description")) for p in recs if p.get("description"))
     boiler = {t for t, n in common.items() if t and len(recs) >= 3 and n / len(recs) > 0.5}
@@ -202,6 +229,28 @@ def curate_vehicles(con, ids=None, only_sid=None):
         row["description"], row["quality_flags"] = desc, ";".join(flags)
         out.append(row)
     return out, sorted(boiler)
+
+
+def curate_price_history(con, ids=None, evidence_rows=()):
+    """Every price ever seen, one row per observation: nothing is overwritten. A price that changes adds a row, the older rows stay (is_current=false).
+    `vehicle_page` rows come from the stored versions of each vehicle record, `evidence` rows from the third-party price evidence.
+    observed_at is the time the value was collected, so a row only appears (and the file only changes) when a price is new."""
+    ids = ids or {}
+    out = []
+    for r in con.execute("SELECT payload,source_url,retrieved_at,source_id,is_current,price FROM extracted_records "
+                         "WHERE record_type='vehicle' AND price IS NOT NULL"):
+        p = json.loads(r["payload"])
+        out.append({"source_id": ids.get(r["source_id"], ""), "model_key": slug(f"{p.get('brand') or ''} {p.get('model') or ''}"),
+                    "variant": clean_text(p.get("variant")), "price_type": p.get("price_type") or "advertised", "amount_lkr": _num(r["price"]),
+                    "amount_lkr_max": "", "currency": p.get("currency") or "LKR", "basis": "vehicle_page", "observed_at": r["retrieved_at"] or "",
+                    "source_url": r["source_url"] or "", "is_current": "true" if r["is_current"] else "false"})
+    for e in evidence_rows:
+        if e.get("amount_lkr") in ("", None):
+            continue
+        out.append({"source_id": e["source_id"], "model_key": e["model_key"], "variant": "", "price_type": e["price_type"], "amount_lkr": e["amount_lkr"],
+                    "amount_lkr_max": e.get("amount_lkr_max", ""), "currency": "LKR", "basis": "evidence", "observed_at": e.get("retrieved_at", ""),
+                    "source_url": e.get("url", ""), "is_current": "true"})
+    return out
 
 
 def curate_rejects(con, ids=None):
@@ -241,7 +290,7 @@ def curate_files(con, ids=None):
     return out
 
 
-SHARD_TABLES = ("vehicles", "vehicle_specs", "price_evidence", "qa_rejects", "pages_index", "files_manifest")
+SHARD_TABLES = ("vehicles", "vehicle_specs", "price_evidence", "price_history", "qa_rejects", "pages_index", "files_manifest")
 UNASSIGNED = "_unassigned"      # rows whose source is unknown: only possible in legacy / test mode (owned=None), never from `go`
 LEGACY_ROOT_FILES = tuple(f"{t}.csv" for t in SHARD_TABLES) + ("vehicle_specs_resolved.csv", "sources.csv", "MANIFEST.json", "page_text.jsonl")
 
@@ -356,7 +405,9 @@ def publish_sources(con, out_dir, ids_by_name=None, owned=None, meta_by_id=None,
     ids = source_ids(con, ids_by_name)
     known = set(ids.values())
     specs, _ = curate_specs(con, ids)
-    tables_all = {"vehicle_specs": specs, "price_evidence": curate_prices(con, ids), "qa_rejects": curate_rejects(con, ids),
+    evidence = curate_prices(con, ids)
+    tables_all = {"vehicle_specs": specs, "price_evidence": evidence, "price_history": curate_price_history(con, ids, evidence),
+                  "qa_rejects": curate_rejects(con, ids),
                   "pages_index": curate_pages(con, ids), "files_manifest": curate_files(con, ids)}
     if owned is None:
         targets = set(known)
@@ -419,6 +470,8 @@ def combine(out_dir, meta: list | None = None, only_ids=None, report: dict | Non
     data["vehicle_specs_resolved"] = resolve_specs(data["vehicle_specs"])
     if meta is not None:
         data["sources"] = sources_table(meta, data)
+    from mi.brands import brands_table
+    data["brands"] = brands_table(data)
     comb = out / "combined"
     comb.mkdir(parents=True, exist_ok=True)
     mpath = comb / "MANIFEST.json"

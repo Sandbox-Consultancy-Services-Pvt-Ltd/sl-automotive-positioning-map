@@ -79,3 +79,33 @@ def test_rich_inbox_report_keeps_every_line():
     txt = "INBOX inbox.txt: 3 line(s) -> 2 unique entries\n  + new source  a_lk  https://a.lk/\n  ? needs a URL: 'X' (why)"
     c.report(txt)
     assert [l.strip() for l in plain(buf.getvalue()).splitlines() if l.strip()] == [l.strip() for l in txt.splitlines()]
+
+
+def test_dashboard_counts_every_outcome_and_shows_totals(site, tmp_path):
+    buf = io.StringIO()
+    console = RichConsole(out=buf, force_terminal=True)
+    res = run_sources([cfg(id="fake", discovery=["sitemap"])], tmp_path / "db.sqlite", tmp_path / "datasets", console,
+                      fetcher_factory=lambda c: site.fetcher())
+    out = plain(buf.getvalue())
+    assert res["ok"] and console.sources_done == 1 and console.failed_sources == 0
+    assert console.tot["new"] > 0 and console.vehicles >= 0
+    assert "this run, all sources" in out and "SOURCES OK" in out and "DUPLICATE" in out
+
+
+def test_event_buckets_and_live_frame_fit_80_columns():
+    from rich.console import Console as RC
+    buf = io.StringIO()
+    c = RichConsole(out=buf, force_terminal=True)
+    c.plan(33, "distributors")
+    c.source(3, "toyota_lk", "baseline")
+    for ev in ("new", "new", "updated", "unchanged", "skipped_dup", "failed", "excluded", "new_file"):
+        c.event("https://x.lk/a.pdf", ev, "")
+    c.found("vehicle", "BYD Atto 3")
+    c.progress("pages", 41, 232, "https://example.lk/" + "very-long-path/" * 8)
+    assert c.cur == {"new": 3, "updated": 1, "unchanged": 1, "duplicate": 1, "excluded": 1, "failed": 1}
+    probe = RC(file=io.StringIO(), force_terminal=True, width=80)
+    probe.print(c._render())
+    frame = plain(probe.file.getvalue())
+    assert all(len(line) <= 80 for line in frame.splitlines())
+    for needle in ("source 3/33", "toyota_lk", "41/232", "ETA", "NEW", "DUPLICATE", "VEHICLES", "BYD Atto 3", "191 pages/files left"):
+        assert needle in frame, frame

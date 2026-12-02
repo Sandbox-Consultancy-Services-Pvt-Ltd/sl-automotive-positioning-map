@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from mi.clean import sha256
 
+PRICE_RANGE = (1_000_000, 150_000_000)   # LKR, same bounds as datasets.qa
 PRICE_RE = re.compile(r"(?:Rs\.?|LKR|රු\.?)\s?([\d][\d,]*(?:\.\d+)?)\s*(Mn|million|M)?", re.I)
 
 
@@ -37,7 +38,9 @@ def _price(text: str):
     val = float(m.group(1).replace(",", ""))
     if m.group(2):
         val *= 1_000_000
-    return val
+    val = float(round(val))
+    # a bare "Rs. 100" or "500 Nm" next to a currency word is not a vehicle price: only brand-new-vehicle amounts are kept
+    return val if PRICE_RANGE[0] <= val <= PRICE_RANGE[1] else None
 
 
 def extract_vehicle(company, brand, url, title, text, pdf_links, body_type=None):

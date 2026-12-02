@@ -63,7 +63,7 @@ def test_each_source_gets_its_own_folder_and_nothing_else_is_committed_per_run(t
     pub(make_db(tmp_path / "x.sqlite", {"a": dict(ok=True, models=["m1"]), "b": dict(ok=True, models=["m2"])}), out)
     assert sorted(p.name for p in (out / "sources").iterdir()) == ["a", "b"]
     assert sorted(p.name for p in (out / "sources" / "a").iterdir()) == sorted(
-        ["SOURCE.json", "vehicles.csv", "vehicle_specs.csv", "price_evidence.csv", "qa_rejects.csv", "pages_index.csv", "files_manifest.csv"])
+        ["SOURCE.json", "vehicles.csv", "vehicle_specs.csv", "price_evidence.csv", "price_history.csv", "qa_rejects.csv", "pages_index.csv", "files_manifest.csv"])
     assert [r["model"] for r in rows(out / "sources" / "a" / "vehicles.csv")] == ["m1"]         # only a's own rows live in a's folder
 
 
@@ -157,3 +157,29 @@ def test_fetcher_reports_every_request_for_live_progress(site):
     f.get("https://shop.example.test/about/")
     assert seen == ["https://shop.example.test/", "https://shop.example.test/about/"]
     assert f.request_count == 3          # the two pages + the one-time robots.txt fetch (which is not a page, so it is not announced)
+
+
+def test_price_history_keeps_every_price_ever_seen(tmp_path):
+    con = make_db(tmp_path / "h.sqlite", {"a": dict(ok=True, models=["m1"])})
+    old = json.dumps({"brand": "a", "model": "m1", "price": 9000000, "price_type": "advertised", "currency": "LKR", "variant": "Dynamic"})
+    new = json.dumps({"brand": "a", "model": "m1", "price": 9500000, "price_type": "advertised", "currency": "LKR", "variant": "Dynamic"})
+    con.execute("UPDATE extracted_records SET is_current=0")
+    con.execute("INSERT INTO extracted_records(source_id,record_type,payload,source_url,price,retrieved_at,is_current) VALUES(1,'vehicle',?,'https://a.lk/m1/',9000000,'2026-11-01T00:00:00Z',0)", (old,))
+    con.execute("INSERT INTO extracted_records(source_id,record_type,payload,source_url,price,retrieved_at,is_current) VALUES(1,'vehicle',?,'https://a.lk/m1/',9500000,'2026-12-01T00:00:00Z',1)", (new,))
+    out = tmp_path / "datasets"
+    pub(con, out)
+    h = rows(out / "sources" / "a" / "price_history.csv")
+    pages = [r for r in h if r["basis"] == "vehicle_page"]
+    assert [(r["amount_lkr"], r["is_current"], r["variant"]) for r in pages] == [("9000000", "false", "Dynamic"), ("9500000", "true", "Dynamic")]
+    assert any(r["basis"] == "evidence" and r["amount_lkr"] == "10000000" for r in h)                 # third-party evidence is part of the history too
+
+
+def test_brands_view_says_who_sells_what_and_how_much_we_hold(tmp_path):
+    from mi.brands import brands_table
+    data = {"vehicles": [{"brand": "Denza", "source_id": "byd_lk", "model_key": "denza-b5", "price": "49900000"},
+                         {"brand": "Denza", "source_id": "other_lk", "model_key": "denza-b8", "price": ""}],
+            "vehicle_specs": [{"model_key": "denza-b5"}], "price_history": []}
+    row = brands_table(data, {"denza": ("BYD Company", False)})[0]
+    assert row["brand"] == "Denza" and row["parent_group"] == "BYD Company" and row["group_verified"] == "false"
+    assert row["sources"] == "byd_lk;other_lk" and (row["n_models"], row["n_with_specs"], row["n_with_price"]) == (2, 1, 1)
+    assert brands_table(data, {})[0]["parent_group"] == ""

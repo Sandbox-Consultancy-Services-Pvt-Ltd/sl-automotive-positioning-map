@@ -18,7 +18,7 @@ def two_sources():
 def run(tmp_path, site, cfgs, factory=None, buf=None):
     buf = buf if buf is not None else io.StringIO()
     res = run_sources(cfgs, tmp_path / "db.sqlite", tmp_path / "datasets", Console(out=buf), registry=cfgs,
-                      fetcher_factory=factory or (lambda c: site.fetcher()))
+                      fetcher_factory=factory or (lambda c: site.fetcher()), force=True)   # these tests are about re-checking, not skipping
     return res, buf.getvalue()
 
 

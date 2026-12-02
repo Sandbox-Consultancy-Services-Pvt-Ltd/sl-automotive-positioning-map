@@ -11,6 +11,7 @@ from mi.datasets.publish import combine, publish_sources
 from mi.datasets.qa import run_qa
 from mi.db import connect
 from mi.http import Fetcher
+from mi import resume as rs
 from mi.pipeline import Pipeline, RunLocked
 from mi.tavily import Tavily
 
@@ -25,7 +26,7 @@ def has_data(con, cfg) -> bool:
 
 
 def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetcher_factory=make_fetcher, tavily_factory=None,
-                announced_tavily=False, registry=None) -> dict:
+                announced_tavily=False, registry=None, force=False, window_hours=None) -> dict:
     """Returns {"ok": bool, "run_ids": [...], "warnings": int, "report": {...}}. Never raises for a single bad source."""
     t0, con = time.time(), connect(db)
     run_ids, warnings, failed, report = [], 0, [], {}
@@ -47,21 +48,37 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
     reg = registry if registry is not None else load_registry()      # this track's whole registry
     ids_by_name = {c["name"]: c["id"] for c in reg}
     meta_by_id = {c["id"]: c for c in reg}
-    written, changed_all, interrupted = [], [], None
+    written, changed_all, interrupted, skipped = [], [], None, []
+    console.plan(len(cfgs), Path(out_dir).name)
     try:
-        for cfg in cfgs:
+        for n, cfg in enumerate(cfgs, 1):
             kind = "monitor" if has_data(con, cfg) else "baseline"
-            console.header(f"{cfg['id']}  {cfg['name']}  ({kind})")
+            action, why = rs.decide(con, cfg, window_hours, force)
+            if action == "skip":                       # finished recently and completely: no requests, no Tavily credits
+                console.source(n, cfg["id"], "skipped")
+                console.skip(cfg["id"], why)
+                skipped.append(cfg["id"])
+                continue
+            console.source(n, cfg["id"], "resume" if action == "resume" else kind)
+            if action == "resume":
+                console.say(f"{cfg['id']}: {why}")
+            console.header(f"{cfg['id']}  {cfg['name']}  ({'resume' if action == 'resume' else kind})")
             try:
                 f = fetcher_factory(cfg)
             except Exception as e:
                 warn([f"{cfg['id']} could not start: {type(e).__name__}: {e}"])
                 failed.append(cfg["id"])
+                console.source_done(False)
                 continue
-            pl = Pipeline(con, cfg, f, tav if tav.enabled else None, data_dir=Path(db).parent, kind=kind)
+            pl = Pipeline(con, cfg, f, tav if tav.enabled else None, data_dir=Path(db).parent, kind=kind, resume=action == "resume")
             pl.on_event = console.event
+            pl.on_found = console.found
+            console.watch(f, pl)
             pl.on_progress = console.progress               # live bar: pages and files, with % / count / ETA
-            f.on_request = lambda url, f=f, cid=cfg["id"]: console.note(f"Discovering {cid}: {f.request_count} requests so far, now {url[-55:]}")
+            def on_request(url, f=f, cid=cfg["id"], pl=pl):
+                pl.beat()
+                console.note(f"Discovering {cid}: {f.request_count} requests so far, now {url[-55:]}")
+            f.on_request = on_request
 
             def on_stage(name, p, info, cfg=cfg):
                 console.end()                               # close the spinner / bar before printing the stage line
@@ -82,15 +99,18 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
             except RunLocked as e:
                 warn([f"skipped {cfg['id']}: {e}"])
                 failed.append(cfg["id"])
+                console.source_done(False)
                 continue
             except Exception as e:                      # one broken source must not stop the others
                 warn([f"{cfg['id']} failed: {type(e).__name__}: {e}"])
                 failed.append(cfg["id"])
+                console.source_done(False)
                 continue
             finally:
                 f.close()
                 console.end()
             run_ids.append(pl.run_id)
+            console.source_done(True)
             spec_stats = None
             if "vehicle" in (cfg.get("extractors") or {}).values():
                 from mi.datasets.specs import build_specs
@@ -143,7 +163,7 @@ def run_sources(cfgs, db, out_dir, console, publish=True, with_text=False, fetch
                         run_ids).fetchone()
     secs = int(time.time() - t0)
     tail = "datasets/ is unchanged" if publish and written and not changed_all else "next: git add market_intel/datasets && git commit"
-    console.final(f"\nDONE in {secs // 60}m{secs % 60:02d}s · {len(run_ids)} source(s) ok" + (f", {len(failed)} skipped/failed ({', '.join(failed)})" if failed else "")
+    console.final(f"\nDONE in {secs // 60}m{secs % 60:02d}s · {len(run_ids)} source(s) ok" + (f", {len(skipped)} skipped (already fresh; --fresh to redo)" if skipped else "") + (f", {len(failed)} skipped/failed ({', '.join(failed)})" if failed else "")
                   + f" · {warnings} warning(s) · Tavily {calls['n']} calls / {calls['c']} credits · {tail if publish and written else 'not published'}",
                   ok=not failed, warnings=warnings)
     return {"ok": not failed, "run_ids": run_ids, "warnings": warnings, "report": report}

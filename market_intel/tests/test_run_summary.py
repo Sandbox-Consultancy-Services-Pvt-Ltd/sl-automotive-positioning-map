@@ -10,6 +10,7 @@ from mi.summary import Console
 
 def go(tmp_path, site, cfgs=None, quiet=False, verbose=False, **kw):
     buf = io.StringIO()
+    kw.setdefault("force", True)         # these tests are about re-checking; skipping and resuming have their own tests
     cfgs = cfgs or [cfg(id="fake", discovery=["sitemap"])]
     res = run_sources(cfgs, tmp_path / "db.sqlite", tmp_path / "datasets", Console(quiet, verbose, buf),
                       fetcher_factory=lambda c: site.fetcher(), **kw)

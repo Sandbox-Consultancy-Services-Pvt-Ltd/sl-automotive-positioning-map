@@ -1,4 +1,4 @@
-"""Edit sources.yaml as TEXT so hand-written comments/ordering survive (PyYAML would drop them).
+"""Edit registry/distributors.yaml as TEXT so hand-written comments/ordering survive (PyYAML would drop them).
 Every edit is re-validated through config.load_registry before it is kept; on failure the file is restored."""
 import json
 import re
@@ -91,7 +91,7 @@ def _same(a, b):
 
 
 def add_source(url, name=None, kind="official_company", brand=None, sid=None, scope=None, crawl=False, path=None, profile_dir=PROFILE_DIR):
-    """Append a new website to sources.yaml. Returns the new id. Refuses a site whose root is already registered."""
+    """Append a new website to registry/distributors.yaml. Returns the new id. Refuses a site whose root is already registered."""
     path = Path(path or _config.REGISTRY_PATH)
     existing = load_registry(path, profile_dir)
     for c in existing:
