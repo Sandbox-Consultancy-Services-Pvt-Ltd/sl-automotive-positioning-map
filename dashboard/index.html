@@ -361,13 +361,15 @@
   .sb-brand-title { font-weight: 700; font-size: 14.5px; letter-spacing: -0.2px; color: #FFFFFF; }
   .sb-brand-sub { font-size: 11px; color: #97D7FF; font-weight: 500; }
   .sb-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(151, 215, 255, 0.58); padding: 4px 12px 8px 12px; }
-  .sb-nav { display: flex; flex-direction: column; gap: 4px; }
+  .sb-nav { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
   .nav-item {
     position: relative;
-    display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 8px;
+    display: flex; align-items: center; gap: 13px; padding: 13px 14px; border-radius: 10px;
     border: none; width: 100%; text-align: left; background: transparent;
-    color: #D2E6F3; font-size: 13.2px; font-weight: 500; cursor: pointer; transition: background 0.15s, color 0.15s;
+    color: #D2E6F3; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; cursor: pointer; transition: background 0.15s, color 0.15s;
   }
+  .nav-item .ico { width: 18px; height: 18px; flex-shrink: 0; }
+  @media (max-height: 640px) { .sb-nav { gap: 4px; } .nav-item { padding: 10px 12px; } }
   .nav-item:hover { background: #084866; color: #FFFFFF; }
   .nav-item.active {
     background: #FFFFFF;
@@ -3221,6 +3223,25 @@
   .gmc-listed .lm-row { color: #97D7FF; }
   .gmc-listed .lm-row b { color: #97D7FF; }
 
+  /* ===== Price vs. Features (simplified) ===== */
+  .pf-intro { margin: 4px 0 16px 0; }
+  .pf-intro h2 { font-size: 26px; font-weight: 800; color: #043248; letter-spacing: -0.4px; margin: 0 0 6px 0; }
+  .pf-intro h2 span { color: #086288; }
+  .pf-intro p { font-size: 13.5px; line-height: 1.6; color: #4A6578; max-width: 820px; margin: 0; }
+  .pf-intro p b { color: #043248; }
+  .pf-filters label { font-size: 11.5px; font-weight: 700; color: #4D8DBA; text-transform: uppercase; letter-spacing: .5px; }
+  .pf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .pf-stat { background: #FFFFFF; border-radius: 14px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(4,50,72,.06), 0 8px 20px rgba(4,50,72,.06); }
+  .pf-stat b { display: block; font-size: 22px; font-weight: 800; color: #043248; letter-spacing: -0.3px; }
+  .pf-stat span { font-size: 11.5px; color: #6B8496; }
+  .pf-chart { width: 100%; height: 470px; }
+  .pf-lens { display: inline-block; margin-left: 6px; color: #086288; font-weight: 700; }
+  .pf-chart-sm { width: 100%; height: 380px; }
+  .pf-lower { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  @media (max-width: 1100px) { .pf-lower { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .pf-stats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .pf-chart { height: 380px; } .pf-chart-sm { height: 340px; } .pf-intro h2 { font-size: 22px; } .pf-stat b { font-size: 18px; } }
+
 </style>
 </head>
 <body>
@@ -4068,159 +4089,72 @@
 
       <!-- ==================== NEW PRIMARY VIEW: PRICE VS FEATURES (MECE) ==================== -->
       <section id="view-features" class="view">
-        <div class="bento-head bv-split" id="bh-features">
-          <div class="bv-card" style="--img:url('https://images.unsplash.com/photo-1636763086471-9f29bc34ab9e?auto=format&fit=crop&w=1100&q=80'); --pos:center;">
-            <div class="bv-text">
-              <div class="bento-tag">MECE Model-Level Positioning • Apples-to-Apples</div>
-              <h2>Price vs. <span>Features</span> Positioning Matrix</h2>
-              <p>Every brand-new model in Sri Lanka scored objectively across 6 mutually exclusive feature pillars and benchmarked against the Market Value Frontier to reveal exact product gaps.</p>
-              <div class="bv-chips"><div class="bv-chip"><b>164</b><span>scored models</span></div><div class="bv-chip"><b>60 · 35 · 69</b><span>EV · Hybrid · ICE</span></div><div class="bv-chip"><b>6</b><span>feature pillars</span></div></div>
-            </div>
-          </div>
+        <div class="pf-intro">
+          <h2>Price vs. <span>Features</span></h2>
+          <p>Every dot is one brand-new model. <b>Further right</b> = more expensive. <b>Higher up</b> = more features (score out of 100).
+            Dots <b>above the dashed line</b> give more features than the market average for their price; dots below give less.</p>
         </div>
 
-        <!-- WHAT-IF NEW MODEL LAUNCH & PRICING SIMULATOR (CEO DECISION TOOL) -->
-        <div class="sim-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <div class="sim-head">
-                <span class="sim-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg></span>
-                <div>
-                  <div class="sim-title">What-If New Model Launch &amp; Pricing Simulator</div>
-                  <div class="sim-sub">Test a proposed vehicle launch before signing an OEM franchise — it plots live on the matrix and scores your competitive edge.</div>
-                </div>
-              </div>
-            </div>
-            <button class="reset-btn" onclick="clearWhatIf()">Clear Simulation</button>
-          </div>
-          <div class="sim-grid">
-            <div class="sim-field">
-              <label>Proposed Model Name</label>
-              <input type="text" id="simName" value="Proposed Hybrid Compact SUV" placeholder="e.g., UNIMO Hybrid SUV">
-            </div>
-            <div class="sim-field">
-              <label>Powertrain</label>
-              <select id="simPt">
-                <option value="Hybrid">Hybrid</option>
-                <option value="EV">EV</option>
-                <option value="ICE">ICE</option>
-              </select>
-            </div>
-            <div class="sim-field">
-              <label>Target Price (LKR Mn)</label>
-              <input type="number" id="simPrice" value="16.5" min="5" max="150" step="0.5">
-            </div>
-            <div class="sim-field">
-              <label>Target MECE Score (50–98)</label>
-              <input type="number" id="simScore" value="84" min="50" max="98" step="1">
-            </div>
-            <button class="sim-run-btn" onclick="runWhatIfSim()">Simulate Launch</button>
-          </div>
-          <div class="sim-result" id="simResult">
-            <div>
-              <div class="sim-v-title" id="simVerdictTitle">STRONG GO — Market Disruptor</div>
-              <div class="sim-v-desc" id="simVerdictDesc">Undercuts nearby rivals while delivering superior feature value.</div>
-            </div>
-            <span class="sim-edge" id="simEdgeBadge">+9.4 pts vs Frontier</span>
-          </div>
-        </div>
-
-        <div class="filter-bar" id="tour-pf-filters">
-          <label>Powertrain:</label>
-          <select id="pfPowertrain">
-            <option value="ALL">All (EV / Hybrid / ICE)</option>
-            <option value="EV">EV Only (60)</option>
-            <option value="Hybrid">Hybrid Only (35)</option>
-            <option value="ICE">ICE Only (69)</option>
-          </select>
-          <label>Distributor:</label>
-          <select id="pfDistributor"><option value="ALL">All 28 Distributors</option></select>
-          <label>Body Type:</label>
-          <select id="pfBody"><option value="ALL">All Body Types</option></select>
-          <label>Price Scale:</label>
+        <div class="filter-bar pf-filters" id="tour-pf-filters">
+          <label for="pfPowertrain">Powertrain</label>
+          <select id="pfPowertrain"></select>
+          <label for="pfDistributor">Distributor</label>
+          <select id="pfDistributor"></select>
+          <label for="pfBody">Body type</label>
+          <select id="pfBody"></select>
+          <label for="pfScale">Price range</label>
           <select id="pfScale">
-            <option value="FOCUS">Core Market Focus (0 – 45M LKR)</option>
-            <option value="FULL">Full Market (0 – 250M LKR)</option>
+            <option value="FOCUS">Up to LKR 45M</option>
+            <option value="FULL">All prices</option>
           </select>
           <button class="reset-btn" onclick="resetPfFilters()">Reset</button>
-          <span style="margin-left:auto; font-size:12px; font-weight:700; color:var(--deep);" id="pfCountBadge">164 Models Plotted</span>
         </div>
+
+        <div class="pf-stats" id="pfStats"></div>
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-title">Price vs. Features Positioning Matrix (Model-Level MECE)</div>
-            <div class="card-sub">Click any model dot to inspect its 6-pillar MECE scorecard on the right. Dashed line = Market Value Frontier.</div>
-            <div id="priceFeaturesChart" style="width:100%; height:505px;"></div>
+            <div class="card-title">Price vs. feature score</div>
+            <div class="card-sub">Click a dot to see that model's score breakdown on the right.<span id="pfLensNote"></span></div>
+            <div id="priceFeaturesChart" class="pf-chart"></div>
           </div>
 
           <div class="pf-scorecard" id="pfScorecard">
             <div class="pf-sc-head">
               <div id="pfScLogo"></div>
               <div>
-                <div class="pf-sc-title" id="pfScTitle">BYD ATTO 3 Advanced</div>
-                <div class="pf-sc-sub" id="pfScSub">John Keells CG Auto • EV • SUV</div>
+                <div class="pf-sc-title" id="pfScTitle"></div>
+                <div class="pf-sc-sub" id="pfScSub"></div>
               </div>
             </div>
-            <div id="pfScPhoto"></div>
             <div class="pf-big-row">
               <div class="pf-big-box">
-                <div class="pf-big-lbl">Brand-New Price</div>
-                <div class="pf-big-val" id="pfScPrice" style="color:var(--deep-dark);">LKR 14.65M</div>
+                <div class="pf-big-lbl">Brand-new price</div>
+                <div class="pf-big-val" id="pfScPrice" style="color:var(--deep-dark);"></div>
               </div>
               <div class="pf-big-box dark">
-                <div class="pf-big-lbl">MECE Feature Score</div>
-                <div class="pf-big-val" id="pfScScore">82.6 / 100</div>
+                <div class="pf-big-lbl">Feature score</div>
+                <div class="pf-big-val" id="pfScScore"></div>
               </div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <span class="badge dark" id="pfScVerdict">High-Value Disruptor (+8.4 vs Frontier)</span>
-              <span style="font-size:10.5px; color:var(--muted); font-weight:600;" id="pfScSource">Verified Team Master CSV</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge dark" id="pfScVerdict"></span>
+              <span style="font-size:10.5px; color:var(--muted); font-weight:600;" id="pfScSource"></span>
             </div>
             <div class="pillar-list" id="pfPillarList"></div>
-            <div id="pfSpecsBlock"></div>
           </div>
         </div>
 
-        <!-- PROACTIVE AUTO-DETECTED MARKET GAP RADAR -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <div class="card-title">Proactive Auto-Detected Market Gaps (White-Space Radar)</div>
-              <div class="card-sub" style="margin-bottom:0;">Automatically scans the active 116-model dataset to highlight underserved Price &times; Powertrain cells directly on the matrix above.</div>
-            </div>
-            <span class="badge dark">Auto-Highlighted on Chart</span>
+        <div class="pf-lower">
+          <div class="card">
+            <div class="card-title">Best value for money</div>
+            <div class="card-sub">The 10 models furthest above the average line: most features for their price. Click a bar to open its scorecard.</div>
+            <div id="pfValueChart" class="pf-chart-sm"></div>
           </div>
-          <div class="gap-radar-grid" id="autoGapRadar"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">MECE Feature Scoring Methodology (Level Playing Field Rubric)</div>
-          <div class="card-sub">Mutually Exclusive &amp; Collectively Exhaustive (MECE) sub-parameters ensure apples-to-apples comparison between luxury European, legacy Japanese, and Chinese EV models.</div>
-          <div class="mece-grid">
-            <div class="mece-card">
-              <div class="mece-card-head"><h5>1. Comfort &amp; Cabin</h5><span class="badge">20%</span></div>
-              <p>Cabin space &amp; ergonomics, ride suspension tuning, climate control zones, seating materials &amp; NVH insulation.</p>
-            </div>
-            <div class="mece-card">
-              <div class="mece-card-head"><h5>2. Performance &amp; Drivetrain</h5><span class="badge">18%</span></div>
-              <p>Horsepower / instant torque delivery, 0–100 km/h responsiveness, AWD/4x4 capability &amp; chassis dynamics.</p>
-            </div>
-            <div class="mece-card">
-              <div class="mece-card-head"><h5>3. Safety &amp; ADAS</h5><span class="badge">20%</span></div>
-              <p>NCAP safety rating, airbag count, Autonomous Emergency Braking (AEB), Lane-Keep Assist &amp; 360° camera suite.</p>
-            </div>
-            <div class="mece-card">
-              <div class="mece-card-head"><h5>4. In-Car Tech &amp; OTA</h5><span class="badge">16%</span></div>
-              <p>Central infotainment display, digital cluster, wireless CarPlay/Android Auto, mobile app telematics &amp; OTA updates.</p>
-            </div>
-            <div class="mece-card">
-              <div class="mece-card-head"><h5>5. Efficiency &amp; Range</h5><span class="badge">14%</span></div>
-              <p>WLTP EV range / hybrid fuel economy (km/L), running cost per km in Sri Lanka &amp; DC fast-charging / regen capability.</p>
-            </div>
-            <div class="mece-card">
-              <div class="mece-card-head"><h5>6. After-Sales &amp; Resale Moat</h5><span class="badge">12%</span></div>
-              <p>Islandwide authorized workshop footprint, spare-parts availability, manufacturer warranty &amp; local resale confidence.</p>
-            </div>
+          <div class="card">
+            <div class="card-title">Average feature score by price band</div>
+            <div class="card-sub">How much more you get as you pay more, for each powertrain. Empty bands have no models.</div>
+            <div id="pfBandChart" class="pf-chart-sm"></div>
           </div>
         </div>
       </section>
@@ -4983,41 +4917,46 @@
 
 
   // ==================== PHASE 2: PRICE VS FEATURES (MECE) ====================
-  function populatePfFilters(data) {
-    const dists = [...new Set(data.map(d => d.Distributor))].sort();
-    const bodies = [...new Set(data.map(d => d.Body_Type).filter(Boolean))].sort();
-    document.getElementById("pfDistributor").innerHTML = `<option value="ALL">All ${dists.length} Distributors</option>` + dists.map(d => `<option value="${d}">${d}</option>`).join("");
-    document.getElementById("pfBody").innerHTML = '<option value="ALL">All Body Types</option>' + bodies.map(b => `<option value="${b}">${b}</option>`).join("");
-    const fc = document.getElementById("sbFeatureCount");
-    if (fc) fc.textContent = data.length;
-  }
 
+  // Market average line: least-squares fit of score = a + b * ln(price) over every scored model.
+  // Calculated from the data on load, so it moves when the data changes (nothing hand-set).
+  let _frontierFit = null;
+  function frontierFit() {
+    if (_frontierFit) return _frontierFit;
+    const pts = currentData.filter(m => m.Std_Price_Mn > 0 && m.Feature_Score > 0);
+    const xs = pts.map(m => Math.log(Math.max(4, m.Std_Price_Mn))), ys = pts.map(m => m.Feature_Score);
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+    let sxy = 0, sxx = 0;
+    xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) * (x - mx); });
+    const b = sxx ? sxy / sxx : 0;
+    return (_frontierFit = { a: my - b * mx, b });
+  }
   function frontierScore(price) {
-    // Logarithmic market value frontier benchmark (0-100)
-    return Math.min(96, Math.max(54, 43.5 + 11.4 * Math.log(Math.max(4, price))));
+    const f = frontierFit();
+    return f.a + f.b * Math.log(Math.max(4, price));
   }
 
   function renderScorecard(m) {
     if (!m) return;
     document.getElementById("pfScLogo").innerHTML = getBrandLogoHTML(m.Brand);
     document.getElementById("pfScTitle").textContent = `${m.Brand} ${m.Model}`;
-    document.getElementById("pfScPhoto").innerHTML = modelPhotoHTML(m);
     document.getElementById("pfScSub").textContent = `${m.Distributor} • ${m.Powertrain} • ${m.Body_Type}`;
     document.getElementById("pfScPrice").textContent = `LKR ${parseFloat(m.Std_Price_Mn).toFixed(2)}M`;
     document.getElementById("pfScScore").textContent = `${m.Feature_Score} / 100`;
-    document.getElementById("pfScSource").textContent = m.Price_Source || "Verified";
+    document.getElementById("pfScSource").textContent = m.Price_Source ? "Price: " + m.Price_Source : "";
+    pfSelected = m;
 
     const delta = (m.Feature_Score - frontierScore(m.Std_Price_Mn)).toFixed(1);
     const vEl = document.getElementById("pfScVerdict");
     if (delta >= 3.5) {
       vEl.className = "badge dark";
-      vEl.textContent = `Value Disruptor (+${delta} vs Frontier)`;
+      vEl.textContent = `Good value: +${delta} above average line`;
     } else if (delta <= -3.5) {
       vEl.className = "badge";
-      vEl.textContent = `Heritage / Price Premium (${delta} vs Frontier)`;
+      vEl.textContent = `Price premium: ${delta} below average line`;
     } else {
       vEl.className = "badge steel";
-      vEl.textContent = `On Value Frontier (${delta >= 0 ? "+" : ""}${delta})`;
+      vEl.textContent = `About average for its price (${delta >= 0 ? "+" : ""}${delta})`;
     }
 
     const pillars = [
@@ -5034,45 +4973,128 @@
         <div class="pillar-track"><div class="pillar-fill" style="width:${p.val}%"></div></div>
       </div>
     `).join("");
-    const spEl = document.getElementById("pfSpecsBlock");
-    if (spEl && m.Engine_Battery) {
-      spEl.innerHTML = `
-        <div class="spec-sec-hdr">Official Technical Specifications</div>
-        <div class="spec-grid">
-          <div class="spec-cell"><div class="spec-k">Engine / Battery</div><div class="spec-v">${m.Engine_Battery}</div></div>
-          <div class="spec-cell"><div class="spec-k">Power / Torque</div><div class="spec-v">${m.Power_Torque}</div></div>
-          <div class="spec-cell"><div class="spec-k">Transmission</div><div class="spec-v">${m.Transmission}</div></div>
-          <div class="spec-cell"><div class="spec-k">Range / Economy</div><div class="spec-v">${m.Range_Fuel}</div></div>
-          <div class="spec-cell"><div class="spec-k">Seating &amp; Clearance</div><div class="spec-v">${m.Seats_GC}</div></div>
-          <div class="spec-cell"><div class="spec-k">Warranty</div><div class="spec-v">${m.Warranty}</div></div>
-          <div class="spec-cell full"><div class="spec-k">Safety &amp; ADAS</div><div class="spec-v">${m.Safety_Specs}</div></div>
-        </div>`;
-    }
   }
 
-  function applyPfFilters() {
-    const pt = document.getElementById("pfPowertrain").value;
-    const dist = document.getElementById("pfDistributor").value;
-    const body = document.getElementById("pfBody").value;
-    const scale = document.getElementById("pfScale").value;
-
-    let f = currentData.filter(d =>
-      (pt === "ALL" || d.Powertrain === pt) &&
-      (dist === "ALL" || d.Distributor === dist) &&
-      (body === "ALL" || d.Body_Type === body)
-    );
-    if (scale === "FOCUS") f = f.filter(d => parseFloat(d.Std_Price_Mn) <= 45.5);
-
-    document.getElementById("pfCountBadge").textContent = `${f.length} Models Plotted`;
-    renderPriceFeaturesChart(f, scale);
-    if (f.length) {
-      const def = f.find(m => m.Brand === "BYD" && m.Model.includes("ATTO 3")) || f[0];
-      renderScorecard(def);
-    }
-  }
 
   let activeCeoCompany = "ALL";
-  let whatIfLaunch = null;
+
+  // ==================== PRICE VS FEATURES (simple: filters + 3 charts, all calculated from the data) ====================
+  let pfSelected = null;
+  const PF_PT = ["EV", "Hybrid", "ICE"];
+  const PF_COL = { EV: "#086288", Hybrid: "#4D8DBA", ICE: "#043248" };
+  const PF_SYM = { EV: "circle", Hybrid: "diamond", ICE: "square" };
+  const PF_FOCUS_MAX = 45;
+  function populatePfFilters(data) {
+    const keep = id => document.getElementById(id).value || "ALL";
+    const pt = keep("pfPowertrain"), dist = keep("pfDistributor"), body = keep("pfBody");
+    const cnt = k => data.filter(d => d.Powertrain === k).length;
+    const dists = [...new Set(data.map(d => d.Distributor))].sort();
+    const bodies = [...new Set(data.map(d => d.Body_Type).filter(Boolean))].sort();
+    document.getElementById("pfPowertrain").innerHTML = `<option value="ALL">All (${data.length})</option>` + PF_PT.map(k => `<option value="${k}">${k} (${cnt(k)})</option>`).join("");
+    document.getElementById("pfDistributor").innerHTML = `<option value="ALL">All ${dists.length} distributors</option>` + dists.map(d => `<option value="${d}">${d}</option>`).join("");
+    document.getElementById("pfBody").innerHTML = `<option value="ALL">All body types</option>` + bodies.map(b => `<option value="${b}">${b}</option>`).join("");
+    document.getElementById("pfPowertrain").value = pt;
+    document.getElementById("pfDistributor").value = dists.includes(dist) ? dist : "ALL";
+    document.getElementById("pfBody").value = bodies.includes(body) ? body : "ALL";
+  }
+  function pfFiltered() {
+    const v = id => document.getElementById(id).value;
+    let f = currentData.filter(d => (v("pfPowertrain") === "ALL" || d.Powertrain === v("pfPowertrain")) &&
+      (v("pfDistributor") === "ALL" || d.Distributor === v("pfDistributor")) && (v("pfBody") === "ALL" || d.Body_Type === v("pfBody")));
+    if (v("pfScale") === "FOCUS") f = f.filter(d => d.Std_Price_Mn <= PF_FOCUS_MAX);
+    return f;
+  }
+  function applyPfFilters() {
+    if (!document.getElementById("pfPowertrain").options.length) populatePfFilters(currentData);
+    const f = pfFiltered(), scale = document.getElementById("pfScale").value;
+    const gap = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+    const above = f.filter(m => gap(m) > 0).length;
+    document.getElementById("pfStats").innerHTML = [
+      [f.length, f.length === 1 ? "model shown" : "models shown"],
+      [f.length ? "LKR " + avg(f.map(m => m.Std_Price_Mn)).toFixed(1) + "M" : "—", "average price"],
+      [f.length ? avg(f.map(m => m.Feature_Score)).toFixed(1) : "—", "average feature score"],
+      [f.length ? `${above} / ${f.length}` : "—", "above the average line"]
+    ].map(([v, l]) => `<div class="pf-stat"><b>${v}</b><span>${l}</span></div>`).join("");
+    renderPriceFeaturesChart(f, scale);
+    renderPfValueChart(f);
+    renderPfBandChart(f);
+    if (f.length) renderScorecard(pfSelected && f.includes(pfSelected) ? pfSelected : f.slice().sort((a, b) => gap(b) - gap(a))[0]);
+  }
+  function pfOnClick(id, then) {
+    const el = document.getElementById(id);
+    if (el.removeAllListeners) el.removeAllListeners("plotly_click");
+    el.on("plotly_click", ev => { const m = ev.points && ev.points[0] && ev.points[0].customdata; if (m && m.Model) { renderScorecard(m); if (then) then(); } });
+  }
+  function renderPriceFeaturesChart(data, scale) {
+    const isMob = window.innerWidth < 640;
+    const lens = typeof activeCeoCompany !== "undefined" && activeCeoCompany !== "ALL";
+    const traces = PF_PT.map(p => {
+      const rows = data.filter(d => d.Powertrain === p);
+      return {
+        x: rows.map(r => r.Std_Price_Mn), y: rows.map(r => r.Feature_Score), text: rows.map(r => `${r.Brand} ${r.Model}`), customdata: rows,
+        mode: "markers", name: `${p} (${rows.length})`,
+        marker: { size: rows.map(r => lens && r.Distributor === activeCeoCompany ? 15 : 10), color: PF_COL[p], symbol: PF_SYM[p],
+          opacity: rows.map(r => !lens || r.Distributor === activeCeoCompany ? 0.9 : 0.25), line: { color: "#FFFFFF", width: 1.2 } },
+        hovertemplate: "<b>%{text}</b><br>LKR %{x:.1f}M · score %{y:.1f}<extra></extra>"
+      };
+    });
+    const prices = data.map(d => d.Std_Price_Mn), ys = data.map(d => d.Feature_Score);
+    const note = document.getElementById("pfLensNote");
+    if (note) note.innerHTML = lens ? ` <b class="pf-lens">CEO Lens: ${activeCeoCompany}'s models are shown larger; others are faded.</b>` : "";
+    const maxX = scale === "FOCUS" ? PF_FOCUS_MAX + 1 : Math.max(10, ...prices) * 1.05;
+    const fx = []; for (let i = 0; i <= 50; i++) fx.push(4 + (maxX - 4) * i / 50);
+    traces.push({ x: fx, y: fx.map(frontierScore), mode: "lines", name: "Market average line", line: { color: "#4D8DBA", width: 2, dash: "dash" }, hoverinfo: "skip" });
+    Plotly.newPlot("priceFeaturesChart", traces, {
+      paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FBFE", font: { ...plotFont, size: isMob ? 10 : 12 },
+      margin: { l: isMob ? 40 : 52, r: 12, t: 10, b: 46 },
+      xaxis: { title: "Price (LKR millions)", range: [3, maxX], gridcolor: gridCol, zeroline: false },
+      yaxis: { title: "Feature score (out of 100)", range: [Math.max(0, Math.min(55, ...ys) - 4), Math.min(100, Math.max(95, ...ys) + 3)], gridcolor: gridCol, zeroline: false },
+      legend: { orientation: "h", y: -0.2, font: { size: 10.5 } }
+    }, { responsive: true, displaylogo: false, displayModeBar: false });
+    pfOnClick("priceFeaturesChart");
+  }
+  function renderPfValueChart(data) {
+    const gap = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
+    const top = data.slice().sort((a, b) => gap(b) - gap(a)).slice(0, 10).reverse();
+    const isMob = window.innerWidth < 640;
+    Plotly.newPlot("pfValueChart", [{
+      type: "bar", orientation: "h", x: top.map(gap), y: top.map(m => `${m.Brand} ${m.Model}`), customdata: top,
+      marker: { color: top.map(m => PF_COL[m.Powertrain] || "#086288") },
+      text: top.map(m => `+${gap(m).toFixed(1)} · LKR ${m.Std_Price_Mn.toFixed(1)}M`), textposition: "auto",
+      hovertemplate: "<b>%{y}</b><br>%{x:.1f} points above the average line<extra></extra>"
+    }], {
+      paper_bgcolor: "#FFFFFF", plot_bgcolor: "#FFFFFF", font: { ...plotFont, size: isMob ? 9.5 : 11 },
+      margin: { l: 10, r: 10, t: 6, b: 38 },
+      xaxis: { title: "Points above the average line", gridcolor: gridCol, zeroline: true, zerolinecolor: "#97D7FF" },
+      yaxis: { automargin: true }, showlegend: false
+    }, { responsive: true, displaylogo: false, displayModeBar: false });
+    pfOnClick("pfValueChart", () => document.getElementById("pfScorecard").scrollIntoView({ behavior: "smooth", block: "center" }));
+  }
+  function renderPfBandChart(data) {
+    const bands = [[0, 10, "< 10M"], [10, 20, "10–20M"], [20, 35, "20–35M"], [35, 60, "35–60M"], [60, Infinity, "60M +"]]
+      .filter(([lo, hi]) => data.some(d => d.Std_Price_Mn >= lo && d.Std_Price_Mn < hi));
+    const isMob = window.innerWidth < 640;
+    const traces = PF_PT.map(p => {
+      const cells = bands.map(([lo, hi]) => data.filter(d => d.Powertrain === p && d.Std_Price_Mn >= lo && d.Std_Price_Mn < hi));
+      return {
+        type: "bar", name: p, x: bands.map(b => b[2]), marker: { color: PF_COL[p] },
+        y: cells.map(c => c.length ? +(c.reduce((a, d) => a + d.Feature_Score, 0) / c.length).toFixed(1) : null),
+        customdata: cells.map(c => c.length), hovertemplate: `<b>${p}</b> · %{x}<br>Average score %{y} (%{customdata} models)<extra></extra>`
+      };
+    });
+    Plotly.newPlot("pfBandChart", traces, {
+      barmode: "group", paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FBFE", font: { ...plotFont, size: isMob ? 10 : 11.5 },
+      margin: { l: 44, r: 10, t: 6, b: 40 }, yaxis: { title: "Average score", range: [50, 100], gridcolor: gridCol },
+      xaxis: { title: "Price band (LKR)" }, legend: { orientation: "h", y: 1.12 }
+    }, { responsive: true, displaylogo: false, displayModeBar: false });
+  }
+  function resetPfFilters() {
+    ["pfPowertrain", "pfDistributor", "pfBody"].forEach(id => { document.getElementById(id).value = "ALL"; });
+    document.getElementById("pfScale").value = "FOCUS";
+    pfSelected = null;
+    applyPfFilters();
+  }
 
   function detectAutoGaps(dataset) {
     const candidates = [
@@ -5086,25 +5108,6 @@
     });
   }
 
-  function renderAutoGapRadar(dataset) {
-    const el = document.getElementById("autoGapRadar");
-    if (!el) return;
-    const gaps = detectAutoGaps(dataset);
-    const AX = 45;
-    el.innerHTML = gaps.map(g => `
-      <div class="gap-card ${g.count === 0 ? "open" : "thin"}">
-        <div class="gap-card-head">
-          <span class="gap-pt">${g.pt}</span>
-          <span class="gap-pill">${g.count === 0 ? "Open" : "Thin"}</span>
-        </div>
-        <h5>${g.title}</h5>
-        <div class="gap-count"><b>${g.count}</b><span>${g.count === 1 ? "rival" : "rivals"} scoring ${g.y0}+ in this band</span></div>
-        <div class="gap-band" title="LKR ${g.x0}M – ${g.x1}M on a 0–${AX}M scale"><i style="left:${(g.x0 / AX * 100).toFixed(1)}%;width:${((g.x1 - g.x0) / AX * 100).toFixed(1)}%"></i></div>
-        <div class="gap-band-lbl"><span>LKR ${g.x0}M – ${g.x1}M</span><span>0 – ${AX}M</span></div>
-        <p>${g.desc}</p>
-      </div>
-    `).join("");
-  }
 
   const lensOn = () => activeCeoCompany !== "ALL";
   const lensOpacity = d => (!lensOn() || d === activeCeoCompany) ? 1 : 0.25;
@@ -5369,40 +5372,7 @@
     gridEl.innerHTML = blind + threat + bet + strength;
   }
 
-  function runWhatIfSim() {
-    const name = (document.getElementById("simName").value || "Proposed Model").trim();
-    const pt = document.getElementById("simPt").value;
-    const price = parseFloat(document.getElementById("simPrice").value) || 16.5;
-    const score = parseFloat(document.getElementById("simScore").value) || 84;
-    whatIfLaunch = { name, pt, price, score };
 
-    const delta = score - frontierScore(price);
-    const nearbyRivals = currentData.filter(d => Math.abs(d.Std_Price_Mn - price) <= price * 0.2);
-    const beaten = nearbyRivals.filter(d => d.Feature_Score < score).length;
-
-    const res = document.getElementById("simResult");
-    res.classList.add("active");
-    res.classList.remove("go", "par", "caution");
-    res.classList.add(delta >= 3.5 ? "go" : (delta >= -2.5 ? "par" : "caution"));
-    document.getElementById("simEdgeBadge").textContent = `${delta >= 0 ? "+" : ""}${delta.toFixed(1)} pts vs Frontier`;
-    if (delta >= 3.5) {
-      document.getElementById("simVerdictTitle").textContent = `STRONG GO — High-Value ${pt} Disruptor`;
-      document.getElementById("simVerdictDesc").textContent = `"${name}" at LKR ${price.toFixed(1)}M outperforms ${beaten} of ${nearbyRivals.length} nearby rivals (±20% price band) on MECE Features.`;
-    } else if (delta >= -2.5) {
-      document.getElementById("simVerdictTitle").textContent = `CONDITIONAL GO — Competitive Parity`;
-      document.getElementById("simVerdictDesc").textContent = `"${name}" sits on the Value Frontier (beats ${beaten}/${nearbyRivals.length} nearby rivals). Differentiate via warranty or trim pricing.`;
-    } else {
-      document.getElementById("simVerdictTitle").textContent = `CAUTION / REPRICE — Below Value Frontier`;
-      document.getElementById("simVerdictDesc").textContent = `At LKR ${price.toFixed(1)}M and Score ${score}, "${name}" trails ${nearbyRivals.length - beaten} nearby rivals. Lower price by ~10–15% or raise ADAS/tech spec.`;
-    }
-    applyPfFilters();
-  }
-
-  function clearWhatIf() {
-    whatIfLaunch = null;
-    document.getElementById("simResult").classList.remove("active");
-    applyPfFilters();
-  }
 
   function exportBoardBrief() {
     const activeNav = document.querySelector(".nav-item.active");
@@ -5415,108 +5385,7 @@
     setTimeout(() => window.print(), 250);
   }
 
-  function renderPriceFeaturesChart(data, scale) {
-    renderAutoGapRadar(currentData);
-    const ptColors = { "EV": "#086288", "Hybrid": "#4D8DBA", "ICE": "#032233" };
-    const ptSymbols = { "EV": "circle", "Hybrid": "diamond", "ICE": "square" };
-    const pts = ["EV", "Hybrid", "ICE"];
-    const traces = pts.map(p => {
-      const rows = data.filter(d => d.Powertrain === p);
-      return {
-        x: rows.map(r => parseFloat(r.Std_Price_Mn)),
-        y: rows.map(r => r.Feature_Score),
-        text: rows.map(r => `${r.Brand} ${r.Model}`),
-        customdata: rows,
-        mode: rows.length <= 14 ? "markers+text" : "markers",
-        textposition: "top center",
-        textfont: { size: 9.5, color: "#072233" },
-        marker: {
-          size: rows.map(r => (activeCeoCompany !== "ALL" && r.Distributor === activeCeoCompany) ? 16 : 11),
-          color: rows.map(r => (activeCeoCompany !== "ALL" && r.Distributor === activeCeoCompany) ? "#086288" : ptColors[p]),
-          opacity: rows.map(r => (activeCeoCompany === "ALL" || r.Distributor === activeCeoCompany) ? 0.95 : 0.30),
-          symbol: ptSymbols[p],
-          line: { color: p === "EV" ? "#97D7FF" : "#FFFFFF", width: 1.8 }
-        },
-        name: `${p} (${rows.length})`,
-        hovertemplate: "<b>%{text}</b><br>Price: LKR %{x:.2f}M • MECE Score: %{y:.1f}/100<br><i>Click dot for 6-pillar breakdown</i><extra></extra>"
-      };
-    });
 
-    const maxX = scale === "FOCUS" ? 46 : Math.max(50, ...data.map(d => parseFloat(d.Std_Price_Mn) || 0)) * 1.06;
-    const fx = [];
-    for (let x = 4.5; x <= maxX; x += (maxX - 4.5) / 40) fx.push(x);
-    traces.push({
-      x: fx,
-      y: fx.map(frontierScore),
-      mode: "lines",
-      name: "Market Value Frontier",
-      line: { color: "#4D8DBA", width: 2, dash: "dash" },
-      hoverinfo: "skip"
-    });
-
-    if (whatIfLaunch) {
-      traces.push({
-        x: [whatIfLaunch.price],
-        y: [whatIfLaunch.score],
-        text: [`PROPOSED: ${whatIfLaunch.name}`],
-        mode: "markers+text",
-        textposition: "top left", cliponaxis: false,
-        textfont: { size: 11, color: "#043248" },
-        marker: { size: 20, symbol: "star", color: "#043248", line: { color: "#97D7FF", width: 2 } },
-        name: "Proposed Launch",
-        hovertemplate: "<b>PROPOSED LAUNCH: %{text}</b><br>Target Price: LKR %{x:.2f}M • Target Score: %{y}/100<extra></extra>"
-      });
-    }
-
-    const autoGaps = detectAutoGaps(currentData).filter(g => g.x1 <= maxX);
-    const gapShapes = autoGaps.map(g => ({
-      type: "rect",
-      x0: g.x0, x1: g.x1, y0: g.y0, y1: g.y1,
-      fillcolor: "rgba(151, 215, 255, 0.24)",
-      line: { color: "#086288", width: 1.4, dash: "dot" },
-      layer: "below"
-    }));
-    const gapAnnots = autoGaps.map(g => ({
-      x: (g.x0 + g.x1) / 2,
-      y: g.y1 - 1.2,
-      text: `<b>GAP: ${g.pt}</b>`,
-      showarrow: false,
-      font: { color: "#043248", size: 9.5 }
-    }));
-
-    const isMob = window.innerWidth < 640;
-    Plotly.newPlot("priceFeaturesChart", traces, {
-      paper_bgcolor: "#FFFFFF",
-      plot_bgcolor: "#F8FBFE",
-      font: { ...plotFont, size: isMob ? 10 : 12 },
-      margin: { l: isMob ? 42 : 56, r: isMob ? 10 : 18, t: 24, b: 48 },
-      xaxis: { title: "Standardized Brand-New Price (LKR Millions, 18% VAT)", range: [3, maxX], gridcolor: gridCol, zeroline: false },
-      yaxis: { title: "Composite MECE Feature Score (0–100)", range: [48, 100], gridcolor: gridCol, zeroline: false },
-      shapes: gapShapes,
-      annotations: [
-        { x: maxX * 0.24, y: 97, text: "<b>HIGH-VALUE DISRUPTORS</b>", showarrow: false, font: { color: "#086288", size: isMob ? 9 : 10.5 } },
-        { x: maxX * 0.78, y: 52, text: "<b>OVERPRICED / LEGACY GAP</b>", showarrow: false, font: { color: "#64748B", size: isMob ? 9 : 10.5 } },
-        ...gapAnnots
-      ],
-      legend: { orientation: "h", y: -0.17, font: { size: 10.5 } }
-    }, { responsive: true, displaylogo: false });
-
-    const chartEl = document.getElementById("priceFeaturesChart");
-    chartEl.on("plotly_click", ev => {
-      const ptObj = ev.points && ev.points[0];
-      if (ptObj && ptObj.customdata && ptObj.customdata.Model) {
-        renderScorecard(ptObj.customdata);
-      }
-    });
-  }
-
-  function resetPfFilters() {
-    document.getElementById("pfPowertrain").value = "ALL";
-    document.getElementById("pfDistributor").value = "ALL";
-    document.getElementById("pfBody").value = "ALL";
-    document.getElementById("pfScale").value = "FOCUS";
-    applyPfFilters();
-  }
 
   function resetNineBoxFilters() {
     document.getElementById("filterPowertrain").value = "ALL";
