@@ -1,0 +1,12 @@
+source_id,model_key,brand,company,model,variant,body_type,powertrain,engine_displacement_cc,max_torque,fuel_tank_l,features,price,currency,price_type,price_note,description,brochure_urls,source_url,retrieved_at,quality_flags
+chery_cn,chery-a9,Chery,Chery Automobile,风云A9,,,"[""electric""]",,,,[],,,not_published,,"1辅助驾驶兜底:自购车之日起一年内,在“泊车场景”、“智能领航场景”判定为“智能驾驶辅助系统原因”导致事故,造成车上人员伤害与第三者损失赔偿的,最高赔偿500万;",[],http://fulwin.chery.cn/vehicles/a9/,2026-12-02T06:08:49Z,
+chery_cn,chery-a9l,Chery,Chery Automobile,风云A9L,,,[],,,,[],,,not_published,,"注:终身免费保养套餐优惠券将在购车5个工作日内推送至奇瑞汽车APP账户(请下载注册并绑定车辆信息),卡券有效期14天,逾期未使用将不予补推;终身免费保养套餐上述未尽事项,可详见奇瑞汽车APP商品详情内容中购买须知。",[],http://fulwin.chery.cn/vehicles/a9l/,2026-12-02T06:08:52Z,
+chery_cn,chery-t7,Chery,Chery Automobile,风云T7,,,[],,,,[],,,not_published,,"2.终身保养套餐/充电桩赠送流程:购车后5个工作日内将优惠券推送至用户奇瑞汽车APP账户(需提前注册并绑定车辆信息),有效期1个月,可在APP商城使用购买,券后价0元。",[],http://fulwin.chery.cn/vehicles/t7/,2026-12-02T06:09:24Z,
+chery_cn,chery-t9l,Chery,Chery Automobile,风云T9L,,,[],,,,[],,,not_published,,"2终身免费保养套餐优惠券将在购车5个工作日内推送至奇瑞汽车APP账户(请下载注册并绑定车辆信息),卡券有效期14天,逾期未使用将不予补推;终身免费保养套餐上述未尽事项,可详见奇瑞汽车APP商品详情内容中购买须知。",[],http://fulwin.chery.cn/vehicles/t9l/,2026-12-02T06:09:26Z,
+chery_cn,chery-x3l,Chery,Chery Automobile,风云X3L,,,"[""electric""]",,,,[],,,not_published,,"百万技术同源生产同线,FSD可变阻尼悬架,大幅减少侧倾和颠簸冲击,舒适性提升20%;驾驶更舒适:冲击缓冲提升40%,余震抑制提升50%;操控更灵动:簧下质量降低55%",[],http://fulwin.chery.cn/vehicles/x3l/,2026-12-02T06:09:42Z,
+chery_cn,chery-qq3,Chery,Chery Automobile,全新QQ3,,,[],,,,[],,,not_published,,,[],http://qq.chery.cn/vehicles/newqq3/,2026-12-02T06:10:18Z,slug_model_mismatch
+chery_cn,chery-8,Chery,Chery Automobile,艾瑞泽8,,,[],,,,[],,,not_published,,,[],https://www.chery.cn/vehicles/arrizo8/,2026-12-02T06:07:49Z,slug_model_mismatch
+chery_cn,chery-2027-8-pro,Chery,Chery Automobile,2027款 艾瑞泽8 PRO,PRO,,[],,,,[],,,not_published,,,[],https://www.chery.cn/vehicles/arrizo8pro/,2026-12-02T06:07:47Z,slug_model_mismatch
+chery_cn,chery-7-l,Chery,Chery Automobile,瑞虎7 L,,,[],,,,[],,,not_published,,,[],https://www.chery.cn/vehicles/tiggo7l/,2026-12-02T06:07:29Z,slug_model_mismatch
+chery_cn,chery-8-plus,Chery,Chery Automobile,全新瑞虎8 PLUS,PLUS,,[],,,,[],,,not_published,,,[],https://www.chery.cn/vehicles/tiggo8plusnew/,2026-12-02T06:07:25Z,slug_model_mismatch
+chery_cn,chery-9,Chery,Chery Automobile,全新一代 瑞虎9,,,[],,,,[],,,not_published,,,[],https://www.chery.cn/vehicles/tiggo9/,2026-12-02T06:07:20Z,slug_model_mismatch

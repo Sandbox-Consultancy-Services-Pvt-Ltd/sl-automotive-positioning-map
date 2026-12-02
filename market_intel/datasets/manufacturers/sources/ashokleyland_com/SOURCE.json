@@ -1,0 +1,38 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 35,
+      "sha256": "e989e46c8f96a97748d0bcc62f75577b9d6e4409d489d923ddd0e60eaf695385"
+    },
+    "pages_index.csv": {
+      "rows": 313,
+      "sha256": "6fd696ec65075f045b73f382d8416ebae9e2f635b418e9e9355c3b7447f34c7c"
+    },
+    "price_evidence.csv": {
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+    },
+    "price_history.csv": {
+      "rows": 0,
+      "sha256": "b7e021116476306615cecb08a15a24f6c4b8dfd5e5aebf173e3aaaa3c5aa58e5"
+    },
+    "qa_rejects.csv": {
+      "rows": 0,
+      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 0,
+      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+    },
+    "vehicles.csv": {
+      "rows": 23,
+      "sha256": "7bb98f24b323e471fbc51c7f2b5ef62e194f11bed42433e9bb79a479788788a0"
+    }
+  },
+  "generated_at": "2026-12-02T06:55:50Z",
+  "kind": "manufacturer",
+  "name": "Ashok Leyland",
+  "schema_version": 6,
+  "source_id": "ashokleyland_com",
+  "website": "https://www.ashokleyland.com/"
+}

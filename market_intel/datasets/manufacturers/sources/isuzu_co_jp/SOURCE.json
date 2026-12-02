@@ -1,0 +1,38 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 101,
+      "sha256": "6e7a1d136b6667696cba571179f3ca6daebf6bb96d5ecbf0a3c8750303136e5d"
+    },
+    "pages_index.csv": {
+      "rows": 102,
+      "sha256": "88f3f745735d41b2fd33f362433209e6478a0053a7f45129e65c9319beafa2c5"
+    },
+    "price_evidence.csv": {
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+    },
+    "price_history.csv": {
+      "rows": 0,
+      "sha256": "b7e021116476306615cecb08a15a24f6c4b8dfd5e5aebf173e3aaaa3c5aa58e5"
+    },
+    "qa_rejects.csv": {
+      "rows": 0,
+      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 1,
+      "sha256": "175bc9b48cbe3e1439372b8ad832e2b186240400a28e0aeef4fc8ab0f25efb94"
+    },
+    "vehicles.csv": {
+      "rows": 14,
+      "sha256": "23ba86daf5baec38be2755d9ff6892f32cfc94db10a176defeffa1746fd6d778"
+    }
+  },
+  "generated_at": "2026-12-02T06:44:25Z",
+  "kind": "manufacturer",
+  "name": "Isuzu Motors",
+  "schema_version": 6,
+  "source_id": "isuzu_co_jp",
+  "website": "https://www.isuzu.co.jp/world/"
+}

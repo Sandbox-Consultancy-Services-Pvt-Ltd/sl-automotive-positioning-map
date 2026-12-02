@@ -63,8 +63,8 @@ def test_warnings_are_surfaced_not_buried(site, tmp_path):
 
 
 def test_empty_pdf_text_layer_warns_ocr(site, tmp_path):
-    import fitz
-    d = fitz.open()
+    import pymupdf
+    d = pymupdf.open()
     d.new_page()                                   # blank page: no text layer
     site.pdfs["/files/zeta.pdf"] = d.tobytes()
     _, out = go(tmp_path, site)

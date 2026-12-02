@@ -1,0 +1,31 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+byd_com,https://electronics.byd.com/en/home,,general,error,,"links,tavily_map",2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/ada-notice,,general,active,,tavily_map,2026-12-02T03:46:52Z,"Tue, 01 Dec 2026 23:43:43 GMT",Americans with Disabilities Act (ADA) Notice,d09efffb7be60ad1649c73723fa019cbf603a834ac2c92510c39175cd1cb4b38,1
+byd_com,https://en.byd.com/forklift,,general,error,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/forklift/,,general,error,,links,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/about,,general,error,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/battery,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/compare,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/contact,,general,error,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/dealers,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/electric-forklifts,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/equipment,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/media,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/resources,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/technology,,general,active,,tavily_map,2026-12-02T03:46:52Z,"Tue, 01 Dec 2026 23:35:54 GMT","SUPERIOR Technology, executed",473fb4dd3c6631e96abd4375962ada8dd851cf397108f2cced52f089e0e14825,1
+byd_com,https://en.byd.com/landing_page/warranty,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/landing_page/why-electric,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://en.byd.com/privacy-policy,,general,active,,tavily_map,2026-12-02T03:46:52Z,"Tue, 01 Dec 2026 22:50:09 GMT",Build Your Dreams Privacy Policy,bb71d47e60f304061602009449520d7cdcfa8a316c6de0da873e719386f21a9b,1
+byd_com,https://en.byd.com/terms-conditions,,general,active,,tavily_map,2026-12-02T03:46:52Z,"Tue, 01 Dec 2026 23:43:38 GMT",Terms & Conditions,bfd8bd2bb5fe6265a23518ed2340e50d70af5559be8fc828e09d30df6875c899,1
+byd_com,https://eurmi.byd.com/home,,general,active,,tavily_map,2026-12-02T03:46:52Z,"Fri, 31 Oct 2025 10:47:46 GMT",BYD RMI,874bdb40729614e98bdb1528d38dfe71dd9ec27fde8eb96b607504f8490dcde6,1
+byd_com,https://www.byd.com/0,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0
+byd_com,https://www.byd.com/en,,general,active,,"seeds,tavily_map",2026-12-02T03:46:52Z,,"Electric Cars, Sedans and SUVs I BYD AUTO",da9102d338b088e69b425ca9bc9a4a9f9762b5dd118f6ddc005d34af9a0a377c,1
+byd_com,https://www.byd.com/en/about-byd,,general,active,,"links,tavily_map",2026-12-02T03:46:51Z,,About BYD | BYD AUTO,aacd6a71948c598f52c4acb19ec490c513cbfd796dd47a663910807920e9b522,1
+byd_com,https://www.byd.com/en/car/atto3,,general,active,,"links,tavily_map",2026-12-02T03:46:52Z,,BYD ATTO 3: Expressive and dynamic C-SUV| BYD AUTO,35347ec0e39a565b14ab28832a2e1f5f7069eea0fcedfe32eeb7a39d1d55888f,1
+byd_com,https://www.byd.com/en/car/han,,general,active,,"links,tavily_map",2026-12-02T03:46:52Z,,BYD HAN: Sleek and sporty sedan | BYD AUTO,0a594092521545ff880b9c66125dfad105c3cd45b97fadad9a7ae4f559f3e0df,1
+byd_com,https://www.byd.com/en/contact-us,,general,active,,"links,tavily_map",2026-12-02T03:46:51Z,,Contact | BYD AUTO,572ef94bc37569ac08e91ae18e7d371e3f629e60f5a56a3923e0cfa061cb1b67,1
+byd_com,https://www.byd.com/en/cookie-policy,,general,active,,links,2026-12-02T03:46:52Z,,Cookie Policy | BYD AUTO,f106555bd21c25d6f5e2827fa3983636bb0e7bfbead70b859cb46ae25c1ee0da,1
+byd_com,https://www.byd.com/en/news-list,,general,active,,"links,tavily_map",2026-12-02T03:46:51Z,,News list,6f3615eb71da75145c6507e19f1d12746daf5d2eda85362064a07ed34c35ec4b,1
+byd_com,https://www.byd.com/en/privacy,,general,active,,"links,tavily_map",2026-12-02T03:46:52Z,,Privacy Policy | BYD AUTO,a752a4ca55ba4dbd75e7d2556c33d0db1c17afaa614c44fec9ec8516f2da8a2e,1
+byd_com,https://www.byd.com/videoSrc,,general,active,,tavily_map,2026-12-02T03:46:52Z,,,,0

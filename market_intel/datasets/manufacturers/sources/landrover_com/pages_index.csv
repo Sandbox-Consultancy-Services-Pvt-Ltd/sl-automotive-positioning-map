@@ -1,0 +1,601 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+landrover_com,http://financecalculator.landrover.com/,,general,error,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,http://gear.landrover.com/gb/en/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,http://incontrol.landrover.com/,,general,error,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,http://lrdxforms.landrover.com/,,general,error,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,http://shop.landrover.com/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,http://www.landrover.com/,,general,active,,links,2026-12-02T04:09:53Z,,SELECT YOUR MARKET,e7a389621e563af09f7b9c2ff1b2969354dff497a8dd007ee171409504ccb4ee,1
+landrover_com,http://www.landrover.com/ownership/software-update/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,http://www.ownerinfo.landrover.com/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://accessories.landrover.com/gl/en,,general,active,,links,2026-12-02T04:09:53Z,,LAND ROVER ACCESSORIES,c52adb69b1faf28ed94f6a599027cb27ea162ef2b2a5ad93ee6cb280d9b118cf,1
+landrover_com,https://accessories.landrover.com/gl/en/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/adblue,,general,active,,links,2026-12-02T04:09:52Z,,DIESEL EXHAUST FLUID/ADBLUE ®,4ea3411993d4a17e87ea3f5af5d4adadb18dae759bb1333cac2165e8d0d5a02a,1
+landrover_com,https://bosnia.landrover.com/appointment-booking,,general,active,,links,2026-12-02T04:09:53Z,,REZERVIRAJTE SVOJ TERMIN,1d7f558383afc988c5ccf445e93bf62bb7c75b88f1da55c3f6b046c55ddd214a,1
+landrover_com,https://bosnia.landrover.com/approved-promise,,general,active,,links,2026-12-02T04:09:53Z,,Rabljena vozila Approved – certificirana rabljena vozila | Land Rover Bosna,5411da7696f866bf636df319a166797d318b1de6278a9dceaedf5b28dc8eb4ff,1
+landrover_com,https://bosnia.landrover.com/bespoke,,general,active,,links,2026-12-02T04:09:53Z,,BESPOKE,338aa0de46e75e8efdc871744b9924249eb5e6ad9ac28ead67a7f291beab0356,1
+landrover_com,https://bosnia.landrover.com/bespoke/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/bespoke/range-rover-bespoke,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER BESPOKE,009fa5510a5809d70fcded600bbf2c6b795905ff82c4d53d46be8a5e465eb6e8,1
+landrover_com,https://bosnia.landrover.com/bespoke/range-rover-sport-bespoke,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER SPORT BESPOKE,4cd585d7df94295b9f1c802d97d15c74a443d130f5e9fd9f6c88d86f106967df,1
+landrover_com,https://bosnia.landrover.com/brochures,,general,active,,links,2026-12-02T04:09:52Z,,BROŠURE I CJENIK,f686ec5759509c8f9e7bb13f35c21b1f1482ff228be0b0f3d549f081486cd8ac,1
+landrover_com,https://bosnia.landrover.com/c/d,,general,active,,links,2026-12-02T04:09:53Z,,DISCOVERY,7575a6ed3324d0f5da568d798fa792b12b49e1645ebbc6677274e842dcb4ccf1,1
+landrover_com,https://bosnia.landrover.com/c/def110,,general,active,,links,2026-12-02T04:09:53Z,,DEFENDER,8c678e92eb65597ae91386db2c1e8145e72752a97c907ed13bfaed23cb3e62ce,1
+landrover_com,https://bosnia.landrover.com/c/def130,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/c/def90,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/c/ds,,general,active,,links,2026-12-02T04:09:53Z,,DISCOVERY SPORT,7f51a5b70e7bbd0f1d38e1044015eb614b2579596f566bf7a1f257bb03c5f4d1,1
+landrover_com,https://bosnia.landrover.com/c/rr,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER,3cf3e0d0afe4cfeed7bde49fbbd8bf272b31f96fcbd35e58ee49c7c19bd53c93,1
+landrover_com,https://bosnia.landrover.com/c/rre,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER EVOQUE,e703ff1b13e83ca7a5624101fb6b94c244d72ed84d7f0b3f11e1750b3aace4f4,1
+landrover_com,https://bosnia.landrover.com/c/rrs,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER SPORT,9b14c02838552b84bf37fb664ee2a790de34d7bedccaa1feb128b2b2a2e455e4,1
+landrover_com,https://bosnia.landrover.com/c/rrv,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER VELAR,6fc9e8b9e34e76862e4c0a749b8380c9510efbfc9df28dab3fef6f185e450df6,1
+landrover_com,https://bosnia.landrover.com/compare,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/contact-forms/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/contact-forms/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,ZATRAŽITE PONUDU,93fca355550566034e895c13e1addc9a9dc23392b6960969214f27228b661ea8,1
+landrover_com,https://bosnia.landrover.com/contact-us,,general,active,,links,2026-12-02T04:09:52Z,,PODRŠKA KLIJENTIMA,c62ec53f06af9975b5cba15c866fd715c31a2f2ce016ae69a6757e32cafc84bf,1
+landrover_com,https://bosnia.landrover.com/cookies,,general,active,,links,2026-12-02T04:09:52Z,,JAGUAR LAND ROVER PRAVILA O “KOLAČIĆIMA”,12b39090cdb26891c0214bc6cb3ce9d91763fc4e78e757bad7d8103110d03a94,1
+landrover_com,https://bosnia.landrover.com/dealer-locator,,general,active,,links,2026-12-02T04:09:52Z,,IZJAVA OD JAGUAR LAND ROVER,5c0c8966a5be232b3a26a7895fc5b7eb5418a67ab04cdef59d49ac62c8233567,1
+landrover_com,https://bosnia.landrover.com/defender-world/motorsport/defender-rally,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender-world/overview,,general,active,,links,2026-12-02T04:09:53Z,,DEFENDEROV SVIJET,58f8fd1917677e5dbc4f6568252e67102b359d78a5991f3edd0772ac8c7c55a7,1
+landrover_com,https://bosnia.landrover.com/defender-world/purpose/defender-trophy/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,DEFENDER,67a577a3cf3576ec5e1d1cc1203aa68e1894d3502c08ecf0b4abdbfaef43f88f,1
+landrover_com,https://bosnia.landrover.com/defender/defender-110/octa,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender/defender-110/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender/defender-130/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender/defender-90/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender/defender-hard-top/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/defender/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,DEFENDER,f5b8d3cb855594c76e9b0fbb7cbf8ee727fba1f44657fc9f260e06c6498bba87,1
+landrover_com,https://bosnia.landrover.com/defender/options-and-accessories,,general,active,,links,2026-12-02T04:09:53Z,,OPCIJE I DODATNA OPREMA ZA DEFENDER,362e57b74538354a6dccf6732c5040cc25dc7648ff968213feb7d8c4d9937e02,1
+landrover_com,https://bosnia.landrover.com/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,Defender | Ostvarite i ono nemoguće. Od 1948. | Nezaustavljiva vozila 4x4 | Land Rover Bosna,a3f2dea7569334ca504a3c75ee80648c0d7fcd226b1875156dbb9a77220e9cad,1
+landrover_com,https://bosnia.landrover.com/discovery/discovery,,general,active,,links,2026-12-02T04:09:53Z,,DISCOVERY,70c0af8a7a14139538533fcec2a5b0e13c0b7c175ca6fe3a97aaa8e69bd789e1,1
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport,,general,active,,links,2026-12-02T04:09:53Z,,DISCOVERY SPORT,444a7161925700b11ae6c6f0a700a4f827539242ad73759eca6bd3c70ed94428,1
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/keep-me-informed,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/models-and-specifications,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,DISCOVERY SPORT,c29b7eb28f63a2fa58a99f7efff40d2966d1f1cbff1fde6029b8613b22f24237,1
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/personalisation,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery-sport/ponuda,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/accessory-packs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/keep-me-informed,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/landmark-gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/models-and-specifications,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/options-and-accessories,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,NIKADA NE PRESTAJTE OTKRIVATI,663eff7235b8f5439c0de3c85d064f6bd0fac8460e861a4457c552138c3697bb,1
+landrover_com,https://bosnia.landrover.com/electric/defender-electric,,general,active,,links,2026-12-02T04:09:53Z,,PRELAZAK NA ELEKTRIČNI POGON S DEFENDEROM,f4709494a06da96c3b297aa87b0162b1402c4f37dc7bf63bbd6ca419e7344397,1
+landrover_com,https://bosnia.landrover.com/electric/discovery-electric,,general,active,,links,2026-12-02T04:09:53Z,,PRELAZAK NA ELEKTRIČNI POGON UZ DISCOVERY,2deb9835b35cb5ced57af6ac812ad6663c2c95e31e547ccbf162898f2b914eac,1
+landrover_com,https://bosnia.landrover.com/electric/overview,,general,active,,links,2026-12-02T04:09:53Z,,PRELAZAK NA ELEKTRIČNI POGON RANGE ROVER,ee24e913d1b11ec37343eb86dace67a165c8c67e70148689fdce1aaff8951844,1
+landrover_com,https://bosnia.landrover.com/experiences,,general,active,,links,2026-12-02T04:09:53Z,,LAND ROVER ADVENTURE TRAVEL,7fb5edc50899f135709722cf17c28c006183f405c524ec805d06a91355f469f9,1
+landrover_com,https://bosnia.landrover.com/experiences/experience-tour,,general,active,,links,2026-12-02T04:09:53Z,,LAND ROVER EXPERIENCE TOUR,f3d3f3a548ef1e0812668465ef1d385dfe225ccb5d7fa8b017ee70e67b42113b,1
+landrover_com,https://bosnia.landrover.com/experiences/experience-tour/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/experiences/find-a-centre,,general,active,,links,2026-12-02T04:09:53Z,,GLOBALNI CENTRI LAND ROVER EXPERIENCE,d43c66c734462d9df6be588169a99958faf3145130468cc0a407bab6226776e9,1
+landrover_com,https://bosnia.landrover.com/experiences/travel,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/experiences/travel/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore-land-rover,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore-land-rover/about-suvs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore-land-rover/about-suvs/7-seater-suvs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore-land-rover/about-suvs/compact-suvs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore-land-rover/about-suvs/large-suvs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore-land-rover/about-suvs/mid-size-suvs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore-land-rover/performance-and-capability,,general,active,,links,2026-12-02T04:09:53Z,,KAPACITET I SPOSOBNOST VUČE,02baf59b813dfbf10324e214bf262b43786637c3024b9b52a0989d88bad46ef6,1
+landrover_com,https://bosnia.landrover.com/explore/discovery-stories/35-years-of-discovery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore/range-rover-chapters/range-rover-house,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore/range-rover-chapters/range-rover-sport-challenges,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore/range-rover-chapters/wimbledon/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore/range-rover-classic/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/explore/range-rover-classic/ownership,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/home,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover | Istražite luksuzna vozila SUV i 4 x 4 | Land Rover Bosna,ac30b5737cb13ff17265c1a7741bbe148e5fe63fbfa8bced9fc383e1534ad3c3,1
+landrover_com,https://bosnia.landrover.com/k,,general,active,,links,2026-12-02T04:09:52Z,,OBAVIJESTITE ME,56afe63e163c07520d5ee3d46be751d2deb1ce51f5163296104468dd45ce29a9,1
+landrover_com,https://bosnia.landrover.com/land-rover-offers,,general,active,,links,2026-12-02T04:09:53Z,,Land Rover Offers | Land Rover Bosna,e8b90a7854fcd9657cfe09717c3f484d879a890538af8abe8219003e3edb7b8b,1
+landrover_com,https://bosnia.landrover.com/land-rover-offers/defender-offers,,general,active,,links,2026-12-02T04:09:53Z,,Defender Offers | Land Rover Bosna,0bb03395153de02daf93fd66c26bea84bb3bf0859219a5c5d14c0f53e6b32df4,1
+landrover_com,https://bosnia.landrover.com/land-rover-offers/defender-offers/defender-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/land-rover-offers/discovery-offers,,general,active,,links,2026-12-02T04:09:53Z,,Discovery Offers | Land Rover Bosna,c3faebac79dca51471cc2eff21f9fa05dde83e2bcc137ae39e9072afde52d8cc,1
+landrover_com,https://bosnia.landrover.com/land-rover-offers/discovery-offers/discovery-sport-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/land-rover-offers/range-rover-offers,,general,active,,links,2026-12-02T04:09:53Z,,Range Rover Offers | Land Rover Bosna,b58336d2f8c1270ece0c8d1494ea629a9ffc30d44285987310cfcdf1cca99388,1
+landrover_com,https://bosnia.landrover.com/land-rover-offers/range-rover-offers/range-rover-evoque-velvet-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/land-rover-offers/range-rover-offers/range-rover-riviera-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/land-rover-offers/range-rover-offers/range-rover-sport-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/land-rover-offers/range-rover-offers/range-rover-sport-offer-old,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/mobility/overview,,general,active,,links,2026-12-02T04:09:53Z,,RJEŠENJA ZA MOBILNOST | Land Rover Bosna,c6ef6d8de646faa00b8c105aa88433386bda50a86c9a5c12a9423e6ffdb81bea,1
+landrover_com,https://bosnia.landrover.com/mobility/rent,,general,active,,links,2026-12-02T04:09:53Z,,NAJAM | Land Rover Bosna,e8d8f3e2240f6f829d2f8c47c859ba3bf9173a30fb92fb5c0462efbbce4216b9,1
+landrover_com,https://bosnia.landrover.com/mobility/subscription,,general,active,,links,2026-12-02T04:09:53Z,,PRETPLATA | Land Rover Bosna,b26f285b193401a11790d07e80c50572941a9b8939d91b696980b306a64db533,1
+landrover_com,https://bosnia.landrover.com/offers-and-finance,,general,active,,links,2026-12-02T04:09:53Z,,PONUDE VOZILA I PROMOCIJE,4d071e5484d48a3298b97c077bec2aa0d951f7c7fd9abf3500ec7d03e621e08c,1
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/defender?models=Defender+110&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/defender?models=Defender+130&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/defender?models=Defender+90&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/defender?states=new++approved,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/discovery?models=Discovery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/discovery?models=Discovery&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/discovery?models=Discovery+Sport,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/discovery?models=Discovery+Sport&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/discovery?states=new++approved,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Evoque,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Evoque&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Sport,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Sport&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Velar,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Velar&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock/range-rover?states=new++approved,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock?states=approved,,general,active,,links,2026-12-02T04:09:52Z,,VOZILA NA ZALIHI | Land Rover Bosna,bf435da5ed4cb63582efdcb8ae9bcb5b702463f59de719c8c8e213fdd5c6be1d,1
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock?states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/cars-in-stock?states=used++approved,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/discovery-sport-powered-edition,,general,active,,links,2026-12-02T04:09:53Z,,Discovery Sport Powered Edition | Land Rover Bosna,5f814e01e2c15d67be2403f17572a40aad6651f5aa1e8fd6f72ef4c6fa5df7eb,1
+landrover_com,https://bosnia.landrover.com/offers-and-finance/finance-calculator,,general,active,,links,2026-12-02T04:09:53Z,,FINANCIJSKI KALKULATOR | Land Rover Bosna,31d9e2fce8c8fcc288a646133b75011d1c97c6a7b490d358c228a2b729e6c64d,1
+landrover_com,https://bosnia.landrover.com/offers-and-finance/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/offers-and-finance/range-rover-evoque-icon,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER EVOQUE ICON | Land Rover Bosna,20fdddb6cbc98c10ba911f99021f3d317468a3f07f96ce09718c9a4682013e06,1
+landrover_com,https://bosnia.landrover.com/offers-and-finance/service,,general,active,,links,2026-12-02T04:09:53Z,,ponude usluga,2a14842dec53a4f34ec8acb44fd438e8ad234f6381e9cb2a8b3b6b244b4b2401,1
+landrover_com,https://bosnia.landrover.com/our-vehicles,,general,active,,links,2026-12-02T04:09:52Z,,NAŠA VOZILA,3737b78f796cefd470aec174c61c9a2d1ab13dc39f12fdf2399b1da187abbab8,1
+landrover_com,https://bosnia.landrover.com/ownership,,general,active,,links,2026-12-02T04:09:53Z,,VLASNIŠTVO,4c56ba441bcc6a996d9b26b878528628e1c2f1c26b485d67a78f99095d88fae2,1
+landrover_com,https://bosnia.landrover.com/ownership/accessories,,general,active,,links,2026-12-02T04:09:53Z,,LAND ROVER DODATNA OPREMA,ae3f06ee0c3e8325ba0a6bab847c407cc4d1b124019f4efc702980a491ba5684,1
+landrover_com,https://bosnia.landrover.com/ownership/accessories-land-rover,,general,active,,links,2026-12-02T04:09:53Z,,Dodatna oprema Range Rover | Unaprijedite svoj doživljaj vožnje | Land Rover Bosna,91f59cf6c24b69b52add235aac3522af58475e4192e5c9ee8fa8609382d16bd7,1
+landrover_com,https://bosnia.landrover.com/ownership/accessories/bike-carriers,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/accessories/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/accessories/pet-accessories,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/accessories/roof-accessories,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/accessories/side-steps,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/accessories/tow-bars,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/contact-us,,general,active,,links,2026-12-02T04:09:53Z,,Često postavljana pitanja - Land Rover FAQ | Land Rover Bosna,595f4d173e100f64570abecd1f6a91c05b413f63f3f530a7dfc28e5571c2e734,1
+landrover_com,https://bosnia.landrover.com/ownership/contact-us/faq,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/electric,,general,active,,links,2026-12-02T04:09:53Z,,VLASNIŠTVO ELEKTRIČNA HIBRIDA,3bfc7bd3cf2dcbb3b4c668f3f06dfc4d135419f1200ef06b597fc17df2a345e2,1
+landrover_com,https://bosnia.landrover.com/ownership/electric/driving-modes,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/electric/how-to-charge,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/electric/maximise-your-battery-life,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/electric/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/electric/setting-up-your-electric-vehicle,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/find-the-perfect-driving-posture,,general,active,,links,2026-12-02T04:09:53Z,,OTKRIJTE SAVRŠENI POLOŽAJ ZA VOŽNJU,b94e436f2ad374cf882141010a31a4b256947eca774dd6267e4c7927119b4035,1
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems,,general,active,,links,2026-12-02T04:09:53Z,,POVEZANE USLUGE VAŠEGA LAND ROVERA,3de6c1ec4c53bc7e552e7898e1e5c5f87fe72cba218a67cdc1c51c43d5d9b209,1
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/emergency-and-security-features,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/amazon-alexa,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/landrover-remote-skill,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/map-updates,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/pivi-pro-setup-guide/connected-speech,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/pivi-pro-setup-guide/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/software-updates,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/software-updates/pivi,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/touch-pro-setup-guide,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/infotainment/touch-pro-setup-guide/connecting-to-inbuilt-apps,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/pivi-faqs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/remote-app,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/secure-tracker,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/subscriptions,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/terms-and-conditions,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/infotainment-systems/touch-faqs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/maintenance,,general,active,,links,2026-12-02T04:09:53Z,,ODRŽAVANJE,5695716e3a1f5d681b5cf4f1460aa9cdca9051bef96da3845e646398a08419be,1
+landrover_com,https://bosnia.landrover.com/ownership/maintenance/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/owners-library,,general,active,,links,2026-12-02T04:09:53Z,,VLASNIČKA KOLEKCIJA,af8ce01de8d6f5665d933835a95363119bcd7c0e56d66ec2dd6c8cc7f00bc177,1
+landrover_com,https://bosnia.landrover.com/ownership/owners-library/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/service-and-maintenance-book-service-online,,general,active,,links,2026-12-02T04:09:52Z,,NARUČIVANJE NA SERVIS,8b79d32de8c533af0c01408d5ac57f608ac2c2cd55ac5a06bd86d98c5cc8140a,1
+landrover_com,https://bosnia.landrover.com/ownership/servicing,,general,active,,links,2026-12-02T04:09:53Z,,SERVISIRANJE,27ef8278fdf96fb2a330ab8e7db6ed16e7bd109fa98987d92cd3e703e460738b,1
+landrover_com,https://bosnia.landrover.com/ownership/servicing/book-service-online,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/servicing/electronic-vehicle-health-check,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/servicing/online-service-history,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/servicing/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/software-update,,general,active,,links,2026-12-02T04:09:53Z,,AŽURIRANJA SOFTVERA,2a531bf1ea72e655a3c4de209ef1d3e37d930517455b56a4d5253ec5c8d61352,1
+landrover_com,https://bosnia.landrover.com/ownership/software-update/automatic-software-updates,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/software-update/incontrol-upgrade,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/software-update/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/warranty,,general,active,,links,2026-12-02T04:09:53Z,,JAMSTVO,65312b291d7fb0688ecc99b48b03234c3afb43ccfc41d96c4f60fa205f96f439,1
+landrover_com,https://bosnia.landrover.com/ownership/warranty/warranty-and-roadside-assistance,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/ownership/winter-wheels-and-tyres,,general,active,,links,2026-12-02T04:09:53Z,,ZIMSKI KOTAČI I GUME,00920675182821eb85a577fe16386563427ee807f248c49740727d86ff44385f,1
+landrover_com,https://bosnia.landrover.com/privacy-policy,,general,active,,links,2026-12-02T04:09:52Z,,POLITIKA ZAŠTITE PRIVATNOSTI,e7405dd2962addc0b73b734bb2cf94bc816b14264d727e9522a8e31016a0dc05,1
+landrover_com,https://bosnia.landrover.com/range-rover/new-range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,Linija naših Range Rovera | Land Rover | Land Rover Bosna,bc83522572fd2210247ad7428778588b469958f948be4d7619461e4d362c24ae,1
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER,43698689bd76825bc7e0bb0f8d1ab8c34bf5c3029b85f1a0af1644a6c2d48ea3,1
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER EVOQUE,c3e723af11317057bd179670166dc972e980706d5a0f519a7db9bcc2645a6f4a,1
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque/gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque/keep-me-informed,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque/models-and-specifications,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-evoque/personalisation,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER SPORT ELECTRIC,b3ac23bb7f2dd53fdbdff39387f76bd5e406b26a6f0e22f1ea8e7bfe88ef6952,1
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/battersea-edition-gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/bev-offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/electric,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/keep-me-informed,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/models-and-specifications,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/options-and-accessories,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/range-rover-sport-bespoke,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/sv,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/twenty-edition,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-sport/twenty-edition-gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER VELAR,9f7c9459a2a2f5754afc6f70e24702ecb53f544057bfeb5e7d19655542ad6cab,1
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar/gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar/keep-me-informed,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar/models-and-specifications,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar/options-and-accessories,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover-velar/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/bev-offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/electric,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/models-and-specifications,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/options-and-accessories,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/range-rover-bespoke,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/sv,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/range-rover/range-rover/westminster-edition-gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/renewable-energy-commitment,,general,active,,links,2026-12-02T04:09:53Z,,PREDANOST RANGE ROVERA OBNOVLJIVIM IZVORIMA ENERGIJE:,3148ed4296b0c8ccf9f92e652429d090568e8d3644fa74c9a052664436a091e3,1
+landrover_com,https://bosnia.landrover.com/sponsorship,,general,active,,links,2026-12-02T04:09:52Z,,SUV-OVI SA 7 SJEDALA,242d62fe197ea3249ac83be8d84b2d870d6aed946ff96934821d92cc62d575ba,1
+landrover_com,https://bosnia.landrover.com/t,,general,active,,links,2026-12-02T04:09:52Z,,TESTNA VOŽNJA | Land Rover Bosna,5aa9f40c1d00c175c32ee7ea026c16954af965b8e669555476088efc823d25b5,1
+landrover_com,https://bosnia.landrover.com/t/d,,general,active,,links,2026-12-02T04:09:53Z,,DISCOVERY,08bf6baa97db9d49ba23497ef00141fff9b24b444f5c55e3617015aef2c76e8f,1
+landrover_com,https://bosnia.landrover.com/t/ds,,general,active,,links,2026-12-02T04:09:53Z,,DISCOVERY SPORT,9cad5033157ec9a5b0f6e3f1f84ffa2f8f5880750fc9bb04d54aac157c1d0f98,1
+landrover_com,https://bosnia.landrover.com/t/rr,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER,9e19ad82a3124a7b300aa22f9ccc7cb3db038bd1267478c7704490a73595c7a9,1
+landrover_com,https://bosnia.landrover.com/t/rre,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER EVOQUE,20718ca8dfe7226ff8fe884a32d11d34a54644cf400be61c4dcf298123573c55,1
+landrover_com,https://bosnia.landrover.com/t/rrs,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER SPORT,8417b9f9d6bc361cf9695e01395a608406c27a39e114339983fad42f0d720c73,1
+landrover_com,https://bosnia.landrover.com/t/rrv,,general,active,,links,2026-12-02T04:09:53Z,,RANGE ROVER VELAR,ee268c46a82517170697decdf31889c57c012c60c92565f8df951abbab3a108c,1
+landrover_com,https://bosnia.landrover.com/wltp/ds,,general,error,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/wltp/rre,,general,error,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/wltp/rrs,,general,error,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://bosnia.landrover.com/wltp/rrv,,general,error,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l460_k26/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l460_k27/4d41z/a-ev-450/ipr/personalise/engine/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l461_k27/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l462_k26/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l550_k26/4crin/ipr/inspire/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l551_k2675/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l560_k2675/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l663_k26/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l663_k26/4criz/ipr/inspire/?f-bodystyle=A-110,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l663_k26/4criz/ipr/inspire/?f-bodystyle=A-130,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l663_k26/4criz/ipr/inspire/?f-bodystyle=A-90,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l663_k26/4cveg/ipr/inspire/?f-bodystyle=A-HT-90_A-HT-110,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://buildyour.landrover.com/lr/en_ba/l663_k26/4czcl/ipr/inspire/?f-bodystyle=A-SV-110,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover | Istražite luksuzna vozila SUV i 4 x 4 | Land Rover Hrvatska,87b8220adce4668ea5abe23019f88466d31d6d912a052246049a2afcd87c6593,1
+landrover_com,https://croatia.landrover.com/appointment-booking,,general,active,,links,2026-12-02T04:09:53Z,,REZERVIRAJTE SVOJ TERMIN,71fe26b946c514df0174cc2f8eca2b942e672140f8cdf9baaba1ebc957670d14,1
+landrover_com,https://croatia.landrover.com/bespoke/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/brochures,,general,active,,links,2026-12-02T04:09:52Z,,BROŠURE I CJENIK,b7b96404f8cba2098b81584c1b2101f8b8a8156b4842a07e664318366153cee6,1
+landrover_com,https://croatia.landrover.com/c/def110,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/c/def130,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/c/rr,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/c/rre,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/c/rrs,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/c/rrv,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/contact-forms/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/contact-forms/book-a-test-drive?formCode=lr-td-hr-hr,,general,active,,links,2026-12-02T04:09:52Z,,TEST DRIVE,2a3fc72667db28537e2cec208e7b1fcc81e9d9ce2f735a71811bed4f2a450480,1
+landrover_com,https://croatia.landrover.com/contact-forms/keep-me-informed?formCode=lr-kmi-hr-hr,,general,active,,links,2026-12-02T04:09:52Z,,OBAVIJESTITE ME,e442d2cf9ed3c0fd16bfe107825f4be27a239cc1dd5bd6642be4da469879fe30,1
+landrover_com,https://croatia.landrover.com/contact-forms/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,ZATRAŽITE PONUDU,5c779ccc8b1d731d16d1b70f29537fd864a7bc525528e9ebc93f40ffd38ae8ab,1
+landrover_com,https://croatia.landrover.com/contact-us,,general,active,,links,2026-12-02T04:09:52Z,,PODRŠKA KLIJENTIMA,dbddc49fefca8057680bb344533b49306bb9be4bd5bce6f57b2007fe1c20bc93,1
+landrover_com,https://croatia.landrover.com/cookies,,general,active,,links,2026-12-02T04:09:52Z,,JAGUAR LAND ROVER PRAVILA O “KOLAČIĆIMA”,3e80b18a8b88b2a1e02ed2ac10a6e70c8dc95b3374265ef96a98674835db7ee0,1
+landrover_com,https://croatia.landrover.com/dealer-locator,,general,active,,links,2026-12-02T04:09:52Z,,IZJAVA OD JAGUAR LAND ROVER,c8bc508bd7443651092c7a9e8fedf442613258cc56f88f7f69e733c36f8c9bf1,1
+landrover_com,https://croatia.landrover.com/defender/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/defender/defender-110/octa,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/defender/defender-110/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/defender/defender-130/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/defender/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/defender/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,DEFENDER,b20f5e79a301d4053fea84cabd07435a103e84e4fd7b89b784aef7266ce4e3e1,1
+landrover_com,https://croatia.landrover.com/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,Defender | Ostvarite i ono nemoguće. Od 1948. | Nezaustavljiva vozila 4x4 | Land Rover Hrvatska,b208deddcc80b7b0780350e23f36048488c0f5818817779da6db46c26e797c85,1
+landrover_com,https://croatia.landrover.com/discovery/discovery-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,DISCOVERY SPORT,f161368dcd9aee607334b6ca29308997cda4f67d30c74d1d790f94d2873117aa,1
+landrover_com,https://croatia.landrover.com/discovery/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/electric/defender-electric,,general,active,,links,2026-12-02T04:09:53Z,,PRELAZAK NA ELEKTRIČNI POGON S DEFENDEROM,a0a6f18629c88c53b3cdc05aee46f56fc79c2f202601873f3dafb7e1bf84273d,1
+landrover_com,https://croatia.landrover.com/electric/overview,,general,active,,links,2026-12-02T04:09:53Z,,PRELAZAK NA ELEKTRIČNI POGON RANGE ROVER,5f7206ad3553ed9a8acc171d7a5fe9e6b6948fbbd02236bf5aa84f87b664b510,1
+landrover_com,https://croatia.landrover.com/experiences/travel/overview,,general,active,,links,2026-12-02T04:09:52Z,,LAND ROVER TRAVEL,538ec7e00ceedad49a1ada36af5881a67f2706820f7dacd92a22936636f944fb,1
+landrover_com,https://croatia.landrover.com/explore/range-rover-classic/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/land-rover-offers/defender-offers,,general,active,,links,2026-12-02T04:09:53Z,,Defender Offers | Land Rover Hrvatska,da8243534ed8e12afb982479f643f3b49f340f570c165c191f4322b89c21fdeb,1
+landrover_com,https://croatia.landrover.com/land-rover-offers/defender-offers/defender-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/land-rover-offers/range-rover-offers,,general,active,,links,2026-12-02T04:09:53Z,,Range Rover Offers | Land Rover Hrvatska,f5863701b85f43f776877452a5f64425e52d78e46d48ce504f150bbd8d3fc9b0,1
+landrover_com,https://croatia.landrover.com/land-rover-offers/range-rover-offers/range-rover-evoque-velvet-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/land-rover-offers/range-rover-offers/range-rover-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/land-rover-offers/range-rover-offers/range-rover-sport-offer,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/offers-and-finance/cars-in-stock/defender?models=Defender+110&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/offers-and-finance/cars-in-stock/defender?models=Defender+130&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Evoque&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Sport&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/offers-and-finance/cars-in-stock/range-rover?models=Range+Rover+Velar&states=new,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/offers-and-finance/cars-in-stock?states=approved,,general,active,,links,2026-12-02T04:09:52Z,,VOZILA NA ZALIHI | Land Rover Hrvatska,d7fc8c66b6375be7f83875b6811145e9a16c7c9245f213206d8687f180e27bb9,1
+landrover_com,https://croatia.landrover.com/offers-and-finance/overview,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover Offers | Land Rover Hrvatska,fe9d2de9390f100b918dffa2936119eec6118a8e16247330e8b1e6b37c47067d,1
+landrover_com,https://croatia.landrover.com/our-vehicles,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/ownership/adblue,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/ownership/infotainment-systems/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/ownership/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/ownership/roadside-assistance,,general,active,,links,2026-12-02T04:09:52Z,,POMOĆ NA CESTI,f0f4e5e25f52ab283878fa8c9e148cc0cd513a043a7290a53cbd2cd913d8bb10,1
+landrover_com,https://croatia.landrover.com/ownership/service-and-maintenance-book-service-online,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/ownership/software-update/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/privacy-policy,,general,active,,links,2026-12-02T04:09:52Z,,JAGUAR LAND ROVER POLITIKA ZAŠTITE PRIVATNOSTI,6cd31e3d46f4addebbab376d44a51e5629b136da34414e0d222c734d73ddf1d1,1
+landrover_com,https://croatia.landrover.com/range-rover/new-range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER,86e6a74b59e2fc4613c4fc7bcd20492c0242328e4e2be43270196bc3eccb9e25,1
+landrover_com,https://croatia.landrover.com/range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,Linija naših Range Rovera | Land Rover | Land Rover Hrvatska,100a508ecfe4e83afe82a28f5d60011f08d1c953bea9fdc200efc26defd7f25b,1
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-evoque/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-evoque/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-evoque/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER EVOQUE,d53cefb2e6b838401669f725c3b7db20d30d2b198b964cfdf5d35993998b9dda,1
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-sport/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-sport/electric,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-sport/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER SPORT ELECTRIC,129e99e9bacc2b433d4196cd6b3e003bf31c9240965291690f612807a725d93d,1
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-velar/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-velar/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover-velar/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER VELAR,404e5d7f22d5249c6b43e9973ade126121c6e33370440a57743efcc821d77239,1
+landrover_com,https://croatia.landrover.com/range-rover/range-rover/book-a-test-drive,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover/offer-request,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/range-rover/range-rover/overview,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://croatia.landrover.com/sponsorship/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://croatia.landrover.com/terms-and-conditions,,general,active,,links,2026-12-02T04:09:52Z,,TERMS & CONDITIONS,e3ca99d41d669949947599b4958a9218d6a8046b77b0518638250dfab7009a64,1
+landrover_com,https://gear.landrover.com/gl/en/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://gear.landrover.com/gl/en/?brand=Defender,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://gear.landrover.com/gl/en/?brand=Discovery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://gear.landrover.com/gl/en/?brand=RangeRover,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://incontrol.landrover.com/,,general,active,,links,2026-12-02T04:09:53Z,,View Land Rover in your Market,524495529c682a00d224ff38ded77cd961b289be392d6aa524e1a6549caf88db,1
+landrover_com,https://incontrol.landrover.com/jlr-portal-owner-web/select,,general,active,,links,2026-12-02T04:09:53Z,,View Land Rover in your Market,34e61dd8e50565e7f8b48650cb9c400d26a0d5b192237619c555bed5bf263d22,1
+landrover_com,https://jamaica.landrover.com/,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover | Explore Luxury SUVs and 4x4 Vehicles | Land Rover Jamaica,29cc1a94b5077fb50f781b470fc82c9fcfbcf1bda97d095e923440dd1e73eee1,1
+landrover_com,https://jamaica.landrover.com/bespoke/overview,,general,active,,links,2026-12-02T04:09:52Z,,BESPOKE,4cf61b4da061a538412da265d5d79297f666aa7da3ed692ad58e8fac52289f42,1
+landrover_com,https://jamaica.landrover.com/cookie-and-privacy-policy,,general,active,,links,2026-12-02T04:09:52Z,,COOKIES AND PRIVACY POLICY,d78a355a30a79b8117de209271a4f8baef39c179d07d5e95594e76eaab8f3426,1
+landrover_com,https://jamaica.landrover.com/dealer-locator,,general,active,,links,2026-12-02T04:09:52Z,,FIND A RETAILER,a5be549005212461490e4c75bcbcb1d0efca899b894ad8202a80801cb351c676,1
+landrover_com,https://jamaica.landrover.com/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,EMBRACE THE IMPOSSIBLE,25ca2ada7239b40fa71c542fc95fd9fbf284b4da392bb38e3494f131c85cff4b,1
+landrover_com,https://jamaica.landrover.com/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,NEVER STOP DISCOVERING,1a2c4e67767d6d16f15f78fe1f9fd7122073451a124fb213081429c44ca8140a,1
+landrover_com,https://jamaica.landrover.com/experience/overview,,general,active,,links,2026-12-02T04:09:52Z,,LAND ROVER EXPERIENCE DRIVES,35b7aabe3428623fd47c998aef1221e6f68104e0de0fcb18f63a7b981cefa992,1
+landrover_com,https://jamaica.landrover.com/glossary,,general,active,,links,2026-12-02T04:09:52Z,,GLOSSARY,fc7a98e9218702ccb5c9b3ed1625713781bf59cef8367a701bef81d35b2e7645,1
+landrover_com,https://jamaica.landrover.com/our-vehicles,,general,active,,links,2026-12-02T04:09:52Z,,EXPLORE OUR VEHICLES,c3695375b43a373467f998c308a8ca845a1bdd77d32ba5d3529371ef8beeb170,1
+landrover_com,https://jamaica.landrover.com/ownership/accessories/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/ownership/contact-us,,general,active,,links,2026-12-02T04:09:52Z,,Frequently Asked Questions - Land Rover FAQ | Land Rover Jamaica,cdd8ca8033991f6176ead1bb1735f6918ee5837b8f508704e9d7ce23551f71bc,1
+landrover_com,https://jamaica.landrover.com/ownership/maintenance/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/ownership/overview,,general,active,,links,2026-12-02T04:09:52Z,,OWNERSHIP,aeacc876ccf535eca7224f503d1b34192e17f4caa82310f50f5c5339fb991251,1
+landrover_com,https://jamaica.landrover.com/ownership/owners-library/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/ownership/servicing/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/range-rover/new-range-rover-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/range-rover/new-range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,LEAD BY EXAMPLE,ea498d5d4528f301e5f38572133475d3a4d83162e66feb9b5114b80f59a7842a,1
+landrover_com,https://jamaica.landrover.com/range-rover/range-rover-evoque/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/range-rover/range-rover-velar/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/special-vehicle-operations/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://jamaica.landrover.com/terms-and-conditions,,general,active,,links,2026-12-02T04:09:52Z,,TERMS & CONDITIONS,5c9dfa5269e3830fd5ac8a447669a83052b852aba231acddb27f50a1c690d907,1
+landrover_com,https://jamaica.landrover.com/test-drive,,general,active,,links,2026-12-02T04:09:52Z,,TEST DRIVE,f63e85d620f3c0d6b57edd1765632302de9f5d8f1142d4acad661c95039eb27d,1
+landrover_com,https://lrdxforms.landrover.com/lr-ix-en/servlet/SmartForm.html?formCode=lr-fb-ix-en,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://lrdxforms.landrover.com/lr-ix-en/servlet/SmartForm.html?formCode=lr-kmi-ix-en&h=true,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover | Истражете ги луксузните SUV и 4x4 возила | Landrover Македонија,4a095c1d3edff8d8b53a368a1f39dbd852c8a7c25db9596169d6f0a8c9337c0f,1
+landrover_com,https://macedonia.landrover.com/adblue,,general,active,,links,2026-12-02T04:09:52Z,,ТЕЧНОСТ ЗА ТРЕТМАН НА ДИЗЕЛ ИЗДУВНИ ГАСОВИ/ADBLUE®,f676f558f8ae8fd597bb9a850da03df3daa48a102cdf76dc14ce87ceda03e31d,1
+landrover_com,https://macedonia.landrover.com/bespoke/overview,,general,active,,links,2026-12-02T04:09:52Z,,BESPOKE,5cc19cc0c946d796a8fe6676864fa273f3a64f57c19a8c9a8efbb03340e24983,1
+landrover_com,https://macedonia.landrover.com/brochures,,general,active,,links,2026-12-02T04:09:52Z,,БРОШУРИ,d72d72bb3e50bf38b81793cd3cc84c5bd5e5aa3438c46fb0a1e22c7095723a32,1
+landrover_com,https://macedonia.landrover.com/contact-forms/book-a-test-drive?formCode=lr-td-mk-mk,,general,active,,links,2026-12-02T04:09:52Z,,ТЕСТ ВОЗЕЊЕ,a972354189ad8d1f825938a64c0ed311f79c4b4a63a49f4d724295afc9013774,1
+landrover_com,https://macedonia.landrover.com/contact-forms/keep-me-informed?formCode=lr-kmi-mk-mk,,general,active,,links,2026-12-02T04:09:52Z,,NEWSLETTER,2e0b125d047b06f39cea34b59b619d9832a4b64e6f0f18ceb3e8ec1bb21cf6a0,1
+landrover_com,https://macedonia.landrover.com/contact-us,,general,active,,links,2026-12-02T04:09:52Z,,ГРИЖА ЗА КОРИСНИЦИ,f9b7dbd05b92e4f4410997e6d6435426e39405427b1ce36c9f2ef204be3c3b08,1
+landrover_com,https://macedonia.landrover.com/cookies,,general,active,,links,2026-12-02T04:09:52Z,,JAGUAR LAND ROVER ПРАВИЛА ЗА „КОЛАЧИЊА“,46c6f831b2e12862c3921d732f8adab4f8cf87a32af496db87512a9be8b6a41b,1
+landrover_com,https://macedonia.landrover.com/dealer-locator,,general,active,,links,2026-12-02T04:09:52Z,,изјава од land rover,c9779a611cc9f17b4629d595d7106f100205fd1548b2002ae034a8eee1e2b95c,1
+landrover_com,https://macedonia.landrover.com/defender/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,ЗГРАПЧЕТЕ ГО НЕВОЗМОЖНОТО,d11f02d7308038aa232e5260bf11b6dff74695b0d6c693a4353775ddfe35b0e7,1
+landrover_com,https://macedonia.landrover.com/discovery/discovery-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/discovery/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,НЕ ЗАПИРАЈТЕ СО ОТКРИТИЈАТА,cad06433e59b15d56460df34cfb913a72add2015083eb5010af308298b8cd0e3,1
+landrover_com,https://macedonia.landrover.com/experience/manufacturing-tours/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/experience/overview,,general,active,,links,2026-12-02T04:09:52Z,,ВОЗЕЊЕ СО LAND ROVER EXPERIENCE,8ca44e7aa403d0ef9be1042ba9021fda1f0519c224fee7e382ee1babb6d71bf0,1
+landrover_com,https://macedonia.landrover.com/experience/travel/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/explore-land-rover/land-rover-classic/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/explore-land-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,LAND ROVER REBORN,2e6ab969cb5c9184b96fb0fd5df69a96123ce4672352e3b13cb33d7c129fd0cc,1
+landrover_com,https://macedonia.landrover.com/explore-land-rover/responsibility/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/offers-and-finance/approved-vehicles,,general,active,,links,2026-12-02T04:09:52Z,,ВОЗИЛА НА ЛАГЕР | Landrover Македонија,75cd5a03c727fec959d9d37dcb4413eeb4827ca9465b9222c7ed4d45e93f11ee,1
+landrover_com,https://macedonia.landrover.com/our-vehicles,,general,active,,links,2026-12-02T04:09:52Z,,НАШИ ВОЗИЛА,0eeb7c13becac493e3396ce6ed130b1b6454f5f7d25ed32e73e6cce9618c6707,1
+landrover_com,https://macedonia.landrover.com/ownership/book-service-online,,general,active,,links,2026-12-02T04:09:52Z,,БАРАЊЕ ЗА СЕРВИС,2153edadcb78359737ef0cf8c731232602effbcfb4ad42c0c6c4dbd6850af05c,1
+landrover_com,https://macedonia.landrover.com/ownership/overview,,general,active,,links,2026-12-02T04:09:52Z,,ЗА СОПСТВЕНИЦИТЕ,243223726534410cd6476cad543ba49b0e5905fb6e36062832c0aa35634d6ef3,1
+landrover_com,https://macedonia.landrover.com/ownership/pick-up-and-delivery,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/ownership/software-update/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/privacy-policy,,general,active,,links,2026-12-02T04:09:52Z,,JAGUAR LAND ROVER ПОЛИТИКА ЗА ПРИВАТНОСТ,f22698fa037b1ef166ac882ede1af4274055c186b4ad58bb4c45743076ba4c44,1
+landrover_com,https://macedonia.landrover.com/range-rover/new-range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER,7616b20e482580aba01fa5c0adb3ff07a25284fa253cdb29476bb1e38dd95a16,1
+landrover_com,https://macedonia.landrover.com/range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,Нашата серија Range Rover | Land Rover | Landrover Македонија,dd3b082270d4177bf1a5c558d0b4fd497069f23ad256d953dcbb1461c653b7b6,1
+landrover_com,https://macedonia.landrover.com/range-rover/range-rover-evoque/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER EVOQUE,cb30b0299305c229bbc7ccebfde490c309d02e5048a2b0c09fc5a27793e4735e,1
+landrover_com,https://macedonia.landrover.com/range-rover/range-rover-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER SPORT ELECTRIC,7435f9c772c7d8072afaa7575b942f5ec59e0fdcc5185350750b2d9f6d4aa849,1
+landrover_com,https://macedonia.landrover.com/range-rover/range-rover-velar/overview,,general,active,,links,2026-12-02T04:09:52Z,,RANGE ROVER VELAR,c008dc357c30d77e35c14aa59c26b922850edd9aae15cdf71d2905ad94f7bdf8,1
+landrover_com,https://macedonia.landrover.com/sponsorship/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/sponsorship/rugby,,general,active,,links,2026-12-02T04:09:52Z,,РАГБИ,8e1cc728115b2dddcc57df303be59f6f4647b5adb35e68b83f9e73d34e0b1358,1
+landrover_com,https://macedonia.landrover.com/sponsorship/sailing,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://macedonia.landrover.com/sponsorship/the-invictus-games,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://shop.landrover.com/contact/,,general,active,,links,2026-12-02T04:09:53Z,,Contact Us,c8d6ed4064a9712d09ae54a5f4dbc2439395cf7bb6bc44921bdba37f541263b9,1
+landrover_com,https://shop.landrover.com/defender,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover | Collections Gateway,2f4f945dddc695766e3ee12e37e04bd6df4ba6ab07592bbc89f2c1088a0a1c03,1
+landrover_com,https://shop.landrover.com/discovery,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://shop.landrover.com/range-rover,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/,,general,active,,links,2026-12-02T04:09:52Z,,"Todoterrenos, SUV y 4x4 premium | Land Rover Chile",934cbc6e4651944f212a003d90fa16c45bc202bf36a0aa94c9952873253a876a,1
+landrover_com,https://www.chile.landrover.com/bespoke/overview,,general,active,,links,2026-12-02T04:09:52Z,,BESPOKE,06fd2a971e641fcdc3b517d57c393a9d7b76947a9f3d635d1665abfe3dd591b1,1
+landrover_com,https://www.chile.landrover.com/contact,,general,active,,links,2026-12-02T04:09:52Z,,CONTÁCTANOS,8f5b6d6712ae69a7341ec326a331cfa374d53521447e4da6a54cdda6ed87f520,1
+landrover_com,https://www.chile.landrover.com/cookies,,general,active,,links,2026-12-02T04:09:52Z,,POLÍTICA DE COOKIES,dd0acdce2b6334b43d93ee33b901fac3848c9a9afc5f8a8122f507d33e725617,1
+landrover_com,https://www.chile.landrover.com/data-protection,,general,active,,links,2026-12-02T04:09:52Z,,Protección de datos,9a23e029fee4589cda4473d57c7b58e549b634a430bc1d7dbd9acbf9a09aa111,1
+landrover_com,https://www.chile.landrover.com/dealer-locator,,general,active,,links,2026-12-02T04:09:52Z,,LOCALIZA UN DISTRIBUIDOR,6746656275b94fde8ec128fbfbe96332e65f64fecec0cb4ef649bcd47c27750a,1
+landrover_com,https://www.chile.landrover.com/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,ABRAZA LO IMPOSIBLE,bffe49aebc78b0ecf3041302021a4bf3694f71432cbe70d453c8a440a6d86025,1
+landrover_com,https://www.chile.landrover.com/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,NUNCA DEJES DE DESCUBRIR,9b74d69f034f87cbe272a59b1889e5b8bdaed9c0016eade8c37ad0f11be96433,1
+landrover_com,https://www.chile.landrover.com/experience/overview,,general,active,,links,2026-12-02T04:09:52Z,,PRUEBAS DE CONDUCCIÓN LAND ROVER EXPERIENCE,66b18b8d5d72826fdcc20dded2fc3d676c10804485e7c6eb741991f774991ea6,1
+landrover_com,https://www.chile.landrover.com/explore-land-rover/news,,general,active,,links,2026-12-02T04:09:52Z,,Defender es el vehículo del año de Top Gear,f2ff09aec1df0620a04bb7e6412f7f6a85bf2625e9406837786a2bed24549072,1
+landrover_com,https://www.chile.landrover.com/financiamiento,,general,active,,links,2026-12-02T04:09:52Z,,Financiamiento Land Rover,489e659dab5a11ebbb98c8d7533b307e8deea1918f5d52af8486caba3bcb9089,1
+landrover_com,https://www.chile.landrover.com/glossary,,general,active,,links,2026-12-02T04:09:52Z,,CAPACIDAD,0ff41369f1a863e1a6048db065b1555c08de0852022d7e4a95a631258c4b8245,1
+landrover_com,https://www.chile.landrover.com/our-vehicles,,general,active,,links,2026-12-02T04:09:52Z,,EXPLORA NUESTROS VEHÍCULOS,23bbb70cd629cbc5a8119810b29a158da6f3953ff280910afafca0df286eca0f,1
+landrover_com,https://www.chile.landrover.com/ownership/accessories/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/ownership/maintenance/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/ownership/overview,,general,active,,links,2026-12-02T04:09:52Z,,PROPIEDAD,6ad1221aa5b6d73f720028f43384e06d1f5feb2a6547c0869719a0bc9a10c36a,1
+landrover_com,https://www.chile.landrover.com/ownership/owners-library/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/ownership/servicing/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/privacy-policy,,general,active,,links,2026-12-02T04:09:52Z,,POLÍTICA DE PRIVACIDAD,4072466f5baac74854b4dae11630f7105a4d467e019e4edbb63a234e3f688d98,1
+landrover_com,https://www.chile.landrover.com/range-rover/new-range-rover-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/range-rover/new-range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,LIDERA CON EL EJEMPLO,750548109ed3e8e727fff1a1feeb127982536167efcdcbe809e9330be35a5924,1
+landrover_com,https://www.chile.landrover.com/range-rover/range-rover-evoque/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/range-rover/range-rover-velar/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/special-vehicle-operations/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.chile.landrover.com/terms-and-conditions,,general,active,,links,2026-12-02T04:09:52Z,,TÉRMINOS Y CONDICIONES,1d1e610cf95061cfbfe7c4e3076ddc39ea0ea693faa63b92d3acd4ff8cc816d3,1
+landrover_com,https://www.chile.landrover.com/test-drive,,general,active,,links,2026-12-02T04:09:52Z,,TEST DRIVE,f7acfb821bb085e360507a60a473b79bd28fe1fd24cf2d08fe21313c9dbb4692,1
+landrover_com,https://www.dominicanrepublic.landrover.com/%20%20,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/,,general,active,,links,2026-12-02T04:09:52Z,,"Todoterrenos, SUV y 4x4 premium | Land Rover Ecuador",57c84f1428119d3570457c48ef95186b0cf6729c3ce61d21d0c62f48045bb268,1
+landrover_com,https://www.ecuador.landrover.com/bespoke/overview,,general,active,,links,2026-12-02T04:09:52Z,,BESPOKE,d9a8e5fda28cba1e2a85cc9f442d5c9d6426fbab205f7e7cf803f174dac14978,1
+landrover_com,https://www.ecuador.landrover.com/contact,,general,active,,links,2026-12-02T04:09:52Z,,CONTÁCTANOS,e760847fe3e3239d35258eea9dfa5fbf8648662ff10c291e0dc1087e839f9af7,1
+landrover_com,https://www.ecuador.landrover.com/cookies,,general,active,,links,2026-12-02T04:09:52Z,,POLÍTICA DE COOKIES,e64a2dabb753d3bd0270c98cc54f0137ad077bb16f37da248b567d064966a200,1
+landrover_com,https://www.ecuador.landrover.com/dealer-locator,,general,active,,links,2026-12-02T04:09:52Z,,LOCALIZA UN DISTRIBUIDOR,47112f0577680c43e6d78c977cc32643abc0d77eb9a92cd05b550ebdd5fa7a9b,1
+landrover_com,https://www.ecuador.landrover.com/defender/overview,,general,active,,links,2026-12-02T04:09:52Z,,ABRAZA LO IMPOSIBLE,0756ced9b63f5a7284ed6c1836db8ca36cb62047b12c2b3c072d84e6a1763aa6,1
+landrover_com,https://www.ecuador.landrover.com/discovery/overview,,general,active,,links,2026-12-02T04:09:52Z,,NUNCA DEJES DE DESCUBRIR,31471f5c35bb514f9d2a29d92ec21c29e960362999cfc58aeea5c9961cd98c00,1
+landrover_com,https://www.ecuador.landrover.com/experience/overview,,general,active,,links,2026-12-02T04:09:52Z,,PRUEBAS DE CONDUCCIÓN LAND ROVER EXPERIENCE,e16121ab18564ed63aa7750481e0d144b11d87db2ba907b16e33939187528cba,1
+landrover_com,https://www.ecuador.landrover.com/explore-land-rover/news,,general,active,,links,2026-12-02T04:09:52Z,,Defender es el vehículo del año de Top Gear,c149853c8c59a3b8e7453d9fb89b1d26f9c71ca40790bebdf61483fd27826a73,1
+landrover_com,https://www.ecuador.landrover.com/glossary,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/our-vehicles,,general,active,,links,2026-12-02T04:09:52Z,,EXPLORA NUESTROS VEHÍCULOS,c6ed299026214cbf8beadc83fb0f019ac34cb461649d741421fd1cc35e63ed12,1
+landrover_com,https://www.ecuador.landrover.com/ownership/accessories/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/ownership/maintenance/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/ownership/overview,,general,active,,links,2026-12-02T04:09:52Z,,PROPIEDAD,4aa6fdb3f9acc022a1292abbf983d601cbeb8a2ca76ac3cb97dcbb1368bfb6fb,1
+landrover_com,https://www.ecuador.landrover.com/ownership/owners-library/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/ownership/servicing/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/privacy-policy,,general,active,,links,2026-12-02T04:09:52Z,,POLÍTICA DE PRIVACIDAD,2e0d35d2907d78cb3aec57eb3515f865dbbbf0f1beba53cd4f1f10f19ba68c7a,1
+landrover_com,https://www.ecuador.landrover.com/range-rover/new-range-rover-sport/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/range-rover/new-range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/range-rover/overview,,general,active,,links,2026-12-02T04:09:52Z,,LIDERA CON EL EJEMPLO,1e35e500adf4b50bf75d820351cd0e76acb876e9d9dbee9c97f5b8ad1a8d3d2b,1
+landrover_com,https://www.ecuador.landrover.com/range-rover/range-rover-evoque/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/range-rover/range-rover-velar/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/special-vehicle-operations/overview,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.ecuador.landrover.com/terms-and-conditions,,general,active,,links,2026-12-02T04:09:52Z,,"POLÍTICA DE PROTECCIÓN DE DATOS PERSONALES, TRATAMIENTO DE INFORMACIÓN SENSIBLE Y CONFIDENCIAL.",8cddf1b4438c9286272d72f831750303d44332d6ed34d1ec9c7a816dc447f167,1
+landrover_com,https://www.ecuador.landrover.com/test-drive,,general,active,,links,2026-12-02T04:09:52Z,,TEST DRIVE,cc391b1f8f4d7ad48956c82a7ba0ffb6caa5e20c3e022fcc9dbda3b8394117cb,1
+landrover_com,https://www.landrover.com/,,general,active,,seeds,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/accessibility/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Accessibility Statement | Land Rover,23434b013eeff8845450f464499287eae684031715ea964d7bd0f81a897a95fe,1
+landrover_com,https://www.landrover.com/approved-used/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Approved & Pre-owned Vehicles,3320de9d1a85f3513e18e7f58b7675254f3a99cf0dc8464656c594465c4358e6,1
+landrover_com,https://www.landrover.com/book-a-test-drive/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Book a Land Rover Test Drive - Land Rover,c8a76606f1b60c9509d2eedc19df6c5c0836a7e81be5958cdd04b75d1afb376b,1
+landrover_com,https://www.landrover.com/build-your-own/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Build Your SUV - Vehicle Configurator | Land Rover,8778fde1e500b8c1bc082db0a6d880dbf1258182aecd0f7a68b22e4e16f8a060,1
+landrover_com,https://www.landrover.com/comparison-tool/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Compare Land Rover Models | Range Rover | Defender | Discovery,5aa867e801d5c6e3f9a3c980cdccd32bf0b737d4c95e37416174b05e0b0c45a8,1
+landrover_com,https://www.landrover.com/content/lrdx/global-master/en/electric/charging/public-charging,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/content/lrdx/global-master/en/ownership/electric/driving-modes,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/content/lrdx/global-master/en/ownership/electric/how-to-charge,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/content/lrdx/global-master/en/ownership/electric/how-to-charge-gallery,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/content/lrdx/global-master/en/ownership/electric/setting-up-your-electric-vehicle,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/content/lrdx/market-sites/us/en/experiences/driving-experiences/north-america/index,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/content/rrdx/published-sites/xi/en/special-vehicle-operations/index,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/cookie-and-privacy-policy.html,,general,active,,links,2026-12-02T04:09:53Z,,Privacy Policy | Land Rover | Respecting website visitor privacy<,6c389adacf25ca237389582cf71a15ffd69ffc2c5b682501742cb507682ec4b4,1
+landrover_com,https://www.landrover.com/cookie-policy/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Cookies - Terms & Conditions - Land Rover,eb0ed670dae566e3a2c3cbcdff7c2a372322ae9215d08f2ba37469691dcd0989,1
+landrover_com,https://www.landrover.com/cyber-incident-faqs.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/defender-world/index.html,,general,active,,links,2026-12-02T04:09:52Z,,DEFENDER WORLD,cf9e767a8b6a2dbd172e74b32970f7a56cd4b5b33fd6898cc7def9cb3aa81c33,1
+landrover_com,https://www.landrover.com/defender-world/motorsport/defender-rally.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender-world/purpose/defender-trophy/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/accessories/defender-110.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/defender/accessories/defender-130.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/defender/accessories/defender-1999-2016.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/defender/accessories/defender-90.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/defender/accessories/index.html,,general,active,,links,2026-12-02T04:09:52Z,,DEFENDER ACCESSORIES,10cd0f619b38ef7996e2fefcc649acb9c5a44af0229f7ab4588413c35d6fb71d,1
+landrover_com,https://www.landrover.com/defender/defender-110/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-110/models-and-specifications.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-130/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-130/models-and-specifications.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-90/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-90/models-and-specifications.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-hard-top/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-octa/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender-octa/models-and-specifications.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender/atlas-colours/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/defender/models-and-specifications.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/defender/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Defender | Embrace the Impossible. Since 1948. | Unstoppable 4x4 Vehicles,c4e50e87b3e1d896bcd348f2b4947ce44b7a1a7727bdcb95d5561b867bd457e6,1
+landrover_com,https://www.landrover.com/discovery/accessories/discovery-sport.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/discovery/accessories/discovery.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/discovery/accessories/index.html,,general,active,,links,2026-12-02T04:09:52Z,,DISCOVERY ACCESSORIES,6e650c36e6715960f07e748d9aadd1ea246ed19ee216db4a5c29ff8b5a01a800,1
+landrover_com,https://www.landrover.com/discovery/discovery-sport/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/discovery/discovery/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/discovery/discovery/tech-specs.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/discovery/family-suv/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/discovery/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Discovery | Explore Versatile SUVs | Never Stop Discovering,cbad4e8e9c14da2bd4e29bc8dc9333deb218944aeb77ac9475cd996e40e1317e,1
+landrover_com,https://www.landrover.com/electric/defender-electric.html,,general,active,,links,2026-12-02T04:09:52Z,,GOING ELECTRIC WITH DEFENDER,b23811bc033651e6f2eb1dceced758025865850ad384f0eacb3bfb793af33209,1
+landrover_com,https://www.landrover.com/electric/discovery-electric.html,,general,active,,links,2026-12-02T04:09:52Z,,GOING ELECTRIC WITH DISCOVERY,9f88be4818bc829ddd81e6852e107ae60a49922ba94436d0efaefe729141ba4a,1
+landrover_com,https://www.landrover.com/experiences.html,,general,active,,links,2026-12-02T04:09:53Z,,LAND ROVER EXPERIENCE DRIVES,43229642f88b2a7f34e32ae8e33ce6a52390c0a6f757498447960f6de3fa77bc,1
+landrover_com,https://www.landrover.com/experiences/adventure-travel/botswana-safari/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/adventure-travel/index.html,,general,active,,links,2026-12-02T04:09:52Z,,EXPERIENCE TRAVEL,21756f967d4564acab770be58b02524118cbc4e4233698bc6b7ac3c045191e28,1
+landrover_com,https://www.landrover.com/experiences/adventure-travel/namibia-safari/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/driving-experiences/china/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/driving-experiences/europe/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/driving-experiences/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Explore Land Rover Driving Experience Locations,914582ded4bdc84dfa03496ac48202920b2587dcb0509d35a513cc6de7d8aa60,1
+landrover_com,https://www.landrover.com/experiences/driving-experiences/north-america/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/driving-experiences/south-africa/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/driving-experiences/uk/classic/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/driving-experiences/uk/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/factory-tours/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Visit Land Rover Cutting-Edge Manufacturing Facilities,bf43d606fc2201040c300b8b25eb1a911defce717df8ab6029d4e1c129c90169,1
+landrover_com,https://www.landrover.com/experiences/faqs.html,,general,active,,links,2026-12-02T04:09:53Z,,Explore Land Rover Driving Experience FAQs,7aeb0c402bf9d96ff8087d54b6e3d166728890a8c6f7ee986e257f9f079f4555,1
+landrover_com,https://www.landrover.com/experiences/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/experiences/professional-training/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/travel/botswana-safari/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/experiences/travel/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/experiences/travel/namibia-safari/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/explore-land-rover/about-suvs/7-seater-suvs.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/explore-land-rover/index.html,,general,active,,links,2026-12-02T04:09:52Z,,LAND ROVER REBORN,a47a144b996c1c8c45d48498125c87552c44954846747277db8da6a2ac698772,1
+landrover_com,https://www.landrover.com/explore-land-rover/land-rover-classic/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/explore-land-rover/land-rover-classic/works-bespoke/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/explore-land-rover/performance-and-capability/towing.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/explore/discovery-stories/35-years-of-discovery.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/explore/discovery-stories/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/explore/discovery-stories/the-discovery-story.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/fleet-and-business.html,,general,active,,links,2026-12-02T04:09:52Z,,WELCOME TO FLEET & BUSINESS,aa907d7b6f518581b561f9d3f2f6484f72b823f72dd8ef8a06af6bf434595045,1
+landrover_com,https://www.landrover.com/fleet-and-business/defender-akip-protection.html,,general,active,,links,2026-12-02T04:09:52Z,,Defender 110 and 130 | Protected by TRASCO,294f010b140d90c67349fe850bb6e34ccb36ef1b075b073ee33d8ee8bf6c139d,1
+landrover_com,https://www.landrover.com/fleet-and-business/emergency-services.html,,general,active,,links,2026-12-02T04:09:52Z,,Emergency Services Vehicles | Fleet & Business | Land Rover,c8dfccf1ba0d0a37b2a76de6d4400398c55dd3f95a5ab9650712dc7fdd24f013,1
+landrover_com,https://www.landrover.com/fleet-and-business/fleet-after-sales.html,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover | Fleet & Business | Fleet Aftersales,228af0b4bce17aefcdc68a9fd585f6a270b86576b717eaf4de0745718868c7a6,1
+landrover_com,https://www.landrover.com/fleet-and-business/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/fleet-and-business/international-and-national-sales.html,,general,active,,links,2026-12-02T04:09:52Z,,Global Sales Contacts - Fleet & Business - Land Rover,3f6a77ccd66089d849834ad91e0a874e710ca01d709f0c5ed74d6990e0b57680,1
+landrover_com,https://www.landrover.com/fleet-and-business/land-rover-embassy-sales.html,,general,active,,links,2026-12-02T04:09:52Z,,Embassy Fleet Solutions - Fleet & Business - Land Rover,99d2e5ba2fc759bab8af35a31214a278c27e164e93c4a9f61d4cbef2353b1f7e,1
+landrover_com,https://www.landrover.com/fleet-and-business/our-responsible-future.html,,general,active,,links,2026-12-02T04:09:52Z,,Our Responsible Future - Car Technology and Innovation - Fleet & Business - Land Rover,06a5891873d59261c14c13d3cc75106012fecf2aad624b3a9079b83e74cbd479,1
+landrover_com,https://www.landrover.com/fleet-and-business/phev.html,,general,active,,links,2026-12-02T04:09:52Z,,Plug-in hybrid company car: Fleet & Business | Land Rover,a2aac4a9fb170f63d56590b129c277aed08ebd1a2ed9d5301fa8b64edbc5b0e2,1
+landrover_com,https://www.landrover.com/fleet-and-business/vehicle-range/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/fleet-and-business/vehicles-for-diplomats.html,,general,active,,links,2026-12-02T04:09:52Z,,Vehicles for Diplomats - Fleet & Business - Land Rover,3419b060c28c6c0fb66624bb5c49dbc8a854e6a65092681cf07766ab1bace516,1
+landrover_com,https://www.landrover.com/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover | Explore Luxury SUVs and 4x4 Vehicles,4aba832265eb18704ff94058a7b672bc925ad5b5cc5ed699af0374927f0220f8,1
+landrover_com,https://www.landrover.com/lr/en_xi/l316_k27/_/ipr/personalise/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l462/ipr/personalise/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l462_k27/4d6io/ipr/inspire/,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l550/_/ipr/personalise/model/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l663/_/a-110/ipr/personalise/model/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l663/_/a-130/ipr/personalise/model/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l663/_/a-90/ipr/personalise/model/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l663/_/a-sv-110/ipr/personalise/model/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/lr/en_xi/l663_k27/_/a-com_ipr/personalise/,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/market-selector/incontrol.html,,general,active,,links,2026-12-02T04:09:52Z,,DIGITAL SERVICES LEGAL DOCUMENTS,db1690ec94cb75e1d97a922b12257cc6690bbb3900b66c05825bc9984be87709,1
+landrover_com,https://www.landrover.com/market-selector/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/national-dealer-locator.html,,general,active,,links,2026-12-02T04:09:52Z,,FIND A RETAILER,05a640db2e849897e438b7c9a6ccb56167b32830fc9cc00dae1bf285b8431728,1
+landrover_com,https://www.landrover.com/offers-and-finance-selector/index.html,,general,active,,links,2026-12-02T04:09:52Z,,OFFERS AND FINANCE IN YOUR MARKET,aabd6d1dc76412507d63539d763d4b55c8bac56c6c94bea6eecda2a8c0f530d5,1
+landrover_com,https://www.landrover.com/ownership.html,,general,active,,links,2026-12-02T04:09:52Z,,Overview - Ownership – Land Rover,63c95d0744b6ec67eda3333121e42a08eb8b48318383151c89209a52f64cd485,1
+landrover_com,https://www.landrover.com/ownership/accessories/index,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/contact-us/faq.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/contact-us/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover International - Contact Us,1d17cf941871f3a1ac968db21176917e5b0bbd7fc49edf3f113160764d6570e2,1
+landrover_com,https://www.landrover.com/ownership/electric/driving-modes.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/electric/how-to-charge.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/electric/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/electric/maximise-your-battery-life.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/electric/setting-up-your-electric-vehicle.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/extended-care.html,,general,active,,links,2026-12-02T04:09:52Z,,EXTENDED CARE,b34c89516d27486b3b9cd433321d59f3211bbc46fa1cd5ccf475a75baaf1f989,1
+landrover_com,https://www.landrover.com/ownership/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/emergency-and-security-features.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Your Connected Services | See all the Land Rover connected services,1e0ae0e6fa5ecf4b30cab62d455d89f18c4ec74f120950211d63733366ac47ee,1
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/amazon-alexa.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/landrover-remote-skill.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/map-updates/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/map-updates/pivi.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/pivi-pro-setup-guide/connected-speech.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/pivi-pro-setup-guide/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/software-updates/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/touch-pro-setup-guide/connecting-to-inbuilt-apps.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/infotainment/touch-pro-setup-guide/index.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/pivi-faqs.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/remote-app.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/secure-tracker.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/subscriptions.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/terms-and-conditions.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/infotainment-systems/touch-faqs.html,,general,active,,links,2026-12-02T04:09:53Z,,,,0
+landrover_com,https://www.landrover.com/ownership/maintenance.html,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover Maintenance | Ownership | Land Rover,be0351c80814decbc4d8791b628b31772c58e1c8d23fa157388f1e2d71db2064,1
+landrover_com,https://www.landrover.com/ownership/maintenance/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/maintenance/wheel-and-tyres.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/owners-library.html,,general,active,,links,2026-12-02T04:09:52Z,,OWNERS' LIBRARY,7433fb3e48fc5c02b0079421a89a30032096fd8157422900a471b51172df62e0,1
+landrover_com,https://www.landrover.com/ownership/owners-library/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/servicing.html,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover Servicing | Ownership | Land Rover,e383ff8b0e139f3bfcd6d3505ade93bc230bb2fcedbd25bc3609972a4c9a9785,1
+landrover_com,https://www.landrover.com/ownership/servicing/book-a-service-online.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/servicing/electronic-vehicle-health-check.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/servicing/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/servicing/online-service-history.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/software-update/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Land Rover Software Updates,a9f3e58ec76030bd8fa6de626c039a2cb755f6ea38e6850b862e3aed86b1934e,1
+landrover_com,https://www.landrover.com/ownership/warranty.html,,general,active,,links,2026-12-02T04:09:52Z,,Warranties & Roadside Assistance | Ownership | Land Rover,06d76bcac4ded30e8f7f7b4020d0971d48b4d0e61d11e82733c1fe9af0d59373,1
+landrover_com,https://www.landrover.com/ownership/warranty/warranty-and-roadside-assistance.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/ownership/winter-wheels-and-tyres.html,,general,active,,links,2026-12-02T04:09:52Z,,WINTER WHEELS AND TYRES,ccecbb6e15f9eb9c4f9665c9bd44f652a0991ba0fb7b2fa51a7f20fa951f69ac,1
+landrover_com,https://www.landrover.com/privacy-policy/index.html,,general,active,,links,2026-12-02T04:09:52Z,,,,0
+landrover_com,https://www.landrover.com/saved-builds/index.html,,general,active,,links,2026-12-02T04:09:52Z,,Your Saved Builds - Land Rover,9b7cc8a43028290e802761dc6fa3ae137960294a841b8d3a75792d1e11b9e3a3,1
+landrover_com,https://www.landrover.com/search.html,,general,active,,links,2026-12-02T04:09:52Z,,How can we help you?,442c6a33408e55594e550ee8392af341be2cd3c2fe6b2f44c0b55032a9e699ed,1
+landrover_com,https://www.landrover.com/terms-and-conditions.html,,general,active,,links,2026-12-02T04:09:52Z,,Terms and conditions - Land Rover,85fed0d90ecf4dc009c54a5a5b014cbac2e6759306a209e00e54e8684d1ee77d,1
+landrover_com,https://www.ownerinfo.landrover.com/,,general,active,,links,2026-12-02T04:09:53Z,,Land Rover iGuide Online,89c796f21a0126eaf8b12046836c110cc622fbb6369777660952ee7d6d16d448,1
+landrover_com,https://www.peru.landrover.com/,,general,error,,links,2026-12-02T04:09:52Z,,,,0

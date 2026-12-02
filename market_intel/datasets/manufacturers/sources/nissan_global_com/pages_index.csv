@@ -1,0 +1,355 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+nissan_global_com,https://www.nissan-global.com/EN/,,general,active,,seeds,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/ABOUT,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Terms of use,f3d7daeff7ce56f7f581c00ad556f2e92b3e963b50ab0f78d3a1198e04256602,1
+nissan_global_com,https://www.nissan-global.com/EN/ABOUT/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/ACCESSIBILITY-POLICY,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Web Accessibility,9696d2dc22070a6f3c4736a45046dad77e344697e423202c85ff169dd4621bbd,1
+nissan_global_com,https://www.nissan-global.com/EN/ACCESSIBILITY-POLICY/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY,,general,active,,tavily_map,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY.html,,general,active,,"links,tavily_map",2026-12-02T04:40:11Z,,Our Company,96e2d2909c094ba93c91dc3092c22d539606eb9861fb5fb0f482a55ad742464c,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/90ANNIVERSARY/,,general,active,,links,2026-12-02T04:40:12Z,,90th Anniversary,c115d4d59616b140adb27c3fa857ba3d466f16fcad0f67cc7d1c2539f26e751a,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/ALLIANCE,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Renault-Nissan-Mitsubishi Alliance,951b3d8dd750ecf0b16bd9258fb313b98b180e327d9b58a7f5f6a148f8e0464f,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/ALLIANCE/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/BRANDS,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Our Brands,eaaabe50fa56d9c6b1fb951a71e37d0be644c87406d6404f3fa56a8cd9a51c20,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/BRANDS/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/BRANDS/NISSAN/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan around the world,ad4a66b476357f53f6e931bdd4faa19cfd5bc6f5dbac625c28e0f072582ce28c,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Events,a3619ef729e58158c4c24116d99b9f33fb974b626f34ecac6e6caeefa00245b0,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/2013TMS/,,general,active,,links,2026-12-02T04:40:12Z,,2013 Tokyo Motor Show,b78d674d408867efdaddf3b2b488c514930a6067b473a33ea35241f3e4313626,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/2014GMS/,,general,active,,links,2026-12-02T04:40:12Z,,2014 Geneva Motor Show,d967dfb20441c9df823fb864ab8fc9bd52f14ad8d6e736bf0707f97341a6cf13,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/2015TMS/,,general,active,,links,2026-12-02T04:40:12Z,,2015 Tokyo Motor Show,36a4469fda330fbcf29f0f2d121d4d702dc45f7b6384ea8f1462cb9418d9c928,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/2017TMS/,,general,active,,links,2026-12-02T04:40:12Z,,2017 Tokyo Motor Show,648708429126e9ee9fb60fa03434e880607f8fe3c2a69359f459a490d657c874,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/2019TMS/,,general,active,,links,2026-12-02T04:40:12Z,,2019 Tokyo Motor Show,d8807b6ff8ab381490bfecab9238a5456f1c83cce1e8af3688b9b47bbe374130,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/ATB2011/,,general,active,,links,2026-12-02T04:40:12Z,,Advanced Technology Briefing 2011,0ce2ef8bf46b64b24cfd359d026bc165417cf656456910cfd08bf2f9fa00ae55,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/CES2018/,,general,active,,links,2026-12-02T04:40:12Z,,CES 2018,b95cf47422dd078dc885d67145a05a50aa91041c90ee13d3651951ef5579d955,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/CES2019/,,general,active,,links,2026-12-02T04:40:12Z,,CES 2019,2d7b1ec685c26c8e690ad201ccfd1f1014f08b918cbd7a09e773662962ed4a1e,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/E_4ORCE_RC/,,general,active,,links,2026-12-02T04:40:12Z,,e-4ORCE radio-controlled car tackles drivability challenge,a2499d7b3d4a29cbc86490dc72e5a3705e424c537ffd25beeb14685e8c0c3d28,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/JMS_2023/,,general,active,,links,2026-12-02T04:40:12Z,,Japan Mobility Show 2023,7b6ac90600af419e860102b10b8af511841e734309f07cc1e1cbff5d56ab8e40,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/JMS_2025/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan at the Japan Mobility Show 2025,c451d47561a42fc993cedf003c00eaebaa07f03246bf7b1698aa70eb05e4c02f,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/NIMTT2019/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Intelligent Mobility Technology Tour 2019,8857cc54565e474a07e32800be795e7787df400ad3c19fca590e40cdd834a68d,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/NISSAN_ARIYA/,,general,active,,links,2026-12-02T04:40:12Z,,All-new Nissan Ariya electric crossover,3daebe8ddf9c6ff7286728abe187b264a2a94e57e8c0c444ef8392b378974d03,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/NISSAN_LEAF2017/,,general,active,,links,2026-12-02T04:40:12Z,,The new Nissan LEAF,05bf92c374bec8a004d7f3f0f9ae9003a1eacc47d9837b272089b3547ad829df,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/NISSAN_LEAF_2025/,,general,active,,links,2026-12-02T04:40:12Z,,All-New Nissan LEAF,def92ebce1118d682e5a1ef3cdf0f77db9e8669b5bc240d0dc5d8aca548b62ec,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/EVENTS/e-4ORCE/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan e-4ORCE,5fcf33adbbf89b71e8da8d81d582ffc0165f6fed04550ab8bfb6a634d885abe2,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/FLEET_PARTNERSHIPS,,general,active,,tavily_map,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/FLEET_PARTNERSHIPS.html,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Global Fleet,17ed6d827e488280e9cf203b27f1ec6d15f65b9b763121678918642ab83f0c6c,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/FLEET_PARTNERSHIPS/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/GOVERNANCE,,general,active,,"links,tavily_map",2026-12-02T04:40:12Z,,Corporate Governance,6f0e18e4d0b850bfddc7d96020c9bc8c92ae43a30cbd973ca5354ae152f30f24,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/GOVERNANCE/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/GOVERNANCE/COMPLIANCE/,,general,active,,links,2026-12-02T04:40:11Z,,Compliance,7e83f0b3421b0704d7ce3fe5785b5d631dd86cc832da62ec9861adcb7f998e9e,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/GOVERNANCE/RISK_MANAGEMENT/,,general,active,,links,2026-12-02T04:40:11Z,,Risk Management,cc2dd839fc67ce4d7dae426413255fcaf0d12a5ce4a7070009d776d51f7d3133,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/,,general,active,,links,2026-12-02T04:40:11Z,,Life at Nissan,4cfdac38faadc03b8bccd3f9cb1472dea623f244e95b2bbe636c1c56bcb657dc,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/CROSS-CULTURAL_COLLABORATION/,,general,active,,links,2026-12-02T04:40:11Z,,Cross-Cultural Collaboration,e21ed13074c995a12d6d6ffd8ec49750c5586bd40e6586ee5377979b9dc82496,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/EVERYDAY_OBSERVATIONS_INTO_DESIGN/,,general,active,,links,2026-12-02T04:40:11Z,,How Hui Chen turns everyday observations into automotive design,2e276a3bc40b976fdae2c8f8117f1055c9935ed382fcefcf875b1a19db79c81f,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/FROM_FRONTIER_PRO_TO_TERRANO/,,general,active,,links,2026-12-02T04:40:11Z,,From Frontier Pro to Terrano: the young designer shaping Nissan's next ideas,06b43c3c1670271812d3fb6c20c7113646bb0dfb52665f495e8f656ab03c2aaf,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/GLOBAL_CAREER_OPPORTUNITIES/,,general,active,,links,2026-12-02T04:40:11Z,,Global Career Opportunities,04d23c540da05f5b1744d9be3e40e5532e4f7ddc0c30d8ba250af246b98c3837,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/LEADING_A_GENDER-DIVERSE_TEAM/,,general,active,,links,2026-12-02T04:40:11Z,,Leading a gender-diverse team of engineering talent,e62a03a2b150f5032b0f288698771a4f4f6fd2ef5f240da5e34bbad7cbf0c2a9,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/NORMALIZING_PATERNITY_LEAVE/,,general,active,,links,2026-12-02T04:40:11Z,,Normalizing Paternity-leave,e4104f78379278e5b78a1a0ee49d2e2810355a0553bcfb1b0b9f34cd8dc623d6,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/POWERED_BY_PURPOSE/,,general,active,,links,2026-12-02T04:40:11Z,,Powered by purpose: Turning waste into worth,52b3d152200dadc8ca53a0bacdec0aec928b9359b1059c6f5cd595f059e6a437,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/SNEAKER_DESIGNER_BATTERY_ENGINEER_AND_JUKE_LOVER/,,general,active,,links,2026-12-02T04:40:11Z,,"Sneaker designer, battery engineer, and Juke lover: meet Morgan",62f8b732ad27d72a5ef62a3afde884b6e475653ba1c4d6757329e1625283c5b4,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/THE_NISSAN_FIRE_AND_RESCUE_VOLUNTEER/,,general,active,,links,2026-12-02T04:40:11Z,,The Nissan fire and rescue volunteer keeping communities safe,3a7e490904560b166c91e18406657a4ae8cef8d0a8b308c16b93e42cf2f825e0,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/THE_NISSAN_VOLUNTEER_HELPING_COMMUNITIES/,,general,active,,links,2026-12-02T04:40:11Z,,The Nissan volunteer helping communities prepare for disaster,5c4f3270f45e1b557dbadf590c9f7f71f32e05aa894982dc7bae76dfb19196c1,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/WHAT_HOLDS_ILEANA_BACK/,,general,active,,links,2026-12-02T04:40:11Z,,What holds Ileana back?,f20b3ab4be5afd89a10cbe6cb628badeb90d4b0ab80c17b40a439cc60af9ad2f,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/WHEN_PASSION_BECOMES_A_WAY_OF_LIFE/,,general,active,,links,2026-12-02T04:40:11Z,,When passion becomes a way of life for Li Ang,4323df13f593760d5497a25412f2ec6fc5f850995dbaaab3b1fb84efe198538e,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/LIFE_AT_NISSAN/WOMEN_IN_THE_WORKFORCE/,,general,active,,links,2026-12-02T04:40:11Z,,Women in the Workforce,3cb871daba8f8ae143c291bc3d21799ff61020e08c79491127d91295eff92ca6,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/MESSAGE,,general,active,,tavily_map,2026-12-02T04:40:12Z,,CEO Message,ef6eb3ac977dd49fea7951bc05e41b81acdc24fe8d1e0a2e5005fe9099c7f3e5,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/MESSAGE/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/OVERVIEW/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan at a Glance,2737b75ef500405a615250a5b86a875ea85a683232c76d2bf68b7d4f1cce9dde,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Vision & Business Plan,a5b0d855003f8ffb8d3f49388f741e679ee3692b2dd42342fa3bbf8b41135877,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/AMBITION2030/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan Ambition 2030,f34b46d46c069ff1ecd489577eb6e08789848f3cad5483ed5e5d76a3c1789b60,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/HISTORY/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan Vision & Business Plan History,81a950d7de80d402af1a7a02a9aea0782b0334fbf4397956939b75e93b39d817,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/NEXT/,,general,active,,links,2026-12-02T04:40:11Z,,Transformation Plan: Nissan NEXT,2d26113bdac0c4533c0e281817cd607e0b35b6384bc4197d86f7df00b63beaf0,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/RENISSAN/,,general,active,,links,2026-12-02T04:40:11Z,,Re:Nissan,f6399bd32fdb644b0ca55b7bcda2cf3534bb1f418b13141b2330f2f1e882b4d6,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/RENISSAN/BUILDING-A-LEANER/,,general,active,,links,2026-12-02T04:40:11Z,,"Building a leaner, more resilient Nissan",da5a42b8491d6f2df38e84f05ad30f70db408a1a6821984ec5f198c30ddbded1,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/RENISSAN/REDEFINED-STRATEGY/,,general,active,,links,2026-12-02T04:40:11Z,,Redefine our product and market strategy,ee4f2ad871721b7c8d3d3f3e0fbcc97ff07e654e0701b5c170d58f9eb17213e8,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/RENISSAN/REINFORCING-PARTNERSHIPS/,,general,active,,links,2026-12-02T04:40:11Z,,Reinforcing Partnerships,888d03eb8fae6f27856be196a31d0ffc91e3113c353fefa48fdeda16edf3259c,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/,,general,active,,links,2026-12-02T04:40:11Z,,Our Vision,71099154f2d7ea154a20f414dd1f1c9c061764a1df1d728fc55375918e17c97d,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/EPISODE-1,,general,active,,links,2026-12-02T04:40:11Z,,Let's Talk Vision | Episode 1,5f4b08c487de14a0b8abb3bb1c7e47b423ace992fb9b871e71bf9f75ff0bfbe8,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/EPISODE-2,,general,active,,links,2026-12-02T04:40:11Z,,Let's Talk Vision | Episode 2,46823fdc59c4564dd8e00d6f336f5f330d0b9c2557286327f7f89090f4a86b00,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/EPISODE-3,,general,active,,links,2026-12-02T04:40:11Z,,Let's Talk Vision | Episode 3,fbd5c12948c99a5bdf28bb8122dcc8e0fc8edeccc131a6f776df3cf78c785ade,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/INDUSTRIAL-MODEL/,,general,active,,links,2026-12-02T04:40:11Z,,Industrial model,c0a4d1fee48a5faa389db5ed7103b5f03cfcb0f2dcc0630df25c77b6ec6a0ff7,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/INTELLIGENCE/,,general,active,,links,2026-12-02T04:40:11Z,,Intelligence sets the direction,935a572613d9e699d02f52d9570a76d9f41460bd1faa90464f2713330fed67b2,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/MARKET-POSITIONING/,,general,active,,links,2026-12-02T04:40:11Z,,Market positioning clarifies where we compete,6a4d31eb13103f1d78bd376ddb94cebe766143231dce809acdc687258a860269,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/PARTNERSHIPS/,,general,active,,links,2026-12-02T04:40:11Z,,Partnerships,aaa5b0710aeca99a9397be6adb77d50b4ec60da7b2b2b2d24b984c4ad7c178fa,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PLAN/VISION/PORTFOLIO-STRATEGY/,,general,active,,links,2026-12-02T04:40:11Z,,Portfolio strategy defines what we build,9bdc3ad07de8ebff0d238632d48da6ebe3f5663d22ad5be9d5893651508014b9,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Company Outline,a2be0919d73e2070b30fdddfb701e35dc31fd7013685fc3a1d75fa6ba48988c7,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/BUSINESS/NISSAN/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/,,general,active,,links,2026-12-02T04:40:11Z,,Major Facilities Overseas,c3fb505d2b36003391537f3b5fee8ea55e7182c6fd14c1073d2d5e46b8fd61b5,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/AFRICA/,,general,active,,links,2026-12-02T04:40:12Z,,Africa,51871853b51b5ea430f0d7f1cff578f6ef0145034533234f36865fc9f0ead422,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/ASIA/,,general,active,,links,2026-12-02T04:40:12Z,,Asia,4825a94244ffa83abbbf91535a660e279cb8b76cf9019e793326da0127d51272,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/EUROPE/,,general,active,,links,2026-12-02T04:40:11Z,,Europe,e33fbdfb03f7bdfa2a85ae1b02b10ebfd7a46d0079764a15094698adf8fcb5e1,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/LATIN_AMERICA/,,general,active,,links,2026-12-02T04:40:12Z,,Latin America,152981bf5079094ad2d48c92e3a7c7bdd9f21b3079de5df4aca5afaf9d13432b,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/MIDDLE_EAST/,,general,active,,links,2026-12-02T04:40:12Z,,"Middle East, Gulf States",e4e33d32ab5efb60ade718d1e90e3b5e5e7864269ce6ab805eef2093a81315ca,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/NORTH_AMERICA/,,general,active,,links,2026-12-02T04:40:11Z,,North America,f4ba5260bf48e196ffecec0edc6cb0d45737eccbd66a87cc48038446ab731b4f,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EN_ESTABLISHMENT/OCEANIA/,,general,active,,links,2026-12-02T04:40:12Z,,Oceania,d53d7e56a76f9498a397b1ba2251f3ed835e762291c7066864ca548792b7e49c,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/ESTABLISHMENT/,,general,active,,links,2026-12-02T04:40:11Z,,Major Facilities in Japan,b0750af8fd272762a7ebbb7f4821f64ccb40b7d7a65d41c823003aa66a9c07d3,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EXECUTIVE/,,general,active,,links,2026-12-02T04:40:11Z,,Our Leadership,f8d6347a7bfdeffa53bf34087820e57214bb41eae0a8dbc926edc3a571e9199f,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EXECUTIVE/EC/,,general,active,,links,2026-12-02T04:40:11Z,,Our Leadership,4374dacf5d9de7415c5971c230cc0c3c2734d0471f37ca1e6f5ff10eaa2a22cd,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EXECUTIVE/EO/,,general,active,,links,2026-12-02T04:40:11Z,,Our Leadership,494cd18293d6d558acde67b59ecc4917da6eb39efe027fd8e1147f33e440e4c8,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/EXECUTIVE/MCC/,,general,active,,links,2026-12-02T04:40:11Z,,Our Leadership,144518884ffe72efb94c2cd1942ae51176eb4866472811ac98053beddff7b7fc,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/,,general,active,,links,2026-12-02T04:40:11Z,,Our History,923af942165cdc65a34f953ac7a0320bc0fbfe562e835b794522a96bd10bc66c,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/1930/,,general,active,,links,2026-12-02T04:40:11Z,,1930s,a7618ccbe92483d4d18666ff3446f9f7cace714716d51a2214fd96d896a1c350,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/1940/,,general,active,,links,2026-12-02T04:40:11Z,,1940s,208129b6da2ea1728701038cff6ca4c233fc59c8af3c29a3574416f46e950801,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/1950/,,general,active,,links,2026-12-02T04:40:11Z,,1950s,ef90dd69b749299fbc78292bf427b676f13f42ca67f7b14f52bb4e97ac293fea,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/1960/,,general,active,,links,2026-12-02T04:40:11Z,,1960s,fb6028c34a68478ad69673f933abed802e748f47ac0b15b63792baae0154b059,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/1970/,,general,active,,links,2026-12-02T04:40:11Z,,1970s,14f3975fe9683bd7f2762945f0b969859cf7b8f4ca95e8f774b72ecf2e8ad8bc,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/1980/,,general,active,,links,2026-12-02T04:40:11Z,,1980s,dba169b8cba05f4d8173a6dc0852d80d9200c381d6a8cbe3d1f7ec85a184dd38,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/1990/,,general,active,,links,2026-12-02T04:40:11Z,,1990s,63f84ff5d55480dafc8919c9d08b3ae62979bdbf09b4462bac3af9d07725fffa,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/2000/,,general,active,,links,2026-12-02T04:40:11Z,,2000s,afca84f33c740c89b3d643134f0ff88e3f516a13b788927a6b22c918d45569dc,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/2010/,,general,active,,links,2026-12-02T04:40:11Z,,2010s,68d85f92c057ca40998f5571dd2816d9113b9d3dced61138d7ed61a8c2fb27bc,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/2020/,,general,active,,links,2026-12-02T04:40:11Z,,2020s,ec40078471b49cf08afd42bee7865aee97e636e8605e49bc7b71a77af8890932,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/HERITAGE/HISTORY/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan's Beginnings,822246a4163629a6d9adb42f1a39f9586782733b7c43f5c3a7316472fa148c72,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/SALESNETWORK/,,general,active,,links,2026-12-02T04:40:11Z,,Major Sales Network Overseas,c168723fc434ff5f7bdcb02403974eb20ad5860e62e969ebf6279d8caeff3bf1,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PROFILE/SUBSIDIARY/,,general,active,,links,2026-12-02T04:40:11Z,,Major Subsidiaries and Affiliates in Japan,2348fbae16a97f36339dee4b608709b48803c35d72353af80f5b5960aa9c5773,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/PURPOSE/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/VISION,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Corporate Purpose,23c86660d2f32206bcacd4ca92cbdbca51f3e57f6056804e17f3f8feae5a0c23,1
+nissan_global_com,https://www.nissan-global.com/EN/COMPANY/VISION/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/COOKIES,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Website Cookies Policy,325d2341588617bf0318274034f2219dfef53d43621814e7db9092bc36838fa9,1
+nissan_global_com,https://www.nissan-global.com/EN/COOKIES/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/DISCLAIMER,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Disclaimer,c3b242157ae3a44bbdefab722a288cdfecf9111cb65491b11fbb8519635857d9,1
+nissan_global_com,https://www.nissan-global.com/EN/DISCLAIMER/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Nissan Heritage,a1a3562b5bb941a69ab951c249ce433e5f6c0a685ded1b3e8d2573d1fbcc3a9b,1
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/GALLERY_LIST/,,general,active,,links,2026-12-02T04:40:12Z,,Heritage Gallery,506c45e02fb6018f92bad6776c80c2154d75961342932a64467023a068800485,1
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/LEGENDS/,,general,active,,links,2026-12-02T04:40:12Z,,Legends,1231ce43f975e5865a4bd486d5f71ac5daba58ef190b30ec5a7485f14ac9d295,1
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/MESSAGE,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Message,b37d53d26aaf197137a669798219f4b9f224ae0f0d8c4b273294fdd1c9a2a3c1,1
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/MESSAGE/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/Menu_Link/,,general,active,,links,2026-12-02T04:40:12Z,"Tue, 15 Oct 2024 06:27:56 GMT",,,0
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/STORIES,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Stories,c2769dcda023157bb9a9d52d95ad069595bc193025d57d8c6e1c5f90f6ad72cf,1
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE/STORIES/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE_COLLECTION,,general,active,,tavily_map,2026-12-02T04:40:12Z,"Tue, 15 Oct 2024 05:58:15 GMT",Nissan | Heritage Collection,454b378950ff59aec644764b25d859222da1e4a635ffa7d0ef41fc3f0a393a93,1
+nissan_global_com,https://www.nissan-global.com/EN/HERITAGE_COLLECTION/,,general,active,,links,2026-12-02T04:40:12Z,"Tue, 15 Oct 2024 05:58:15 GMT",,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Innovation,8b572e12f7dd752b1cc4b361bc2bcc3857d8558f689a8391d27adada1be550c6,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/DESIGN,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Design,b99f63a7daa1438a2a62d50df28979aabfe7fd71f3471d9add0887b4955e19bb,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/DESIGN/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/DESIGN/DESIGNWORKS/,,general,active,,links,2026-12-02T04:40:11Z,,Design Gallery,3063625e0b57958dfb283414041b09fd53055ef21ac2b5f82fcfaa31ebfb6e78,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/DESIGN/LIBRARY/,,general,active,,links,2026-12-02T04:40:11Z,,Library,4d0c793ff55d604c9d0e32e63221af91d3b3836eb62445d781c86ff0025c6137,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/DESIGN/LIBRARY/SKETCHBOOK/,,general,active,,links,2026-12-02T04:40:12Z,,Sketch&Coloring,2dbea2a75464b43726177d801dbb584f450b4aa5d64c4bcb6cf5bad9e3ce99bf,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ADVANCED_TECH_CENTER/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan Advanced Technology Center - Silicon Valley,a61666f9e10e72ddfd4917b88839359924aa4ba769127026d6cb7ab15105ae73,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/,,general,active,,links,2026-12-02T04:40:11Z,,Technology Library,4a2f82871daef63e2129cf01237d1b75125c96295ce94b39b31c0918ede5c826,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/ADVANCED_DRIVER_ASSISTANCE_TECH/,,general,active,,links,2026-12-02T04:40:12Z,,New driver-assistance technology dramatically improves collision-avoidance performance,1e98b82741e997a7db1a668e7f8e6228b452cd137be2feb7def163f181ef735f,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/ASSB/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/CCS/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_4ORCE/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_PEDAL_STEP/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_POWER/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_POWER_4WD/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/E_POWER_CONTROL/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/IDI/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/LFP/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/LI_ION_EV/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/MOBILITY_SERVICES/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/NCA/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/NIF/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Intelligent Factory,747c706764bbc214a4ce3f31909165eb38c078804796e6290dfb30e40eded30b,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/NISSAN_ENERGY/,,general,active,,links,2026-12-02T04:40:12Z,,NISSAN ENERGY,daef17aad767bad951e79f770aadc1e6b7323334a0ec3be49eed683f3381a201,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/PPNL/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/PPRP/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/PROPILOT/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/PROPILOT2/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/PROPILOT_PARK/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/SAFETY_TDC/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan’s Safety Technology Development Concept,155756abac6b725a29127c1952c359c1757dbff9b180d9aca971a3aecf8cb50f,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/VC/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ARCHIVE/XIN1/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/CONNECTIVITY_INFOTAINMENT/,,general,active,,links,2026-12-02T04:40:11Z,,Connectivity & Infotainment,498d121c119c1a5ba94a8051f57a606702a81f24bb23f2f5dce1f4e91b6cfd9d,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/,,general,active,,links,2026-12-02T04:40:11Z,,Electrification,71f62c5a6a99eac28dc9bc36c861dbb47c76dd85c62ac1e7393752fa913dd077,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/EV_MILESTONES/,,general,active,,links,2026-12-02T04:40:11Z,,EV Milestones,51b086e00357bfc09858f735ce3b80cf2cc42c9c9791e4ffb085671202bd222c,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/EV_MILESTONES/1947-1998/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/EV_MILESTONES/2000-2009/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/EV_MILESTONES/2010-2018/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/EV_MILESTONES/2019-2022/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/EV_MILESTONES/2023-2025/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/EV_MILESTONES/2026-PRESENT/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/E_4ORCE/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan e-4ORCE,975e47a8cded86b2ad3e2c3868c9c1a3ea3b42cc89352f69e8818611ca092364,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/E_POWER/,,general,active,,links,2026-12-02T04:40:11Z,,e-POWER,a0b6c0e2e882f66fe97bf22110d6e4f2ba9fcbcea29292391dbdaf0d284fba60,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/ELECTRIFICATION/FORMULA_E/,,general,active,,links,2026-12-02T04:40:11Z,,Formula E,93e69cfd7eb41ade7c0bb95ce4e72b80ebcd1322fc4e98cfc61c8ddf6c67a2d5,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/FUTURE_TECHNOLOGY/,,general,active,,links,2026-12-02T04:40:11Z,,Future Technology,08a020f03b536893d69301137e911c5ed81009817c7e7f13b7f1f5537ac2ee9c,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/INSPIRATION_NISSAN_ENGINEERS/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan engineers unleash the power of imagination,08f4a7247fd12677f79953045e0594e89004a20790bbd46eba74fb1bcc99c936,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/MOBILITY_SERVICES/,,general,active,,links,2026-12-02T04:40:11Z,,Mobility Services,de0eaad9e44472a27d306c8768b53ebe46de7fd0be95791b757e3e77ca785796,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/NISSAN_FUTURES/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Futures,2240e82128553e5f4f1b9ad4a5ac6127605b19a7adf0c65bf6be6490f77c7c56,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/NRC/,,general,active,,links,2026-12-02T04:40:11Z,"Mon, 15 Jun 2026 05:40:10 GMT",NISSAN | Nissan Research Center | TOP,7f8cbe7d3a7844277aae43fff28ca0ca8390d28ea46ee3ddaeb715362ee6e501,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/SUSTAINABLE_SOLUTIONS/,,general,active,,links,2026-12-02T04:40:11Z,,Sustainable Solutions,118d604e6eb558258fd42c4c93e36f0ecd790c858ad40d7a80462c297e795260,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/VEHICLE_INTELLIGENCE/,,general,active,,links,2026-12-02T04:40:11Z,,Advanced Drive Assistance & Safety,f8ed5725ae49cdfdd296526d28b3e0987c0e0de3ef601252880360bf929315da,1
+nissan_global_com,https://www.nissan-global.com/EN/INNOVATION/TECHNOLOGY/VEHICLE_INTELLIGENCE/PROPILOT/,,general,active,,links,2026-12-02T04:40:11Z,,Advanced driver-assistance features ProPILOT,1dcb54cfa33775beb0c6f797b37b26b73f524da53a041f0acff5dc8c7dbb80b3,1
+nissan_global_com,https://www.nissan-global.com/EN/INQUIRY,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Inquiries,457a34598d792e921099b56bf70268223bbb4ffe32c33f2afe4130f70f7c6e7e,1
+nissan_global_com,https://www.nissan-global.com/EN/INQUIRY/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INQUIRY/FAQ,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Frequently Asked Questions (FAQ),52a1b5f34b4fa1322cafd962fd9a1192095c806e82838872dea48b5be2851cc6,1
+nissan_global_com,https://www.nissan-global.com/EN/INQUIRY/FAQ/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/INQUIRY/PARTNER_HOTLINE/,,general,active,,links,2026-12-02T04:40:11Z,,Partner Hotline,4b31b5795daf11cf4637f16c5e498d9d115f4c233574b329956d6cbb2de16535,1
+nissan_global_com,https://www.nissan-global.com/EN/IR,,general,active,,tavily_map,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR.html,,general,active,,"links,tavily_map",2026-12-02T04:40:11Z,,Investors,853f870e742049d7fcd53b14fe37afdbe88b43a6a39b7b4d689fe9ccd254bd3e,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR/FINANCIAL_RESULTS,,general,active,,tavily_map,2026-12-02T04:40:12Z,,"Results, Reports and Presentations",fae25cddef32ff2703c2a47a30db25f6e3390c29bb7a4f8f52c31a5527fef572,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/FINANCIAL_RESULTS/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR/INDIVIDUAL/,,general,active,,links,2026-12-02T04:40:11Z,,Individual Investors,72291d9a9a8bdc7893ed424c7d8539499fbd9b94c2b44f92804549a6b6e58936,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/INTEGRATED_REPORT,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Integrated Report,1888ab4cea6d493c31bb6e835128e51aecf5cfe35ae806c5e81b55d91f39fda4,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/INTEGRATED_REPORT/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR/LIBRARY/FINANCIAL/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR/MANAGEMENT,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Leadership Team,8c19a52eab3c3c3ec7ce24545d29bf69fdf67a3c2b72fb4449c27d2bc2292c5a,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/MANAGEMENT/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR/NEWS_EVENT,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Financial News,ac8a2089e0388aab41da72a39964d21be07ddefd7967a0c217b31a582916c0d2,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/NEWS_EVENT/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR/PERFORMANCE/,,general,active,,links,2026-12-02T04:40:11Z,,Performance Highlights,c67e3f4c8397a39a186f617123942467d7c594e07fef269b6e99a3db32902548,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/PERFORMANCE/RESULT/,,general,active,,links,2026-12-02T04:40:11Z,,"Sales, Production & Export Results",d4ac08b0cfef7201fc6957e6ec5c855f172435481835f28c27a6e96b368ad92b,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/STOCK,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Stock & Bond Information,df4418903460b9ac885ea4d113dd5c6d0363faf47e062ee11b2dd84292f50096,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/STOCK/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/IR/STOCK/DIVIDEND/,,general,active,,links,2026-12-02T04:40:11Z,,Shareholder Returns,d2e45b799f9f945c3830e4a03058c9dc1c9d64e7f427952c4494d36bba486b09,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/STOCK/INFORMATION/,,general,active,,links,2026-12-02T04:40:11Z,,Stock Information,e968caf0cacc4e6deeb9bdb93b242bd0921c40f5ef58e7fb867a3560d9dfcf23,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/STOCK/RATING_CORPORATE_BOND/,,general,active,,links,2026-12-02T04:40:11Z,,Rating & Bond Information,a996f65fa99db19a3c7cb0b3e3a1b4d21e63b333aa43299ff4332ae76b287a4a,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/STOCK/SERVICES/,,general,active,,links,2026-12-02T04:40:11Z,,Shareholder Services,908e2ec3b6cf1681f75a62070121023962dbb869349c611d0384bb526279a5c6,1
+nissan_global_com,https://www.nissan-global.com/EN/IR/STOCK/SUSTAINABLE_FINANCE/,,general,active,,links,2026-12-02T04:40:11Z,,Sustainable Finance,5ef28b806bb2b5d0499018ac308a2013b55ff807fd436ecf18e8c85c3541e338,1
+nissan_global_com,https://www.nissan-global.com/EN/LICENSE,,general,active,,tavily_map,2026-12-02T04:40:12Z,"Wed, 01 Jul 2026 07:09:37 GMT",NISSAN | TECHNOLOGY LICENSING,447ecdbe53ac1e4b52fa27817b887e59bc92ee0a2f5ee1bdbb81e3d484ef5e51,1
+nissan_global_com,https://www.nissan-global.com/EN/LICENSE/,,general,active,,links,2026-12-02T04:40:11Z,"Wed, 01 Jul 2026 07:09:37 GMT",,,0
+nissan_global_com,https://www.nissan-global.com/EN/LICENSE/CONTACT,,general,active,,tavily_map,2026-12-02T04:40:12Z,"Thu, 11 Dec 2025 09:14:49 GMT",NISSAN | TECHNOLOGY LICENSING | CONTACT,775ce87848a350f28298e8e06d5ba186fe606448235b9c89f910e282c213e9cb,1
+nissan_global_com,https://www.nissan-global.com/EN/LICENSE/CONTACT/,,general,active,,links,2026-12-02T04:40:11Z,"Thu, 11 Dec 2025 09:14:49 GMT",,,0
+nissan_global_com,https://www.nissan-global.com/EN/NISSAN_ENERGY/,,general,active,,links,2026-12-02T04:40:12Z,,A NEW RELATIONSHIP WITH ENERGY BEGINS,96f32364c2861b154e5228ba093cf464f68f1f0fe5c50ef803f52ec0d87ca7ee,1
+nissan_global_com,https://www.nissan-global.com/EN/PLANT,,general,active,,tavily_map,2026-12-02T04:40:12Z,,NISSAN MONOZUKURI Website,9853a6d93244b5af0debcbc7e9590522d98950ea196674faf424022f2e624e30,1
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/FAQ,,general,active,,tavily_map,2026-12-02T04:40:12Z,"Thu, 11 Sep 2025 01:17:30 GMT",FAQs | NISSAN PLANT,15d122a798a620457a9f3941b6d8475879fea11b9f512b83f4b255389b76c60f,1
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/IWAKI,,general,active,,tavily_map,2026-12-02T04:40:12Z,"Mon, 16 Nov 2026 07:11:08 GMT",Nissan Iwaki Plant | Plant Introduction | Welcome to NISSAN PLANTS,61ce7eeee39ae80b33506dc05336dfa3aef90b723966c1105ce0cb9a89b5b97e,1
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/IWAKI/,,general,active,,links,2026-12-02T04:40:11Z,"Mon, 16 Nov 2026 07:11:08 GMT",,,0
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/OPPAMA/,,general,active,,links,2026-12-02T04:40:11Z,"Mon, 16 Nov 2026 09:22:56 GMT",Nissan Oppama Plant | Plant Introduction | Welcome to NISSAN PLANTS,f6424428dee034a140e91ef68c350634a8ca1537d78af852d92d8bcc7c27a425,1
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/TOCHIGI,,general,active,,tavily_map,2026-12-02T04:40:12Z,"Mon, 16 Nov 2026 07:11:10 GMT",Nissan Tochigi Plant | Plant Introduction | Welcome to NISSAN PLANTS,740c19fc80d18eb858be9c3e1420437d9f716b06111e16a083878b8cdd072850,1
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/TOCHIGI/,,general,active,,links,2026-12-02T04:40:11Z,"Mon, 16 Nov 2026 07:11:10 GMT",,,0
+nissan_global_com,https://www.nissan-global.com/EN/PLANT/YOKOHAMA/,,general,active,,links,2026-12-02T04:40:11Z,"Mon, 16 Nov 2026 07:11:11 GMT",Nissan Yokohama Plant | Plant Introduction | Welcome to NISSAN PLANTS,91b62e325b7507d3690fa117d528d1be95e2d738282a6553b1ed7e4afcad794f,1
+nissan_global_com,https://www.nissan-global.com/EN/PRIVACY,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Website Privacy Notice,3764b42107beec844ede3301989aa12f6b27085f61a843d2c0bf9267ef9dcc9f,1
+nissan_global_com,https://www.nissan-global.com/EN/PRIVACY/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SITEMAP/,,general,active,,links,2026-12-02T04:40:11Z,,Sitemap,57c0f92e3ee200d7043f26e91047a243f113e0f7ee1f1a9bac43d145fdbd1bba,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Let's Talk Vision,0936a466cea8c661bfd8a894aac32128fe0f361a0ed9c2be04bb0f8540687dc9,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/INFINITI/,,general,active,,links,2026-12-02T04:40:12Z,,INFINITI Stories,553a3f27733ad9d13b3737001534547ed35977d77bf96e4a64130cb3ca665ef2,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/LIST,,general,active,,tavily_map,2026-12-02T04:40:12Z,,All Stories,b1e34a36dec09aad8c05711a2db9a662071419d006b88932bad0bb703e742f21,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/LIST/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/PEOPLE,,general,active,,tavily_map,2026-12-02T04:40:12Z,,People,176d31c2e910fc818965a90e0144374f45580f05f6dfdcc6a822f6a7b93d76cd,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/PEOPLE/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/PRODUCTS/,,general,active,,links,2026-12-02T04:40:12Z,,Brand & Products,6dfb2144d1ea1a1c69ee19857659d1b982ec24539b370d69d2572e0d7653bd21,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/4r/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan gives EV batteries a second life,ae4b99ed55912d36336bb97d9fd3e363665ea1ad936222dd1f715aede53e2fae,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/a-casting-line-transformation/,,general,active,,links,2026-12-02T04:40:12Z,,Inside Nissan’s Tochigi Plant: a casting line transformation,d1e43f1bf8f84ba2e00680b9b7a485f73da8f58cf9c2afc8923682c46e508a4e,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/a-legacy-of-passion-and-performance/,,general,active,,links,2026-12-02T04:40:11Z,,Hiroshi Tamura and the R35 – a legacy of passion and performance,ba3f7cc196c7f0ee5387707b2883f34e94f39417390629611bbe1301bc9a5bd6,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/a-smooth-road-to-recovery/,,general,active,,links,2026-12-02T04:40:12Z,,A smooth road to recovery,8b2802e7effb650ba64f75f4ecb52d6142691b732f7d578f2af3b33c90d4a492,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/ariya-durability-test/,,general,active,,links,2026-12-02T04:40:12Z,,Why Ariya is test-driven the distance of five trips around the Earth,bab4fe5fbb47b5f94f23bf7a44b78c903b4df70d3e9e95f4d89bff887a79ac0b,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/busting-myths-with-sustainable-facts/,,general,active,,links,2026-12-02T04:40:12Z,,Busting myths with sustainable facts,df4f83ced276d5f641f3a334220936a49671fee89a07f89338d96022b5a4afbf,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/discover-the-ariyas-connectivity-potential/,,general,active,,links,2026-12-02T04:40:12Z,,Discover the Ariya’s connectivity potential,feec45a785ba5d91f818ffc8ba4d0728f026ff03d4d54dd64e8d26b6d14d6447,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/diversity-at-work-stay-open-minded/,,general,active,,links,2026-12-02T04:40:11Z,,Want to be serious about diversity at work? Stay open-minded,5b103020aeaf8ad742ab7f757ba19d3aa12bf0ac990cf30cf97f6d3b52873dee,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/driving-change-meet-the-women/,,general,active,,links,2026-12-02T04:40:12Z,,Driving change: Meet the women powering Nissan's transformation,64d4b2083a2d9e08549d3e01d64a4aee6736d18ef8593cd589acb9a98073fa43,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/formula-e-is-more-than-a-motorsport/,,general,active,,links,2026-12-02T04:40:12Z,,Formula E is more than a motorsport for Nissan,9a0ef9b07aecc5e42f4097e78539708fc03786504889add9ce5f283e081c6e29,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/freedom-to-move/,,general,active,,links,2026-12-02T04:40:12Z,,Freedom to move,19375397ed3a89472868c2dad5c73ec54f699e1747d5326a4ab76ed0f3386e6b,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/hands-off-driving-the-result-of-a-20-year-pursuit-of-safety/,,general,active,,links,2026-12-02T04:40:12Z,,Hands-off driving: the result of a 20-year pursuit of safety,201267e65c811b453b92519e2f7cba879554f81328083208d865d26568462189,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/importance-of-technology-formula-e/,,general,active,,links,2026-12-02T04:40:12Z,,The importance of technology transfer in Nissan Formula E Team's success,c23895f4e39d4fc0a8399cf18023a4ed1d1b5c4a08bf256f9208c80a55f4afc0,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/lets-talk-vision/,,general,active,,links,2026-12-02T04:40:11Z,,Let's Talk Vision,e842f8bc83e8f1e5f5fcea248273f05c4a7ca23936152524c88ef77700ab7f5a,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/new-e-power-dedicated-engine-breakthroughs/,,general,active,,links,2026-12-02T04:40:12Z,,From obstacles to innovation: Members of the team who developed Nissan’s new e-POWER dedicated engine discuss its breakthroughs,642934992acf26fbfdd6bc06bab095f8cab2909e1e01a8302566e0a48ffcf12b,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/new-kicks-design/,,general,active,,links,2026-12-02T04:40:11Z,,Playful yet powerful: Behind the design of the all-new Nissan Kicks,64e506c3aa78277a4ebbd337126786a46a7c36321057d8e6bb0c44ec91049813,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/nissan-ev-history.html,,general,active,,links,2026-12-02T04:40:12Z,,12 Nissan cars that showed the way to an electric future,f1f55bf7eb3621bb804303bcd47091983f8f89659825fb5f79c3cf4593db34c4,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/nissan-promotes-future-community-building-through-mobility/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan promotes future community building through mobility,e25e61c018db3df92602b9bbefa2bc4961c3d0f283a88e20f8ca4ac1be497806,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/second-life-leaf-batteries/,,general,active,,links,2026-12-02T04:40:12Z,,From cars to communities: a new life for repurposed LEAF batteries,3e787e2028443a457814a0a2cc8902de1690fa4e4909316d076711e9b1f32ae2,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/sign-of-unity/,,general,active,,links,2026-12-02T04:40:12Z,,Sign of unity,6008e1ab97d78321aa8ad8200054e3bd82cd5ec48189c5fa5d1e683f1d15f6cc,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/sunny-races-ahead/,,general,active,,links,2026-12-02T04:40:12Z,,Sunny races ahead,e05b26de2e04cae5cbc8e191c3122cbf410df79ef1cbe577e75e4ea6d1d99cbc,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/the-all-new-leaf-a-truly-global-ev/,,general,active,,links,2026-12-02T04:40:12Z,,The All-New LEAF: A truly global EV,e8e42c77b089b88c610a0e2e267594f4f37aedbaf50e17cbe5b2b584b1c89d47,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/the-creative-journey-of-design/,,general,active,,links,2026-12-02T04:40:11Z,,The creative journey of design,1427c5d0dbd66c8d7243512c665ccab126f371cfebea71bf05f979c71ba7462c,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/the-evolution-of-propilot_part-1/,,general,active,,links,2026-12-02T04:40:11Z,,The evolution of ProPILOT - Part 1,c7ffd759fff587f98dc31607ee6bac2ddd7ae05be12986123bc2c235a06c7759,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/the-evolution-of-propilot_part-2/,,general,active,,links,2026-12-02T04:40:11Z,,The evolution of ProPILOT - Part 2,73fd8a52092d0d2ee65e5e47c09f64758f41d94bf5ea9bccbf44eda9255f4296,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/the-gamble-that-made-a-world-champion/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Formula E Team and Oliver Rowland: The gamble that made a World Champion,acb57733293a44abb711d17f7a5493f41f14574ebb3b7af1ed10304c6e32a94b,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/the-x-trail-25-year-journey/,,general,active,,links,2026-12-02T04:40:11Z,,25 Years of Adventure: Tracing the Nissan X-Trail's journey,96b10b67610dfa6008d488211a4e47f009a9c168a8737871031acb3e62d7f0d9,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/v2g-tech-empowers-ev-owners/,,general,active,,links,2026-12-02T04:40:12Z,,Nothing to whine about,6b220c9ded40124f12331dabb496c662eaf2eddcdf7e38f7621b5347fb3d9b6b,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/wakeup-call-for-safer-roads/,,general,active,,links,2026-12-02T04:40:12Z,,A wakeup call for safer roads,7e56fa9cdf0c77b6eabf4eb3e81aadffb71e9e3ca57db50d1c7fb438b2e13f12,1
+nissan_global_com,https://www.nissan-global.com/EN/STORIES/RELEASES/world-food-day-2022/,,general,active,,links,2026-12-02T04:40:12Z,,World Food Day: Making a difference with a single act of kindness,b6784c1272ac7937e8b2ed8cee339afa7be4cc9a785c9b8e7ab0cc7c442727be,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Sustainability,86dc1b697bd09df9bf8e634e3ea949771a3e7330e7221018667d49ace4fab50a,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENGAGEMENT/,,general,active,,links,2026-12-02T04:40:12Z,,Global engagement and external recognition,acb943df8d1ee8dfe10a0bdf12af0570315123b2651f7186d8004b23a9d1f80f,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Environmental,69861ed178fb775113ccfb0c521a00942f33e3f9ca0da8d1bb4c8b2774d921bb,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/CARBONNEUTRAL/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/FRAMEWORK/,,general,active,,links,2026-12-02T04:40:11Z,,Our Approach,b63371c6d5ff1681d7ae171a727afa221885195c964866ef0fd92834e60042a3,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan Green Program 2030,bc766114630729c2f7611f20d4d63862021d6ebd6317225d2370cd11c117f666,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/AIRWATER/,,general,active,,links,2026-12-02T04:40:11Z,,Air Quality & Water,1928a5ff64618e880e1b03110e73cd67d402d400147db6c966f482d7f9f27a2a,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/ARCHIVE/,,general,active,,links,2026-12-02T04:40:12Z,,Archive,024d198694526f0e6fd8be579e98cfc98c08d613336ebec269bda13b82ac0521,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/CLIMATE/,,general,active,,links,2026-12-02T04:40:11Z,,Climate Change,393571cc31bba2820e6304153a8f8de12b7bc486ee4755031e4596da1bb1d7b5,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/DEPENDENCY/,,general,active,,links,2026-12-02T04:40:11Z,,Resource dependency,4379469cef792329aa21c5e1028bdd65e90cc39f5c4e25a69a57539a7e38cf88,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/DEPENDENCY/PLANT/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/FOUNDATION/,,general,active,,links,2026-12-02T04:40:12Z,,Business foundations,dac358b3a73e1eb51e6650e7da4832c187c0e310c8216c7528ed7785e54c0961,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/ENVIRONMENT/GREENPROGRAM/FOUNDATION/LCA/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/FUTURE_OF_SUSTAINABLE_MOBILITY,,general,active,,tavily_map,2026-12-02T04:40:12Z,,The future of sustainable mobility,6068cac9f7b46415f675c8368942c5c4c403e684b3fac7cff9b668fd2796dbdd,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/FUTURE_OF_SUSTAINABLE_MOBILITY/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/GLOBALCOMPACT,,general,active,,tavily_map,2026-12-02T04:40:12Z,,The UN Global Compact,35d9314623271d0f7105f20710d0d91000d6704001a6821b96d7e5d6c6844275,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/GLOBALCOMPACT/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/KEY_INITIATIVES,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Key Initiatives,46bc9ccdef867d7074ce2c4cc38b1d5ef817e55e194304b11b985d4f55f64f99,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/KEY_INITIATIVES/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/,,general,active,,links,2026-12-02T04:40:11Z,,"Reports, Policies & Guidelines",ceac582501fde8199ba9f5b0d053d803627fe36e663db0e3bfff2165b0d6f052,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/DUE_DILIGENCE/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Sustainability Due Diligence Standard,11551045a13ce0b4fe44bcc0d85aa43a7121ac875e4b49aa51229c48af4482c8,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/GREEN_PURCHASING/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Green Purchasing Guideline,2d09e56cb70a36803fd8123a4eca2aebbeaa288b7caf4e68bbc1ed9a96655fae,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/HUMAN_RIGHTS/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Human Rights Policy,d9fa4fcfa5a006140224dbb58fdc6bfbd09035de999b7f7d0a875daee9dedecc,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/HUMAN_RIGHTS_GUIDELINE/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Global Guideline on Human Rights,a12981a8ac90b8be731e9244c588732ac8f25caf66a82afe2c7dd0d69a36abd4,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/MATERIALS_SOURCING/,,general,active,,links,2026-12-02T04:40:12Z,,Responsible Materials Sourcing Policy,a0da1a91fe88e36496b090154310ee1100d1e6fff8a4df925233d5e83c9855d1,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/,,general,active,,links,2026-12-02T04:40:12Z,,Sustainability data book 2025,66a21c9d95c940c6f520e1a2eff615ff3f6652b461c784508c493a71a67954e1,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2004/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2005/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2006/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2007/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2008/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2009/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2010/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2011/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2012/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2013/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2014/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2015/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2016/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2017/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2018/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2019/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2020/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2021/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2022/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2023/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2024/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2025/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SR/2026/,,general,active,,links,2026-12-02T04:40:12Z,,Sustainability data book 2026,ce5a448c68808d32178ce4adb0f2ab5521ea0b7d4c505cdf30087e2b41d7fc40,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/SUPPLIERS/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Supplier Sustainability Guidelines,f5c4a92d8aeea72c993107b513b5fc6844cd61a3f8e5dfc84418c5380a373a00,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/LIBRARY/TAX_GOVERNANCE_POLICY/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/MATERIALITY/,,general,active,,links,2026-12-02T04:40:11Z,,Nissan Materiality,9ce7be1694012e71c5062e4293f4f63236b99b655b6f56cfba27a3adc6f47ba5,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/OVERVIEW,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Sustainability Strategy,06baffe74f233cb46e641787ea36b6005d0ab63cc45177261d0e0c062c2bbf42,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/OVERVIEW/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/OVERVIEW/EXECUTIVE_MESSAGE/,,general,active,,links,2026-12-02T04:40:12Z,,Executive message,e19f79e088211235effb95494b03b35ccc7f8e396aa142d31f177ce6520004d7,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Social,01c1258e0da4ee60f50d73c26853b8a5f9e6fb06598bdc006ef826dc6cd6a9ee,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/,,general,active,,links,2026-12-02T04:40:11Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/CITIZENSHIP/,,general,active,,links,2026-12-02T04:40:11Z,,Communities,bdac5c071fc7bef2454375150a1a1e2ba69abfaf387b33ab8fdf8a15e4d0bcc7,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/CITIZENSHIP/COMMUNITIES/,,general,active,,links,2026-12-02T04:40:12Z,,Living aid in local communities,52232e1cf98ead28e4b3bf2bd7f59a73da717176d9dcc02303842c1e33f0051c,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/CITIZENSHIP/DISASTERS/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/CITIZENSHIP/DISASTERS/SUPPORT-ESTJPN/REPORT17/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/CITIZENSHIP/HUMANITARIAN/200818.html,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/CITIZENSHIP/OPPORTUNITIES/,,general,active,,links,2026-12-02T04:40:12Z,,Providing learning opportunities,382150f53c1cf3b63e0d7ded4d01f127847560608bf0ca5042fe3c0958f92d6b,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/CITIZENSHIP/SAFETY/,,general,active,,links,2026-12-02T04:40:12Z,,Zero Fatalities,3c7be62aa88457fd89db3ea6ed7431f6ec81345a910942a1123c4749f589779f,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/DIVERSITY/,,general,active,,links,2026-12-02T04:40:11Z,,"Diversity, Equity & Inclusion",549c6cdb311780611b614e205119b23ceddd33c07e50354eadd49c353939b8d3,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/DIVERSITY/AWARDS,,general,active,,links,2026-12-02T04:40:12Z,,Recognition for our,dce5af87acbcfca765f53dfd560128fc783ccefc5657ce1a72dcf57c28e03fc4,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/DIVERSITY/COMMITMENT/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan's commitment to DEI,b6c80630e135a8842cef8153dd4f5b91c61ed81e505c1cb659c83e29ebc9d2d1,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/DIVERSITY/DEI-DRIVEN_CULTURE/,,general,active,,links,2026-12-02T04:40:12Z,,Fostering a DEI-driven culture,e173730d39ffaa6409e791fbe74ebbe80de2a8eb235b5a3792931c201c56cb9a,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/DIVERSITY/EMPOWERING_PEOPLE/,,general,active,,links,2026-12-02T04:40:12Z,,Empowering people to bring their best,13aa6e7511f17a56c2b291b6215c0727a01dc4fabed3bcea3979d91df32ced93,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/DIVERSITY/INCLUSIVE_WORKPLACE/,,general,active,,links,2026-12-02T04:40:12Z,,Building an inclusive workplace,11bd889e3c1ea632d8e7a451836b52dc39f4cbda4b730656f25964f0949bf7b7,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/EMPLOYEE/,,general,active,,links,2026-12-02T04:40:11Z,,Learning & Development,1d952d6486dcafed36783754ff6cc7bad2a84643842d170776521f1cb5d018f5,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/EMPLOYEE_HUMAN_RIGHTS/,,general,active,,links,2026-12-02T04:40:11Z,,Employee Human Rights,bad5059d0e00bfb1f207d5d0dcc80606f1461aca7ec6ff23d00e9cbddc70c83e,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/HEALTH/,,general,active,,links,2026-12-02T04:40:11Z,,Health & Safety,ea42a0985b9052b2bee5e5d5763dd93736d2b93a3ac430a3669fdeded2540213,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/HEALTH/HEALTH_MANAGEMENT/,,general,active,,links,2026-12-02T04:40:12Z,,Health Management,8169ae683a81eca72de195c8b9dfd0f1ce42779ed5a89ed1fd5176c80d245637,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/HUMANRIGHTS/,,general,active,,links,2026-12-02T04:40:11Z,,Human Rights,598c6c3ed044bdadd481450ee02f656587bfbc14c0080919c9e43d2d58d9ccb6,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/HUMANRIGHTS/INITIATIVES/,,general,active,,links,2026-12-02T04:40:12Z,,Achievements in Human Rights Stakeholder Engagement,9d6c95091ab207116f7c857eab37bec932d18f50a6f4b49f387aea20edf8c937,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/HUMANRIGHTS/MILESTONES/,,general,active,,links,2026-12-02T04:40:12Z,,Milestones related to respect for human rights,2edf5000e11f1934994c48706b5b90e6d3aa4b02f179e2898d41807740378dc2,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/INTELLECTUAL_PROPERTY/,,general,active,,links,2026-12-02T04:40:11Z,,Intellectual Property,ea0b2139c2b90f6ee8b65f7b79e775d279ae63bc73442bcebfeaf3c750ea9e8f,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/,,general,active,,links,2026-12-02T04:40:11Z,,Customer-centric quality initiatives,e7fc2eb96954d050b6b8392bb89776258633cee249ff2477ae041f2a2c8755a7,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/ANOTHERSTORY/,,general,active,,links,2026-12-02T04:40:12Z,,Another Quality Story II,3cce581bf63fa8ef9afac9b463608fe20633841cda11670f98ca5e436348e989,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/AWARD_RECOGNITION/,,general,active,,links,2026-12-02T04:40:12Z,,Global awards recognizing Nissan quality,88aff5a6025963d82920439a51bdc02d7e3eadd6d1463e22a0b31743dcd6f111,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/CLIENTS/,,general,active,,links,2026-12-02T04:40:12Z,,Reflecting Customer Feedback in Activities to Enhance Quality,447a6f090d1de41e498d8dbc2597ca93b93887f6017cce0a0eb49f7dd6f7b085,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/NEW_VEHICLES/,,general,active,,links,2026-12-02T04:40:12Z,,Nissan's passion for quality in its new vehicles,02e699aab9abeda9b55da21a0e57e95804e6a8608ae72e032dbbd650d22503b9,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/PRODUCTS/,,general,active,,links,2026-12-02T04:40:12Z,,Improving Product Quality,7d682c764634f1a405fa21475ef848326046f34f2dcf60a643af646e759e9d9b,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/SERVICES/,,general,active,,links,2026-12-02T04:40:12Z,,Improving Nissan’s sales and service quality,f6667eb7d65efd0d966344f1a377660d6414fa25bdb342bc24b85aef6acb6839,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/STORY/,,general,active,,links,2026-12-02T04:40:12Z,,Another Quality Story,8834e3d3c20bec67a50f34cce3730f1c50d93b39122cb2439d9729b26c819fee,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/SAFETY/,,general,active,,links,2026-12-02T04:40:11Z,,In Pursuit of Safer Roads,4d13ceb10719f579cc37db10bf3d49a7228781e299cba59eb3a8ab20455edb16,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/SAFETY/EN/INNOVATION/TECHNOLOGY/ARCHIVE/AD2/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/SOCIALPROGRAM,,general,active,,links,2026-12-02T04:40:12Z,,Nissan Social Program 2030,30dbba8a151b0b2969501b83a84e9d32327100fa40d1278756077243a3eefff0,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/SOCIALPROGRAM/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/SUPPLYCHAIN/,,general,active,,links,2026-12-02T04:40:11Z,,Responsible Sourcing,c91769472f50f10aa4f99309ebea93b299689c3ed6024464e7d451dde66f8bc0,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SUSTAINABILITY_SEMINAR,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Sustainability Seminar,729da5e319fc86a2404e832c78a6b221c8ba885835786dd325a1bd2a011505a9,1
+nissan_global_com,https://www.nissan-global.com/EN/SUSTAINABILITY/SUSTAINABILITY_SEMINAR/,,general,active,,links,2026-12-02T04:40:12Z,,,,0
+nissan_global_com,https://www.nissan-global.com/EN/TECHNICALREVIEW,,general,active,,tavily_map,2026-12-02T04:40:12Z,"Thu, 28 Aug 2025 00:12:28 GMT",NISSAN | NISSAN TECHNICAL REVIEW,5edd82aa4f626c1e6eb6b30f3c5ae972c940016ec7d0642122d6a4b2bb9b0cc1,1
+nissan_global_com,https://www.nissan-global.com/EN/TECHNICALREVIEW/,,general,active,,links,2026-12-02T04:40:12Z,"Thu, 28 Aug 2025 00:12:28 GMT",,,0
+nissan_global_com,https://www.nissan-global.com/EN/index.html,,general,active,,tavily_map,2026-12-02T04:40:12Z,,Nissan Motor Corporation Global Website,58422ea82006ec4584b041df9710ab90e4dd5d0e427ffb8daec884e150de1c09,1

@@ -1,0 +1,535 @@
+source_id,url,kind,category,status,exclude_reason,discovered_via,first_seen,last_modified,title,content_hash,n_versions
+perodua_com_my,https://careers.perodua.com.my/resume/auth,,general,active,,links,2026-12-02T06:23:46Z,,Perodua Careers,246577ab1af0ba2e78d24a512d8a8598e81976f34455795e8b0536a421724a11,1
+perodua_com_my,https://eownersmanual.perodua.com.my/ourcars,,general,active,,links,2026-12-02T06:23:46Z,,Find your vehicle,c29b705fc02b09672628abfdbc2d836ddf04f6593ced2f15a9ee9d2b8a192ef8,1
+perodua_com_my,https://eownersmanual.perodua.com.my/ourcars/,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://ev.perodua.com.my/,,general,active,,links,2026-12-02T06:23:46Z,"Tue, 17 Nov 2026 01:40:34 GMT",Perodua QV-E | Power What's Next,cd4684bcf05ba84bf89d69f6a4951c8deb091f4e96a9dbf42490e102ffce8c9c,1
+perodua_com_my,https://ezmobi.perodua.com.my/app/,,general,active,,links,2026-12-02T06:23:46Z,"Fri, 26 Sep 2025 07:07:40 GMT",Perodua EZ MOBi,1fbe2a8c0914b5342971a68a2dcf3475690cac82b900d6f9a65e5cfe900675e9,1
+perodua_com_my,https://peroduacareline-chatbot.perodua.com.my/?widget=true,,general,active,,links,2026-12-02T06:23:46Z,"Fri, 27 Nov 2026 08:43:34 GMT",Chat-Widget,2de86be067cf7e596434a7a9e7c730d2921b55e66cbdf97a291e5bc984547d2d,1
+perodua_com_my,https://pov.perodua.com.my/home,,general,active,,links,2026-12-02T06:23:46Z,"Thu, 02 Jan 2025 05:54:30 GMT",Perodua - POV,3aca4ae33bb98c2cc55bdb3b2419445873078f05a5185b08e38045e2d849d1e2,1
+perodua_com_my,https://www.insurancerenewal.perodua.com.my/OnlineProduct/motor,,general,active,,links,2026-12-02T06:23:46Z,,Renew Perodua Car Insurance Now,63330acd8aca0674f5df6ec2882074661d1a4da7d38548bb2aea69790b7ce11c,1
+perodua_com_my,https://www.insurancerenewal.perodua.com.my/OnlineProduct/motor/JpjStatus,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.insurancerenewal.perodua.com.my/OnlineProduct/motor/PaymentStatus,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.insurancerenewal.perodua.com.my/OnlineProduct/motor/RetrieveQuo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.insurancerenewal.perodua.com.my/OnlineProduct/motor/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.insurancerenewal.perodua.com.my/OnlineProduct/motor/guide,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.insurancerenewal.perodua.com.my/OnlineProduct/motor/support,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/,,general,active,,seeds,2026-12-02T06:23:46Z,,Building Cars People First,b27ec4476d5c44732670baa5983072f4c0b99aff9a1bc2c507c0aeae293f8423,1
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/e-appointment,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/fleksi-bijak,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/miscellaneous,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/satellite-service-perodua,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/service-maintenance,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/after-sales/stockist,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,PERODUA CAR BODY REPAIR AND PAINT,f5fa0be8c914a1c9bc3cc72af8822b0e3ea09bf2b0fb801d25a093e5a648f862,1
+perodua_com_my,https://www.perodua.com.my/after-sales/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/e-appointment,,general,active,,links,2026-12-02T06:23:46Z,,E-APPOINTMENT: Perodua Service Appointment,1ce4fb5cc1ecb2b2452d743d31d4e1fc78aeba91dec2c592bd73f345433d1558,1
+perodua_com_my,https://www.perodua.com.my/after-sales/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,Perodua genuine parts,e119a5b9a8875caa99d9808ee08007a3ca3eceabc4f08e4b743e1ea0a3bfd411,1
+perodua_com_my,https://www.perodua.com.my/after-sales/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/locate?+PAINT=&select=BODY+,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,WORRY-FREE DRIVE,3cca0251123c214615c87561b75b2dc7dce6848330a6f16e6725979b4960c11e,1
+perodua_com_my,https://www.perodua.com.my/after-sales/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,QUALITY PERFORMANCE BEGINS WITH GENUINE OIL,9ab9def64ab695e1e4940e3df3d3ca00686cc182b4e53068c3c7d03819bf702f,1
+perodua_com_my,https://www.perodua.com.my/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,"ALTERNATIVE, AFFORDABLE AND RELIABLE SERVICE PARTS",b34bc11f3a224b376c3c9362cb62fda2e4f833f5efd707895076278183683e08,1
+perodua_com_my,https://www.perodua.com.my/after-sales/satellite-service-perodua,,general,active,,links,2026-12-02T06:23:46Z,,Satellite Service Perodua,75c1b5e0f394e87f0803bb3320e2bfc1aa39dd159d975075160a8b0a97b60726,1
+perodua_com_my,https://www.perodua.com.my/after-sales/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/service-maintenance,,general,active,,links,2026-12-02T06:23:46Z,,Service Maintenance,c0b644587b700f4750b19a167dea1fbb767b72316062825ce74c1f56384f3066,1
+perodua_com_my,https://www.perodua.com.my/after-sales/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/after-sales/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/articles/16-universities-participated-in-the-countrys-biggest-ev-tournament,,general,active,,links,2026-12-02T06:23:46Z,,16 universities participated in the country's biggest EV tournament,b51e0315b505c4450fb8268cfd77a29e126084d73155d9a290c9e859556872be,1
+perodua_com_my,https://www.perodua.com.my/articles/kontinjen-selangor-juara-program-pembangunan-bakat-badminton-kpm,,general,active,,links,2026-12-02T06:23:46Z,,Kontinjen Selangor juara Program Pembangunan Bakat Badminton KPM - Perodua,483e0e7561697210b82fff3f772b543060a8d537e544267bb83ab4222def4ffe,1
+perodua_com_my,https://www.perodua.com.my/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,Featured Articles,2a5ef37849ee5e87e66839af660099ffb02184db9af691f541e7d388e6e9aaba,1
+perodua_com_my,https://www.perodua.com.my/articles/perodua-and-bank-rakyat-introduce-credit-card-i-designed-for-automotive-spending,,general,active,,links,2026-12-02T06:23:46Z,,PERODUA AND BANK RAKYAT INTRODUCE CREDIT CARD-i DESIGNED FOR AUTOMOTIVE SPENDING,68d4d78e4ea6b379a8386178c7b955965c0b254d91c55a0cd9d8afcff9539810,1
+perodua_com_my,https://www.perodua.com.my/articles/perodua-contributes-nine-vehicles-to-two-district-police-headquarters,,general,active,,links,2026-12-02T06:23:46Z,,Perodua contributes nine vehicles to two district police headquarters,dadb3f518bacf663861e7e61ee16850887670223364fccd48b172f8dbe40eaf7,1
+perodua_com_my,https://www.perodua.com.my/articles/perodua-exports-traz-and-alza-to-sri-lanka,,general,active,,links,2026-12-02T06:23:46Z,,Perodua exports Traz and Alza to Sri Lanka,ec457b98951b5234e3ec34d077223cc2d6a7ab7f52469b4b5832c56d37b6c765,1
+perodua_com_my,https://www.perodua.com.my/articles/perodua-reduces-axia-prices-transfers-operational-savings-to-customers,,general,active,,links,2026-12-02T06:23:46Z,,"Perodua reduces Axia prices, transfers operational savings to customers",001a030c512fd07c3ec092905ccca015ac2024174cd87c10f8d3c106ec7f884b,1
+perodua_com_my,https://www.perodua.com.my/career/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,DRIVE YOUR DESIRED FUTURE,1ddd9215368f9d34f0de8feb57cba2193256cab0d9da971913c8c6c36883302d,1
+perodua_com_my,https://www.perodua.com.my/career/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/career/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/contact-us,,general,error,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/contact-us?select=perodua_fleet,,general,error,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,About Perodua,efa0bf1a8980cefc3173e478bd96aed63995e054f556df91ee73b0660ad9c757,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/sustainable-development-goals,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,"Enriching the society, preserving the environment",7bfd8a31ade077f44c74e84ece6b2dcd7e5d34eda6977cb04e19fa3e9b6b7afe,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,Events,4235c031e7349fda0c30a1aa53a82d7fd8bf003425e988787119b326a86c62be,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,Anti-Bribery & Anti-Corruption,2f56d5baf4d7174b2c20a6c44972f01560acf7f1c09fce013834854e73ade924,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,ISO 45001:2018,f66d787ceca57419cee70369e5ab0fde963e31cd73d423e75ea5e0d518faef4a,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,Manufacturing,87fd8b798c59f5e367811c1efa6267e98640f6cefb97157c4aacbbac8b1d632c,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,Milestones,2e53156bdb478457efa4c40cb429df59d355479cecb9397a2286687fc88b1859,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-branding/sustainable-development-goals,,general,active,,links,2026-12-02T06:23:46Z,,PERODUA'S SUSTAINABLE DEVELOPMENT GOALS,a27519a5e9bdd4b059ebe27ba6c40983bfa2ad9f5ec0a4c3ef757cf9aee7506c,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,OUR COMPLIANCE APPROACH,9c53fc845b7d6741b6f114844a1a0561fce2430f99a88763f751214a69f5175b,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,Training And Career Development,12d5965a362346de14eed8c443a8ca09673fdae906ea78ae55cb0debe95ca4e9,1
+perodua_com_my,https://www.perodua.com.my/corporate-branding/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,Perodua Corporate Overview,54d6363d905ecdb356e23232fb42695c11700ee53fa623ade5ae631815829b4b,1
+perodua_com_my,https://www.perodua.com.my/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,FIND PERODUA OVERSEAS DEALERS,2e525843abf008dadda9baf7819807601935103b45f37e3c1b77d3075356c709,1
+perodua_com_my,https://www.perodua.com.my/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,PERODUA EXPORT MARKETS,2a7c666728c15963cb7412ab39612dfd620d815e2eb8d7fce89095f6c7825ffa,1
+perodua_com_my,https://www.perodua.com.my/faq,,general,error,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/faq?category=service,,general,error,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/finance-panel,,general,active,,links,2026-12-02T06:23:46Z,,FINANCE,e552ae5a500dadf5522a93abcf817a729908d512a976b1e1321aea5eaaa6a855,1
+perodua_com_my,https://www.perodua.com.my/harus-ada-aruz,,general,active,,links,2026-12-02T06:23:46Z,,Harus Ada Aruz,85a4baa7a2de8b8cfe6b0b24f07560a5c40d6dc9d3f44abf067c2234a54fc5a4,1
+perodua_com_my,https://www.perodua.com.my/latest-happenings/7-reasons-to-get-7-seater-suv-go-where-you-wish,,general,active,,links,2026-12-02T06:23:46Z,,Go Where Your Heart Wants You to Go,7f93e514881e491de900887bf7960837233f30f1d4a3cfef650958b0794ef392,1
+perodua_com_my,https://www.perodua.com.my/latest-happenings/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/faq?id=61,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,LATEST HAPPENINGS,c70f6930c5881f92ef1e49d1e86cdd031040e5e0262433a97e25777f6619865f,1
+perodua_com_my,https://www.perodua.com.my/latest-happenings/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/latest-happenings/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,DISCLAIMER,e48bb5d7061585810acd08c264dc5048ffc2e82fe5a9e6997fe438699442f3c5,1
+perodua_com_my,https://www.perodua.com.my/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,Privacy Policy,cbc6980b90fab13eca59cd1ea4921b938e272c20e5d415455b2a50f1710057ab,1
+perodua_com_my,https://www.perodua.com.my/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,Product Disclaimer,8a77d4605296d213042bb55b5bc1a967983029535619a8e9294db881957e2527,1
+perodua_com_my,https://www.perodua.com.my/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,TERMS OF SALE,d25a5de8792c50a6b75e883ed620f0ec3743b2749e05e5499a71bab43d14aee5,1
+perodua_com_my,https://www.perodua.com.my/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,TERMS OF USE,0854cf49b3436118b38cfb9e6ceeeca6372410c2e43c06052bf4d246fe2e8d42,1
+perodua_com_my,https://www.perodua.com.my/loan-calculator,,general,active,,links,2026-12-02T06:23:46Z,,Car Loan Calculator,e3d19b864c9cf3596e0bb1f5766bd87b77e16594bc64db0e8a78cb1e4411587a,1
+perodua_com_my,https://www.perodua.com.my/locate,,general,error,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,Online Car Booking,c73f20ab94eb3ad067407d460b51d2829e6a4d2d8aeea885dc6ad76d7c9b2750,1
+perodua_com_my,https://www.perodua.com.my/our-models/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,Choose the best car that suits your needs,22e464c793251ee1e9e41987fc461ebb194da59c9ba50e57ff19c53bf4ee7050,1
+perodua_com_my,https://www.perodua.com.my/our-models/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,PRETTY. SMART.,d9d8acdb90bea19c7e36db09e1b364758209eb361961fe310e07c3ea879548bc,1
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/loan-calculator,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/locate?select=SHOWROOM,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,THE NEXT STANDARD,2afa31c3b0b7d8b35411f46f427c3ec46afed18062974fd3f1300e1000604fbd,1
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/perodua-smart-drive-assist,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/test-drive,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/hatchback/video?autoplay=1&id=SWMEqZS1HUY,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/loan-calculator,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/locate?select=SHOWROOM,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,VERSATILITY REINVENTED,ece188a6082c696a9aff870f5b142efa22a15ee483ca204fa4fbc0ada6c5b9d1,1
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/test-drive,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/mpv/video?autoplay=1&id=SWMEqZS1HUY,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,BEYOND COMPACT,fd7fc220a42df8ea5dcc846ef71620282deda665519ba287a41feef5f8a52176,1
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/loan-calculator,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/locate?select=SHOWROOM,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/test-drive,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/sedan/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/after-sales/body-repair-and-paint,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/after-sales/genuine-parts,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/after-sales/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/after-sales/pgo,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/after-sales/proganti,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/articles/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,ELEVATE LIFE YOUR WAY,9c301cc99942d0215407ba0040498cf2fc53ee0857b5b62f70e9344387b841d3,1
+perodua_com_my,https://www.perodua.com.my/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,ACTIVATE EVERY DESTINATION,ae3062d9a4dbbd04d9bc53b248657e0da2dfe1a7afae82c20ab9f9b30da2f76e,1
+perodua_com_my,https://www.perodua.com.my/our-models/suv/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/contact-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/about-us,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/csr,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/events,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/manufacture,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/milestones,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-branding/training,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/export-market/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/export-market/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/faq,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/latest-happenings/list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/legal-notices/disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/legal-notices/privacy-policy,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/legal-notices/product-disclaimer,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/legal-notices/terms-of-sale,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/legal-notices/terms-of-use,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/loan-calculator,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/locate,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/locate?select=SHOWROOM,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/online-booking,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/hatchback/myvi,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/mpv/new-alza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/perodua-smart-drive-assist,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/sedan/bezza,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/suv/aruz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/suv/ativa,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/search,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/test-drive,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/traz,,general,active,,links,2026-12-02T06:23:46Z,,ENGINEERED SIMPLICITY,2d7cf7d2291abffdca3a54a5ce09eb4a2bf50a8629c9e10e5d59e8203cb2fcdf,1
+perodua_com_my,https://www.perodua.com.my/our-models/suv/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/suv/video?autoplay=1&id=SWMEqZS1HUY,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/our-models/video?id=yEzFK2Sep64,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/outlets/new-outlet,,general,active,,links,2026-12-02T06:23:46Z,,NEWLY OPENED PERODUA OUTLETS,22608ff5cd6e9ae7fc50ba141947fb5db064f4a84262525ea7595881a6817908,1
+perodua_com_my,https://www.perodua.com.my/outlets/relocation,,general,active,,links,2026-12-02T06:23:46Z,,PERODUA OUTLET RELOCATIONS,89a75042f73f13aef198e8d7930ce9f9cc4a683885fa33cac8988804b8bce0fc,1
+perodua_com_my,https://www.perodua.com.my/perodua-ezmobi,,general,active,,links,2026-12-02T06:23:46Z,,Get onboard with PERODUA EZ MOBi,16f86ca82561881883daef59c98be5ff4a3d77b5a49e3a4d77675652eabed9bb,1
+perodua_com_my,https://www.perodua.com.my/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,PERODUA FLEET SALES – RELIABLE FLEET SOLUTIONS FOR YOUR BUSINESS,6cef4552784251390f1f289a58cbf6cf0d498be7f843728fb95aa6bff2409679,1
+perodua_com_my,https://www.perodua.com.my/perodua-sales-advisor-list,,general,active,,links,2026-12-02T06:23:46Z,,Perodua Sales Advisor,faa6596923e79ebd2b52e7968174e7de2e7b953d2f12eb6fee90548f1c484b98,1
+perodua_com_my,https://www.perodua.com.my/perodua-total-protect,,general,active,,links,2026-12-02T06:23:46Z,,What is perodua total protect plus?,e9fe191270a8bbc1a5ae43542333fe381eb85ed42a8b8d9107a412942e5e7e06,1
+perodua_com_my,https://www.perodua.com.my/pov/overview,,general,active,,links,2026-12-02T06:23:46Z,,TRUSTED CHOICE QUALITY GUARANTEED,556aaf85c882776fa926d5b790354a72c441ba04636581d9f3cafbe8527014a0,1
+perodua_com_my,https://www.perodua.com.my/promotions/Renew-and-Win-with-Perodua-Total-Protect-Plus,,general,active,,links,2026-12-02T06:23:46Z,,Renew & Win with Perodua Total Protect Plus,34c4238197cc18de43ac2d019d47df0ee9dbeae25ea465340ed64af1df53dbc5,1
+perodua_com_my,https://www.perodua.com.my/promotions/career/overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/corporate-branding/integrity,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/corporate-branding/iso45001,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/corporate-branding/tcgf,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/corporate-overview,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/our-models/choose-model,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/our-models/hatchback/axia,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/perodua-fleet,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/promotions/perodua-flexiplan,,general,active,,links,2026-12-02T06:23:46Z,,Perodua Flexiplan Flexible Ownership Plans,0a9142414153bf1479ef8f255b6c0f1a165119bce0250eb5959c5dbacf013acd,1
+perodua_com_my,https://www.perodua.com.my/promotions/preserv-outlets,,general,active,,links,2026-12-02T06:23:46Z,,PRESERV Outlets,2eed6b7d5a6cec73cdd6d22c7f7a709aa22ac2b7ba2f6e284bf6c39f8b09d83c,1
+perodua_com_my,https://www.perodua.com.my/promotions/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/search,,general,error,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/shopping-tools,,general,active,,links,2026-12-02T06:23:46Z,,Plan and calculate your budget,534521ca83ceda8b218c2b8038efaacd68b296e0736dc758edeb1457540b8b24,1
+perodua_com_my,https://www.perodua.com.my/ufirst,,general,active,,links,2026-12-02T06:23:46Z,,Be a UFirst member and enjoy more benefits and privileges.,ba5961e6030eb8cb696d2bd06d9cfbe4b30775a04b319de3e879310a1e6deacf,1
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=-jKVSCTfbqM,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=4pwXD2p9Rq0&t=2s,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=CTDdJ78tqaA,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=F87Q0uZ1US0&t=3s,,general,active,,links,2026-12-02T06:23:46Z,,Perodua Video Player,098c163cd9f940b71c2acec12b6ec82e92f008fd56b7ede0e3b75f46a93c5b33,1
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=ImC4ev8SBeQ,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=MjxrXGPgfwU,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=Q31SeJ3sAgY,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=QSSOln9dxBY,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=ilEd8YHQ_PQ,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=j1cspNKADcA,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=m5RisxSBYIc,,general,active,,links,2026-12-02T06:23:46Z,,,,0
+perodua_com_my,https://www.perodua.com.my/video?autoplay=1&id=oc_mYWAc5Aw,,general,active,,links,2026-12-02T06:23:46Z,,,,0
