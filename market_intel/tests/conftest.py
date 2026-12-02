@@ -2,7 +2,7 @@ import json
 import sys
 from pathlib import Path
 
-import fitz
+import pymupdf
 import httpx
 import pytest
 
@@ -16,7 +16,7 @@ HOST = "https://shop.example.test"
 
 
 def make_pdf(text: str) -> bytes:
-    doc = fitz.open()
+    doc = pymupdf.open()
     page = doc.new_page()
     page.insert_text((72, 72), text)
     data = doc.tobytes()

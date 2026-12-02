@@ -12,3 +12,156 @@
 #         country: headquarters country | group: parent group | brands: [Toyota, Lexus]   (optional master data, shown in sources.csv)
 #         extract: [] turns vehicle detection off | enabled (default true)
 sources:
+
+  - id: global_toyota
+    name: "Toyota Motor Corporation"
+    kind: manufacturer
+    urls:
+      - "https://global.toyota/en/"
+    scope: "/en/"
+    crawl: true
+    enabled: true
+
+  - id: byd_com
+    name: "BYD Company"
+    kind: manufacturer
+    urls:
+      - "https://www.byd.com/en"
+    scope: "/"
+    crawl: true
+    enabled: true
+
+  - id: hyundai_com
+    name: "Hyundai Motor Company"
+    kind: manufacturer
+    urls:
+      - "https://www.hyundai.com/worldwide/en"
+    scope: "/worldwide/"
+    crawl: true
+    enabled: true
+
+  - id: tatamotors_com
+    name: "Tata Motors"
+    kind: manufacturer
+    urls:
+      - "https://www.tatamotors.com/"
+    enabled: true
+
+  - id: mercedes_benz_com
+    name: "Mercedes-Benz Group"
+    kind: manufacturer
+    urls:
+      - "https://www.mercedes-benz.com/en/"
+    scope: "/en/"
+    crawl: true
+    enabled: true
+
+  - id: landrover_com
+    name: "Jaguar Land Rover"
+    kind: manufacturer
+    urls:
+      - "https://www.landrover.com/"
+    enabled: true
+
+  - id: mahindra_com
+    name: "Mahindra"
+    kind: manufacturer
+    urls:
+      - "https://www.mahindra.com/"
+    enabled: true
+
+  - id: nissan_global_com
+    name: "Nissan Motor Corporation"
+    kind: manufacturer
+    urls:
+      - "https://www.nissan-global.com/EN/"
+    scope: "/EN/"
+    crawl: true
+    enabled: true
+
+  - id: suzuki_co_jp
+    name: "Suzuki Motor Corporation"
+    kind: manufacturer
+    urls:
+      - "https://www.suzuki.co.jp/global/"
+    scope: "/global/"
+    crawl: true
+    enabled: true
+
+  - id: renaultgroup_com
+    name: "Renault Group"
+    kind: manufacturer
+    urls:
+      - "https://www.renaultgroup.com/en/"
+    scope: "/en/"
+    crawl: true
+    enabled: true
+
+  - id: global_honda
+    name: "Honda Motor Co"
+    kind: manufacturer
+    urls:
+      - "https://global.honda/en/"
+    scope: "/en/"
+    crawl: true
+    enabled: true
+
+  - id: volkswagen_group_com
+    name: "Volkswagen Group"
+    kind: manufacturer
+    urls:
+      - "https://www.volkswagen-group.com/en"
+    scope: "/"
+    crawl: true
+    enabled: true
+
+  - id: changan_com
+    name: "Changan Automobile"
+    kind: manufacturer
+    urls:
+      - "https://www.changan.com/"
+    enabled: true
+
+  - id: chery_cn
+    name: "Chery Automobile"
+    kind: manufacturer
+    urls:
+      - "https://www.chery.cn/"
+    enabled: true
+
+  - id: perodua_com_my
+    name: "Perodua"
+    kind: manufacturer
+    urls:
+      - "https://www.perodua.com.my/"
+    enabled: true
+
+  - id: isuzu_co_jp
+    name: "Isuzu Motors"
+    kind: manufacturer
+    urls:
+      - "https://www.isuzu.co.jp/world/"
+    scope: "/world/"
+    crawl: true
+    enabled: true
+
+  - id: dongfeng_global_com
+    name: "Dongfeng Motor"
+    kind: manufacturer
+    urls:
+      - "https://www.dongfeng-global.com/"
+    enabled: true
+
+  - id: ashokleyland_com
+    name: "Ashok Leyland"
+    kind: manufacturer
+    urls:
+      - "https://www.ashokleyland.com/"
+    enabled: true
+
+  - id: jac_com_cn
+    name: "JAC Motors"
+    kind: manufacturer
+    urls:
+      - "https://www.jac.com.cn/"
+    enabled: true

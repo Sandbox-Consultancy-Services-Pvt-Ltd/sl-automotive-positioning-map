@@ -1861,6 +1861,7 @@
   @media print {
     .hero-show, .bento-head, .ov-brands-strip, .profile, .ceo-lens-wrap, .board-export-btn, .tour-trigger, #signout-modal, .grid-3:has(.visual-card) { display: none !important; }
     .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+    #ov-pane-ceo .ceo-guide, #ov-pane-ceo .ceo-matchup-strip, .ov-subtabs { display: none !important; }
     .ceo-brief-panel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
   @media (max-width: 640px) {
@@ -2423,9 +2424,14 @@
   @media (max-width: 640px) {
     .studio-stage-open, .studio-stage-open canvas { height: 340px !important; }
     .studio-right-swatches {
-      position: static; transform: none; flex-direction: row; justify-content: center;
-      margin: 8px 0 4px 0; gap: 10px;
+      position: absolute; left: 50%; right: auto; top: auto; bottom: 8px; transform: translateX(-50%);
+      flex-direction: row; justify-content: center; margin: 0; gap: 12px;
     }
+    .studio-right-swatches .swatch-btn { width: 28px; height: 28px; }
+    .studio-stage-open { height: 380px !important; }
+    .studio-stage-open canvas { height: 380px !important; }
+    .studio-bottom-bar { margin-top: 8px; }
+    .veh-switch-row button { padding: 6px 11px; font-size: 11.5px; }
   }
   .veh-switch-row { flex-wrap: wrap; justify-content: center; }
   .studio-loader-pill {
@@ -3045,7 +3051,7 @@
 
   /* ===== LANDING: transparent logo + footer ===== */
   .brand-mark.bm-clear { outline: none; border-radius: 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
-  .lp-foot-grid { grid-template-columns: 1.6fr 1fr 1fr; }
+  .lp-foot-grid { grid-template-columns: 2fr 1fr; }
   @media (max-width: 860px) { .lp-foot-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .lp-foot-grid { grid-template-columns: 1fr; } }
   .lp-foot-grid a.lp-foot-sandbox { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 99px; background: #FFFFFF; color: #043248; font-weight: 800; font-size: 13px; }
@@ -3055,6 +3061,145 @@
   .lp-foot-bottom a { color: inherit; text-decoration: none; }
   .lp-foot-bottom a:hover { color: #FFFFFF; }
   .lp-foot-site { font-weight: 700; color: #97D7FF !important; }
+  /* ===== CEO LENS: guide, clearer compare, brief actions (scoped) ===== */
+  #ov-pane-ceo .ceo-guide { background: #FFFFFF; border-radius: 18px; box-shadow: 0 1px 2px rgba(4,50,72,.04), 0 8px 24px rgba(4,50,72,.06); padding: 18px 20px; margin: 18px 0 18px 0; }
+  #ov-pane-ceo .cg-head h3 { font-size: 17px; font-weight: 800; color: #043248; letter-spacing: -.2px; }
+  #ov-pane-ceo .cg-head p { font-size: 12.8px; color: #5A7184; margin-top: 2px; }
+  #ov-pane-ceo .cg-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 0 0; padding: 0; }
+  #ov-pane-ceo .cg-steps li { display: flex; gap: 10px; align-items: flex-start; background: #EEF6FB; border-radius: 14px; padding: 12px 14px; }
+  #ov-pane-ceo .cg-steps li > b { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: #086288; color: #FFFFFF; font-size: 13px; }
+  #ov-pane-ceo .cg-steps strong { display: block; font-size: 13px; color: #043248; }
+  #ov-pane-ceo .cg-steps span { font-size: 11.8px; color: #5A7184; line-height: 1.45; }
+  @media (max-width: 860px) { #ov-pane-ceo .cg-steps { grid-template-columns: 1fr; } }
+  #ov-pane-ceo .ceo-compare-hint { max-width: 520px; line-height: 1.45; }
+  #ov-pane-ceo .ceo-compare-hint b { color: #043248; }
+  #ov-pane-ceo .cs-legend { margin-top: 8px; padding-top: 8px; border-top: 1px solid #DCE8F1; font-size: 10.8px; line-height: 1.45; color: #6B8496; }
+  #ov-pane-ceo .cs-legend span { color: #086288; font-size: 9px; }
+  #ov-pane-ceo .ceo-vs-pill:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  #ov-pane-ceo .ceo-ribbon-head { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4D8DBA; margin: 4px 0 10px 24px; }
+  #ceoBriefPanel .ceo-brief-how { margin-top: 8px; font-size: 12px; line-height: 1.55; color: rgba(214,236,250,.78); max-width: 900px; }
+  #ceoBriefPanel .ceo-brief-how b { color: #97D7FF; font-weight: 700; }
+  #ceoBriefPanel .ceo-act-card { display: flex; flex-direction: column; }
+  #ceoBriefPanel .ceo-do { margin-top: auto; padding-top: 12px; font-size: 12.2px; line-height: 1.5; color: #FFFFFF; }
+  #ceoBriefPanel .ceo-do b { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #97D7FF; margin-bottom: 3px; }
+  #ceoBriefPanel .ceo-act-card p { margin-bottom: 4px; }
+  #ceoBriefPanel .ceo-do { border-top: 1px solid rgba(151,215,255,.18); margin-top: auto; }
+  @media (max-width: 640px) { #ov-pane-ceo .ceo-ribbon-head { margin-left: 0; } }
+
+  /* ===== MAP: zoom + model list + mobile ===== */
+  .gm-node .halo, .gm-node .ring, .gm-node .core { transform-box: fill-box; transform-origin: center; }
+  .gm-arc, .gm-arc-flow { vector-effect: non-scaling-stroke; }
+  .gm-node .core { stroke-width: calc(2px * var(--gm-k, 1)); }
+  .gm-colombo text { font-size: calc(10px * var(--gm-k, 1)); }
+  #gmCard .gmc-blogo { width: 46px; height: 30px; border-radius: 8px; padding: 4px 5px; }
+  #gmCard .gmc-bname { font-size: 11.5px; }
+  .gmc-brand.on { background: #97D7FF; color: #031B29; border-color: #97D7FF; }
+  .gmc-brand.on .gmc-bn { color: #043248; }
+  .gmc-mh { display: flex; justify-content: space-between; align-items: center; }
+  .gmc-all { border: 1px solid rgba(151,215,255,.35); background: transparent; color: #97D7FF; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 99px; cursor: pointer; letter-spacing: .04em; }
+  .gmc-models { display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; }
+  .gmc-model { display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 12px; cursor: pointer; text-align: left; font-family: inherit;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(151,215,255,.14); color: #E6F6FF; transition: background .15s, border-color .15s; }
+  .gmc-model:hover { background: rgba(255,255,255,.12); border-color: rgba(151,215,255,.45); }
+  .gmc-model .co-thumb { width: 64px; height: 42px; border-radius: 9px; }
+  .gmc-mtxt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .gmc-mtxt b { font-size: 12.3px; font-weight: 800; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gmc-mtxt span { font-size: 10.8px; color: rgba(214,236,249,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gmc-model em { font-style: normal; font-size: 14px; font-weight: 800; color: #97D7FF; }
+  .gmc-more-btn { margin-top: 2px; border: 1px dashed rgba(151,215,255,.4); background: transparent; color: #97D7FF; border-radius: 10px; padding: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .gmc-none { font-size: 12px; color: rgba(214,236,249,.7); padding: 8px 0; }
+  @media (max-width: 900px) {
+    .gm-hero { min-height: 0 !important; }
+    .gm-stage { display: block; padding-top: 10px; }
+    .gm-svg { width: 100%; height: calc((100vw - 32px) * 0.95) !important; max-height: 460px; }
+    .gm-hint { bottom: auto; top: 14px; }
+  }
+
+  /* ===== COMPANY PROFILES: directory + dedicated profile ===== */
+  .view > .co-dir, .view > .co-detail, .co-dir.rv, .co-detail.rv { opacity: 1 !important; transform: none !important; }
+  .co-detail { display: none; }
+  #view-companies.co-detail-on .co-dir { display: none; }
+  #view-companies.co-detail-on .co-detail { display: block; }
+  .co-detail.co-in { animation: coIn .45s cubic-bezier(.22,1,.36,1); }
+  .co-dir-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .co-dir-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -.5px; color: #043248; }
+  .co-dir-head p { font-size: 13.5px; color: #5A7184; margin-top: 4px; }
+  .co-dir-tools { display: flex; align-items: center; gap: 14px; }
+  .co-dir-tools .co-search { width: 280px; margin: 0; }
+  .co-dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .co-card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 26px 16px 20px 16px;
+    border: none; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(4,50,72,.04), 0 8px 24px rgba(4,50,72,.06); cursor: pointer; font-family: inherit;
+    transition: transform .2s, box-shadow .2s; }
+  .co-card:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(4,50,72,.06), 0 18px 40px rgba(4,50,72,.14); }
+  .co-card.last { box-shadow: 0 0 0 2px #97D7FF, 0 8px 24px rgba(4,50,72,.08); }
+  .co-card.lens { background: linear-gradient(160deg, #064A6A, #031B29); }
+  .co-card.lens .co-card-name { color: #FFFFFF; } .co-card.lens .co-card-brands { color: rgba(214,236,250,.8); } .co-card.lens .co-card-n { color: #97D7FF; background: rgba(255,255,255,.1); }
+  .co-card-tag { position: absolute; top: 12px; left: 12px; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #031B29; background: #97D7FF; padding: 3px 8px; border-radius: 3px; }
+  .co-card-logo { width: 104px; height: 104px; border-radius: 26px; background: #FFFFFF; display: grid; place-items: center; padding: 18px; margin-bottom: 6px;
+    box-shadow: 0 6px 18px rgba(4,50,72,.10); transition: transform .25s; }
+  .co-card:hover .co-card-logo { transform: scale(1.06); }
+  .co-card-logo img, .co-card-logo svg { width: 100%; height: 100%; object-fit: contain; }
+  .co-card-name { font-size: 15px; font-weight: 800; color: #043248; line-height: 1.25; }
+  .co-card-brands { font-size: 11.5px; color: #5A7184; line-height: 1.4; min-height: 16px; }
+  .co-card-n { margin-top: auto; font-size: 11px; font-weight: 700; color: #086288; background: #EEF6FB; padding: 4px 10px; border-radius: 99px; }
+  .co-back { display: inline-flex; align-items: center; gap: 6px; border: none; background: #FFFFFF; color: #043248; font-weight: 700; font-size: 13px; padding: 9px 16px 9px 12px;
+    border-radius: 99px; box-shadow: 0 1px 2px rgba(4,50,72,.04), 0 8px 24px rgba(4,50,72,.06); cursor: pointer; margin-bottom: 14px; font-family: inherit; }
+  .co-back:hover { background: #086288; color: #FFFFFF; }
+  @media (max-width: 640px) {
+    .co-dir-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .co-card { padding: 20px 10px 14px 10px; border-radius: 18px; }
+    .co-card-logo { width: 76px; height: 76px; border-radius: 20px; padding: 13px; }
+    .co-dir-tools { width: 100%; } .co-dir-tools .co-search { flex: 1; width: auto; }
+    .co-dir-head h2 { font-size: 22px; }
+  }
+
+  /* ===== COMPANY DIRECTORY v2: logo-first cards, hover details, fly-in ===== */
+  .sb-logo.sb-logo-clear { width: auto; height: auto; background: transparent; border-radius: 0; padding: 0; box-shadow: none; display: flex; align-items: center; }
+  .sb-logo.sb-logo-clear .brand-mark { width: 58px; height: 24px; outline: none; }
+  .co-dir { position: relative; }
+  .co-dir-title { position: relative; padding-left: 4px; }
+  .co-dir-big { position: absolute; left: -6px; top: -34px; z-index: 0; font-size: 120px; font-weight: 900; line-height: 1; letter-spacing: -6px; color: transparent;
+    -webkit-text-stroke: 1.5px rgba(8,98,136,.14); pointer-events: none; }
+  .co-dir-head h2, .co-dir-head p { position: relative; z-index: 1; }
+  .co-dir-head h2 { font-size: 30px; display: flex; align-items: baseline; gap: 10px; }
+  .co-dir-num { font-size: 44px; font-weight: 900; letter-spacing: -2px; color: #043248; line-height: 1; }
+  .co-dir-head h2 span { background: linear-gradient(90deg, #086288, #4D8DBA); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .co-dir-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; padding-top: 6px; }
+  .co-card { overflow: hidden; isolation: isolate; height: 236px; justify-content: center; gap: 0; padding: 20px 14px;
+    background: #FFFFFF; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+  .co-card::before { content: ""; position: absolute; inset: -40% -40% auto -40%; height: 120%; z-index: -1; opacity: 0;
+    background: radial-gradient(closest-side, var(--glow), transparent 70%); transition: opacity .35s, transform .5s; transform: translateY(20%); }
+  .co-card::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 45%, #F2F8FC 100%); }
+  .co-card:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(4,50,72,.06), 0 22px 44px rgba(4,50,72,.16); }
+  .co-card:hover::before { opacity: .55; transform: translateY(0); }
+  .co-card:hover::after { opacity: 1; }
+  .co-card-main { display: flex; flex-direction: column; align-items: center; gap: 12px; transition: transform .4s cubic-bezier(.22,1,.36,1); transform: translateY(16px); }
+  .co-card-logo { margin-bottom: 0; width: 108px; height: 108px; }
+  .co-card:hover .co-card-main { transform: translateY(-14px); }
+  .co-card:hover .co-card-logo { transform: scale(.9); }
+  .co-card-more { position: absolute; left: 12px; right: 12px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .4s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+  .co-card:hover .co-card-more, .co-card:focus-visible .co-card-more { opacity: 1; transform: none; }
+  .co-card:focus-visible .co-card-main { transform: translateY(-14px); }
+  .co-card-n { margin-top: 0; }
+  .co-dir-grid.co-enter .co-card { animation: coCardIn .55s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0ms); }
+  @keyframes coCardIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+  @media (hover: none) {
+    .co-card { height: auto; padding: 18px 10px 14px 10px; }
+    .co-card-main { transform: none; }
+    .co-card-more { position: static; opacity: 1; transform: none; margin-top: 8px; }
+    .co-card-brands { display: none; }
+  }
+  .co-ghost { position: fixed; z-index: 9600; margin: 0; transform-origin: 0 0; pointer-events: none; border-radius: 26px; background: #FFFFFF;
+    display: grid; place-items: center; padding: 18px; box-sizing: border-box; }
+  .co-ghost img, .co-ghost svg { width: 100%; height: 100%; object-fit: contain; }
+  #view-companies.co-flying .co-detail.co-in { animation: none; }
+  #view-companies.co-flying #coStage .co-stage { animation: none; }
+  #view-companies.co-flying #coStage .co-stage > div:not(.co-logo-xl) { animation: coIn .55s .18s cubic-bezier(.22,1,.36,1) both; }
+  #view-companies.co-flying #coBody, #view-companies.co-flying .co-back { animation: coIn .6s .28s cubic-bezier(.22,1,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) { .co-dir-grid.co-enter .co-card { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -3483,15 +3628,9 @@
         <a href="#evolution">The Evolution</a>
         <a href="#lp-brands">Brands</a>
       </div>
-      <div>
-        <h5>Built by</h5>
-        <a class="lp-foot-sandbox" href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy &#8599;</a>
-        <p class="lp-foot-note">Executive coaching &amp; strategy, Colombo.</p>
-      </div>
     </div>
     <div class="lp-foot-bottom">
-      <span>&copy; 2026 <a href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy Services (Pvt) Ltd</a></span>
-      <a class="lp-foot-site" href="https://sandbox.lk/" target="_blank" rel="noopener">sandbox.lk &#8599;</a>
+      <span>&copy; 2026 Sandbox Consultancy Services (Pvt) Ltd</span>
     </div>
   </footer>
 </div>
@@ -3503,7 +3642,7 @@
   <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><use href="#dxLogoCar" x="4" y="20.5" width="56" height="23"/></svg></div>
+      <div class="sb-logo sb-logo-clear"><svg class="brand-mark bm-clear" width="58" height="24" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg></div>
       <div>
         <div class="sb-brand-title">DRIVE<b>X</b></div>
         <div class="sb-brand-sub" id="sbSub">SL Auto Intelligence</div>
@@ -3720,6 +3859,17 @@
               <div class="ov-marquee-track" id="overviewBrandGrid"></div>
             </div>
           </div>
+          <div class="ceo-guide">
+            <div class="cg-head">
+              <h3>CEO Lens — see the market through one company's eyes</h3>
+              <p>Pick a company to read the whole market from its point of view, then pick a rival to compare it with.</p>
+            </div>
+            <ol class="cg-steps">
+              <li><b>1</b><div><strong>Your company</strong><span>Whose point of view to take. "Market-Wide" shows every distributor together.</span></div></li>
+              <li><b>2</b><div><strong>Compare with</strong><span>A rival to measure against. We pre-select the one whose prices overlap yours the most.</span></div></li>
+              <li><b>3</b><div><strong>Read the brief</strong><span>The chart, scoreboard and War-Room Brief below all update for this pair.</span></div></li>
+            </ol>
+          </div>
           <div class="ceo-matchup-strip">
             <div class="ceo-matchup-field">
               <label for="ceoCompanySelect" class="ceo-matchup-kicker">Your company</label>
@@ -3728,7 +3878,7 @@
             <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap the two companies" aria-label="Swap the two companies">VS</button>
             <div class="ceo-matchup-field">
               <label for="ceoRivalSelect" class="ceo-matchup-kicker">Compare with</label>
-              <select id="ceoRivalSelect" onchange="renderCeoCompareChart(true)"></select>
+              <select id="ceoRivalSelect" onchange="ceoRivalManual = true; renderCeoCompareChart(true); renderCeoDecisionBrief();"></select>
             </div>
             <button class="ceo-brief-cta" onclick="exportBoardBrief()" title="Print / Save 1-Page CEO Brief">
               <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -3739,13 +3889,14 @@
           <div class="ceo-compare" id="ceoCompare">
             <div class="ceo-compare-head">
               <h3 id="ceoCompareTitle">Head-to-head</h3>
-              <span class="ceo-compare-hint">Change either company and the chart updates</span>
+              <span class="ceo-compare-hint">Bars show each company's <b>average score</b> on the 6 feature pillars (0–100). Taller = better equipped for the money.</span>
             </div>
             <div class="ceo-compare-body">
               <div id="ceoCompareChart" style="width:100%; height:340px;"></div>
               <div class="ceo-score" id="ceoScoreboard"></div>
             </div>
           </div>
+          <div class="ceo-ribbon-head" id="ceoRibbonHead">Your company vs. the whole market</div>
           <div class="ceo-metrics-ribbon" id="ceoKpiGrid">
             <div class="ceo-metric-col">
               <div class="ceo-metric-label">Active Models</div>
@@ -3774,6 +3925,7 @@
               <div>
                 <div class="ceo-brief-title" id="ceoBriefTitle">CEO Decision Summary</div>
                 <div class="ceo-brief-sub" id="ceoBriefSub">Tailored portfolio blind spots, launch opportunity, and core moat priority.</div>
+                <div class="ceo-brief-how">Four findings from the model data, each with one recommended action: <b>Blind spot</b> — what your line-up is missing · <b>Threat</b> — where a rival out-specs you · <b>Launch bet</b> — an open gap to fill · <b>Strength</b> — what to lead with.</div>
               </div>
               <span class="badge dark" id="ceoBriefBadge">Calculated from the model data</span>
             </div>
@@ -3882,31 +4034,24 @@
 
 <!-- ==================== PHASE 3: COMPANY PROFILES (ONE BY ONE) ==================== -->
       <section id="view-companies" class="view">
-        <div class="hero-show static" id="hs-companies">
-          <div class="hs-slide active" style="--img:url('https://images.unsplash.com/photo-1780690146711-750845e57b6e?auto=format&fit=crop&w=1800&q=80'); --pos:center 65%;">
-            <div class="hs-bg"></div><div class="hs-shade"></div>
-            <div class="hs-content">
-              <div class="hs-kicker">Company Profiles • One by One</div>
-              <h2>Meet all <span>28 official distributors</span></h2>
-              <p>Step through every brand-new vehicle distributor in Sri Lanka — brands carried, model line-up, price range, MECE feature scores, analyst outlook and market evidence.</p>
-              <div class="hs-stats"><div><b>28</b><span>distributors</span></div><div><b>50+</b><span>brands carried</span></div><div><b>164</b><span>models scored</span></div></div>
-              
+        <div class="co-dir" id="coDir">
+          <div class="co-dir-head">
+            <div class="co-dir-title">
+              <h2><b class="co-dir-num">28</b> official <span>distributors</span></h2>
+              <p>Select a company to open its full profile — brands, line-up, scores and market signals.</p>
+            </div>
+            <div class="co-dir-tools">
+              <input type="text" class="co-search" id="coSearch" placeholder="Search company or brand..." oninput="renderCompanyList()">
+              <div class="co-count" id="coCount"></div>
             </div>
           </div>
+          <div class="co-dir-grid" id="coDock"></div>
         </div>
-        <div class="co-dock-card">
-          <div class="co-dock-top">
-            <input type="text" class="co-search" id="coSearch" placeholder="Search company or brand..." oninput="renderCompanyList()">
-            <div class="co-count" id="coCount"></div>
-          </div>
-          <div class="co-dock-wrap">
-            <button class="dock-arr l" onclick="scrollDock(-1)" aria-label="Scroll left"><svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-            <div class="co-dock" id="coDock"></div>
-            <button class="dock-arr r" onclick="scrollDock(1)" aria-label="Scroll right"><svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
-          </div>
+        <div class="co-detail" id="coDetail">
+          <button class="co-back" onclick="coShowDir()"><svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> All companies</button>
+          <div id="coStage"></div>
+          <div id="coBody"></div>
         </div>
-        <div id="coStage"></div>
-        <div id="coBody"></div>
       </section>
 
       <!-- ==================== NEW PRIMARY VIEW: PRICE VS FEATURES (MECE) ==================== -->
@@ -4867,7 +5012,7 @@
       if (id === "quadrant") renderQuadrant(activeSegment);
       if (id === "scale") renderStrategyCanvas();
       if (id === "macro") { renderMacroCharts(); renderPulse(); renderOriginChart(); }
-      if (id === "companies") applyLensToCompanies(false);
+      if (id === "companies") { if (coKeepDetail) coKeepDetail = false; else coShowDir(); }
       if (id === "dimo") renderDimoHome();
       armReveal(id);
       const hs = document.getElementById("hs-" + id);
@@ -5320,6 +5465,9 @@
     const mktAvgF = currentData.reduce((a, b) => a + b.Feature_Score, 0) / currentData.length;
 
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set("ceoRibbonHead", activeCeoCompany === "ALL" ? "The whole market at a glance" : `${activeCeoCompany} vs. the whole market`);
+    const vs = document.querySelector(".ceo-vs-pill");
+    if (vs) { vs.disabled = activeCeoCompany === "ALL"; vs.title = vs.disabled ? "Pick your company first to swap" : "Swap the two companies"; }
     set("ckModels", subset.length);
     set("ckMix", `${evC} EV • ${hybC} Hybrid • ${iceC} ICE`);
     set("ckPrice", `LKR ${avgP.toFixed(1)}M`);
@@ -5331,11 +5479,12 @@
   }
 
   // Keep the "Compare with" company different from "Your company"; default to the closest-priced rival.
+  let ceoRivalManual = false;
   function ensureCeoRival() {
     const sel = document.getElementById("ceoCompanySelect"), riv = document.getElementById("ceoRivalSelect");
     if (!sel || !riv) return;
     [...riv.options].forEach(o => { o.disabled = o.value === sel.value; });
-    if (riv.value && riv.value !== sel.value) return;
+    if (ceoRivalManual && riv.value && riv.value !== sel.value) return;
     // Most direct rival = the distributor with the most models within +/-20% of your prices
     const mine = sel.value === "ALL" ? currentData : currentData.filter(d => d.Distributor === sel.value);
     const overlap = dist => currentData.filter(o => o.Distributor === dist && mine.some(m => Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2)).length;
@@ -5362,7 +5511,7 @@
       { x: labels, y: b, name: rivalName, type: "bar", marker: { color: "#97D7FF", line: { color: "#043248", width: 1 } }, text: b, textposition: "outside", cliponaxis: false }
     ], {
       barmode: "group", paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: plotFont,
-      margin: { l: 40, r: 10, t: 30, b: 40 }, bargap: 0.28,
+      margin: { l: 40, r: 10, t: 30, b: window.innerWidth < 640 ? 84 : 40 }, bargap: 0.28,
       yaxis: { range: [0, 110], gridcolor: "rgba(4,50,72,0.08)", title: "Pillar score (0-100)" },
       legend: { orientation: "h", y: 1.16 },
       transition: { duration: 450, easing: "cubic-in-out" }
@@ -5385,13 +5534,14 @@
     };
     const sb = document.getElementById("ceoScoreboard");
     if (sb) sb.innerHTML = `
-      <div class="cs-verdict"><b>${wonA}</b><span>pillars won</span><i>of 6</i><b>${wonB}</b></div>
+      <div class="cs-verdict"><b>${wonA}</b><span>of 6 pillars won</span><i>of 6</i><b>${wonB}</b></div>
       <div class="cs-names"><span class="cc-a">${mineName}</span><span class="cc-b">${rivalName}</span></div>
       ${row("Models", A.n, B.n, v => v, "none")}
       ${row("Avg price", A.price, B.price, v => "LKR " + v.toFixed(1) + "M", "low")}
-      ${row("Avg score", A.score, B.score, v => v.toFixed(1), "high")}
-      ${row("Above frontier", A.above, B.above, v => Math.round(v) + "%", "high")}
-      ${row("EV + Hybrid", A.nev, B.nev, v => Math.round(v) + "%", "high")}`;
+      ${row("Avg feature score", A.score, B.score, v => v.toFixed(1), "high")}
+      ${row("Good value models", A.above, B.above, v => Math.round(v) + "%", "high")}
+      ${row("EV + Hybrid share", A.nev, B.nev, v => Math.round(v) + "%", "high")}
+      <div class="cs-legend"><span>&#9650;</span> marks the stronger side on each row (for price, the cheaper side). "Good value" = models that score at or above what their price would predict (the Value Frontier).</div>`;
     if (flash) {
       const box = document.getElementById("ceoCompare");
       if (box) { box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash"); }
@@ -5405,6 +5555,7 @@
     const prevComp = sel.value;
     sel.value = riv.value;
     riv.value = prevComp;
+    ceoRivalManual = true;
     applyCeoLens(true);
   }
 
@@ -5430,10 +5581,12 @@
     const subEl = document.getElementById("ceoBriefSub");
     const gridEl = document.getElementById("ceoActionGrid");
     if (!gridEl) return;
+    ensureCeoRival();
     const all = currentData;
     const gapOfM = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
     const sign = v => (v >= 0 ? "+" : "") + v.toFixed(1);
-    const card = (cls, tag, st, h, p) => `<div class="ceo-act-card ${cls}"><div class="ceo-act-tag">${tag}</div><div class="ceo-act-stat">${st}</div><h5>${h}</h5><p>${p}</p></div>`;
+    const card = (cls, tag, st, h, p, act) => `<div class="ceo-act-card ${cls}"><div class="ceo-act-tag">${tag}</div><div class="ceo-act-stat">${st}</div><h5>${h}</h5><p>${p}</p>${act ? `<div class="ceo-do"><b>Do this</b>${act}</div>` : ""}</div>`;
+    const bodyGroup = t => /SUV|Crossover/i.test(t) ? "SUV" : /Pickup|Truck/i.test(t) ? "Pickup" : /Van|Bus|MPV/i.test(t) ? "People mover" : /Sedan|Coupe/i.test(t) ? "Sedan" : t;
     const gaps = detectAutoGaps(all).slice().sort((a, b) => a.count - b.count);
 
     if (activeCeoCompany === "ALL") {
@@ -5446,10 +5599,14 @@
       titleEl.textContent = "CEO War-Room Brief — whole market";
       subEl.textContent = `${all.length} models from ${new Set(all.map(m => m.Distributor)).size} distributors. Pick your company above for a tailored brief.`;
       gridEl.innerHTML =
-        card("go", "Launch opportunity", `${g0.count} rivals`, g0.title, `${g0.pt} at LKR ${g0.x0}M–${g0.x1}M: ${g0.count ? `only ${g0.count} ${g0.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g0.y0}+ today.`) +
-        card("warn", "Value leader", `${lead[1]} models`, lead[0], `Has the most models scoring 3.5+ pts above the Value Frontier — the most features per rupee.`) +
-        card("", "Electrification", `${Math.round(nev / all.length * 100)}%`, "EV + Hybrid share of the line-up", `${nev} of ${all.length} models. BYD took 48.8% of brand-new cars in Oct 2026 (JB Securities).`) +
-        card("warn", "Pricing risk", `${over} models`, "Priced above their features", `Score 3.5+ pts below the Value Frontier — exposed when cheaper, better-equipped rivals arrive.`);
+        card("go", "Launch opportunity", `${g0.count} rivals`, g0.title, `${g0.pt} at LKR ${g0.x0}M–${g0.x1}M: ${g0.count ? `only ${g0.count} ${g0.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g0.y0}+ today.`,
+          `First distributor to land a ${g0.pt.toLowerCase()} here with a score of ${g0.y0}+ owns the band.`) +
+        card("warn", "Value leader", `${lead[1]} models`, lead[0], `Has the most models scoring 3.5+ pts above the Value Frontier — the most features per rupee.`,
+          `Benchmark your line-up against ${lead[0]} before setting next year's prices.`) +
+        card("", "Electrification", `${Math.round(nev / all.length * 100)}%`, "EV + Hybrid share of the line-up", `${nev} of ${all.length} brand-new models are EV or hybrid. BYD alone took 221 of 453 brand-new cars in Oct 2026.`,
+          "Any distributor without an EV or hybrid under LKR 25M is missing the fastest-growing segment.") +
+        card("warn", "Pricing risk", `${over} models`, "Priced above their features", `Score 3.5+ pts below the Value Frontier — exposed when cheaper, better-equipped rivals arrive.`,
+          "Re-price or re-spec these before a cheaper, better-equipped rival lands next to them.");
       return;
     }
 
@@ -5467,30 +5624,46 @@
     const worst = [...mine].sort((a, b) => gapOfM(a) - gapOfM(b))[0];
     const under25 = mine.some(m => m.Std_Price_Mn <= 25);
     let blind;
-    if (!ev) blind = card("warn", "Blind spot", "0 EV", "No electric model", `EVs are ${all.filter(m => m.Powertrain === "EV").length} of ${all.length} tracked models and pay the lower 60% luxury tax.`);
-    else if (!hy && ice) blind = card("warn", "Blind spot", "0 Hybrid", "No hybrid bridge", `Buyers unsure about charging have no in-between option; ${all.filter(m => m.Powertrain === "Hybrid" && m.Std_Price_Mn <= 25).length} rival hybrids sell at LKR 25M or less.`);
-    else if (!under25) blind = card("warn", "Blind spot", "0 under 25M", "Premium-only line-up", `No model at LKR 25M or less, where ${all.filter(m => m.Std_Price_Mn <= 25).length} of ${all.length} models compete.`);
-    else if (gapOfM(worst) < 0) blind = card("warn", "Blind spot", sign(gapOfM(worst)), `${worst.Model} is overpriced`, `It scores ${Math.abs(gapOfM(worst)).toFixed(1)} pts below the Value Frontier at LKR ${worst.Std_Price_Mn.toFixed(1)}M.`);
-    else blind = card("warn", "Blind spot", "None", "No obvious gap", "Every model sits on or above the Value Frontier.");
+    if (!ev) blind = card("warn", "Blind spot", "0 EV", "No electric model", `EVs are ${all.filter(m => m.Powertrain === "EV").length} of ${all.length} tracked models and pay the lower 60% luxury tax.`,
+        "Secure at least one EV franchise or model before the tax gap widens further.");
+    else if (!hy && ice) blind = card("warn", "Blind spot", "0 Hybrid", "No hybrid bridge", `Buyers unsure about charging have no in-between option; ${all.filter(m => m.Powertrain === "Hybrid" && m.Std_Price_Mn <= 25).length} rival hybrids sell at LKR 25M or less.`,
+        "Add a hybrid under LKR 25M to catch buyers moving off petrol but not ready for EV.");
+    else if (!under25) blind = card("warn", "Blind spot", "0 under 25M", "Premium-only line-up", `No model at LKR 25M or less, where ${all.filter(m => m.Std_Price_Mn <= 25).length} of ${all.length} models compete.`,
+        "Consider an entry model under LKR 25M to reach the volume market.");
+    else if (gapOfM(worst) < 0) blind = card("warn", "Blind spot", sign(gapOfM(worst)), `${worst.Model} is overpriced`, `It scores ${Math.abs(gapOfM(worst)).toFixed(1)} pts below the Value Frontier at LKR ${worst.Std_Price_Mn.toFixed(1)}M.`,
+        `Cut the ${worst.Model} price or add standard features until it reaches the frontier.`);
+    else blind = card("warn", "Blind spot", "None", "No obvious gap", "Every model sits on or above the Value Frontier.", "Hold prices and protect the line-up's value lead.");
 
     // 2. Biggest threat: strongest higher-scoring rival within +/-20% of one of your prices
-    let top = null, pressured = 0;
+    // Same type of vehicle (SUV vs SUV, pickup vs pickup) within ±20% of price
+    const rivalName = document.getElementById("ceoRivalSelect")?.value;
+    const beats = (m, pool) => pool.filter(o => o.Distributor !== dist && bodyGroup(o.Body_Type) === bodyGroup(m.Body_Type)
+      && Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2 && o.Feature_Score > m.Feature_Score)
+      .sort((x, y) => y.Feature_Score - x.Feature_Score)[0];
+    let top = null, topR = null, pressured = 0;
     mine.forEach(m => {
-      const r = all.filter(o => o.Distributor !== dist && Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2 && o.Feature_Score > m.Feature_Score)
-        .sort((x, y) => y.Feature_Score - x.Feature_Score)[0];
+      const r = beats(m, all);
       if (r) { pressured++; const d = r.Feature_Score - m.Feature_Score; if (!top || d > top.d) top = { m, r, d }; }
+      const rr = rivalName ? beats(m, all.filter(o => o.Distributor === rivalName)) : null;
+      if (rr) { const d = rr.Feature_Score - m.Feature_Score; if (!topR || d > topR.d) topR = { m, r: rr, d }; }
     });
-    const threat = top
-      ? card("", "Biggest threat", `${pressured}/${n}`, `${top.r.Brand} ${top.r.Model} vs your ${top.m.Model}`, `${top.r.Distributor} scores ${top.d.toFixed(1)} pts higher at LKR ${top.r.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival within ±20% of price.`)
-      : card("", "Biggest threat", `0/${n}`, "No stronger rival nearby", "No rival scores higher within ±20% of any of your prices.");
+    const t = topR || top;
+    const threat = t
+      ? card("", topR ? `Threat from ${rivalName}` : "Biggest threat", `${pressured}/${n}`, `${t.r.Brand} ${t.r.Model} vs your ${t.m.Model}`,
+          `Both are ${({ SUV: "SUVs", Pickup: "pickups", "People mover": "people movers", Sedan: "sedans" })[bodyGroup(t.m.Body_Type)] || bodyGroup(t.m.Body_Type).toLowerCase() + "s"}. ${t.r.Distributor} scores ${t.d.toFixed(1)} pts higher at LKR ${t.r.Std_Price_Mn.toFixed(1)}M vs your LKR ${t.m.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival of the same type within ±20% of price.`,
+          `Close the ${t.d.toFixed(1)}-pt gap on the ${t.m.Model} (spec or price) before it loses share to the ${t.r.Model}.`)
+      : card("", "Biggest threat", `0/${n}`, "No stronger rival nearby", `No same-type rival scores higher within ±20% of any of your prices${rivalName ? `, including ${rivalName}` : ""}.`,
+          "Use this lead in sales messaging — your models out-spec their price peers.");
 
     // 3. Launch bet: the thinnest white-space band you are not already in
     const g = gaps.find(x => !mine.some(m => m.Powertrain === x.pt && m.Std_Price_Mn >= x.x0 && m.Std_Price_Mn <= x.x1)) || gaps[0];
-    const bet = card("go", "Launch bet", `${g.count} rivals`, g.title, `${g.pt} at LKR ${g.x0}M–${g.x1}M: ${g.count ? `${g.count} ${g.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g.y0}+ today.`);
+    const bet = card("go", "Launch bet", `${g.count} rivals`, g.title, `${g.pt} at LKR ${g.x0}M–${g.x1}M: ${g.count ? `${g.count} ${g.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g.y0}+ today, and you have nothing here yet.`,
+        `Shortlist a ${g.pt.toLowerCase()} from your OEM partners priced LKR ${g.x0}M–${g.x1}M that scores ${g.y0}+.`);
 
     // 4. Strength to defend
     const best = [...mine].sort((a, b) => gapOfM(b) - gapOfM(a))[0];
-    const strength = card("go", "Strength", sign(gapOfM(best)), `Lead with the ${best.Model}`, `Your best value: ${best.Feature_Score.toFixed(1)} score at LKR ${best.Std_Price_Mn.toFixed(1)}M, ${gapOfM(best) >= 0 ? "above" : "below"} the Value Frontier.`);
+    const strength = card("go", "Strength", sign(gapOfM(best)), `Lead with the ${best.Model}`, `Your best value: ${best.Feature_Score.toFixed(1)} score at LKR ${best.Std_Price_Mn.toFixed(1)}M, ${gapOfM(best) >= 0 ? "above" : "below"} the Value Frontier.`,
+        `Put the ${best.Model} at the front of campaigns and showroom floors.`);
 
     gridEl.innerHTML = blind + threat + bet + strength;
   }
@@ -5926,14 +6099,21 @@
     const el = document.getElementById("coDock");
     if (!el) return;
     const list = coFiltered();
-    el.innerHTML = list.map(({ c, i }) => `
-      <button class="dock-item ${i === coIdx ? "active" : ""}" onclick="openCompany(${i})" title="${c.name}">
-        <span class="dock-logo">${brandLogoInner(c.lead)}</span>
-        <span class="dock-name">${shortName(c.name)}</span>
-      </button>`).join("") || `<div class="co-empty">No company matches that search.</div>`;
-    document.getElementById("coCount").innerHTML = `<b>${String(coIdx + 1).padStart(2, "0")}</b> / ${companyProfiles.length}`;
-    const a = el.querySelector(".dock-item.active");
-    if (a) el.scrollTo({ left: Math.max(0, a.offsetLeft - el.clientWidth / 2 + a.offsetWidth / 2), behavior: "smooth" });
+    el.innerHTML = list.map(({ c, i }, k) => {
+      const n = c.data ? currentData.filter(m => m.Distributor === c.data).length : 0;
+      return `
+      <button class="co-card" style="--glow:${c.glow || "rgba(151,215,255,.35)"}; --d:${Math.min(k, 20) * 35}ms" onclick="coOpenFromCard(${i}, this)" title="${c.name}">
+        <span class="co-card-main">
+          <span class="co-card-logo">${brandLogoInner(c.lead)}</span>
+          <span class="co-card-name">${shortName(c.name)}</span>
+        </span>
+        <span class="co-card-more">
+          <span class="co-card-brands">${c.brands.slice(0, 4).join(" · ")}${c.brands.length > 4 ? " +" + (c.brands.length - 4) : ""}</span>
+          <span class="co-card-n">${n ? n + " models scored" : "Registry record"}</span>
+        </span>
+      </button>`;
+    }).join("") || `<div class="co-empty">No company matches that search.</div>`;
+    document.getElementById("coCount").innerHTML = `<b>${list.length}</b> ${list.length === 1 ? "company" : "companies"}`;
   }
   function scrollDock(dir) {
     const el = document.getElementById("coDock");
@@ -5950,10 +6130,45 @@
     const pos = list.indexOf(coIdx);
     openCompany(list[(pos + dir + list.length) % list.length]);
   }
+  let coKeepDetail = false;
+  function coOpenFromCard(i, card) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const src = card && card.querySelector(".co-card-logo");
+    const view = document.getElementById("view-companies");
+    if (!src || reduce) { openCompany(i); return; }
+    const r0 = src.getBoundingClientRect();
+    const ghost = src.cloneNode(true);
+    ghost.className = "co-ghost";
+    Object.assign(ghost.style, { left: r0.left + "px", top: r0.top + "px", width: r0.width + "px", height: r0.height + "px" });
+    document.body.appendChild(ghost);
+    openCompany(i);
+    view.classList.add("co-flying");
+    const tgt = document.querySelector("#coStage .co-logo-xl");
+    if (!tgt) { ghost.remove(); return; }
+    tgt.style.visibility = "hidden";
+    requestAnimationFrame(() => {
+      const r1 = tgt.getBoundingClientRect();
+      const anim = ghost.animate([
+        { transform: "translate(0px, 0px) scale(1, 1)", boxShadow: "0 6px 18px rgba(4,50,72,.10)" },
+        { transform: `translate(${r1.left - r0.left}px, ${r1.top - r0.top}px) scale(${r1.width / r0.width}, ${r1.height / r0.height})`, boxShadow: "0 24px 50px rgba(0,0,0,.35)" }
+      ], { duration: 700, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+      const done = () => { tgt.style.visibility = ""; ghost.remove(); };
+      anim.onfinish = done; anim.oncancel = done;
+    });
+  }
+  function coShowDir(silent) {
+    const v = document.getElementById("view-companies");
+    v.classList.remove("co-detail-on", "co-flying");
+    renderCompanyList();
+    const g = document.getElementById("coDock");
+    if (g) { g.classList.remove("co-enter"); void g.offsetWidth; g.classList.add("co-enter"); }
+    if (!silent && v.classList.contains("active")) window.scrollTo({ top: 0, behavior: "instant" });
+  }
   function openCompanyByName(term) {
     const t = term.toLowerCase();
     const i = companyProfiles.findIndex(c => (c.name + " " + c.brands.join(" ")).toLowerCase().includes(t));
     coLensShown = activeCeoCompany;
+    coKeepDetail = true;
     document.getElementById("nav-companies").click();
     openCompany(i < 0 ? 0 : i);
   }
@@ -5963,7 +6178,9 @@
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
   }
   function setCoPt(pt) { coPt = pt; coModel = null; renderProfileBody(); }
-  function pickModel(k) { const i = coDrawerList.findIndex(m => m.Model === k); if (i >= 0) openModelDrawer(i); }
+  let coProfileList = [];
+  function openProfileModel(i) { coDrawerList = coProfileList; openModelDrawer(i); }
+  function pickModel(k) { coDrawerList = coProfileList; const i = coDrawerList.findIndex(m => m.Model === k); if (i >= 0) openModelDrawer(i); }
 
   function coModels() {
     const c = companyProfiles[coIdx];
@@ -5985,6 +6202,12 @@
 
   function openCompany(i) {
     coIdx = i; coTab = "overview"; coPt = "ALL"; coModel = null;
+    const vco = document.getElementById("view-companies");
+    vco.classList.remove("co-flying");
+    vco.classList.add("co-detail-on");
+    const det = document.getElementById("coDetail");
+    det.classList.remove("co-in"); void det.offsetWidth; det.classList.add("co-in");
+    if (vco.classList.contains("active")) window.scrollTo({ top: 0, behavior: "instant" });
     renderCompanyList();
     const c = companyProfiles[i];
     const models = coModels();
@@ -6149,13 +6372,13 @@
 
     {
       const list = models.filter(m => coPt === "ALL" || m.Powertrain === coPt).sort((a, b) => b.Feature_Score - a.Feature_Score);
-      coDrawerList = list;
+      coDrawerList = list; coProfileList = list;
       const gap = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
       const img = m => { const p = MODEL_PHOTOS[`${m.Brand}|${m.Model}`]; return p ? `<span class="co-tile-photo"><img src="${p[0]}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>` : `<span class="co-tile-photo none"></span>`; };
       secModels = !n ? `<div class="card"><div class="co-empty">No scored models yet for ${c.name}. Its record comes from the verified 28-distributor registry.</div></div>` : `
         <div class="co-pt-filter">${["ALL", "EV", "Hybrid", "ICE"].map(pt => `<button class="${coPt === pt ? "active" : ""}" onclick="setCoPt('${pt}')">${pt === "ALL" ? `All (${n})` : `${pt} (${cnt(pt)})`}</button>`).join("")}</div>
         <div class="co-tiles">${list.map((m, i) => `
-          <div class="co-tile" role="button" tabindex="0" onclick="openModelDrawer(${i})" onkeydown="if(event.key==='Enter')openModelDrawer(${i})">
+          <div class="co-tile" role="button" tabindex="0" onclick="openProfileModel(${i})" onkeydown="if(event.key==='Enter')openProfileModel(${i})">
             ${img(m)}
             <span class="co-tile-body">
               <span class="co-tile-name">${m.Brand} ${m.Model}</span>
@@ -6190,7 +6413,7 @@
 
   document.addEventListener("keydown", e => {
     const v = document.getElementById("view-companies");
-    if (!v || !v.classList.contains("active") || /input|select|textarea/i.test(document.activeElement.tagName)) return;
+    if (!v || !v.classList.contains("active") || !v.classList.contains("co-detail-on") || /input|select|textarea/i.test(document.activeElement.tagName)) return;
     if (e.key === "ArrowRight") stepCompany(1);
     if (e.key === "ArrowLeft") stepCompany(-1);
   });
@@ -6906,7 +7129,7 @@
       label: "BMW M4 Competition",
       url: "https://cdn.jsdelivr.net/gh/lukaizj/car-mod-saas@main/public/models/bmw-m4.web.glb",
       targetSize: 4.45,
-      isCarPaint: (n, mn) => mn.includes("body") || mn.includes("livery") || n.includes("body"),
+      isCarPaint: (n, mn) => mn.includes("body") || mn.includes("livery") || n.includes("body") || mn.includes("white41") || mn.includes("zx1"),
       isGlass: (n, mn) => mn.includes("window") || mn.includes("glass")
     },
     tesla: {
@@ -6920,17 +7143,18 @@
       label: "Suzuki Gixxer 150",
       url: "https://cdn.jsdelivr.net/gh/SantiMarin07/garaje-3d@main/modelos/Gixxer150_piezas.glb",
       targetSize: 3.65,
-      isCarPaint: (n, mn) => ["paint", "accent", "tail", "cover", "coverf", "coverr", "gloss", "green", "camo"].includes(mn) || n.includes("guardabarro") || n.includes("tanque") || n.includes("carenado"),
+      // tank, tank sides, fenders, side covers, tail and headlight cowl only (never wheels, rims, seat, engine, brakes)
+      isCarPaint: (n, mn) => /tanque|flancos|guardabarro|tapas_laterales|cola_stock|faro_stock|carenado/.test(n)
+        && !/rueda|rin_|motor|asiento|amortiguador|freno/.test(n)
+        && !/^(alu|gold|chrome|rubber|steel)$|^mat_0/.test(mn),
       isGlass: (n, mn) => mn === "glassc" || mn === "visor"
     },
     nmax: {
       label: "Yamaha NMAX",
       url: "https://cdn.jsdelivr.net/gh/ampolperlada/bike-blueprint@main/public/models/nmax_motorbike/scene.gltf",
       targetSize: 3.55,
-      isCarPaint: (n, mn, col) => {
-        if (mn.startsWith("material.")) return true;
-        return !!(col && (col.r + col.g + col.b) > 0.42 && !(col.r > 0.7 && col.g < 0.25 && col.b < 0.25));
-      },
+      isCarPaint: (n, mn) => mn.startsWith("material."),
+      paintMinY: 0.3, // wheels sit in the lowest 30% — keep them unpainted
       isGlass: () => false
     }
   };
@@ -6943,7 +7167,7 @@
     root.traverse(obj => {
       if (!obj.isMesh) return;
       if (obj.geometry) obj.geometry.dispose();
-      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      const mats = (Array.isArray(obj.material) ? obj.material : [obj.material]).concat(obj.userData.origMaterial ? [obj.userData.origMaterial] : []);
       mats.forEach(m => {
         if (!m || m === car3dBodyMat || m === car3dGlassMat) return;
         ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap"].forEach(k => {
@@ -6974,7 +7198,8 @@
           const mn = (obj.material.name || "").toLowerCase();
           if (cfg.hideMesh && cfg.hideMesh(n, mn)) { obj.visible = false; return; }
           const col = obj.material.color || null;
-          if (cfg.isCarPaint(n, mn, col)) { obj.material = car3dBodyMat; }
+          obj.userData.origMat = mn;
+          if (cfg.isCarPaint(n, mn, col)) { obj.userData.origMaterial = obj.material; obj.material = car3dBodyMat; }
           else if (cfg.isGlass(n, mn)) { obj.material = car3dGlassMat; }
         });
 
@@ -6988,6 +7213,14 @@
         box2.getCenter(center);
         root.position.set(-center.x, -box2.min.y + 0.04, -center.z);
 
+        if (cfg.paintMinY) {
+          const R = new THREE.Box3().setFromObject(root), H = R.max.y - R.min.y, c = new THREE.Vector3();
+          root.traverse(o => {
+            if (!o.isMesh || o.material !== car3dBodyMat || !o.userData.origMaterial) return;
+            new THREE.Box3().setFromObject(o).getCenter(c);
+            if ((c.y - R.min.y) / H < cfg.paintMinY) o.material = o.userData.origMaterial;
+          });
+        }
         car3dCurrentRoot = root;
         car3dPivot.add(root);
         if (ld) ld.classList.add("done");
@@ -7057,8 +7290,8 @@
     car3dPivot.add(shadowPlane);
 
     car3dBodyMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#086288"),
-      metalness: 0.72, roughness: 0.22, clearcoat: 1.0, clearcoatRoughness: 0.05
+      color: new THREE.Color("#086288").convertSRGBToLinear(),
+      metalness: 0.38, roughness: 0.3, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 0.85
     });
     car3dGlassMat = new THREE.MeshStandardMaterial({
       color: 0x0b1c29, metalness: 0.85, roughness: 0.08, transparent: true, opacity: 0.82
@@ -7107,9 +7340,14 @@
       const nw = stage.clientWidth, nh = stage.clientHeight;
       if (!nw || !nh) return;
       camera.aspect = nw / nh;
+      // pull the camera back on narrow (portrait) stages so the whole vehicle stays in frame
+      const pull = camera.aspect < 1.7 ? Math.min(2.4, 1.7 / camera.aspect) : 1;
+      camera.position.set(0, 1.38 * pull, 5.2 * pull);
+      camera.lookAt(0, 0.52, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
     };
+    fit3D();
     window.addEventListener("resize", fit3D);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(fit3D).observe(stage);
 
@@ -7126,7 +7364,7 @@
   }
 
   function setCar3DColor(hex, btn) {
-    if (car3dBodyMat) car3dBodyMat.color.set(hex);
+    if (car3dBodyMat) { car3dBodyMat.color.set(hex).convertSRGBToLinear(); car3dBodyMat.needsUpdate = true; }
     document.querySelectorAll("#carSwatchGrid .swatch-btn").forEach(b => b.classList.toggle("active", b === btn));
   }
 
@@ -7210,7 +7448,7 @@
       gmEl("circle", { cx: o.x, cy: o.y, r: r.toFixed(1), class: "ring" }, g);
       gmEl("circle", { cx: o.x, cy: o.y, r: r.toFixed(1), class: "ring r2" }, g);
       gmEl("circle", { cx: o.x, cy: o.y, r: r.toFixed(1), class: "core" }, g);
-      gmEl("circle", { cx: o.x, cy: o.y, r: Math.max(15, r * 2.2).toFixed(1), class: "hit" }, g);
+      gmEl("circle", { cx: o.x, cy: o.y, r: Math.max(15, r * 2.2).toFixed(1), class: "hit", "data-base": Math.max(15, r * 2.2).toFixed(1) }, g);
       g.addEventListener("click", e => { e.stopPropagation(); gmFocus(o.id); });
       g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gmFocus(o.id); } });
     });
@@ -7219,13 +7457,74 @@
       const svg = document.getElementById("gmSvg");
       if (svg) svg.addEventListener("click", () => gmClear());
       document.addEventListener("keydown", e => { if (e.key === "Escape") gmClear(); });
+      let rz;
+      window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => gmApplyView(false), 120); });
+      if (typeof ResizeObserver !== "undefined" && svg) {
+        let lastW = 0, lastH = 0;
+        new ResizeObserver(() => {
+          const w = svg.clientWidth, h = svg.clientHeight;
+          if (!w || !h || (w === lastW && h === lastH)) return;
+          lastW = w; lastH = h; gmApplyView(false);
+        }).observe(svg);
+      }
     }
     gmRenderStats();
     gmClear();
+    requestAnimationFrame(() => gmApplyView(false));
+  }
+
+  // ---- viewBox zoom (map units: 1200 x 500) ----
+  let gmVB = null, gmRaf = 0;
+  function gmIsMobile() { const s = document.getElementById("gmSvg"); return s && s.clientWidth < 700; }
+  function gmTargetVB(id) {
+    const svg = document.getElementById("gmSvg");
+    const w = svg.clientWidth || 1200, h = svg.clientHeight || 500, asp = h / w;
+    const mob = gmIsMobile();
+    if (!id) {
+      if (!mob) { const W = 1200, H = Math.max(500, W * asp); return [0, (500 - H) / 2, W, H]; }
+      const W = 540, H = W * asp; return [820 - W / 2, 250 - H / 2, W, H];
+    }
+    const o = OEM_ORIGINS.find(x => x.id === id);
+    const cx = (o.x + GM_COLOMBO.x) / 2, cy = (o.y + GM_COLOMBO.y) / 2;
+    const span = Math.max(Math.abs(o.x - GM_COLOMBO.x), Math.abs(o.y - GM_COLOMBO.y) / asp);
+    let W = Math.min(1100, Math.max(mob ? 300 : 500, span * 1.9));
+    let x = cx - W / 2;
+    if (!mob) {
+      const card = document.getElementById("gmCard"), stage = document.getElementById("gmStage");
+      const frac = card && stage && stage.clientWidth ? Math.min(0.45, (card.offsetWidth + 24) / stage.clientWidth) : 0.3;
+      W = W / (1 - frac);
+      x = cx - W * (frac + (1 - frac) / 2);
+    }
+    const H = W * asp;
+    return [x, cy - H / 2, W, H];
+  }
+  function gmSetVB(vb) {
+    gmVB = vb;
+    const svg = document.getElementById("gmSvg");
+    svg.setAttribute("viewBox", vb.map(v => v.toFixed(1)).join(" "));
+    // keep hit targets at least ~22px on screen
+    const scale = (svg.clientWidth || 1200) / vb[2];
+    svg.querySelectorAll(".gm-node .hit").forEach(c => c.setAttribute("r", Math.max(+c.dataset.base, 22 / scale).toFixed(1)));
+    svg.style.setProperty("--gm-k", (vb[2] / 1200).toFixed(3));
+  }
+  function gmApplyView(animate) {
+    const svg = document.getElementById("gmSvg");
+    if (!svg || !svg.clientWidth) return;
+    const to = gmTargetVB(gmActive);
+    cancelAnimationFrame(gmRaf);
+    if (!animate || !gmVB) { gmSetVB(to); return; }
+    const from = gmVB.slice(), t0 = performance.now(), dur = 750;
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      gmSetVB(from.map((v, i) => v + (to[i] - v) * e));
+      if (k < 1) gmRaf = requestAnimationFrame(step);
+    })(t0);
   }
 
   function gmClear() {
+    const was = gmActive;
     gmActive = null;
+    if (was !== null) gmApplyView(true);
     const hero = document.getElementById("globalOriginHero");
     if (hero) {
       hero.classList.remove("has-focus");
@@ -7267,7 +7566,11 @@
       </div>
       <div class="gmc-sec">
         <div class="gmc-h">Brands</div>
-        <div class="gmc-brands">${brands.map(x => `<button class="gmc-brand" onclick="openCompanyByName('${x.b}')" title="${x.b} · ${x.d}"><span class="gmc-blogo">${gmLogo(x.b)}</span><span class="gmc-bname">${x.b}</span><span class="gmc-bn">${x.n || "–"}</span></button>`).join("")}</div>
+        <div class="gmc-brands">${brands.map(x => `<button class="gmc-brand" data-b="${x.b}" onclick="gmPickBrand('${x.b.replace(/'/g, "")}')" title="${x.b} · ${x.d}"><span class="gmc-blogo">${brandLogoInner(x.b)}</span><span class="gmc-bname">${x.b}</span><span class="gmc-bn">${x.n || "–"}</span></button>`).join("")}</div>
+      </div>
+      <div class="gmc-sec">
+        <div class="gmc-h gmc-mh"><span id="gmModelsH">Models</span><button class="gmc-all" id="gmAllBtn" onclick="gmPickBrand(null)">All brands</button></div>
+        <div class="gmc-models" id="gmModels"></div>
       </div>
       <div class="gmc-sec">
         <div class="gmc-h">Sri Lankan distributors</div>
@@ -7275,7 +7578,36 @@
       </div>`;
     card.scrollTop = 0;
     card.classList.add("show");
+    gmBrand = null; gmShowAll = false; gmRenderModels();
+    gmApplyView(true);
   }
+
+  let gmBrand = null, gmShowAll = false, gmList = [];
+  function gmPickBrand(b) {
+    gmBrand = gmBrand === b ? null : b; gmShowAll = false;
+    gmRenderModels();
+    const h = document.getElementById("gmModelsH");
+    if (h && gmBrand) h.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function gmRenderModels() {
+    const o = OEM_ORIGINS.find(x => x.id === gmActive), el = document.getElementById("gmModels");
+    if (!o || !el) return;
+    const set = o.brands.map(b => b[0].toLowerCase());
+    gmList = currentData.filter(d => set.includes((d.Brand || "").toLowerCase()) && (!gmBrand || d.Brand.toLowerCase() === gmBrand.toLowerCase()))
+      .sort((a, b) => b.Feature_Score - a.Feature_Score);
+    document.querySelectorAll("#gmCard .gmc-brand").forEach(x => x.classList.toggle("on", !!gmBrand && x.dataset.b === gmBrand));
+    document.getElementById("gmModelsH").textContent = `${gmBrand ? gmBrand + " models" : "Top models"} (${gmList.length})`;
+    document.getElementById("gmAllBtn").style.visibility = gmBrand ? "visible" : "hidden";
+    const LIMIT = 8, shown = gmShowAll ? gmList : gmList.slice(0, LIMIT);
+    el.innerHTML = shown.map((m, i) => `
+      <button class="gmc-model" onclick="gmOpenModel(${i})">
+        ${modelThumbHTML(m)}
+        <span class="gmc-mtxt"><b>${m.Brand} ${m.Model}</b><span>${m.Powertrain} · ${m.Body_Type} · LKR ${m.Std_Price_Mn.toFixed(1)}M</span></span>
+        <em>${m.Feature_Score.toFixed(1)}</em>
+      </button>`).join("") + (gmList.length > LIMIT && !gmShowAll ? `<button class="gmc-more-btn" onclick="gmShowAll = true; gmRenderModels()">Show all ${gmList.length} models</button>` : "")
+      || `<div class="gmc-none">No scored models for this brand yet.</div>`;
+  }
+  function gmOpenModel(i) { coDrawerList = gmList; openModelDrawer(i); }
 
   function gmRenderStats() {
     const el = document.getElementById("gmStats");
@@ -7316,6 +7648,7 @@
   renderLeaderboard(0);
   renderCompanyList();
   openCompany(0);
+  coShowDir(true);
 
   // Keep user on their current dashboard page across refreshes until Sign Out
   if (isAuthenticated()) {

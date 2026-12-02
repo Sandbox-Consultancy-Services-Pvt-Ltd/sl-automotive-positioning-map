@@ -1,0 +1,38 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 34,
+      "sha256": "6f4ff13fc9069641bf65abf98c6acd172ec4164dfbbc0a46798698b9277cf664"
+    },
+    "pages_index.csv": {
+      "rows": 137,
+      "sha256": "10fc2062f5bf6dd3d2ba0ff3cac0a7e0d30842c2900b16f7805620daa8c228f0"
+    },
+    "price_evidence.csv": {
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+    },
+    "price_history.csv": {
+      "rows": 0,
+      "sha256": "b7e021116476306615cecb08a15a24f6c4b8dfd5e5aebf173e3aaaa3c5aa58e5"
+    },
+    "qa_rejects.csv": {
+      "rows": 0,
+      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 0,
+      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+    },
+    "vehicles.csv": {
+      "rows": 0,
+      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+    }
+  },
+  "generated_at": "2026-12-02T04:07:27Z",
+  "kind": "manufacturer",
+  "name": "Mercedes-Benz Group",
+  "schema_version": 6,
+  "source_id": "mercedes_benz_com",
+  "website": "https://www.mercedes-benz.com/en/"
+}

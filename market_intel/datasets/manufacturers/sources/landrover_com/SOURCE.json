@@ -1,0 +1,38 @@
+{
+  "files": {
+    "files_manifest.csv": {
+      "rows": 17,
+      "sha256": "0ed2e3d25a45fa5f6eb7b8b66f490be911b68ac3a48ee03f3478d28a4ec4e5d2"
+    },
+    "pages_index.csv": {
+      "rows": 600,
+      "sha256": "e20917ed7bbf108771362b45dabebfed303d237cc1a5bde53a6d42a1391f07fa"
+    },
+    "price_evidence.csv": {
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+    },
+    "price_history.csv": {
+      "rows": 0,
+      "sha256": "b7e021116476306615cecb08a15a24f6c4b8dfd5e5aebf173e3aaaa3c5aa58e5"
+    },
+    "qa_rejects.csv": {
+      "rows": 0,
+      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 0,
+      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+    },
+    "vehicles.csv": {
+      "rows": 4,
+      "sha256": "2f9f8666bed6ac9700c38914aab18f735184487b0af1401501fe94e47d08aa22"
+    }
+  },
+  "generated_at": "2026-12-02T04:25:22Z",
+  "kind": "manufacturer",
+  "name": "Jaguar Land Rover",
+  "schema_version": 6,
+  "source_id": "landrover_com",
+  "website": "https://www.landrover.com/"
+}

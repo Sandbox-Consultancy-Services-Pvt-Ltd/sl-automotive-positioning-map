@@ -1,0 +1,2 @@
+source_id,model_key,spec_key,value_text,value_num,unit,confidence,n_sources,source_url,page,snippet,extracted_at
+isuzu_co_jp,isuzu-main,feature:surround_view_camera,yes,,,medium,1,https://www.isuzu.co.jp/product/bus/ergaduo/common/pdf/ERGADUO_main_drawing.pdf,1,主要図面 (全長) 17990 2420 3605 90 25 (軸距) 5500 (軸距) 6350 (輪距) 2100 (全幅) 2495 (輪距) 1835 (全高) 3260 370 330 350 385 375 33,2026-12-02T06:44:24Z
