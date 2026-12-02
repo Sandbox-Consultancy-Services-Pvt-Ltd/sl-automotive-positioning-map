@@ -4785,6 +4785,7 @@
   const offeringsData = DX.offerings;
 
   let currentData = DX.models;
+  const MACRO = DX.macroCharts;
 
 
   const plotFont = { family: "Inter, -apple-system, BlinkMacSystemFont, sans-serif", color: "#0F2537" };
@@ -4923,10 +4924,10 @@
 
 
   function renderStrategyCanvas() {
-    const f = ["Price Level","Brand Heritage","Dealer & Service","Engine Refinement","Low Running Cost","In-Car Tech & OTA","Driver Assist","Model Refresh"];
+    const sc = MACRO.strategyCanvas, f = sc.factors;
     Plotly.newPlot("scaleCanvasChart", [
-      {x:f, y:[4.2,5.0,5.0,5.0,2.0,2.0,2.0,2.0], name:"Traditional ICE", mode:"lines+markers", line:{color:"#64748B", dash:"dash", width:2.5}, marker:{size:8}},
-      {x:f, y:[2.0,1.2,2.2,1.0,5.0,5.0,4.2,5.0], name:"Chinese EV Makers", mode:"lines+markers", line:{color:"#086288", width:4}, marker:{size:10, symbol:"square", color:"#97D7FF", line:{color:"#086288", width:2}}}
+      {x:f, y:sc.traditionalIce, name:"Traditional ICE", mode:"lines+markers", line:{color:"#64748B", dash:"dash", width:2.5}, marker:{size:8}},
+      {x:f, y:sc.chineseEv, name:"Chinese EV Makers", mode:"lines+markers", line:{color:"#086288", width:4}, marker:{size:10, symbol:"square", color:"#97D7FF", line:{color:"#086288", width:2}}}
     ], {
       paper_bgcolor:"#FFFFFF", plot_bgcolor:"#F8FBFE", font:plotFont,
       margin:{l:40,r:16,t:14,b:72}, yaxis:{range:[0.5,5.5], tickvals:[1,2,3,4,5], gridcolor:gridCol},
@@ -4940,26 +4941,25 @@
 
   function renderMacroCharts() {
     renderDmtDemandChart();
-    Plotly.newPlot("finChart", [
-      {x:["FY 2023/24","FY 2024/25","FY 2025/26"], y:[43.6, 50.2, 103.6], name:"DIMO Group (Rs Bn)", type:"bar", marker:{color:"#086288"}, text:["43.6B","50.2B","103.6B"], textposition:"outside"},
-      {x:["FY 2023/24","FY 2024/25","FY 2025/26"], y:[11.6, 11.8, 52.4], name:"United Motors Lanka (Rs Bn)", type:"bar", marker:{color:"#4D8DBA"}, text:["11.6B","11.8B","52.4B"], textposition:"outside"},
-      {x:["FY 2023/24","FY 2024/25","FY 2025/26"], y:[5.4, 9.0, null], name:"Lanka Ashok Leyland (Rs Bn)", type:"bar", marker:{color:"#97D7FF", line:{color:"#086288", width:1}}, text:["5.4B","9.0B",""], textposition:"outside"}
-    ], { barmode:"group", paper_bgcolor:"#FFFFFF", plot_bgcolor:"#F8FBFE", font:plotFont, margin:{l:46,r:14,t:24,b:40}, yaxis:{title:"Revenue (Rs. Billion)", gridcolor:gridCol, range:[0,122]}, legend:{orientation:"h", y:1.14} }, { responsive:true, displaylogo:false });
+    const revMarkers = [{color:"#086288"}, {color:"#4D8DBA"}, {color:"#97D7FF", line:{color:"#086288", width:1}}];
+    Plotly.newPlot("finChart", MACRO.revenue.series.map((r, k) => (
+      {x:MACRO.revenue.years, y:r.y, name:r.name, type:"bar", marker:revMarkers[k % 3], text:r.y.map(v => v == null ? "" : v.toFixed(1) + "B"), textposition:"outside"}
+    )), { barmode:"group", paper_bgcolor:"#FFFFFF", plot_bgcolor:"#F8FBFE", font:plotFont, margin:{l:46,r:14,t:24,b:40}, yaxis:{title:"Revenue (Rs. Billion)", gridcolor:gridCol, range:[0,122]}, legend:{orientation:"h", y:1.14} }, { responsive:true, displaylogo:false });
 
     Plotly.newPlot("regChart", [{
-      x:["Motorcycles","Motor Cars","3-Wheelers","Buses"], y:[254817,68047,17332,2096], type:"bar",
+      x:MACRO.registrationsByType.labels, y:MACRO.registrationsByType.units, type:"bar",
       marker:{color:["#086288","#4D8DBA","#97D7FF","#043952"]},
-      text:["254.8K","68.0K","17.3K","2.1K"], textposition:"outside"
+      text:MACRO.registrationsByType.units.map(v => (v / 1000).toFixed(1) + "K"), textposition:"outside"
     }], { paper_bgcolor:"#FFFFFF", plot_bgcolor:"#F8FBFE", font:plotFont, margin:{l:46,r:12,t:18,b:38}, yaxis:{gridcolor:gridCol, range:[0,310000]} }, { responsive:true, displaylogo:false });
 
     Plotly.newPlot("gdpChart", [
-      {x:[2018,2019,2020,2021,2022], y:[2665,5174,6131,7007,9982], name:"Current Price", mode:"lines+markers", line:{color:"#086288", width:3.5}, marker:{size:8, color:"#97D7FF", line:{color:"#086288", width:2}}},
-      {x:[2018,2019,2020,2021,2022], y:[3241,3373,3471,3636,3365], name:"Constant Price", mode:"lines+markers", line:{color:"#4D8DBA", width:2.5, dash:"dot"}, marker:{size:6}}
+      {x:MACRO.industryGdp.years, y:MACRO.industryGdp.current, name:"Current Price", mode:"lines+markers", line:{color:"#086288", width:3.5}, marker:{size:8, color:"#97D7FF", line:{color:"#086288", width:2}}},
+      {x:MACRO.industryGdp.years, y:MACRO.industryGdp.constant, name:"Constant Price", mode:"lines+markers", line:{color:"#4D8DBA", width:2.5, dash:"dot"}, marker:{size:6}}
     ], { paper_bgcolor:"#FFFFFF", plot_bgcolor:"#F8FBFE", font:plotFont, margin:{l:48,r:12,t:12,b:36}, yaxis:{gridcolor:gridCol}, legend:{orientation:"h", y:1.15} }, { responsive:true, displaylogo:false });
 
     Plotly.newPlot("tradeChart", [
-      {x:["2020","2021","2022"], y:[102.2,49.9,22.0], name:"Imports (Rs Bn)", type:"bar", marker:{color:"#086288"}},
-      {x:["2020","2021","2022"], y:[9.2,16.2,25.7], name:"Exports (Rs Bn)", type:"bar", marker:{color:"#97D7FF", line:{color:"#086288", width:1}}}
+      {x:MACRO.trade.years, y:MACRO.trade.imports, name:"Imports (Rs Bn)", type:"bar", marker:{color:"#086288"}},
+      {x:MACRO.trade.years, y:MACRO.trade.exports, name:"Exports (Rs Bn)", type:"bar", marker:{color:"#97D7FF", line:{color:"#086288", width:1}}}
     ], { barmode:"group", paper_bgcolor:"#FFFFFF", plot_bgcolor:"#F8FBFE", font:plotFont, margin:{l:42,r:12,t:12,b:36}, yaxis:{gridcolor:gridCol}, legend:{orientation:"h", y:1.15} }, { responsive:true, displaylogo:false });
   }
 
@@ -5806,7 +5806,7 @@
       <a class="${cls}" href="${m.Source}" target="_blank" rel="noopener noreferrer" title="Open on ${listedHost(m.Source)}">
         <span class="lm-name">${m.Brand} ${m.Model}</span>
         <span class="lm-meta">${[m.Powertrain, m.Body_Type].filter(Boolean).join(" · ") || "Details on official site"}</span>
-        <span class="lm-row"><b>${m.Std_Price_Mn ? `LKR ${m.Std_Price_Mn.toFixed(1)}M` : "Price not published"}</b><span>${listedHost(m.Source)} &#8599;</span></span>
+        <span class="lm-row"><b>${m.Std_Price_Mn ? `${m.PriceFrom ? "From " : ""}LKR ${m.Std_Price_Mn.toFixed(1)}M` : "Price not published"}</b><span>${listedHost(m.Source)} &#8599;</span></span>
       </a>`).join("");
   }
   function countUp(root) {
@@ -6301,10 +6301,10 @@
   function renderOriginChart() {
     const el = document.getElementById("originChart");
     if (!el || !el.offsetParent) return;
-    Plotly.newPlot("originChart", [
-      { x: ["India", "China", "Japan"], y: [36307, 8165, null], type: "bar", name: "Jun 2026", marker: { color: "#97D7FF" }, hovertemplate: "%{y:,} units<extra>Jun 2026</extra>" },
-      { x: ["India", "China", "Japan"], y: [33201, 7626, 6050], type: "bar", name: "Jul 2026", marker: { color: "#086288" }, hovertemplate: "%{y:,} units<extra>Jul 2026</extra>" }
-    ], { barmode: "group", paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FBFE", font: { ...plotFont, size: 11.5 }, margin: { l: 52, r: 10, t: 10, b: 30 },
+    const io = MACRO.importsByOrigin, ioCol = ["#97D7FF", "#086288"];
+    Plotly.newPlot("originChart", io.series.map((r, k) => (
+      { x: io.countries, y: r.y, type: "bar", name: r.name, marker: { color: ioCol[k % 2] }, hovertemplate: `%{y:,} units<extra>${r.name}</extra>` }
+    )), { barmode: "group", paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FBFE", font: { ...plotFont, size: 11.5 }, margin: { l: 52, r: 10, t: 10, b: 30 },
       yaxis: { gridcolor: gridCol, separatethousands: true }, legend: { orientation: "h", y: 1.15 } }, { responsive: true, displaylogo: false });
   }
 

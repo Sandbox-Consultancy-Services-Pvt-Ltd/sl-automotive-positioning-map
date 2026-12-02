@@ -1,6 +1,14 @@
 # Dashboard data
 
-The dashboard (`dashboard/index.html`) has no data written inside it any more. Everything it shows comes from one generated file, `data/dx-data.js`. That includes the models, prices, company profiles, photos, spec sheets, market figures and map origins.
+The dashboard (`dashboard/index.html`) no longer holds its datasets inline. One generated file, `data/dx-data.js`, supplies the data behind the lists, profiles, map and charts:
+
+- models, prices and pillar scores
+- company profiles and financials
+- photos and spec sheets
+- registrations, revenue, GDP, trade and import series
+- map origins
+
+Narrative copy is still written in the page, such as the landing-page chapter stats and section subtitles.
 
 ```
 dashboard/data/core/*.json          curated team data. Edit these.
@@ -32,6 +40,7 @@ The bundle is a plain `<script>`, so the page still works when it is opened stra
 | `registrations_by_brand.json`, `market_pulse.json`, `market_leaders.json`, `press_signals.json` | Demand & Macro figures |
 | `outlook.json`, `innovator_quadrant.json`, `offerings.json` | analyst outlook, quadrant scores and offering evidence shown inside company profiles |
 | `oem_origins.json` | countries and brands on the Overview supply map |
+| `macro_charts.json` | revenue, registrations by type, industry GDP, trade, imports by origin, SCALE strategy canvas |
 | `brand_logos.json` | which logo to draw for each brand or distributor |
 | `distributor_registry.json` | the verified 28-distributor registry (source record for the profiles) |
 
@@ -47,5 +56,6 @@ The merge is deliberately cautious. A wrong price on a board dashboard does more
 - **Exact match** (same brand and model as a scored model): the price is updated, and `Price_Source` names the site and date. Scores are never changed.
 - **New model:** it goes into `listedModels`.
   - It appears in Company Profiles and the map model lists, marked "not scored yet".
+  - When the page lists several prices, or several trims are priced, the lowest is shown as "From LKR ...".
   - It never appears on the score charts until someone scores it in `models.json`.
 - **Powertrain:** for new models this is filled only when the model name says so, or when the page tags and the brochure specs agree. Otherwise it is left blank, because site menus mention "hybrid" on every page.

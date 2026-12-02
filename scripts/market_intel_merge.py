@@ -176,6 +176,7 @@ def merge(models: list, companies: list, sources_dir: Path) -> Merged:
                 skipped.append((sid, label, ", ".join(sorted(flags & SKIP_FLAGS)) or "not a model name"))
                 continue
             price = None
+            price_from = r["price_note"].startswith("lowest of")  # page lists several prices (trims): a "from" price
             if r["price"] and r["price_type"] == "advertised" and not flags & SKIP_FLAGS:
                 p = round(float(r["price"]))
                 fam = fam_prices.get((r["brand"].lower(), family(r["model"])), [])
@@ -190,7 +191,7 @@ def merge(models: list, companies: list, sources_dir: Path) -> Merged:
             m = by_key.get(key)
             if m:
                 dashboard_seen.add(id(m))
-                if price is not None:
+                if price is not None and not price_from:  # never overwrite a scored trim with a page's lowest price
                     new = lkr_mn(price)
                     old = m.get("Std_Price_Mn")
                     if old != new:
@@ -205,7 +206,7 @@ def merge(models: list, companies: list, sources_dir: Path) -> Merged:
             listed.append({
                 "Distributor": dist, "Brand": brand, "Model": name,
                 "Powertrain": powertrain(r["model"], spec_keys[r["model_key"]], r["engine_displacement_cc"], r["powertrain"]), "Body_Type": BODY.get(r["body_type"].lower(), ""),
-                "Std_Price_Mn": lkr_mn(price) if price else None,
+                "Std_Price_Mn": lkr_mn(price) if price else None, "PriceFrom": bool(price and price_from),
                 "Engine_cc": r["engine_displacement_cc"] or None, "Torque": r["max_torque"] or None,
                 "Source": r["source_url"], "Retrieved": date, "Listed": True,
             })
@@ -217,8 +218,10 @@ def merge(models: list, companies: list, sources_dir: Path) -> Merged:
         if not y:
             best[k] = x
             continue
+        several_priced = bool(x["Std_Price_Mn"] and y["Std_Price_Mn"])  # two priced trims -> show the lowest as "from"
         if x["Std_Price_Mn"] and (not y["Std_Price_Mn"] or x["Std_Price_Mn"] < y["Std_Price_Mn"]):
-            y["Std_Price_Mn"], y["Source"] = x["Std_Price_Mn"], x["Source"]
+            y["Std_Price_Mn"], y["Source"], y["PriceFrom"] = x["Std_Price_Mn"], x["Source"], x["PriceFrom"]
+        y["PriceFrom"] = y["PriceFrom"] or several_priced
         y["Body_Type"] = y["Body_Type"] or x["Body_Type"]
         y["Powertrain"] = y["Powertrain"] or x["Powertrain"]
     uniq = list(best.values())
@@ -235,7 +238,7 @@ def merge(models: list, companies: list, sources_dir: Path) -> Merged:
     L += ["", "## Held for review (more than 2x from the model family median)", "", "| source | model | price LKR | family median |", "|---|---|---|---|"]
     L += [f"| {a} | {b} | {c:,} | {d:,.0f} |" for a, b, c, d in held] or ["| none | | | |"]
     L += ["", "## New models added to lists only (no scores yet)", "", "| distributor | model | price (Mn) | powertrain | body |", "|---|---|---|---|---|"]
-    L += [f"| {x['Distributor']} | {x['Brand']} {x['Model']} | {x['Std_Price_Mn'] or '-'} | {x['Powertrain'] or '-'} | {x['Body_Type'] or '-'} |" for x in uniq]
+    L += [f"| {x['Distributor']} | {x['Brand']} {x['Model']} | {('from ' if x['PriceFrom'] else '') + str(x['Std_Price_Mn'] or '-')} | {x['Powertrain'] or '-'} | {x['Body_Type'] or '-'} |" for x in uniq]
     L += ["", "## Skipped", "", "| source | model | reason |", "|---|---|---|"]
     L += [f"| {a} | {b} | {c} |" for a, b, c in skipped]
     return Merged(models, uniq, summary, "\n".join(L) + "\n")
