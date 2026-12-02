@@ -14,7 +14,7 @@ from mi.datasets.prices import parse_amounts
 from mi.datasets.specs import extract_page
 from mi.extract import VehicleRecord
 
-EXTRACTOR_VERSION = "2026-12-03.1"   # bump when detection logic changes: stored pages are then re-read once on the next run
+EXTRACTOR_VERSION = "2026-12-03.2"   # bump when detection logic changes: stored pages are then re-read once on the next run
 MIN_SPEC_KINDS = 3
 PRICE_RANGE = (1_000_000, 150_000_000)
 NUMERIC_KINDS = {"engine_displacement_cc", "engine_displacement_l", "power_kw", "power_hp", "torque_nm", "battery_kwh", "range_km",
@@ -103,6 +103,12 @@ def clean_model_name(title: str, brand: str | None):
         return None
     low_name = re.sub(r"[-_]+", " ", name.lower())
     if low_name in GENERIC_TITLES or low_name in SUBPAGES or _norm(name) == _norm(brand or "") or re.search(r"\bcertified pre[- ]?owned\b|\bcpo\b", low_name):
+        return None
+    # a title that is only a brand / sub-brand ("Deepal" on every deepal.lk model page under brand Changan) names no model:
+    # return None so the URL slug (/models/s07/) is used, otherwise all those pages collapse into one record
+    if any(_norm(name) == _norm(alias) for alias, _canon in _ALIASES):
+        return None
+    if name.endswith("."):                                                     # a sentence ("Multifunction sports steering wheel."), not a model
         return None
     return name.title() if name.isupper() and len(name) > 4 and name.replace(" ", "").isalpha() else name   # "YARIS CROSS" yes, "E6 EV" no
 

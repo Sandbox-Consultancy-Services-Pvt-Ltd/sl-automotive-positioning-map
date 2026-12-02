@@ -50,6 +50,20 @@ def test_name_from_url_for_generic_titles():
     assert name_from_url("https://www.mazdalanka.lk/cx5-detail.html") == "CX5"
     assert name_from_url("https://euromotors.lk/jetour-t1.html") == "Jetour T1"
     assert name_from_url("https://x.lk/") is None
+    assert name_from_url("https://cars.tatamotors.lk/ice/curvv/features.php") == "Curvv"                 # sub-page folds into its model
+
+
+def test_brand_only_or_sentence_titles_fall_back_to_the_url_slug():
+    # deepal.lk titles every model page just "Deepal" (brand Changan): each page must keep its own model from the slug
+    for slug_, want in (("s07", "S07"), ("s05", "S05"), ("l07", "L07"), ("e07", "E07"), ("lumin", "Lumin")):
+        rec, _ = auto("Deepal", SPEC_TEXT, url=f"https://deepal.lk/models/{slug_}/", brand="Changan")
+        assert rec.model == want
+    # a feature caption picked up as the title is a sentence, not a model
+    assert clean_model_name("Multifunction sports steering wheel.", "Mercedes-Benz") is None
+    rec, _ = auto("Multifunction sports steering wheel.", SPEC_TEXT, url="https://www.mercedes-benz.lk/new-models/c-class/", brand="Mercedes-Benz")
+    assert rec.model == "C Class"
+    assert clean_model_name("Lexus", "Toyota") is None                                                  # another brand's name only
+    assert clean_model_name("Deepal S07", "Changan") == "Deepal S07"                                    # brand word + model is still a model
 
 
 # ---------------- accept / reject
