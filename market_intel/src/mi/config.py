@@ -39,8 +39,8 @@ DEFAULTS = {
 
 
 ROOT = Path(__file__).resolve().parents[2]            # market_intel/
-REGISTRY_PATH = ROOT / "sources.yaml"
-PROFILE_DIR = ROOT / "config" / "sources"
+REGISTRY_PATH = ROOT / "registry" / "distributors.yaml"
+PROFILE_DIR = ROOT / "registry" / "profiles"
 KINDS = ("official_company", "distributor", "manufacturer", "marketplace", "news")
 EXTRACTORS = ("vehicle",)                              # names accepted in a registry entry's `extract:`
 _ID = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
@@ -96,7 +96,7 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
     for k in ("country", "group"):                          # optional master data, shown in sources.csv
         cfg[k] = str(entry[k]) if entry.get(k) else cfg.get(k, "")
     cfg["brands"] = [str(b) for b in (entry.get("brands") or [])]
-    wanted = entry.get("extract")                         # None = not stated in sources.yaml
+    wanted = entry.get("extract")                         # None = not stated in registry/distributors.yaml
     if prof:
         cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (wanted or [])}}
     else:   # auto mode: every page is examined and becomes a vehicle record only if it really is a vehicle page. `extract: []` turns it off.
@@ -134,7 +134,7 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
 
 
 def load_registry(path=None, profile_dir=PROFILE_DIR) -> list:
-    """All sources in sources.yaml as merged cfg dicts; raises RegistryError with a precise message on bad input."""
+    """All sources in registry/distributors.yaml as merged cfg dicts; raises RegistryError with a precise message on bad input."""
     path = Path(path or REGISTRY_PATH)
     if not path.exists():
         raise RegistryError(f"registry {path} not found")

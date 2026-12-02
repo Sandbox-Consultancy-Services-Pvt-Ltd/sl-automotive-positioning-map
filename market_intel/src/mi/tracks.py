@@ -3,7 +3,7 @@
     distributors   local dealers / importers / brand sites in Sri Lanka   (the original pipeline)
     manufacturers  the global makers behind the brands
 
-Each track has its own registry (sources.yaml / manufacturers.yaml), inbox, SQLite database (+ downloaded PDFs next to it) and
+Each track has its own registry (registry/distributors.yaml / registry/manufacturers.yaml), inbox, SQLite database (+ downloaded PDFs next to it) and
 tracked output folder, so their data can never mix. Every command takes `--track <name>` (default: distributors)."""
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,9 +25,9 @@ class Track:
 
 
 TRACKS = {
-    "distributors": Track("distributors", "Distributors / dealers (Sri Lanka)", "sources.yaml", "inbox.txt", "data/mi.sqlite",
+    "distributors": Track("distributors", "Distributors / dealers (Sri Lanka)", "registry/distributors.yaml", "registry/inbox_distributors.txt", "data/mi.sqlite",
                           "datasets/distributors", "official_company", True, False),
-    "manufacturers": Track("manufacturers", "Manufacturers (global)", "manufacturers.yaml", "inbox_manufacturers.txt",
+    "manufacturers": Track("manufacturers", "Manufacturers (global)", "registry/manufacturers.yaml", "registry/inbox_manufacturers.txt",
                            "data/manufacturers/mi.sqlite", "datasets/manufacturers", "manufacturer", False, True),
 }
 DEFAULT = "distributors"

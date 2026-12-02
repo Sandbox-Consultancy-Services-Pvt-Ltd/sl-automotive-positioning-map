@@ -234,7 +234,7 @@ def add_cmd(a):
         if url is None:
             return 3
     sid = registry.add_source(url, name=a.name or (a.target if a.target != url else None), kind=a.kind)
-    print(f"added source '{sid}' ({url}) to sources.yaml")
+    print(f"added source '{sid}' ({url}) to registry/distributors.yaml")
     print(f"next: python -m mi probe --source {sid}   then   python -m mi run --source {sid}")
     return 0
 
@@ -291,7 +291,7 @@ def _main(argv=None):
     ap.add_argument("--track", default=tracks.DEFAULT, help="which pipeline: " + " | ".join(tracks.TRACKS) + " (each has its own list, database and datasets folder)")
     ap.add_argument("--kind", default=None, help="add: official_company|distributor|manufacturer|marketplace|news (default: the track's kind)")
     ap.add_argument("--inbox", default=None, help="go: the list of websites/names to collect from (default: the track's inbox)")
-    ap.add_argument("--all", action="store_true", help="run: every enabled source in sources.yaml")
+    ap.add_argument("--all", action="store_true", help="run: every enabled source in registry/distributors.yaml")
     ap.add_argument("--dry-run", action="store_true", help="run: probe only, collect nothing")
     ap.add_argument("--limit", type=int, metavar="N", help="run/go: TEST MODE, process at most N pages and N files per source")
     ap.add_argument("--fresh", action="store_true", help="run/go: ignore earlier progress and start every source from the beginning")
@@ -301,7 +301,7 @@ def _main(argv=None):
     ap.add_argument("-q", "--quiet", action="store_true", help="run: warnings + final line only")
     ap.add_argument("-v", "--verbose", action="store_true", help="run: also print every URL outcome")
     ap.add_argument("--yes", type=int, metavar="N", help="add <name>: accept candidate N without prompting")
-    ap.add_argument("--source", default=None, help="registry id from sources.yaml (default: the only enabled source)")
+    ap.add_argument("--source", default=None, help="registry id from registry/distributors.yaml (default: the only enabled source)")
     ap.add_argument("--db", default=None, help="database file (default: the track's)")
     ap.add_argument("--out", default=None, help="publish/check/fetch-files: tracked datasets folder (default: the track's)")
     ap.add_argument("--with-text", action="store_true", help="publish: also write page_text.jsonl (~0.4 MB, off by default)")

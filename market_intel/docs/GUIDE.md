@@ -4,7 +4,7 @@ Collects data from company websites, cleans and de-duplicates it, and publishes 
 **You edit one list, run one command, and use the files in `datasets/`.** Distributors (local dealers) and manufacturers (global makers) are two separate tracks, section 2b.
 
 ```
-inbox.txt  --(python -m mi go)-->  collect -> extract -> dedupe -> clean/QA -> publish  -->  datasets/*.csv  (committed to git)
+registry/inbox_distributors.txt  --(python -m mi go)-->  collect -> extract -> dedupe -> clean/QA -> publish  -->  datasets/*.csv  (committed to git)
 ```
 
 ## 1. One-time setup (about 2 minutes)
@@ -40,12 +40,12 @@ itself, so copy the working key into `.env`. Quick free check: see the one-liner
 
 | Step | What to do |
 |---|---|
-| 1 | Add what you found to **`inbox.txt`**, one per line (see below). |
+| 1 | Add what you found to **`registry/inbox_distributors.txt`**, one per line (see below). |
 | 2 | `python -m mi go` |
 | 3 | Read the terminal report. Fix anything marked `!` or `?`. |
-| 4 | `git add market_intel/datasets market_intel/inbox.txt market_intel/sources.yaml` (and `inbox_manufacturers.txt`, `manufacturers.yaml` if you used that track) then commit and push. |
+| 4 | `git add market_intel/datasets market_intel/registry/inbox_distributors.txt market_intel/registry/distributors.yaml` (and `registry/inbox_manufacturers.txt`, `registry/manufacturers.yaml` if you used that track) then commit and push. |
 
-### What goes in `inbox.txt`
+### What goes in `registry/inbox_distributors.txt`
 ```
 https://www.tata.lk/                      # a website
 tata.lk                                   # a bare domain works too
@@ -63,7 +63,7 @@ stages without a count, coloured stage lines and a closing summary panel. The ba
 When output is piped to a file or CI, or you pass `--plain`, the same information is printed as plain text. The ETA is an estimate: unchanged
 pages are skipped instantly while new pages take about 1.5 s each, so it can jump.
 ```
-INBOX inbox.txt: 16 line(s) -> 7 unique entries  (4 duplicate(s) ignored)
+INBOX registry/inbox_distributors.txt: 16 line(s) -> 7 unique entries  (4 duplicate(s) ignored)
   + new source  tata_lk   https://www.tata.lk/
   ? needs a URL: 'Unknown Co' (...)
 === tata_lk  Tata  (baseline) ===
@@ -82,7 +82,7 @@ The six stages run **for each company in turn**, and each company is cleaned and
 | `! N of M fetches failed` | Site blocked or timed out | Re-run later. Failed fetches never overwrite good data. |
 | `! N PDF(s) have no text layer` | Scanned PDFs, nothing extracted | Known limit (no OCR). |
 | `! N spec conflict(s)` | Sources disagree | Filter `vehicle_specs_resolved.csv` by `status=conflict`. |
-| `? needs a URL` | A name could not be matched to a site | Put its website in `inbox.txt`. |
+| `? needs a URL` | A name could not be matched to a site | Put its website in `registry/inbox_distributors.txt`. |
 | `not available: rss, wp_rest` | The site has no feed or WordPress API | Normal, not an error. |
 
 ## 2b. Two tracks: distributors and manufacturers (separate lists, databases and data)
@@ -91,8 +91,8 @@ The pipeline runs as two independent **tracks**. They never share a list, a data
 | | **distributors** (default) | **manufacturers** |
 |---|---|---|
 | Who | Local dealers, importers and brand sites in Sri Lanka | The global makers behind the brands (Toyota Motor, BYD, Kia Corporation ...) |
-| Your list | `inbox.txt` | `inbox_manufacturers.txt` |
-| Registry | `sources.yaml` | `manufacturers.yaml` |
+| Your list | `registry/inbox_distributors.txt` | `registry/inbox_manufacturers.txt` |
+| Registry | `registry/distributors.yaml` | `registry/manufacturers.yaml` |
 | Database + PDFs (git-ignored) | `data/mi.sqlite`, `data/files/` | `data/manufacturers/mi.sqlite`, `data/manufacturers/files/` |
 | Published data (in git) | `datasets/distributors/sources/<id>/` | `datasets/manufacturers/sources/<id>/` |
 | Run it | `python -m mi go` | `python -m mi go --track manufacturers` |
@@ -104,17 +104,17 @@ Every command takes `--track <name>` (default `distributors`): `sources`, `statu
 - **A deep link means "crawl below this path".** `https://global.toyota/en/` crawls only `/en/`, never the other languages or the rest of the site.
   A site root (`https://www.byd.com/`) crawls the whole site by following navigation (3 levels) and Tavily mapping; no giant sitemap downloads.
 - **Page budget: 300 pages per source per run**, new and shallow pages first; the rest is picked up on the next runs (the report says `deferred by crawl budget N`).
-  Change it with `max_pages:` in `manufacturers.yaml`.
+  Change it with `max_pages:` in `registry/manufacturers.yaml`.
 - **Name lookup is global** (no Sri Lanka check): `Toyota Motor Corporation` is accepted when the found domain contains a word of the name.
 - **What you get:** pages, PDFs (annual / sustainability / investor reports are typed `report`, brochures `brochure`), and vehicles, specs and prices wherever a page or
   brochure states them (same automatic detection as for distributors, section 4b). Corporate sites often have few model pages: look at `combined/sources.csv` first.
-- Optional master data in `manufacturers.yaml` (`country`, `group`, `brands`) shows up in `sources.csv`, which also lists what was actually found per source.
+- Optional master data in `registry/manufacturers.yaml` (`country`, `group`, `brands`) shows up in `sources.csv`, which also lists what was actually found per source.
 
 **Where everything lives**
 ```
 market_intel/
-  inbox.txt                 inbox_manufacturers.txt        <- you edit these (committed; two people appending never conflict)
-  sources.yaml              manufacturers.yaml             <- registries (committed; `add`/`go` edit them)
+  registry/inbox_distributors.txt                 registry/inbox_manufacturers.txt        <- you edit these (committed; two people appending never conflict)
+  registry/distributors.yaml              registry/manufacturers.yaml             <- registries (committed; `add`/`go` edit them)
   data/                     (git-ignored: databases + downloaded PDFs, one folder per track)
   datasets/
     README.md               column dictionary (committed)
@@ -130,16 +130,16 @@ has to merge them: **no conflicts, no lost data**. The all-sources view is rebui
 
 ## 3. Command reference
 Always `python -m mi <command> [target] [options]`, from the `market_intel` folder with `PYTHONPATH=src` set.
-`--source <id>` picks a source from `sources.yaml`; if exactly one source is enabled it is the default, otherwise it is required
+`--source <id>` picks a source from `registry/distributors.yaml`; if exactly one source is enabled it is the default, otherwise it is required
 (except for `go`, `run --all`, `schedule`, `fetch-files`, `publish`, `check`, which work on all sources).
 
 ### 3.1 Run the pipeline
 | Command | What it does |
 |---|---|
-| `python -m mi go` | **The one-command pipeline.** Reads `inbox.txt` -> registers new sites -> collects from every enabled source -> extract -> dedupe -> clean/QA -> publish `datasets/`. |
+| `python -m mi go` | **The one-command pipeline.** Reads `registry/inbox_distributors.txt` -> registers new sites -> collects from every enabled source -> extract -> dedupe -> clean/QA -> publish `datasets/`. |
 | `python -m mi go --dry-run` | Reads the inbox and registers new entries, then only *probes* each source. Collects and publishes nothing. |
-| `python -m mi go --inbox other.txt` | Use another list file instead of `inbox.txt`. |
-| `python -m mi run --all` | Same pipeline as `go`, without reading the inbox (uses `sources.yaml` as it is). |
+| `python -m mi go --inbox other.txt` | Use another list file instead of `registry/inbox_distributors.txt`. |
+| `python -m mi run --all` | Same pipeline as `go`, without reading the inbox (uses `registry/distributors.yaml` as it is). |
 | `python -m mi run --source <id>` | Full pipeline for one source. Picks `baseline` the first time, `monitor` afterwards. |
 | `python -m mi run --source <id> --dry-run` | Probe only (see `probe`). |
 | `python -m mi schedule` | Repeats the full pipeline for all enabled sources every `interval_min` minutes (default 180), quietly. Ctrl+C to stop. `--source <id>` limits it to one source. |
@@ -158,7 +158,7 @@ Output options for `go` and `run`: `--plain` (no colours/bars/spinners), `-q` (w
 ### 3.3 Add or manage places
 | Command | What it does |
 |---|---|
-| `python -m mi add https://site.lk/` | Add a website to `sources.yaml`. |
+| `python -m mi add https://site.lk/` | Add a website to `registry/distributors.yaml`. |
 | `python -m mi add "Company Name"` | Look the name up with Tavily (1 credit), list candidates, save one after you confirm. Without a terminal prompt use `--yes N` (candidate number). Needs `TAVILY_API_KEY`. |
 | `python -m mi add <url> --name "Display Name" --kind distributor` | Add with an explicit name; `--kind` is `official_company` (default), `distributor`, `marketplace` or `news`. |
 | `python -m mi add-url <url> --source <id>` | Add one page or PDF to an existing source (also approves that domain for fetching). |
@@ -182,7 +182,7 @@ Output options for `go` and `run`: `--plain` (no colours/bars/spinners), `-q` (w
 ### 3.5 Options (all commands)
 | Option | Meaning | Default |
 |---|---|---|
-| `--source <id>` | Which source (id from `sources.yaml`) | the only enabled source |
+| `--source <id>` | Which source (id from `registry/distributors.yaml`) | the only enabled source |
 | `--all` | `run`: every enabled source | off |
 | `--dry-run` | `run` / `go`: probe only, collect nothing | off |
 | `--plain` | `run` / `go`: plain text, no colours, bars or spinners | off (pretty on a terminal) |
@@ -190,7 +190,7 @@ Output options for `go` and `run`: `--plain` (no colours/bars/spinners), `-q` (w
 | `-v`, `--verbose` | `run` / `go`: print every URL outcome | off |
 | `--with-text` | `run` / `go` / `publish`: also write `page_text.jsonl` | off |
 | `--limit <N>` | `run` / `go`: **test mode**, process at most N pages and N files per source (discovery still runs fully). Combine with `--db <tmp>/db.sqlite --out <tmp>/ds` to test without touching real data. | off |
-| `--inbox <file>` | `go`: list file to read | `inbox.txt` |
+| `--inbox <file>` | `go`: list file to read | `registry/inbox_distributors.txt` |
 | `--name <text>` | `add`: display name | derived from the domain |
 | `--kind <kind>` | `add` / `go`: `official_company`, `distributor`, `marketplace`, `news` | `official_company` |
 | `--yes <N>` | `add "Name"`: accept search candidate N without prompting | ask |
@@ -210,9 +210,9 @@ python -m pytest tests -q                       # sanity check (offline)
 python -m mi sources                            # what we collect from
 python -m mi go --dry-run                       # look first: nothing is collected
 
-# Normal day: add finds to inbox.txt, then
+# Normal day: add finds to registry/inbox_distributors.txt, then
 python -m mi go
-git add datasets inbox.txt sources.yaml; git commit -m "Update collected data"; git push sandbox <branch>
+git add datasets registry/inbox_distributors.txt registry/distributors.yaml; git commit -m "Update collected data"; git push sandbox <branch>
 
 # Add a single site quickly, without the inbox
 python -m mi add https://www.example.lk/
@@ -277,7 +277,7 @@ No per-site setup is needed. For every page a source collects, the pipeline deci
   (`/product/x`, `/vehicle/x`, `/models/x` ...) and it states at least one spec or links a brochure, **or** it links a brochure whose file name carries the model
   name (`Kia-EV5.pdf` for "EV5"). Dealer pages are mostly marketing text, so the brochure PDF is often the real source of specs.
 - **Never accepted:** home pages, index pages, services, blog/news posts (by page type or URL), headlines, and pages where the brand cannot be identified.
-- **Brand** comes from `sources.yaml`, else the page title, the URL, or the domain (`mazdalanka.lk` is Mazda). If it cannot be determined the page is skipped.
+- **Brand** comes from `registry/distributors.yaml`, else the page title, the URL, or the domain (`mazdalanka.lk` is Mazda). If it cannot be determined the page is skipped.
 - **Model name** is cleaned from the title (`KIA Carnival 1.6L TURBO HYBRID` becomes `Carnival`); a generic title falls back to the URL (`/models/macan/` is `Macan`).
 - **Price** only if the page states one between Rs 1 M and 150 M; with several, the lowest is used and `price_note` says so. Nothing is ever estimated.
 - **Specs** are read from the brochure PDFs and carry the PDF, page number and the sentence they came from. A brochure is matched to a model when the vehicle page
@@ -287,7 +287,7 @@ No per-site setup is needed. For every page a source collects, the pipeline deci
 - **Known limits:** scanned PDFs without a text layer give no specs (no OCR); a brochure covering many variants yields several values per spec (`conflict` /
   `resolved` rows); variant pages of one model (Atto 1 Dynamic / Premium) get separate keys.
 
-- **A distributor that sells one brand but never says so on its pages** (Sathosa Motors sells Isuzu): set `brand: Isuzu` on the source in `sources.yaml` **before its first run**;
+- **A distributor that sells one brand but never says so on its pages** (Sathosa Motors sells Isuzu): set `brand: Isuzu` on the source in `registry/distributors.yaml` **before its first run**;
   without it those pages are skipped rather than guessed. Pages that name the brand (title, URL or domain) need nothing.
 - **Improvements reach data you already collected.** The extractor has a version; when it changes, each source's stored pages are re-read **once** on the next run
   (one request per page, even if the page itself did not change), so a teammate's older database fills in without any manual step. Test runs (`--limit`) and
@@ -298,7 +298,7 @@ No per-site setup is needed. For every page a source collects, the pipeline deci
 ## 5. What is and isn't in git
 | In git (share) | Local only (git-ignored) |
 |---|---|
-| `inbox*.txt`, `sources.yaml`, `manufacturers.yaml`, `datasets/`, all code and tests | `data/` (raw SQLite databases and PDFs, one folder per track), `.env`, `exports/` |
+| `inbox*.txt`, `registry/distributors.yaml`, `registry/manufacturers.yaml`, `datasets/`, all code and tests | `data/` (raw SQLite databases and PDFs, one folder per track), `.env`, `exports/` |
 
 A teammate who pulls gets the cleaned data immediately. The raw DB and PDFs are regenerable: `go` rebuilds the DB, `fetch-files` restores PDFs.
 
@@ -309,15 +309,15 @@ conflict on data, and nobody can overwrite anybody else's source.
 **Routine (every time):**
 1. `git pull` (or `git fetch` + merge; never resolve data files by hand).
 2. `python -m mi combine`: rebuild the all-sources view from what you just pulled (no database needed).
-3. Add your finds to `inbox.txt`, run `python -m mi go`.
-4. `git add market_intel/datasets market_intel/inbox.txt market_intel/sources.yaml`, commit, push.
+3. Add your finds to `registry/inbox_distributors.txt`, run `python -m mi go`.
+4. `git add market_intel/datasets market_intel/registry/inbox_distributors.txt market_intel/registry/distributors.yaml`, commit, push.
 
 **The rules that make it safe**
 - **One collector per source.** The only way to get a data conflict is two people publishing the *same* source from different databases. Agree who owns which
-  source (e.g. split `inbox.txt` by brand); the other person just pulls.
+  source (e.g. split `registry/inbox_distributors.txt` by brand); the other person just pulls.
 - **You only write the sources you collected successfully on your machine.** A source you only partly collected (interrupted, failed) never overwrites the committed one.
   The PUBLISH line says what happened: `wrote 2 source folder(s) (kia_lk, honda_lk) | ... | 31 other source folder(s) left exactly as committed`.
-- **`inbox*.txt`, `sources.yaml`, `manufacturers.yaml` merge automatically** (`merge=union` in `.gitattributes`): two people adding different lines keep both. If both
+- **`inbox*.txt`, `registry/distributors.yaml`, `registry/manufacturers.yaml` merge automatically** (`merge=union` in `.gitattributes`): two people adding different lines keep both. If both
   register the same site the entry appears twice and the tool merges it silently.
 - **Generated files are never committed** (`combined/`, `CATALOG.md` are git-ignored), because they would change on every publish and conflict.
 - **A big drop is flagged:** if one of your source files loses more than half of its rows you get a `! ... shrank from N to M rows` warning. Don't commit until you know why.
@@ -329,9 +329,9 @@ conflict on data, and nobody can overwrite anybody else's source.
 
 ## 6. Rules and limits
 - **Be polite.** One request every 1.5 s per site, robots.txt respected, only allowed domains, private/local addresses blocked. Don't weaken these.
-- **`name` in `sources.yaml` is the database key**: it must be unique and renaming a source starts a fresh baseline.
+- **`name` in `registry/distributors.yaml` is the database key**: it must be unique and renaming a source starts a fresh baseline.
 - **Auto mode doesn't follow links.** A site with no sitemap, feed or WordPress API yields only the URLs you list; add its key pages.
-- **Vehicle detection is automatic but conservative** (section 4b). Switch it off for a source with `extract: []` in `sources.yaml`. Toyota keeps its hand-tuned profile in `config/sources/toyota_lk.yaml`.
+- **Vehicle detection is automatic but conservative** (section 4b). Switch it off for a source with `extract: []` in `registry/distributors.yaml`. Toyota keeps its hand-tuned profile in `config/sources/toyota_lk.yaml`.
 - Don't hand-edit `datasets/*.csv`; regenerate with `go` (or `python -m mi publish`). Run `check` if unsure.
 - Before pushing code changes: `python -m pytest tests -q` must pass. Tests never use real API keys or the network.
 - Chatbot/RAG is out of scope; the collector's job is accurate, complete, clean data.
@@ -342,7 +342,7 @@ conflict on data, and nobody can overwrite anybody else's source.
 | `ModuleNotFoundError: mi` | Set `PYTHONPATH=src` in this terminal (see setup). |
 | `ModuleNotFoundError: rich` / `fitz` / ... | `pip install -r requirements.txt`. Without `rich` the output simply falls back to plain text. |
 | `error: pass --source <id>` | More than one source is enabled: use `--source <id>`, or use `go` / `run --all`. |
-| `add "Name"` shows candidates but saves nothing | Not an interactive terminal: add `--yes 1` (candidate number), or put the website in `inbox.txt`. |
+| `add "Name"` shows candidates but saves nothing | Not an interactive terminal: add `--yes 1` (candidate number), or put the website in `registry/inbox_distributors.txt`. |
 | `needs TAVILY_API_KEY` | Add the key to `.env`, or use the website URL instead of a name. |
 | `skipped: another run is active` | A previous run is still going; a crashed run's lock frees itself after 2 hours. |
 | `check` reports a mismatch | Someone edited `datasets/` by hand: re-run `python -m mi go`. |
@@ -358,6 +358,6 @@ conflict on data, and nobody can overwrite anybody else's source.
 listed in the inbox to 524 discovered URLs.
 
 ## 8. Where the code is
-`src/mi/`: `cli.py` (commands) · `inbox.py` (inbox parsing) · `registry.py` + `config.py` (sources.yaml) · `runner.py` + `summary.py` (pipeline + report) ·
+`src/mi/`: `cli.py` (commands) · `inbox.py` (inbox parsing) · `registry.py` + `config.py` (registry/distributors.yaml) · `runner.py` + `summary.py` (pipeline + report) ·
 `pipeline.py`, `discover.py`, `http.py`, `safety.py` (crawling) · `datasets/publish.py`, `qa.py`, `restore.py` (cleaning + output) · `probe.py`.
 Add a new source type of structured data in `extract.py`; tune one site in `config/sources/<profile>.yaml`. More detail: [`README.md`](README.md).
