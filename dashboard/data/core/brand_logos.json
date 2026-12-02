@@ -1,0 +1,510 @@
+{
+ "logoMap": [
+  {
+   "match": "Toyota",
+   "slug": "toyota",
+   "color": "EB0A1E",
+   "code": "TY"
+  },
+  {
+   "match": "BYD",
+   "svgKey": "byd",
+   "code": "BYD"
+  },
+  {
+   "match": "John Keells",
+   "svgKey": "byd",
+   "code": "BYD"
+  },
+  {
+   "match": "United Motors",
+   "slug": "mitsubishi",
+   "color": "E60012",
+   "code": "MIT"
+  },
+  {
+   "match": "Mitsubishi",
+   "slug": "mitsubishi",
+   "color": "E60012",
+   "code": "MIT"
+  },
+  {
+   "match": "DIMO",
+   "svgKey": "mercedes",
+   "code": "MB"
+  },
+  {
+   "match": "Mercedes",
+   "svgKey": "mercedes",
+   "code": "MB"
+  },
+  {
+   "match": "AMW",
+   "slug": "suzuki",
+   "color": "003145",
+   "code": "SZK"
+  },
+  {
+   "match": "Associated Motorways",
+   "slug": "suzuki",
+   "color": "003145",
+   "code": "SZK"
+  },
+  {
+   "match": "Suzuki",
+   "slug": "suzuki",
+   "color": "003145",
+   "code": "SZK"
+  },
+  {
+   "match": "Kia",
+   "slug": "kia",
+   "color": "05141F",
+   "code": "KIA"
+  },
+  {
+   "match": "Hyundai",
+   "slug": "hyundai",
+   "color": "002C5F",
+   "code": "HYU"
+  },
+  {
+   "match": "Abans",
+   "slug": "hyundai",
+   "color": "002C5F",
+   "code": "HYU"
+  },
+  {
+   "match": "Mels",
+   "slug": "bmw",
+   "color": "0066B1",
+   "code": "BMW"
+  },
+  {
+   "match": "BMW",
+   "slug": "bmw",
+   "color": "0066B1",
+   "code": "BMW"
+  },
+  {
+   "match": "Continental",
+   "slug": "volkswagen",
+   "color": "001E50",
+   "code": "VW"
+  },
+  {
+   "match": "Volkswagen",
+   "slug": "volkswagen",
+   "color": "001E50",
+   "code": "VW"
+  },
+  {
+   "match": "Stafford",
+   "slug": "honda",
+   "color": "CC0000",
+   "code": "HND"
+  },
+  {
+   "match": "Honda",
+   "slug": "honda",
+   "color": "CC0000",
+   "code": "HND"
+  },
+  {
+   "match": "Eurocars",
+   "slug": "porsche",
+   "color": "B12B28",
+   "code": "POR"
+  },
+  {
+   "match": "Porsche",
+   "slug": "porsche",
+   "color": "B12B28",
+   "code": "POR"
+  },
+  {
+   "match": "Carmart",
+   "slug": "peugeot",
+   "color": "000000",
+   "code": "PEU"
+  },
+  {
+   "match": "Colonial",
+   "slug": "mazda",
+   "color": "101010",
+   "code": "MZD"
+  },
+  {
+   "match": "Access",
+   "svgKey": "landrover",
+   "code": "JLR"
+  },
+  {
+   "match": "Land Rover",
+   "svgKey": "landrover",
+   "code": "JLR"
+  },
+  {
+   "match": "Micro",
+   "slug": "mg",
+   "color": "C8102E",
+   "code": "MG"
+  },
+  {
+   "match": "Tata",
+   "slug": "tata",
+   "color": "486AAE",
+   "code": "TAT"
+  },
+  {
+   "match": "Prestige",
+   "slug": "mini",
+   "color": "000000",
+   "code": "MINI"
+  },
+  {
+   "match": "Nissan",
+   "slug": "nissan",
+   "color": "C3002F",
+   "code": "NIS"
+  },
+  {
+   "match": "Euro Motors",
+   "slug": "",
+   "color": "086288",
+   "code": "JTR"
+  },
+  {
+   "match": "Hayleys",
+   "slug": "",
+   "color": "047857",
+   "code": "JCO"
+  },
+  {
+   "match": "David Pieris",
+   "slug": "",
+   "color": "086288",
+   "code": "GWM"
+  },
+  {
+   "match": "Lanka Ashok",
+   "slug": "",
+   "color": "035388",
+   "code": "LAL"
+  },
+  {
+   "match": "DPMC",
+   "slug": "",
+   "color": "086288",
+   "code": "DPM"
+  },
+  {
+   "match": "ChargeNET",
+   "slug": "",
+   "color": "0284C7",
+   "code": "CN"
+  },
+  {
+   "match": "Evolution",
+   "slug": "",
+   "color": "0E7490",
+   "code": "EVO"
+  },
+  {
+   "match": "Browns",
+   "slug": "",
+   "color": "086288",
+   "code": "BAW"
+  }
+ ],
+ "showcaseBrands": [
+  {
+   "brand": "BYD",
+   "dist": "John Keells CG Auto",
+   "search": "John Keells",
+   "svgKey": "byd",
+   "code": "BYD"
+  },
+  {
+   "brand": "Toyota",
+   "dist": "Toyota Lanka",
+   "search": "Toyota",
+   "slug": "toyota",
+   "color": "EB0A1E",
+   "code": "TY"
+  },
+  {
+   "brand": "Mitsubishi",
+   "dist": "United Motors (UNIMO)",
+   "search": "United Motors",
+   "slug": "mitsubishi",
+   "color": "E60012",
+   "code": "MIT"
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "dist": "DIMO PLC",
+   "search": "DIMO",
+   "svgKey": "mercedes",
+   "code": "MB"
+  },
+  {
+   "brand": "Suzuki",
+   "dist": "AMW",
+   "search": "AMW",
+   "slug": "suzuki",
+   "color": "003145",
+   "code": "SZK"
+  },
+  {
+   "brand": "Kia",
+   "dist": "Kia Motors Lanka",
+   "search": "Kia",
+   "slug": "kia",
+   "color": "05141F",
+   "code": "KIA"
+  },
+  {
+   "brand": "BMW",
+   "dist": "Mels Automobiles",
+   "search": "Mels",
+   "slug": "bmw",
+   "color": "0066B1",
+   "code": "BMW"
+  },
+  {
+   "brand": "Hyundai",
+   "dist": "Abans Auto",
+   "search": "Abans",
+   "slug": "hyundai",
+   "color": "002C5F",
+   "code": "HYU"
+  },
+  {
+   "brand": "Porsche",
+   "dist": "Eurocars Colombo",
+   "search": "Eurocars",
+   "slug": "porsche",
+   "color": "B12B28",
+   "code": "POR"
+  },
+  {
+   "brand": "Volkswagen",
+   "dist": "Continental Cars",
+   "search": "Continental",
+   "slug": "volkswagen",
+   "color": "001E50",
+   "code": "VW"
+  },
+  {
+   "brand": "Honda",
+   "dist": "Stafford Motor Co.",
+   "search": "Stafford",
+   "slug": "honda",
+   "color": "CC0000",
+   "code": "HND"
+  },
+  {
+   "brand": "Land Rover",
+   "dist": "Access Motors",
+   "search": "Access",
+   "svgKey": "landrover",
+   "code": "JLR"
+  },
+  {
+   "brand": "Peugeot",
+   "dist": "Carmart Ltd",
+   "search": "Carmart",
+   "slug": "peugeot",
+   "color": "000000",
+   "code": "PEU"
+  },
+  {
+   "brand": "Mazda",
+   "dist": "Colonial Motors",
+   "search": "Colonial",
+   "slug": "mazda",
+   "color": "101010",
+   "code": "MZD"
+  }
+ ],
+ "brandLogo": {
+  "Toyota": {
+   "slug": "toyota",
+   "color": "EB0A1E"
+  },
+  "Lexus": {
+   "svgKey": "lexus"
+  },
+  "Hino": {
+   "svgKey": "hino"
+  },
+  "Mercedes-Benz": {
+   "svgKey": "mercedes"
+  },
+  "Tata": {
+   "slug": "tata",
+   "color": "486AAE"
+  },
+  "Jetour": {
+   "svgKey": "jetour"
+  },
+  "Dongfeng": {
+   "svgKey": "dongfeng"
+  },
+  "JAC": {
+   "svgKey": "jac"
+  },
+  "GWM": {
+   "svgKey": "gwm"
+  },
+  "BAIC": {
+   "svgKey": "baic"
+  },
+  "Proton": {
+   "slug": "proton",
+   "color": "0F2A5F"
+  },
+  "Hyundai": {
+   "slug": "hyundai",
+   "color": "002C5F"
+  },
+  "Peugeot": {
+   "slug": "peugeot",
+   "color": "000000"
+  },
+  "Leapmotor": {
+   "svgKey": "leapmotor"
+  },
+  "Mazda": {
+   "slug": "mazda",
+   "color": "101010"
+  },
+  "BMW": {
+   "slug": "bmw",
+   "color": "0066B1"
+  },
+  "Volkswagen": {
+   "slug": "volkswagen",
+   "color": "001E50"
+  },
+  "BYD": {
+   "svgKey": "byd"
+  },
+  "DENZA": {
+   "svgKey": "denza"
+  },
+  "Suzuki": {
+   "slug": "suzuki",
+   "color": "E30613"
+  },
+  "Nissan": {
+   "slug": "nissan",
+   "color": "C3002F"
+  },
+  "Renault": {
+   "slug": "renault",
+   "color": "000000"
+  },
+  "Deepal": {
+   "svgKey": "deepal"
+  },
+  "NEVO": {
+   "svgKey": "nevo"
+  },
+  "Mahindra": {
+   "slug": "mahindra",
+   "color": "DD052B"
+  },
+  "Isuzu": {
+   "svgKey": "isuzu"
+  },
+  "Honda": {
+   "slug": "honda",
+   "color": "CC0000"
+  },
+  "Land Rover": {
+   "svgKey": "landrover"
+  },
+  "Range Rover": {
+   "svgKey": "rangerover"
+  },
+  "Jaguar": {
+   "svgKey": "jaguar"
+  },
+  "MINI": {
+   "slug": "mini",
+   "color": "000000"
+  },
+  "XPeng": {
+   "svgKey": "xpeng"
+  },
+  "Avatr": {
+   "svgKey": "avatr"
+  },
+  "IM Motors": {
+   "svgKey": "immotors"
+  },
+  "Riddara": {
+   "svgKey": "riddara"
+  },
+  "JMEV": {
+   "svgKey": "jmev"
+  },
+  "Mitsubishi": {
+   "slug": "mitsubishi",
+   "color": "E60012"
+  },
+  "Perodua": {
+   "svgKey": "perodua"
+  },
+  "OMODA": {
+   "svgKey": "omoda"
+  },
+  "JAECOO": {
+   "svgKey": "jaecoo"
+  },
+  "Kaiyi": {
+   "svgKey": "kaiyi"
+  },
+  "Kia": {
+   "slug": "kia",
+   "color": "05141F"
+  },
+  "MG": {
+   "slug": "mg",
+   "color": "C8102E"
+  },
+  "Chery": {
+   "svgKey": "chery"
+  },
+  "KGM": {
+   "svgKey": "kgm"
+  },
+  "Higer": {
+   "svgKey": "higer"
+  },
+  "Ashok Leyland": {
+   "svgKey": "ashok"
+  },
+  "BAW": {
+   "svgKey": "baw"
+  },
+  "Porsche": {
+   "slug": "porsche",
+   "color": "B12B28"
+  },
+  "Livan": {
+   "svgKey": "livan"
+  },
+  "Henrey": {
+   "svgKey": "henrey"
+  },
+  "Honri": {
+   "svgKey": "honri"
+  },
+  "Wuling": {
+   "svgKey": "wuling"
+  }
+ }
+}

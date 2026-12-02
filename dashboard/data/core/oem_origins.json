@@ -1,0 +1,254 @@
+[
+ {
+  "id": "china",
+  "name": "China",
+  "flag": "cn",
+  "x": 952,
+  "y": 159.6,
+  "brands": [
+   [
+    "BYD",
+    "John Keells CG Auto"
+   ],
+   [
+    "Jetour",
+    "Euro Motors"
+   ],
+   [
+    "Dongfeng",
+    "Euro Motors"
+   ],
+   [
+    "JAC",
+    "Euro Motors"
+   ],
+   [
+    "GWM",
+    "David Pieris"
+   ],
+   [
+    "JAECOO",
+    "Hayleys Mobility"
+   ],
+   [
+    "OMODA",
+    "Hayleys Mobility"
+   ],
+   [
+    "Kaiyi",
+    "Hayleys Mobility"
+   ],
+   [
+    "SRM",
+    "Hayleys Mobility"
+   ],
+   [
+    "MG",
+    "Micro Cars"
+   ],
+   [
+    "Chery",
+    "Micro Cars"
+   ],
+   [
+    "Deepal",
+    "Senok / Prime EV"
+   ],
+   [
+    "Changan",
+    "Senok / Prime EV"
+   ],
+   [
+    "BAW",
+    "Browns EV"
+   ],
+   [
+    "Wuling",
+    "Browns EV"
+   ],
+   [
+    "Leapmotor",
+    "Carmart"
+   ],
+   [
+    "XPeng",
+    "Evolution Auto"
+   ],
+   [
+    "Avatr",
+    "Evolution Auto"
+   ],
+   [
+    "Riddara",
+    "Evolution Auto"
+   ],
+   [
+    "JMEV",
+    "GS Evo Motors"
+   ],
+   [
+    "Livan",
+    "Sterling Automobiles"
+   ],
+   [
+    "Honri",
+    "China Lanka Motors"
+   ]
+  ]
+ },
+ {
+  "id": "japan",
+  "name": "Japan",
+  "flag": "jp",
+  "x": 1062.1,
+  "y": 153.1,
+  "brands": [
+   [
+    "Toyota",
+    "Toyota Lanka"
+   ],
+   [
+    "Mitsubishi",
+    "United Motors"
+   ],
+   [
+    "Suzuki",
+    "AMW"
+   ],
+   [
+    "Nissan",
+    "AMW"
+   ],
+   [
+    "Honda",
+    "Stafford Motor Co."
+   ],
+   [
+    "Mazda",
+    "Colonial Motors"
+   ],
+   [
+    "Isuzu",
+    "Sathosa Motors"
+   ]
+  ]
+ },
+ {
+  "id": "korea",
+  "name": "South Korea",
+  "flag": "kr",
+  "x": 1025.8,
+  "y": 151.9,
+  "brands": [
+   [
+    "Kia",
+    "Kia Motors Lanka"
+   ],
+   [
+    "Hyundai",
+    "Abans Auto"
+   ],
+   [
+    "KGM",
+    "Micro Cars"
+   ]
+  ]
+ },
+ {
+  "id": "germany",
+  "name": "Germany",
+  "flag": "de",
+  "x": 618.8,
+  "y": 95.5,
+  "brands": [
+   [
+    "Mercedes-Benz",
+    "DIMO"
+   ],
+   [
+    "BMW",
+    "Mels Automobiles"
+   ],
+   [
+    "Porsche",
+    "Eurocars"
+   ],
+   [
+    "Volkswagen",
+    "Continental Cars"
+   ]
+  ]
+ },
+ {
+  "id": "india",
+  "name": "India",
+  "flag": "in",
+  "x": 856.6,
+  "y": 205.8,
+  "brands": [
+   [
+    "Tata",
+    "DIMO"
+   ],
+   [
+    "Mahindra",
+    "Ideal Motors"
+   ],
+   [
+    "Ashok Leyland",
+    "Lanka Ashok Leyland"
+   ]
+  ]
+ },
+ {
+  "id": "uk",
+  "name": "United Kingdom",
+  "flag": "gb",
+  "x": 574,
+  "y": 82.7,
+  "brands": [
+   [
+    "Land Rover",
+    "Access Motors"
+   ],
+   [
+    "MINI",
+    "Prestige Automobile"
+   ]
+  ]
+ },
+ {
+  "id": "france",
+  "name": "France",
+  "flag": "fr",
+  "x": 590.3,
+  "y": 114.5,
+  "brands": [
+   [
+    "Peugeot",
+    "Carmart"
+   ],
+   [
+    "Renault",
+    "AMW"
+   ]
+  ]
+ },
+ {
+  "id": "malaysia",
+  "name": "Malaysia",
+  "flag": "my",
+  "x": 937.1,
+  "y": 276.1,
+  "brands": [
+   [
+    "Perodua",
+    "United Motors"
+   ],
+   [
+    "Proton",
+    "David Pieris"
+   ]
+  ]
+ }
+]
