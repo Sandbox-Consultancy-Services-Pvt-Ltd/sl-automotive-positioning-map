@@ -1,0 +1,393 @@
+[
+ {
+  "name": "Toyota Lanka (Pvt) Ltd",
+  "offerKey": "Toyota Lanka",
+  "web": "toyota.lk",
+  "brands": [
+   "Toyota",
+   "Lexus",
+   "Hino"
+  ],
+  "lead": "Toyota",
+  "glow": "rgba(235,10,30,.35)",
+  "data": "Toyota Lanka",
+  "outlook": "toyota",
+  "quad": "toyota",
+  "focus": "ICE & Hybrid • PV & CV",
+  "text": "Official distributor of Toyota, Lexus and Hino in Sri Lanka and the anchor of the legacy Japanese base. It has the broadest islandwide service footprint and the strongest brand equity in the market; the Raize and Yaris are top sellers, and the hybrid Land Cruiser LC300 and Hyryder have been launched. The key strategic risk is the pace of its battery-EV transition."
+ },
+ {
+  "name": "DIMO PLC",
+  "offerKey": "DIMO",
+  "web": "dimolanka.com",
+  "brands": [
+   "Mercedes-Benz",
+   "Tata"
+  ],
+  "lead": "Mercedes-Benz",
+  "glow": "rgba(200,210,220,.35)",
+  "data": "DIMO",
+  "outlook": "dimo",
+  "quad": "dimo",
+  "fin": "dimo",
+  "focus": "Luxury ICE & EV • PV & CV",
+  "text": "CSE-listed diversified mobility group distributing Mercedes-Benz and Tata across passenger and commercial vehicles, backed by an engineering arm. It carries the deepest portfolio in the matrix — from Mercedes EQ electric models to Tata EVs — and its revenue doubled from Rs 50.2B to Rs 103.6B between FY 2024/25 and FY 2025/26, although FY 2023/24 margins were thin."
+ },
+ {
+  "name": "Euro Motors (Euro Holdings)",
+  "web": "euromotors.lk",
+  "brands": [
+   "Jetour",
+   "Dongfeng",
+   "JAC"
+  ],
+  "lead": "Jetour",
+  "glow": "rgba(120,140,160,.35)",
+  "data": "Euro Motors",
+  "focus": "Chinese SUVs • ICE, Hybrid & EV",
+  "text": "Importer of Jetour, Dongfeng and JAC. Its Jetour T2 led the post-ban rugged-SUV wave with roughly 27% of small-SUV registrations, placing Euro Motors at the centre of the crowded LKR 15M–25M mid-range band with a mix of ICE, hybrid and EV models."
+ },
+ {
+  "name": "David Pieris Automobiles",
+  "offerKey": "David Pieris Auto",
+  "web": "gwmsrilanka.lk",
+  "brands": [
+   "GWM",
+   "BAIC",
+   "Proton"
+  ],
+  "lead": "GWM",
+  "glow": "rgba(176,18,43,.32)",
+  "data": "David Pieris",
+  "outlook": "dpa",
+  "quad": "dpa",
+  "focus": "Hybrid & NEV",
+  "text": "Distributor for GWM's new-energy range (Haval HEV/PHEV and ORA), sole distributor of BAIC — with more than 1,000 X55 SUVs — and incoming Proton/e.MAS from Q4 2026. The GWM NEV partnership was signed in October 2025. Analysts keep it on the watchlist while its volumes and corporate link to DPMC are verified."
+ },
+ {
+  "name": "Abans Auto",
+  "web": "hyundaisrilanka.lk",
+  "brands": [
+   "Hyundai"
+  ],
+  "lead": "Hyundai",
+  "glow": "rgba(0,44,95,.45)",
+  "data": "Abans Auto",
+  "focus": "Korean ICE & EV",
+  "text": "Official Hyundai distributor in Sri Lanka. Its brand-new line-up mixes conventional ICE models with Hyundai EVs, giving it a foothold in both the mainstream and the electric segments."
+ },
+ {
+  "name": "Carmart Ltd",
+  "web": "carmart.lk",
+  "brands": [
+   "Peugeot",
+   "Leapmotor"
+  ],
+  "lead": "Peugeot",
+  "glow": "rgba(160,170,180,.3)",
+  "data": "Carmart",
+  "focus": "European & Chinese NEV",
+  "text": "Distributor of Peugeot and the Chinese EV maker Leapmotor. Its tracked brand-new portfolio is small and hybrid-led, positioning it as a niche European-plus-NEV player."
+ },
+ {
+  "name": "Colonial Motors Ceylon",
+  "web": "mazdalanka.lk",
+  "data": "Colonial Motors",
+  "brands": [
+   "Mazda"
+  ],
+  "lead": "Mazda",
+  "glow": "rgba(150,150,150,.3)",
+  "focus": "Japanese ICE",
+  "text": "Official Mazda franchise holder in Sri Lanka, part of the legacy Japanese base alongside Toyota and Mitsubishi."
+ },
+ {
+  "name": "Mels Automobiles (Melstacorp)",
+  "web": "bmwsrilanka.com",
+  "data": "Mels Automobiles",
+  "brands": [
+   "BMW"
+  ],
+  "lead": "BMW",
+  "glow": "rgba(0,102,177,.4)",
+  "focus": "German luxury",
+  "text": "The Melstacorp group company holding the BMW franchise in Sri Lanka, covering the premium German segment."
+ },
+ {
+  "name": "Continental Cars & Commercials",
+  "web": "volkswagen.lk",
+  "data": "Continental Cars",
+  "brands": [
+   "Volkswagen"
+  ],
+  "lead": "Volkswagen",
+  "glow": "rgba(0,30,80,.45)",
+  "focus": "German mainstream",
+  "text": "Official Volkswagen distributor for Sri Lanka, covering the German mainstream passenger segment."
+ },
+ {
+  "name": "John Keells CG Auto",
+  "offerKey": "John Keells – BYD",
+  "web": "johnkeellscgauto.com",
+  "brands": [
+   "BYD",
+   "DENZA"
+  ],
+  "lead": "BYD",
+  "glow": "rgba(151,215,255,.45)",
+  "data": "John Keells CG Auto",
+  "outlook": "jkh",
+  "quad": "jkh",
+  "focus": "BEV & PHEV leader",
+  "text": "John Keells Group's BYD and DENZA distributor — the clear EV leader. BYD took 221 of 453 brand-new cars (48.8%) in October 2026, and EVs reached 10% of 2025 passenger-vehicle imports. Its line-up has no ICE models at all; the main task now is scaling islandwide service to match its market share."
+ },
+ {
+  "name": "Associated Motorways (AMW)",
+  "web": "amwltd.com",
+  "brands": [
+   "Suzuki",
+   "Nissan",
+   "Renault"
+  ],
+  "lead": "Suzuki",
+  "glow": "rgba(227,6,19,.3)",
+  "data": "AMW",
+  "focus": "Budget ICE & Hybrid",
+  "text": "Long-standing distributor of Suzuki, Nissan and Renault, strongest in the budget tier. Provisional post-ban signals put AMW among the top three by volume, at an average price of around LKR 9.9M — the lowest of the major players."
+ },
+ {
+  "name": "Senok / Prime EV Automobiles",
+  "web": "deepal.lk",
+  "data": "Senok / Prime EV",
+  "brands": [
+   "GWM",
+   "Deepal",
+   "NEVO"
+  ],
+  "lead": "Deepal",
+  "glow": "rgba(100,116,139,.35)",
+  "focus": "GWM ICE & Changan NEVs",
+  "text": "Carries GWM's ICE models (Haval Jolion, Poer pickup) alongside the Deepal and NEVO electric brands, bridging conventional SUVs and new-energy vehicles."
+ },
+ {
+  "name": "Ideal Motors",
+  "offerKey": "Ideal / CEAT / Harness",
+  "web": "idealmotors.lk",
+  "brands": [
+   "Mahindra"
+  ],
+  "lead": "Mahindra",
+  "glow": "rgba(221,5,43,.3)",
+  "data": "Ideal Motors",
+  "focus": "Indian ICE • SUVs & pickups",
+  "text": "Mahindra's Sri Lankan distributor with an all-ICE line-up of SUVs and pickups. The wider Ideal group is also part of the components ecosystem through a Magna seating joint venture."
+ },
+ {
+  "name": "Sathosa Motors PLC",
+  "web": "sathosamotorsplc.com",
+  "data": "Sathosa Motors",
+  "brands": [
+   "Isuzu"
+  ],
+  "lead": "Isuzu",
+  "glow": "rgba(200,16,46,.3)",
+  "focus": "Commercial & pickups",
+  "text": "Listed distributor of Isuzu commercial vehicles and pickups."
+ },
+ {
+  "name": "Stafford Motor Company",
+  "web": "honda.lk",
+  "data": "Stafford Motor Co.",
+  "brands": [
+   "Honda"
+  ],
+  "lead": "Honda",
+  "glow": "rgba(204,0,0,.3)",
+  "focus": "Japanese ICE & Hybrid",
+  "text": "Official Honda distributor in Sri Lanka, part of the legacy Japanese franchise base."
+ },
+ {
+  "name": "Access Motors",
+  "web": "landrover.lk",
+  "data": "Access Motors",
+  "brands": [
+   "Land Rover",
+   "Range Rover",
+   "Jaguar"
+  ],
+  "lead": "Land Rover",
+  "glow": "rgba(0,90,43,.4)",
+  "focus": "British luxury SUVs",
+  "text": "Distributor of Land Rover, Range Rover and Jaguar, covering the British luxury and premium-SUV segment."
+ },
+ {
+  "name": "Prestige Automobile",
+  "web": "prestigegroup.lk",
+  "data": "Prestige Automobile",
+  "brands": [
+   "MINI",
+   "BMW"
+  ],
+  "lead": "MINI",
+  "glow": "rgba(120,120,120,.3)",
+  "focus": "Premium compact",
+  "text": "Distributor of MINI, and of BMW until the franchise handover to Mels Automobiles completes."
+ },
+ {
+  "name": "Evolution Auto (Pvt) Ltd",
+  "offerKey": "Evolution Auto",
+  "web": "evolutionauto.lk",
+  "data": "Evolution Auto",
+  "brands": [
+   "XPeng",
+   "Avatr",
+   "IM Motors",
+   "Riddara"
+  ],
+  "lead": "XPeng",
+  "glow": "rgba(14,116,144,.45)",
+  "outlook": "evo",
+  "quad": "evo",
+  "focus": "EV-first multi-brand",
+  "text": "An EV-first, multi-brand importer of XPeng, Avatr, IM Motors and Riddara, with its own EVO Charge site in Peliyagoda. It scores 4.5 on vision in the quadrant, but volumes are still small and unverified."
+ },
+ {
+  "name": "GS Evo Motors",
+  "web": "gsevo.com",
+  "data": "GS Evo Motors",
+  "brands": [
+   "JMEV"
+  ],
+  "lead": "JMEV",
+  "glow": "rgba(14,116,144,.35)",
+  "focus": "Compact EVs",
+  "text": "Distributor of the Chinese electric-vehicle brand JMEV."
+ },
+ {
+  "name": "United Motors Lanka (incl. Unimo)",
+  "offerKey": "United Motors (UNIMO)",
+  "web": "unitedmotors.lk",
+  "brands": [
+   "Mitsubishi",
+   "Perodua",
+   "JMEV"
+  ],
+  "lead": "Mitsubishi",
+  "glow": "rgba(230,0,18,.32)",
+  "data": "United Motors (UNIMO)",
+  "outlook": "uml",
+  "quad": "uml",
+  "fin": "uml",
+  "focus": "ICE & EV • PV & CV",
+  "text": "CSE-listed distributor of Mitsubishi, Perodua, and JMEV EVs (via Unimo Enterprises), alongside Fuso, DFSK and JMC commercial lines. Revenue jumped 4.4x from Rs 11.8B to Rs 52.4B post-ban. With 12 models tracked (10 ICE + 2 JMEV EVs), expanding into Mid-Range Hybrid/EV SUVs (LKR 14M–24M) is its highest-ROI growth lever."
+ },
+ {
+  "name": "Hayleys Mobility",
+  "web": "hayleysmobility.com",
+  "brands": [
+   "OMODA",
+   "JAECOO",
+   "Kaiyi"
+  ],
+  "lead": "JAECOO",
+  "glow": "rgba(4,120,87,.35)",
+  "data": "Hayleys Mobility",
+  "focus": "Chinese SUVs • EV-heavy",
+  "text": "Hayleys' mobility arm, distributing OMODA, JAECOO and Kaiyi. The JAECOO J5 HEV helped crowd the mid-range SUV band, and its portfolio leans heavily toward EVs and hybrids."
+ },
+ {
+  "name": "Kia Motors (Lanka) Ltd",
+  "web": "kia.lk",
+  "brands": [
+   "Kia"
+  ],
+  "lead": "Kia",
+  "glow": "rgba(5,20,31,.5)",
+  "data": "Kia Motors Lanka",
+  "focus": "Korean ICE, Hybrid & EV",
+  "text": "Official Kia distributor, with a balanced line-up across ICE, hybrid and EV at an average price of around LKR 23M."
+ },
+ {
+  "name": "Micro Cars Ltd",
+  "offerKey": "Micro Cars",
+  "web": "microcars.lk",
+  "brands": [
+   "MG",
+   "Chery",
+   "KGM",
+   "Higer"
+  ],
+  "lead": "MG",
+  "glow": "rgba(200,16,46,.3)",
+  "data": "Micro Cars",
+  "outlook": "micro",
+  "quad": "micro",
+  "focus": "Local assembly • Chinese & Korean OEMs",
+  "text": "Distributor and local assembler for MG, Chery, KGM (SsangYong) and Higer, with a reported BAIC EV assembly licence. Its volumes and financials remain private, so analysts keep it on the watchlist."
+ },
+ {
+  "name": "Lanka Ashok Leyland PLC",
+  "offerKey": "Lanka Ashok Leyland",
+  "web": "lal.lk",
+  "data": "Lanka Ashok Leyland",
+  "brands": [
+   "Ashok Leyland"
+  ],
+  "lead": "Ashok Leyland",
+  "glow": "rgba(29,78,137,.4)",
+  "outlook": "lal",
+  "quad": "lal",
+  "fin": "lal",
+  "focus": "Commercial vehicles • local assembly",
+  "text": "Listed commercial-vehicle specialist that assembles Ashok Leyland trucks and buses locally. Revenue rose from Rs 5.4B to Rs 9.0B, and analysts rate it a Likely Leader in commercial vehicles, with single-OEM concentration as the main risk."
+ },
+ {
+  "name": "Browns EV (Brown & Co.)",
+  "web": "brownsev.com",
+  "brands": [
+   "BAW"
+  ],
+  "lead": "BAW",
+  "glow": "rgba(11,83,148,.4)",
+  "data": "Browns EV",
+  "focus": "Pure-play EV & Hybrid",
+  "text": "Brown & Co.'s electric-mobility arm distributing BAW. Its line-up is entirely EV and hybrid, with an average price of around LKR 14.4M — one of the lowest-priced EV portfolios in the market."
+ },
+ {
+  "name": "Eurocars (Pvt) Ltd",
+  "web": "porsche.com/pap/sri-lanka",
+  "data": "Eurocars",
+  "brands": [
+   "Porsche"
+  ],
+  "lead": "Porsche",
+  "glow": "rgba(177,43,40,.35)",
+  "focus": "Sports & luxury",
+  "text": "Official Porsche importer for Sri Lanka, at the top of the premium price tier."
+ },
+ {
+  "name": "Sterling Automobiles",
+  "web": "sterling.lk",
+  "data": "Sterling Automobiles",
+  "brands": [
+   "Livan",
+   "Henrey"
+  ],
+  "lead": "Livan",
+  "glow": "rgba(15,118,110,.35)",
+  "focus": "Chinese entry models",
+  "text": "Distributor of the Chinese brands Livan and Henrey."
+ },
+ {
+  "name": "China Lanka Motors",
+  "web": "chinalankamotors.com",
+  "data": "China Lanka Motors",
+  "brands": [
+   "Honri"
+  ],
+  "lead": "Honri",
+  "glow": "rgba(29,78,216,.35)",
+  "focus": "Compact EVs",
+  "text": "Distributor of the Chinese electric-vehicle brand Honri."
+ }
+]

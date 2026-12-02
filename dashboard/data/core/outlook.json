@@ -1,0 +1,72 @@
+[
+ {
+  "id": "toyota",
+  "company": "Toyota Lanka",
+  "label": "Likely Leader",
+  "cls": "",
+  "text": "Broadest service footprint and top brand equity; primary risk is BEV transition pace."
+ },
+ {
+  "id": "lal",
+  "company": "Lanka Ashok Leyland",
+  "label": "Likely Leader (CV)",
+  "cls": "",
+  "text": "Strong FY24/25 financials and local assembly moat; single-OEM concentration risk."
+ },
+ {
+  "id": "dpmc",
+  "company": "DPMC (Bajaj)",
+  "label": "Likely Leader (2W/3W)",
+  "cls": "",
+  "text": "Dominant ~92% three-wheeler brand share; EV three-wheeler readiness unevidenced."
+ },
+ {
+  "id": "jkh",
+  "company": "John Keells – BYD",
+  "label": "Contender (EV)",
+  "cls": "contender",
+  "text": "48.8% Oct '26 new-car share gives clear EV leadership option; islandwide service scaling."
+ },
+ {
+  "id": "uml",
+  "company": "United Motors (UNIMO)",
+  "label": "Contender",
+  "cls": "contender",
+  "text": "Fast profit recovery & wide OEM portfolio (Mitsubishi, Perodua); limited EV depth."
+ },
+ {
+  "id": "dimo",
+  "company": "DIMO",
+  "label": "Contender",
+  "cls": "contender",
+  "text": "Diversified mobility ecosystem (Mercedes-Benz, Tata); thin FY23/24 margin."
+ },
+ {
+  "id": "chargenet",
+  "company": "ChargeNET",
+  "label": "Contender (EV Infra)",
+  "cls": "contender",
+  "text": "Largest charging network (100+ locations, 150+ chargers); PUCSL favours scale."
+ },
+ {
+  "id": "evo",
+  "company": "Evolution Auto",
+  "label": "Watch",
+  "cls": "watch",
+  "text": "EV-first multi-brand strategy + EVO Charge Peliyagoda, small unverified volume."
+ },
+ {
+  "id": "dpa",
+  "company": "David Pieris (GWM/BAIC)",
+  "label": "Watch",
+  "cls": "watch",
+  "text": "Strong GWM hybrid/NEV & BAIC push; legal entity link to DPMC unverified."
+ },
+ {
+  "id": "micro",
+  "company": "Micro Cars",
+  "label": "Watch",
+  "cls": "watch",
+  "text": "Local assembly + MG/Chery/BAIC EV plans; volumes and financials remain private."
+ }
+]

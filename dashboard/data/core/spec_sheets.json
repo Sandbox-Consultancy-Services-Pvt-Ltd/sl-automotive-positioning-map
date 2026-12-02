@@ -1,0 +1,665 @@
+{
+ "Ashok Leyland|Dost+ Light Truck": {
+  "u": "https://lal.lk/trucks/dost-plus/",
+  "e": 1
+ },
+ "Ashok Leyland|Viking Passenger Bus": {
+  "u": "https://lal.lk/buses-2/viking/",
+  "e": 1
+ },
+ "BAW|E7 EV": {
+  "u": "https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf",
+  "e": 0
+ },
+ "BAW|E7 Pro EV": {
+  "u": "https://www.brownsev.com/pdfs/e7-e7-pro-brochure-may.pdf",
+  "e": 0
+ },
+ "BAW|M8 REEV": {
+  "u": "https://www.brownsev.com/pdfs/new/m8-brochure-new.pdf",
+  "e": 0
+ },
+ "BYD|ATTO 1 Dynamic": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf",
+  "e": 0
+ },
+ "BYD|ATTO 1 Premium": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Atto-1-4Page-BYD-Brochure-October.pdf",
+  "e": 0
+ },
+ "BYD|ATTO 3 EVO Advanced": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf",
+  "e": 0
+ },
+ "BYD|ATTO 3 EVO Performance": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf",
+  "e": 0
+ },
+ "BYD|ATTO 3 EVO Premium": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf",
+  "e": 0
+ },
+ "BYD|ATTO 3 EVO Superior": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/11/ATTO-3-EVO-BYD-Online-Brochure.pdf",
+  "e": 0
+ },
+ "BYD|RACCO Advanced": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf",
+  "e": 0
+ },
+ "BYD|RACCO Dynamic": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf",
+  "e": 0
+ },
+ "BYD|RACCO Premium": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/BYD-Rocco-Online-Brochure-Final.pdf",
+  "e": 0
+ },
+ "BYD|SEALION 5 Dynamic": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf",
+  "e": 0
+ },
+ "BYD|SEALION 5 Premium": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-5-4Page-BYD-Brochure-October.pdf",
+  "e": 0
+ },
+ "BYD|SEALION 6 Superior": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Sealion-6-4Page-BYD-Brochure-October.pdf",
+  "e": 0
+ },
+ "BYD|SHARK 6 Premium": {
+  "u": "https://www.johnkeellscgauto.com/wp-content/uploads/2026/10/Shark-4Page-BYD-Brochure-October.pdf",
+  "e": 0
+ },
+ "Changan|Lumin EV": {
+  "u": "https://deepal.lk/models/lumin/",
+  "e": 1
+ },
+ "Deepal|E07 Multi-Utility EV": {
+  "u": "https://deepal.lk/models/e07/",
+  "e": 1
+ },
+ "Deepal|L07 EV Sedan": {
+  "u": "https://deepal.lk/models/l07/",
+  "e": 1
+ },
+ "Deepal|S05 EV": {
+  "u": "https://deepal.lk/models/s05/",
+  "e": 1
+ },
+ "Deepal|S05 REEV": {
+  "u": "https://deepal.lk/models/s05/",
+  "e": 1
+ },
+ "Deepal|S07 EV SUV": {
+  "u": "https://deepal.lk/models/s07/",
+  "e": 1
+ },
+ "Dongfeng|007": {
+  "u": "https://euromotors.lk/dongfeng-007.html",
+  "e": 1
+ },
+ "Dongfeng|Box": {
+  "u": "https://euromotors.lk/dongfeng-box.html",
+  "e": 1
+ },
+ "Dongfeng|Vigo": {
+  "u": "https://euromotors.lk/dongfeng-vigo.html",
+  "e": 1
+ },
+ "GWM|Haval H6": {
+  "u": "https://www.gwmsrilanka.lk/vehicles/haval-h6",
+  "e": 0
+ },
+ "GWM|Haval H6 GT": {
+  "u": "https://www.gwmsrilanka.lk/vehicles/haval-h6-gt",
+  "e": 0
+ },
+ "GWM|Ora 5": {
+  "u": "https://www.gwmsrilanka.lk/vehicles/ora-5",
+  "e": 0
+ },
+ "GWM|Tank 300": {
+  "u": "https://www.gwmsrilanka.lk/vehicles/tank-300",
+  "e": 0
+ },
+ "GWM|Tank 500": {
+  "u": "https://www.gwmsrilanka.lk/vehicles/tank-500",
+  "e": 0
+ },
+ "Hyundai|Creta": {
+  "u": "https://hyundaisrilanka.lk/vehicle/creta",
+  "e": 0
+ },
+ "Hyundai|Grand i10": {
+  "u": "https://hyundaisrilanka.lk/vehicle/grand-i10",
+  "e": 0
+ },
+ "Hyundai|Ioniq 5 EV": {
+  "u": "https://hyundaisrilanka.lk/vehicle/ioniq-5",
+  "e": 0
+ },
+ "Hyundai|Tucson": {
+  "u": "https://hyundaisrilanka.lk/vehicle/tucson",
+  "e": 0
+ },
+ "Isuzu|D-Max 4x4 Double Cab": {
+  "u": "https://www.sathosamotorsplc.com/d-max.php",
+  "e": 1
+ },
+ "Isuzu|N-Series Commercial Truck": {
+  "u": "https://www.sathosamotorsplc.com/n-series.php",
+  "e": 1
+ },
+ "JAC|T9 Double Cab": {
+  "u": "https://euromotors.lk/jac-t9.html",
+  "e": 1
+ },
+ "JAECOO|J5 HEV": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/04/Jaecoo-J5-HEV.pdf",
+  "e": 1
+ },
+ "JAECOO|J6": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J6-Spec_compressed.pdf",
+  "e": 1
+ },
+ "JAECOO|J7 PHEV": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J7-PHEV-Spec_compressed.pdf",
+  "e": 1
+ },
+ "JAECOO|J8": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Jaecoo-J8-Spec_compressed.pdf",
+  "e": 1
+ },
+ "JAECOO|J8 PHEV": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/11/J8-PHEV-SPEC_compressed.pdf",
+  "e": 1
+ },
+ "JMEV|EV3 City Hatchback": {
+  "u": "https://gsevo.com/vehicles/jmev-ev3/",
+  "e": 1
+ },
+ "JMEV|EVEasy EWind EV": {
+  "u": "https://gsevo.com/vehicles/jmev-eveasy/",
+  "e": 1
+ },
+ "Jetour|T1": {
+  "u": "https://euromotors.lk/jetour-t1.html",
+  "e": 1
+ },
+ "Jetour|T2": {
+  "u": "https://euromotors.lk/jetour-t2.html",
+  "e": 1
+ },
+ "Kaiyi|X3 Pro EV": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/08/KAIYI-X3-Pro-July-16-2026-_compressed.pdf",
+  "e": 1
+ },
+ "Kaiyi|eVibe e04": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/05/KAIYI-eVibe-Spec-Sheet_compressed.pdf",
+  "e": 1
+ },
+ "Kia|EV5 Long Range": {
+  "u": "https://www.kia.lk/product/ev5/",
+  "e": 1
+ },
+ "Kia|EV5 Standard Range": {
+  "u": "https://www.kia.lk/product/ev5/",
+  "e": 1
+ },
+ "Kia|Sonet GTX+": {
+  "u": "https://www.kia.lk/product/sonet/",
+  "e": 1
+ },
+ "Kia|Sonet HTX": {
+  "u": "https://www.kia.lk/product/sonet/",
+  "e": 1
+ },
+ "Kia|Sportage Turbo-Hybrid": {
+  "u": "https://www.kia.lk/product/sportage/",
+  "e": 1
+ },
+ "Land Rover|Defender 110 P300": {
+  "u": "https://www.landrover.lk/defender/27my/defender-110/overview",
+  "e": 0
+ },
+ "Land Rover|Defender 110 P400e PHEV": {
+  "u": "https://www.landrover.lk/defender/27my/defender-110/overview",
+  "e": 0
+ },
+ "Land Rover|Range Rover Evoque": {
+  "u": "https://www.landrover.lk/range-rover/27my/range-rover-evoque/overview",
+  "e": 0
+ },
+ "Land Rover|Range Rover Sport": {
+  "u": "https://www.landrover.lk/range-rover/27my/range-rover-sport/overview",
+  "e": 0
+ },
+ "MG|HS Hybrid+": {
+  "u": "https://mgsrilanka.lk/models/mg-hs-hybrid",
+  "e": 1
+ },
+ "MG|HS Plug-In Hybrid": {
+  "u": "https://mgsrilanka.lk/models/mg-hs-plug-in-hybrid",
+  "e": 1
+ },
+ "MG|MG4 Electric": {
+  "u": "https://mgsrilanka.lk/models/mg-4-electric",
+  "e": 1
+ },
+ "MG|MG4 Urban EV": {
+  "u": "https://mgsrilanka.lk/models/mg4-urban-ev",
+  "e": 1
+ },
+ "MG|S5 EV": {
+  "u": "https://mgsrilanka.lk/models/mg-s5-ev",
+  "e": 1
+ },
+ "MG|S9 PHEV": {
+  "u": "https://mgsrilanka.lk/models/mg-s9-phev/",
+  "e": 1
+ },
+ "MG|U9": {
+  "u": "https://mgsrilanka.lk/models/mg-u9",
+  "e": 1
+ },
+ "MG|ZS Hybrid+": {
+  "u": "https://mgsrilanka.lk/models/mg-zs-hybrid",
+  "e": 1
+ },
+ "MG|ZS MCE": {
+  "u": "https://mgsrilanka.lk/models/mg-zs-mce",
+  "e": 1
+ },
+ "Mahindra|Bolero MaXX HD 1.7T": {
+  "u": "https://mahindrasrilanka.lk/mahindra-bolero-maxx-hd-1-7t/",
+  "e": 1
+ },
+ "Mahindra|Bolero MaXX Pik-Up City 1.5T": {
+  "u": "https://mahindrasrilanka.lk/mahindra-bolero-maxx-pik-up-city/",
+  "e": 1
+ },
+ "Mahindra|Pik-Up Single Cab S6 4x4": {
+  "u": "https://mahindrasrilanka.lk/single-cab/",
+  "e": 1
+ },
+ "Mahindra|XUV 3XO 1.2 AX5 AT": {
+  "u": "https://mahindrasrilanka.lk/mahindra-xuv-3xo/",
+  "e": 1
+ },
+ "Mahindra|XUV 3XO 1.2 AX7L AT": {
+  "u": "https://mahindrasrilanka.lk/mahindra-xuv-3xo/",
+  "e": 1
+ },
+ "Mahindra|XUV 3XO 1.2 MX3 AT": {
+  "u": "https://mahindrasrilanka.lk/mahindra-xuv-3xo/",
+  "e": 1
+ },
+ "Mazda|CX-5 Signature": {
+  "u": "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%20CX-5%20SPEC%20-%202000CC.pdf",
+  "e": 1
+ },
+ "Mazda|Mazda3 Skyactiv-G": {
+  "u": "https://www.mazdalanka.lk/assets/Brochures/2025%20MAZDA%203%20SEDAN%20SPEC%20-%201500CC.pdf",
+  "e": 1
+ },
+ "Mercedes-Benz|C-Class C 180": {
+  "u": "https://www.mercedes-benz.lk/models/c-class-w206-806-2/",
+  "e": 0
+ },
+ "Mercedes-Benz|CLA 180": {
+  "u": "https://www.mercedes-benz.lk/models/cla-c178-806-2/",
+  "e": 0
+ },
+ "Mercedes-Benz|E-Class E 200 Exclusive": {
+  "u": "https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/",
+  "e": 0
+ },
+ "Mercedes-Benz|E-Class E 300": {
+  "u": "https://www.mercedes-benz.lk/models/e-class-sedan-w214-806-2/",
+  "e": 0
+ },
+ "Mercedes-Benz|G-Class G 500": {
+  "u": "https://www.mercedes-benz.lk/models/g-class-w465/",
+  "e": 0
+ },
+ "Mercedes-Benz|GLA 200 Progressive": {
+  "u": "https://www.mercedes-benz.lk/models/gla-fl-806-2/",
+  "e": 0
+ },
+ "Mercedes-Benz|GLB": {
+  "u": "https://www.mercedes-benz.lk/models/glb-x248/",
+  "e": 0
+ },
+ "Mercedes-Benz|GLE": {
+  "u": "https://www.mercedes-benz.lk/models/gle-suv-v167-fl/",
+  "e": 0
+ },
+ "Mercedes-Benz|GLS 450 4MATIC": {
+  "u": "https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/",
+  "e": 0
+ },
+ "Mercedes-Benz|Mercedes-AMG G 63": {
+  "u": "https://www.mercedes-benz.lk/models/g-class-w465/",
+  "e": 0
+ },
+ "Mercedes-Benz|Mercedes-Maybach GLS 600": {
+  "u": "https://www.mercedes-benz.lk/models/gls-x167-fl-806-2/",
+  "e": 0
+ },
+ "Mercedes-Benz|Mercedes-Maybach S 580 4MATIC": {
+  "u": "https://www.mercedes-benz.lk/models/mercedes-maybach-s-class/",
+  "e": 0
+ },
+ "Mercedes-Benz|S-Class": {
+  "u": "https://www.mercedes-benz.lk/models/s-class-w223-fl/",
+  "e": 0
+ },
+ "Mercedes-Benz|V-Class V 220 d": {
+  "u": "https://www.mercedes-benz.lk/models/v-class-fl/",
+  "e": 0
+ },
+ "Mitsubishi|Xforce / Outlander Sport": {
+  "u": "https://www.unitedmotors.lk/united-motors-lanka-introduces-latest-mitsubishi-outlander-sport-to-sri-lanka",
+  "e": 0
+ },
+ "Nissan|Magnite Accenta 1.0 AT": {
+  "u": "https://www.nissanlk.com/nissan-magnite/",
+  "e": 1
+ },
+ "Nissan|Magnite N-Connecta 1.0 Turbo CVT": {
+  "u": "https://www.nissanlk.com/nissan-magnite/",
+  "e": 1
+ },
+ "Nissan|Magnite Tekna+ 1.0 AT": {
+  "u": "https://www.nissanlk.com/nissan-magnite/",
+  "e": 1
+ },
+ "Nissan|Magnite Tekna+ 1.0 Turbo CVT": {
+  "u": "https://www.nissanlk.com/nissan-magnite/",
+  "e": 1
+ },
+ "OMODA|C5": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C5-Spec_compressed.pdf",
+  "e": 1
+ },
+ "OMODA|C9": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-C9-Spec_compressed.pdf",
+  "e": 1
+ },
+ "OMODA|E5": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/05/Omoda-E5-Spec_compressed.pdf",
+  "e": 1
+ },
+ "Porsche|911 Carrera": {
+  "u": "https://www.porsche.com/pap/_sri-lanka_/models/911/configure",
+  "e": 0
+ },
+ "Porsche|Cayenne 3.0 V6": {
+  "u": "https://www.porsche.com/pap/_sri-lanka_/models/cayenne/configure",
+  "e": 0
+ },
+ "Porsche|Macan 2.0T": {
+  "u": "https://www.porsche.com/pap/_sri-lanka_/models/macan/configure",
+  "e": 0
+ },
+ "Porsche|Taycan Electric": {
+  "u": "https://www.porsche.com/pap/_sri-lanka_/models/taycan/configure",
+  "e": 0
+ },
+ "SRM|T3 EV Truck": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/04/SRM-T3-EV-Silent-Sales-Person_compressed.pdf",
+  "e": 1
+ },
+ "SRM|X30L EV Cargo Van": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-Cargo-Silent-Sales-Person_compressed.pdf",
+  "e": 1
+ },
+ "SRM|X30L EV Passenger Van": {
+  "u": "https://www.hayleysmobility.com/wp-content/uploads/2026/04/X30L-EV-9-Seater-Silent-Sales-Person_compressed.pdf",
+  "e": 1
+ },
+ "Suzuki|Fronx Mild-Hybrid": {
+  "u": "https://www.suzuki.lk/vehicles/fronx-auto/",
+  "e": 0
+ },
+ "Tata|Nexon.ev Creative": {
+  "u": "https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php",
+  "e": 0
+ },
+ "Tata|Nexon.ev Empowered+": {
+  "u": "https://cars.tatamotors.lk/utility-vehicles/nexon-ev.php",
+  "e": 0
+ },
+ "Tata|Tiago.ev": {
+  "u": "https://cars.tatamotors.lk/utility-vehicles/tiago-ev.php",
+  "e": 0
+ },
+ "Toyota|Corolla Cross Hybrid": {
+  "u": "https://www.toyota.lk/vehicle-model/corolla-cross/",
+  "e": 1,
+  "f": {
+   "specs": [
+    [
+     "Airbags",
+     "7",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",
+     2
+    ],
+    [
+     "Wheels",
+     "16 in",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",
+     4
+    ]
+   ],
+   "feats": [
+    [
+     "Hybrid system",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",
+     2
+    ],
+    [
+     "Leather seats",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",
+     2
+    ],
+    [
+     "LED headlamps",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",
+     3
+    ],
+    [
+     "Surround view camera",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/corolla-cross-web.pdf",
+     4
+    ]
+   ]
+  }
+ },
+ "Toyota|Hilux Double Cab": {
+  "u": "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+  "e": 1,
+  "f": {
+   "specs": [
+    [
+     "Engine",
+     "2755 cc",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     18
+    ],
+    [
+     "Power",
+     "204 hp",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     6
+    ],
+    [
+     "Torque",
+     "500 Nm",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     18
+    ],
+    [
+     "Gears",
+     "6-speed",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     6
+    ],
+    [
+     "Screen",
+     "12.3 in",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     4
+    ]
+   ],
+   "feats": [
+    [
+     "Android Auto",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     7
+    ],
+    [
+     "Apple CarPlay",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     7
+    ],
+    [
+     "Electric parking brake",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     7
+    ],
+    [
+     "Leather seats",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     4
+    ],
+    [
+     "LED headlamps",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     3
+    ],
+    [
+     "Vehicle stability control",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     18
+    ],
+    [
+     "Wireless charger",
+     "https://www.toyota.lk/wp-content/uploads/2026/07/Toyota-Hilux-2026-Catalogue-e-JF-JD-edit.pdf",
+     7
+    ]
+   ]
+  }
+ },
+ "Toyota|Raize 1.0T": {
+  "u": "https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",
+  "e": 1,
+  "f": {
+   "specs": [
+    [
+     "Engine",
+     "998 cc",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     10
+    ],
+    [
+     "Gears",
+     "5-speed",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     2
+    ],
+    [
+     "Screen",
+     "7 in",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     7
+    ]
+   ],
+   "feats": [
+    [
+     "Android Auto",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     2
+    ],
+    [
+     "Apple CarPlay",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     2
+    ],
+    [
+     "Hill assist control",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     10
+    ],
+    [
+     "Leather seats",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",
+     3
+    ],
+    [
+     "LED headlamps",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",
+     2
+    ],
+    [
+     "Parking sensors",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     2
+    ],
+    [
+     "Push start",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",
+     3
+    ],
+    [
+     "Sunroof",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     10
+    ],
+    [
+     "Surround view camera",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/raize-brochure.pdf",
+     11
+    ],
+    [
+     "Vehicle stability control",
+     "https://www.toyota.lk/wp-content/uploads/2024/06/RAIZE-2025-E-brochure.pdf",
+     4
+    ]
+   ]
+  }
+ },
+ "Toyota|Wigo": {
+  "u": "https://www.toyota.lk/wp-content/uploads/2024/06/Toyota-Wigo-2025_compressed.pdf",
+  "e": 1
+ },
+ "Volkswagen|Taigun 1.0 TSI": {
+  "u": "https://www.volkswagen.lk/en/models/taigun.html",
+  "e": 0
+ },
+ "Volkswagen|Virtus 1.0 TSI": {
+  "u": "https://www.volkswagen.lk/en/models/virtus-chrome.html",
+  "e": 0
+ },
+ "Wuling|Binguo EV": {
+  "u": "https://www.brownsev.com/pdfs/new/binguo-brochure.pdf",
+  "e": 0
+ },
+ "Wuling|Cloud EV": {
+  "u": "https://www.brownsev.com/pdfs/new/cloud-brochure-new-april.pdf",
+  "e": 0
+ },
+ "Wuling|Darion EV": {
+  "u": "https://www.brownsev.com/pdfs/new/wuling-darion-ev-flyer.pdf",
+  "e": 0
+ },
+ "Wuling|Darion Plug-in Hybrid": {
+  "u": "https://www.brownsev.com/pdfs/new/wuling-darion-phef-flyer.pdf",
+  "e": 0
+ },
+ "Wuling|Eksion Plug-in Hybrid": {
+  "u": "https://www.brownsev.com/pdfs/new/wuling-eksion-phev-flyer.pdf",
+  "e": 0
+ }
+}

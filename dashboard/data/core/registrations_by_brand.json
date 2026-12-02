@@ -1,0 +1,79 @@
+[
+ {
+  "Brand": "BYD (JKH)",
+  "Registrations": 2650,
+  "Avg_Price_Mn": 17.8,
+  "Portfolio_Count": 15,
+  "Powertrain": "EV/Hybrid"
+ },
+ {
+  "Brand": "Toyota Lanka",
+  "Registrations": 1420,
+  "Avg_Price_Mn": 18.4,
+  "Portfolio_Count": 5,
+  "Powertrain": "ICE/Hybrid"
+ },
+ {
+  "Brand": "Suzuki / Nissan (AMW)",
+  "Registrations": 1180,
+  "Avg_Price_Mn": 9.9,
+  "Portfolio_Count": 6,
+  "Powertrain": "ICE/Hybrid"
+ },
+ {
+  "Brand": "Mitsubishi / Perodua (UNIMO)",
+  "Registrations": 890,
+  "Avg_Price_Mn": 16.7,
+  "Portfolio_Count": 6,
+  "Powertrain": "ICE"
+ },
+ {
+  "Brand": "Jetour / Dongfeng (Euro Motors)",
+  "Registrations": 760,
+  "Avg_Price_Mn": 18.9,
+  "Portfolio_Count": 8,
+  "Powertrain": "EV/Hybrid/ICE"
+ },
+ {
+  "Brand": "OMODA / JAECOO / Kaiyi (Hayleys)",
+  "Registrations": 640,
+  "Avg_Price_Mn": 20.5,
+  "Portfolio_Count": 13,
+  "Powertrain": "EV/Hybrid/ICE"
+ },
+ {
+  "Brand": "BAW / Wuling (Browns EV)",
+  "Registrations": 580,
+  "Avg_Price_Mn": 14.4,
+  "Portfolio_Count": 9,
+  "Powertrain": "EV/Hybrid"
+ },
+ {
+  "Brand": "Mercedes-Benz / Tata (DIMO)",
+  "Registrations": 510,
+  "Avg_Price_Mn": 44.5,
+  "Portfolio_Count": 23,
+  "Powertrain": "ICE/EV"
+ },
+ {
+  "Brand": "MG (Micro Cars)",
+  "Registrations": 420,
+  "Avg_Price_Mn": 21.6,
+  "Portfolio_Count": 9,
+  "Powertrain": "EV/Hybrid/ICE"
+ },
+ {
+  "Brand": "Kia Motors Lanka",
+  "Registrations": 340,
+  "Avg_Price_Mn": 23.4,
+  "Portfolio_Count": 5,
+  "Powertrain": "EV/Hybrid/ICE"
+ },
+ {
+  "Brand": "GWM (David Pieris)",
+  "Registrations": 310,
+  "Avg_Price_Mn": 27.6,
+  "Portfolio_Count": 5,
+  "Powertrain": "Hybrid/EV"
+ }
+]
