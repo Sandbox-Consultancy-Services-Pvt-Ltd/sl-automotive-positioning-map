@@ -14,7 +14,7 @@ from mi.datasets.prices import parse_amounts
 from mi.datasets.specs import extract_page
 from mi.extract import VehicleRecord
 
-EXTRACTOR_VERSION = "2026-12-02.1"   # bump when detection logic changes: stored pages are then re-read once on the next run
+EXTRACTOR_VERSION = "2026-12-03.1"   # bump when detection logic changes: stored pages are then re-read once on the next run
 MIN_SPEC_KINDS = 3
 PRICE_RANGE = (1_000_000, 150_000_000)
 NUMERIC_KINDS = {"engine_displacement_cc", "engine_displacement_l", "power_kw", "power_hp", "torque_nm", "battery_kwh", "range_km",

@@ -12,6 +12,8 @@ WHAT = {
     "vehicles.csv": "one row per model page found: brand, model, powertrain, price if stated, brochure links",
     "vehicle_specs_resolved.csv": "**start here for analysis**: one value per model x spec, with agreed / resolved / conflict status",
     "vehicle_specs.csv": "evidence behind the specs: PDF, page and the sentence each value came from",
+    "price_history.csv": "every price ever seen per model and trim (nothing overwritten): when it was collected, the amount, current or superseded",
+    "brands.csv": "who sells what: per brand, its parent group (unverified), the sources carrying it, and how many models have specs and prices",
     "price_evidence.csv": "prices found, with source, date and type (official / third-party estimate)",
     "qa_rejects.csv": "records excluded by the quality rules, with the reason (nothing is silently dropped)",
     "pages_index.csv": "every web page discovered, with status and exclusion reason",
@@ -23,6 +25,18 @@ ORDER = list(WHAT)
 
 def _read(path: Path):
     return list(csv.DictReader(open(path, newline="", encoding="utf-8"))) if path.exists() else []
+
+
+def health(r) -> str:
+    """One-word state of a source, so empty ones stand out and say why."""
+    n = lambda k: int(r.get(k) or 0)
+    if not n("pages"):
+        return "EMPTY: nothing collected (blocked, JavaScript-only or never run)"
+    if not n("vehicles"):
+        return "no vehicles: corporate/news site, or collected by an older extractor" if n("files") else "no vehicles: no model pages found"
+    if not n("spec_rows"):
+        return "vehicles but no specs: no readable brochures"
+    return "ok"
 
 
 def build_catalog(root: Path) -> str:
@@ -45,10 +59,10 @@ def build_catalog(root: Path) -> str:
             out.append(f"| `{f}` | {m['files'][f]['rows']} | {WHAT.get(f, '')} |")
         out.append("")
         if src:
-            out += ["| source | name | kind | country | brands found | pages | files | vehicles | specs | prices |", "|---|---|---|---|---|---|---|---|---|---|"]
+            out += ["| source | name | kind | country | brands found | pages | files | vehicles | specs | prices | health |", "|---|---|---|---|---|---|---|---|---|---|---|"]
             for r in src:
                 out.append(f"| {r['source_id']} | {r['name']} | {r['kind']} | {r['country'] or '-'} | {r['brands_found'].replace(';', ', ') or '-'} | "
-                           f"{r['pages']} | {r['files']} | {r['vehicles']} | {r['spec_rows']} | {r['price_rows']} |")
+                           f"{r['pages']} | {r['files']} | {r['vehicles']} | {r['spec_rows']} | {r['price_rows']} | {health(r)} |")
             out.append("")
     return "\n".join(out).rstrip() + "\n"
 

@@ -172,3 +172,14 @@ def test_price_history_keeps_every_price_ever_seen(tmp_path):
     pages = [r for r in h if r["basis"] == "vehicle_page"]
     assert [(r["amount_lkr"], r["is_current"], r["variant"]) for r in pages] == [("9000000", "false", "Dynamic"), ("9500000", "true", "Dynamic")]
     assert any(r["basis"] == "evidence" and r["amount_lkr"] == "10000000" for r in h)                 # third-party evidence is part of the history too
+
+
+def test_brands_view_says_who_sells_what_and_how_much_we_hold(tmp_path):
+    from mi.brands import brands_table
+    data = {"vehicles": [{"brand": "Denza", "source_id": "byd_lk", "model_key": "denza-b5", "price": "49900000"},
+                         {"brand": "Denza", "source_id": "other_lk", "model_key": "denza-b8", "price": ""}],
+            "vehicle_specs": [{"model_key": "denza-b5"}], "price_history": []}
+    row = brands_table(data, {"denza": ("BYD Company", False)})[0]
+    assert row["brand"] == "Denza" and row["parent_group"] == "BYD Company" and row["group_verified"] == "false"
+    assert row["sources"] == "byd_lk;other_lk" and (row["n_models"], row["n_with_specs"], row["n_with_price"]) == (2, 1, 1)
+    assert brands_table(data, {})[0]["parent_group"] == ""

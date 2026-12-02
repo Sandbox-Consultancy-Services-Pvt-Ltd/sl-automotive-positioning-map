@@ -41,6 +41,7 @@ COLUMNS = {
                     "title", "content_hash", "n_versions"],
     "sources": ["source_id", "name", "kind", "group", "country", "brands_declared", "brands_found", "website", "enabled",
                 "pages", "files", "vehicles", "spec_rows", "price_rows"],
+    "brands": ["brand", "parent_group", "group_verified", "sources", "n_models", "n_with_specs", "n_with_price"],
     "files_manifest": ["source_id", "source_url", "file_name", "doc_type", "title", "published_at", "reporting_period", "size", "sha256",
                        "extraction_status", "duplicate_of"],
 }
@@ -50,7 +51,7 @@ SORT_KEYS = {   # total orders (last key = source_id) so concatenating shards is
     "vehicle_specs_resolved": ["model_key", "spec_key"], "price_evidence": ["model_key", "url", "amount_lkr", "price_type", "source_id"],
     "price_history": ["model_key", "variant", "observed_at", "basis", "source_url", "amount_lkr", "source_id"],
     "qa_rejects": ["dataset", "model_key", "spec_key", "source_url", "value", "source_id"], "pages_index": ["url", "source_id"],
-    "files_manifest": ["source_url", "source_id"], "sources": ["source_id"],
+    "files_manifest": ["source_url", "source_id"], "sources": ["source_id"], "brands": ["brand"],
 }
 
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​﻿]")
@@ -469,6 +470,8 @@ def combine(out_dir, meta: list | None = None, only_ids=None, report: dict | Non
     data["vehicle_specs_resolved"] = resolve_specs(data["vehicle_specs"])
     if meta is not None:
         data["sources"] = sources_table(meta, data)
+    from mi.brands import brands_table
+    data["brands"] = brands_table(data)
     comb = out / "combined"
     comb.mkdir(parents=True, exist_ok=True)
     mpath = comb / "MANIFEST.json"
