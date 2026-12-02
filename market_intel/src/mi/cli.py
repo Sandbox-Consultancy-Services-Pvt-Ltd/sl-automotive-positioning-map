@@ -168,7 +168,8 @@ def run_cmd(a, console=None):
             finally:
                 f.close()
         return 0
-    res = run_sources(cfgs, a.db, a.out, console, with_text=a.with_text, announced_tavily=getattr(a, "announced_tavily", False))
+    res = run_sources(cfgs, a.db, a.out, console, with_text=a.with_text, announced_tavily=getattr(a, "announced_tavily", False),
+                      force=a.fresh, window_hours=a.window)
     return 0 if res["ok"] else 1
 
 
@@ -293,6 +294,9 @@ def _main(argv=None):
     ap.add_argument("--all", action="store_true", help="run: every enabled source in sources.yaml")
     ap.add_argument("--dry-run", action="store_true", help="run: probe only, collect nothing")
     ap.add_argument("--limit", type=int, metavar="N", help="run/go: TEST MODE, process at most N pages and N files per source")
+    ap.add_argument("--fresh", action="store_true", help="run/go: ignore earlier progress and start every source from the beginning")
+    ap.add_argument("--window", type=float, default=None, metavar="HOURS",
+                    help="run/go: a source that finished completely within this many hours is skipped (default 720 = 30 days; per-source: fresh_hours)")
     ap.add_argument("--plain", action="store_true", help="run/go: plain text output (no colours, bars or spinners)")
     ap.add_argument("-q", "--quiet", action="store_true", help="run: warnings + final line only")
     ap.add_argument("-v", "--verbose", action="store_true", help="run: also print every URL outcome")

@@ -63,6 +63,9 @@ class Console:
     def found(self, kind, text):
         pass
 
+    def skip(self, source_id, why):
+        self.say(f"=== {source_id}: skipped, {why} ===")
+
     def source_done(self, ok=True):
         pass
 

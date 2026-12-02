@@ -6,6 +6,7 @@ decides WHETHER anything changed. A failed fetch never touches the last good ver
 import json
 import re
 import sqlite3
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -19,7 +20,7 @@ from mi.urlnorm import normalize
 from mi import vehicle_auto
 from mi.vehicle_auto import extract_vehicle_auto
 
-STALE_RUN_HOURS = 2
+STALE_RUN_HOURS = 0.25   # a run silent for 15 min is dead (closed terminal, crash): the next start may take over at once; requests keep it alive
 
 
 class RunLocked(Exception):
@@ -31,8 +32,10 @@ def _dt(s):
 
 
 class Pipeline:
-    def __init__(self, con, cfg, fetcher, tavily=None, data_dir="data", kind="monitor"):
+    def __init__(self, con, cfg, fetcher, tavily=None, data_dir="data", kind="monitor", resume=False):
         self.con, self.cfg, self.f, self.tav = con, cfg, fetcher, tavily
+        self.resume = resume     # continue an unfinished run: reuse the stored page list, do not discover the site again
+        self._beat_at = 0.0
         self.data_dir, self.kind = Path(data_dir), kind
         self.run_id = None
         self.on_stage = None     # optional callback(stage, pipeline, info) for live progress: "discover" | "pages" | "files"
@@ -99,6 +102,12 @@ class Pipeline:
     def _heartbeat(self):
         self.con.execute("UPDATE runs SET heartbeat=? WHERE id=?", (now(), self.run_id))
 
+    def beat(self):
+        """Throttled heartbeat for long stretches without page work (discovery, big PDFs): at most one write every 30 s."""
+        if self.run_id and time.monotonic() - self._beat_at > 30:
+            self._beat_at = time.monotonic()
+            self._heartbeat()
+
     # ---------- main ----------
     def run(self) -> dict:
         self.sid = self._source_id()
@@ -139,6 +148,8 @@ class Pipeline:
     def discover(self):
         c, base, found, totals = self.cfg, self.cfg["base_url"], [], {}
         self.discovery_ok = False
+        if self.resume:       # the pages found last time are in the database; nothing is requested, no Tavily credit is spent
+            return [], {}
         for m in c["discovery"]:
             before = len(found)
             if m == "sitemap":
@@ -448,6 +459,9 @@ class Pipeline:
         s = {r["event"]: r["n"] for r in rows}
         s["discovered"] = self.con.execute("SELECT COUNT(*) n FROM source_pages WHERE source_id=?", (self.sid,)).fetchone()["n"]
         s["http_requests"] = self.f.request_count
+        s["budget_deferred"] = getattr(self, "budget_deferred", 0)     # pages left for the next run by the crawl budget
+        s["limited"] = bool(self.cfg.get("limit"))                      # a --limit test run never counts as complete
+        s["resumed"] = bool(self.resume)
         t = self.con.execute("SELECT COUNT(*) n, COALESCE(SUM(credits),0) c FROM api_calls WHERE run_id=?", (self.run_id,)).fetchone()
         s["tavily_calls"], s["tavily_credits"] = t["n"], t["c"]
         return s

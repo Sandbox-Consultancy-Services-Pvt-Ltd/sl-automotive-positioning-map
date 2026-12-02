@@ -48,7 +48,7 @@ class RichConsole(Console):
         self.label, self.done, self.total, self.url, self.phase_t0 = "", 0, None, "", time.time()
         self.cur, self.tot = self._zero(), self._zero()
         self.finds = collections.deque(maxlen=5)
-        self.vehicles = self.files_new = 0
+        self.vehicles = self.files_new = self.sources_skipped = 0
         self._fetcher = self._pl = None
 
     @staticmethod
@@ -76,6 +76,11 @@ class RichConsole(Console):
         else:
             self.failed_sources += 1
 
+    def skip(self, source_id, why):
+        from rich.text import Text
+        self.sources_skipped += 1
+        self._print(Text.assemble(("  skip ", "bold yellow"), (f"{source_id}  ", "bold"), (why, "dim")))
+
     def found(self, kind, text):
         self.finds.append((kind, text))
         if kind == "vehicle":
@@ -98,7 +103,7 @@ class RichConsole(Console):
         grid.add_column(width=14, no_wrap=True)
         grid.add_column(ratio=1)
         grid.add_column(no_wrap=True, justify="right")
-        finished = self.sources_done + self.failed_sources
+        finished = self.sources_done + self.failed_sources + self.sources_skipped
         grid.add_row(Text("all sources", style="bold"), ProgressBar(total=max(self.n_sources, 1), completed=finished, width=None),
                      Text(f"{finished}/{self.n_sources} done"))
         if self.total:
@@ -232,7 +237,8 @@ class RichConsole(Console):
         title = "done" if good else ("done with warnings" if ok else "finished with problems")
         items = [(name, str(self.tot[k] + self.cur[k]), color) for k, name, color in COUNTERS]
         items += [("VEHICLES", str(self.vehicles), "magenta"), ("NEW FILES", str(self.files_new), "cyan"),
-                  ("SOURCES OK", str(self.sources_done), "green"), ("SKIPPED", str(self.failed_sources), "red")]
+                  ("SOURCES OK", str(self.sources_done), "green"), ("ALREADY FRESH", str(self.sources_skipped), "yellow"),
+                  ("FAILED", str(self.failed_sources), "red")]
         t = Table.grid(padding=(0, 2))
         for _ in range(3):                                 # three label/value pairs per row: fits 80 columns
             t.add_column(style="bold")
