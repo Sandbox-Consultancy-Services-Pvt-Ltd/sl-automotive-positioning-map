@@ -6,6 +6,8 @@ from urllib.parse import urlsplit
 
 import yaml
 
+from mi import scope
+
 DEFAULTS = {
     "source_type": "official_company",
     "priority": "high",
@@ -106,12 +108,13 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
             # global sites are huge: follow the navigation and let Tavily map them instead of downloading whole sitemaps,
             # and fetch at most `max_pages` pages per run (new, shallow pages first; the rest is picked up on the next runs)
             cfg["discovery"] = ["links", "tavily_map"]
-            cfg.update(link_depth=3, link_cap=60, max_pages=300)
+            cfg.update(link_depth=3, link_cap=60, max_pages=300, max_files=scope.DEFAULT_MAX_FILES)
+            cfg["exclude_patterns"] = list(cfg["exclude_patterns"]) + scope.MAKER_EXCLUDES      # no investor relations, newsroom, annual reports
         else:   # auto mode: also let Tavily map the site (uses free credits; skipped without a key or when the monthly cap is reached)
             cfg["discovery"] = list(cfg["discovery"]) + ["tavily_map"]
     if entry.get("discovery"):
         cfg["discovery"] = [str(m) for m in entry["discovery"]]
-    for k in ("max_pages", "link_depth", "link_cap", "tavily_map_limit", "tavily_map_depth", "tavily_map_days"):
+    for k in ("max_pages", "max_files", "link_depth", "link_cap", "tavily_map_limit", "tavily_map_depth", "tavily_map_days"):
         if entry.get(k) is not None:
             cfg[k] = int(entry[k])
     # explicit URLs are fetched as "seeds". With a profile (hand-tuned site) only the extras are seeded, so existing behaviour is unchanged;

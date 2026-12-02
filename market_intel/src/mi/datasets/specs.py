@@ -137,7 +137,8 @@ def filename_model_matches(url: str, models: dict) -> list:
 
 
 def build_specs(con, source_id: int, log=print, aliases: dict | None = None) -> dict:
-    import fitz
+    from mi.pdf import open_library
+    fitz = open_library()
     linked = model_keys_for_files(con, source_id)
     models = {}
     for r in con.execute("SELECT payload FROM extracted_records WHERE source_id=? AND record_type='vehicle' AND is_current=1", (source_id,)):

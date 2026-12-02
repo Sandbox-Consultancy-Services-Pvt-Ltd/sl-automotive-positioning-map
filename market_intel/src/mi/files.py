@@ -27,7 +27,8 @@ def classify(name: str, title: str | None) -> str:
 def pdf_text(content: bytes) -> tuple[str, str]:
     """Return (text, status). Never raises."""
     try:
-        import fitz  # PyMuPDF
+        from mi.pdf import open_library
+        fitz = open_library()  # PyMuPDF, without terminal noise
         with fitz.open(stream=content, filetype="pdf") as doc:
             text = "\n".join(page.get_text() for page in doc)
         return (text, "ok") if text.strip() else ("", "no_text_layer")
