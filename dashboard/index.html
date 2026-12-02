@@ -2424,9 +2424,14 @@
   @media (max-width: 640px) {
     .studio-stage-open, .studio-stage-open canvas { height: 340px !important; }
     .studio-right-swatches {
-      position: static; transform: none; flex-direction: row; justify-content: center;
-      margin: 8px 0 4px 0; gap: 10px;
+      position: absolute; left: 50%; right: auto; top: auto; bottom: 8px; transform: translateX(-50%);
+      flex-direction: row; justify-content: center; margin: 0; gap: 12px;
     }
+    .studio-right-swatches .swatch-btn { width: 28px; height: 28px; }
+    .studio-stage-open { height: 380px !important; }
+    .studio-stage-open canvas { height: 380px !important; }
+    .studio-bottom-bar { margin-top: 8px; }
+    .veh-switch-row button { padding: 6px 11px; font-size: 11.5px; }
   }
   .veh-switch-row { flex-wrap: wrap; justify-content: center; }
   .studio-loader-pill {
@@ -7124,7 +7129,7 @@
       label: "BMW M4 Competition",
       url: "https://cdn.jsdelivr.net/gh/lukaizj/car-mod-saas@main/public/models/bmw-m4.web.glb",
       targetSize: 4.45,
-      isCarPaint: (n, mn) => mn.includes("body") || mn.includes("livery") || n.includes("body"),
+      isCarPaint: (n, mn) => mn.includes("body") || mn.includes("livery") || n.includes("body") || mn.includes("white41") || mn.includes("zx1"),
       isGlass: (n, mn) => mn.includes("window") || mn.includes("glass")
     },
     tesla: {
@@ -7138,17 +7143,18 @@
       label: "Suzuki Gixxer 150",
       url: "https://cdn.jsdelivr.net/gh/SantiMarin07/garaje-3d@main/modelos/Gixxer150_piezas.glb",
       targetSize: 3.65,
-      isCarPaint: (n, mn) => ["paint", "accent", "tail", "cover", "coverf", "coverr", "gloss", "green", "camo"].includes(mn) || n.includes("guardabarro") || n.includes("tanque") || n.includes("carenado"),
+      // tank, tank sides, fenders, side covers, tail and headlight cowl only (never wheels, rims, seat, engine, brakes)
+      isCarPaint: (n, mn) => /tanque|flancos|guardabarro|tapas_laterales|cola_stock|faro_stock|carenado/.test(n)
+        && !/rueda|rin_|motor|asiento|amortiguador|freno/.test(n)
+        && !/^(alu|gold|chrome|rubber|steel)$|^mat_0/.test(mn),
       isGlass: (n, mn) => mn === "glassc" || mn === "visor"
     },
     nmax: {
       label: "Yamaha NMAX",
       url: "https://cdn.jsdelivr.net/gh/ampolperlada/bike-blueprint@main/public/models/nmax_motorbike/scene.gltf",
       targetSize: 3.55,
-      isCarPaint: (n, mn, col) => {
-        if (mn.startsWith("material.")) return true;
-        return !!(col && (col.r + col.g + col.b) > 0.42 && !(col.r > 0.7 && col.g < 0.25 && col.b < 0.25));
-      },
+      isCarPaint: (n, mn) => mn.startsWith("material."),
+      paintMinY: 0.3, // wheels sit in the lowest 30% — keep them unpainted
       isGlass: () => false
     }
   };
@@ -7161,7 +7167,7 @@
     root.traverse(obj => {
       if (!obj.isMesh) return;
       if (obj.geometry) obj.geometry.dispose();
-      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      const mats = (Array.isArray(obj.material) ? obj.material : [obj.material]).concat(obj.userData.origMaterial ? [obj.userData.origMaterial] : []);
       mats.forEach(m => {
         if (!m || m === car3dBodyMat || m === car3dGlassMat) return;
         ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap"].forEach(k => {
@@ -7192,7 +7198,8 @@
           const mn = (obj.material.name || "").toLowerCase();
           if (cfg.hideMesh && cfg.hideMesh(n, mn)) { obj.visible = false; return; }
           const col = obj.material.color || null;
-          if (cfg.isCarPaint(n, mn, col)) { obj.material = car3dBodyMat; }
+          obj.userData.origMat = mn;
+          if (cfg.isCarPaint(n, mn, col)) { obj.userData.origMaterial = obj.material; obj.material = car3dBodyMat; }
           else if (cfg.isGlass(n, mn)) { obj.material = car3dGlassMat; }
         });
 
@@ -7206,6 +7213,14 @@
         box2.getCenter(center);
         root.position.set(-center.x, -box2.min.y + 0.04, -center.z);
 
+        if (cfg.paintMinY) {
+          const R = new THREE.Box3().setFromObject(root), H = R.max.y - R.min.y, c = new THREE.Vector3();
+          root.traverse(o => {
+            if (!o.isMesh || o.material !== car3dBodyMat || !o.userData.origMaterial) return;
+            new THREE.Box3().setFromObject(o).getCenter(c);
+            if ((c.y - R.min.y) / H < cfg.paintMinY) o.material = o.userData.origMaterial;
+          });
+        }
         car3dCurrentRoot = root;
         car3dPivot.add(root);
         if (ld) ld.classList.add("done");
@@ -7275,8 +7290,8 @@
     car3dPivot.add(shadowPlane);
 
     car3dBodyMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#086288"),
-      metalness: 0.72, roughness: 0.22, clearcoat: 1.0, clearcoatRoughness: 0.05
+      color: new THREE.Color("#086288").convertSRGBToLinear(),
+      metalness: 0.38, roughness: 0.3, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 0.85
     });
     car3dGlassMat = new THREE.MeshStandardMaterial({
       color: 0x0b1c29, metalness: 0.85, roughness: 0.08, transparent: true, opacity: 0.82
@@ -7325,9 +7340,14 @@
       const nw = stage.clientWidth, nh = stage.clientHeight;
       if (!nw || !nh) return;
       camera.aspect = nw / nh;
+      // pull the camera back on narrow (portrait) stages so the whole vehicle stays in frame
+      const pull = camera.aspect < 1.7 ? Math.min(2.4, 1.7 / camera.aspect) : 1;
+      camera.position.set(0, 1.38 * pull, 5.2 * pull);
+      camera.lookAt(0, 0.52, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
     };
+    fit3D();
     window.addEventListener("resize", fit3D);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(fit3D).observe(stage);
 
@@ -7344,7 +7364,7 @@
   }
 
   function setCar3DColor(hex, btn) {
-    if (car3dBodyMat) car3dBodyMat.color.set(hex);
+    if (car3dBodyMat) { car3dBodyMat.color.set(hex).convertSRGBToLinear(); car3dBodyMat.needsUpdate = true; }
     document.querySelectorAll("#carSwatchGrid .swatch-btn").forEach(b => b.classList.toggle("active", b === btn));
   }
 
@@ -7439,6 +7459,14 @@
       document.addEventListener("keydown", e => { if (e.key === "Escape") gmClear(); });
       let rz;
       window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => gmApplyView(false), 120); });
+      if (typeof ResizeObserver !== "undefined" && svg) {
+        let lastW = 0, lastH = 0;
+        new ResizeObserver(() => {
+          const w = svg.clientWidth, h = svg.clientHeight;
+          if (!w || !h || (w === lastW && h === lastH)) return;
+          lastW = w; lastH = h; gmApplyView(false);
+        }).observe(svg);
+      }
     }
     gmRenderStats();
     gmClear();
