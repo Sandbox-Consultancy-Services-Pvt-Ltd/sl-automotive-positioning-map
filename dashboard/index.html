@@ -3148,6 +3148,53 @@
     .co-dir-head h2 { font-size: 22px; }
   }
 
+  /* ===== COMPANY DIRECTORY v2: logo-first cards, hover details, fly-in ===== */
+  .sb-logo.sb-logo-clear { width: auto; height: auto; background: transparent; border-radius: 0; padding: 0; box-shadow: none; display: flex; align-items: center; }
+  .sb-logo.sb-logo-clear .brand-mark { width: 58px; height: 24px; outline: none; }
+  .co-dir { position: relative; }
+  .co-dir-title { position: relative; padding-left: 4px; }
+  .co-dir-big { position: absolute; left: -6px; top: -34px; z-index: 0; font-size: 120px; font-weight: 900; line-height: 1; letter-spacing: -6px; color: transparent;
+    -webkit-text-stroke: 1.5px rgba(8,98,136,.14); pointer-events: none; }
+  .co-dir-head h2, .co-dir-head p { position: relative; z-index: 1; }
+  .co-dir-head h2 { font-size: 30px; display: flex; align-items: baseline; gap: 10px; }
+  .co-dir-num { font-size: 44px; font-weight: 900; letter-spacing: -2px; color: #043248; line-height: 1; }
+  .co-dir-head h2 span { background: linear-gradient(90deg, #086288, #4D8DBA); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .co-dir-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; padding-top: 6px; }
+  .co-card { overflow: hidden; isolation: isolate; height: 236px; justify-content: center; gap: 0; padding: 20px 14px;
+    background: #FFFFFF; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+  .co-card::before { content: ""; position: absolute; inset: -40% -40% auto -40%; height: 120%; z-index: -1; opacity: 0;
+    background: radial-gradient(closest-side, var(--glow), transparent 70%); transition: opacity .35s, transform .5s; transform: translateY(20%); }
+  .co-card::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 45%, #F2F8FC 100%); }
+  .co-card:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(4,50,72,.06), 0 22px 44px rgba(4,50,72,.16); }
+  .co-card:hover::before { opacity: .55; transform: translateY(0); }
+  .co-card:hover::after { opacity: 1; }
+  .co-card-main { display: flex; flex-direction: column; align-items: center; gap: 12px; transition: transform .4s cubic-bezier(.22,1,.36,1); transform: translateY(16px); }
+  .co-card-logo { margin-bottom: 0; width: 108px; height: 108px; }
+  .co-card:hover .co-card-main { transform: translateY(-14px); }
+  .co-card:hover .co-card-logo { transform: scale(.9); }
+  .co-card-more { position: absolute; left: 12px; right: 12px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .4s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+  .co-card:hover .co-card-more, .co-card:focus-visible .co-card-more { opacity: 1; transform: none; }
+  .co-card:focus-visible .co-card-main { transform: translateY(-14px); }
+  .co-card-n { margin-top: 0; }
+  .co-dir-grid.co-enter .co-card { animation: coCardIn .55s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0ms); }
+  @keyframes coCardIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+  @media (hover: none) {
+    .co-card { height: auto; padding: 18px 10px 14px 10px; }
+    .co-card-main { transform: none; }
+    .co-card-more { position: static; opacity: 1; transform: none; margin-top: 8px; }
+    .co-card-brands { display: none; }
+  }
+  .co-ghost { position: fixed; z-index: 9600; margin: 0; transform-origin: 0 0; pointer-events: none; border-radius: 26px; background: #FFFFFF;
+    display: grid; place-items: center; padding: 18px; box-sizing: border-box; }
+  .co-ghost img, .co-ghost svg { width: 100%; height: 100%; object-fit: contain; }
+  #view-companies.co-flying .co-detail.co-in { animation: none; }
+  #view-companies.co-flying #coStage .co-stage { animation: none; }
+  #view-companies.co-flying #coStage .co-stage > div:not(.co-logo-xl) { animation: coIn .55s .18s cubic-bezier(.22,1,.36,1) both; }
+  #view-companies.co-flying #coBody, #view-companies.co-flying .co-back { animation: coIn .6s .28s cubic-bezier(.22,1,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) { .co-dir-grid.co-enter .co-card { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -3590,7 +3637,7 @@
   <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0B1117"/><use href="#dxLogoCar" x="4" y="20.5" width="56" height="23"/></svg></div>
+      <div class="sb-logo sb-logo-clear"><svg class="brand-mark bm-clear" width="58" height="24" viewBox="0 0 404 166" aria-hidden="true"><use href="#dxLogoCar" width="404" height="166"/></svg></div>
       <div>
         <div class="sb-brand-title">DRIVE<b>X</b></div>
         <div class="sb-brand-sub" id="sbSub">SL Auto Intelligence</div>
@@ -3984,8 +4031,8 @@
       <section id="view-companies" class="view">
         <div class="co-dir" id="coDir">
           <div class="co-dir-head">
-            <div>
-              <h2>28 official distributors</h2>
+            <div class="co-dir-title">
+              <h2><b class="co-dir-num">28</b> official <span>distributors</span></h2>
               <p>Select a company to open its full profile — brands, line-up, scores and market signals.</p>
             </div>
             <div class="co-dir-tools">
@@ -6047,17 +6094,18 @@
     const el = document.getElementById("coDock");
     if (!el) return;
     const list = coFiltered();
-    const lensI = lensOn() ? companyProfiles.findIndex(c => c.data === activeCeoCompany) : -1;
-    const ordered = list.slice().sort((a, b) => (b.i === lensI) - (a.i === lensI));
-    el.innerHTML = ordered.map(({ c, i }) => {
+    el.innerHTML = list.map(({ c, i }, k) => {
       const n = c.data ? currentData.filter(m => m.Distributor === c.data).length : 0;
       return `
-      <button class="co-card ${i === coIdx ? "last" : ""} ${i === lensI ? "lens" : ""}" onclick="openCompany(${i})" title="${c.name}">
-        ${i === lensI ? `<span class="co-card-tag">Your company</span>` : ""}
-        <span class="co-card-logo">${brandLogoInner(c.lead)}</span>
-        <span class="co-card-name">${shortName(c.name)}</span>
-        <span class="co-card-brands">${c.brands.slice(0, 4).join(" · ")}${c.brands.length > 4 ? " +" + (c.brands.length - 4) : ""}</span>
-        <span class="co-card-n">${n ? n + " models scored" : "Registry record"}</span>
+      <button class="co-card" style="--glow:${c.glow || "rgba(151,215,255,.35)"}; --d:${Math.min(k, 20) * 35}ms" onclick="coOpenFromCard(${i}, this)" title="${c.name}">
+        <span class="co-card-main">
+          <span class="co-card-logo">${brandLogoInner(c.lead)}</span>
+          <span class="co-card-name">${shortName(c.name)}</span>
+        </span>
+        <span class="co-card-more">
+          <span class="co-card-brands">${c.brands.slice(0, 4).join(" · ")}${c.brands.length > 4 ? " +" + (c.brands.length - 4) : ""}</span>
+          <span class="co-card-n">${n ? n + " models scored" : "Registry record"}</span>
+        </span>
       </button>`;
     }).join("") || `<div class="co-empty">No company matches that search.</div>`;
     document.getElementById("coCount").innerHTML = `<b>${list.length}</b> ${list.length === 1 ? "company" : "companies"}`;
@@ -6078,10 +6126,37 @@
     openCompany(list[(pos + dir + list.length) % list.length]);
   }
   let coKeepDetail = false;
+  function coOpenFromCard(i, card) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const src = card && card.querySelector(".co-card-logo");
+    const view = document.getElementById("view-companies");
+    if (!src || reduce) { openCompany(i); return; }
+    const r0 = src.getBoundingClientRect();
+    const ghost = src.cloneNode(true);
+    ghost.className = "co-ghost";
+    Object.assign(ghost.style, { left: r0.left + "px", top: r0.top + "px", width: r0.width + "px", height: r0.height + "px" });
+    document.body.appendChild(ghost);
+    openCompany(i);
+    view.classList.add("co-flying");
+    const tgt = document.querySelector("#coStage .co-logo-xl");
+    if (!tgt) { ghost.remove(); return; }
+    tgt.style.visibility = "hidden";
+    requestAnimationFrame(() => {
+      const r1 = tgt.getBoundingClientRect();
+      const anim = ghost.animate([
+        { transform: "translate(0px, 0px) scale(1, 1)", boxShadow: "0 6px 18px rgba(4,50,72,.10)" },
+        { transform: `translate(${r1.left - r0.left}px, ${r1.top - r0.top}px) scale(${r1.width / r0.width}, ${r1.height / r0.height})`, boxShadow: "0 24px 50px rgba(0,0,0,.35)" }
+      ], { duration: 700, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+      const done = () => { tgt.style.visibility = ""; ghost.remove(); };
+      anim.onfinish = done; anim.oncancel = done;
+    });
+  }
   function coShowDir(silent) {
     const v = document.getElementById("view-companies");
-    v.classList.remove("co-detail-on");
+    v.classList.remove("co-detail-on", "co-flying");
     renderCompanyList();
+    const g = document.getElementById("coDock");
+    if (g) { g.classList.remove("co-enter"); void g.offsetWidth; g.classList.add("co-enter"); }
     if (!silent && v.classList.contains("active")) window.scrollTo({ top: 0, behavior: "instant" });
   }
   function openCompanyByName(term) {
@@ -6123,6 +6198,7 @@
   function openCompany(i) {
     coIdx = i; coTab = "overview"; coPt = "ALL"; coModel = null;
     const vco = document.getElementById("view-companies");
+    vco.classList.remove("co-flying");
     vco.classList.add("co-detail-on");
     const det = document.getElementById("coDetail");
     det.classList.remove("co-in"); void det.offsetWidth; det.classList.add("co-in");
