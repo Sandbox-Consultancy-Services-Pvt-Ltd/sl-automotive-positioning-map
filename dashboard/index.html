@@ -361,13 +361,15 @@
   .sb-brand-title { font-weight: 700; font-size: 14.5px; letter-spacing: -0.2px; color: #FFFFFF; }
   .sb-brand-sub { font-size: 11px; color: #97D7FF; font-weight: 500; }
   .sb-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(151, 215, 255, 0.58); padding: 4px 12px 8px 12px; }
-  .sb-nav { display: flex; flex-direction: column; gap: 4px; }
+  .sb-nav { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
   .nav-item {
     position: relative;
-    display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 8px;
+    display: flex; align-items: center; gap: 13px; padding: 13px 14px; border-radius: 10px;
     border: none; width: 100%; text-align: left; background: transparent;
-    color: #D2E6F3; font-size: 13.2px; font-weight: 500; cursor: pointer; transition: background 0.15s, color 0.15s;
+    color: #D2E6F3; font-size: 14px; font-weight: 500; letter-spacing: 0.1px; cursor: pointer; transition: background 0.15s, color 0.15s;
   }
+  .nav-item .ico { width: 18px; height: 18px; flex-shrink: 0; }
+  @media (max-height: 640px) { .sb-nav { gap: 4px; } .nav-item { padding: 10px 12px; } }
   .nav-item:hover { background: #084866; color: #FFFFFF; }
   .nav-item.active {
     background: #FFFFFF;
