@@ -4854,8 +4854,8 @@ window.DX = {
    "Mercedes-Benz_X167_IMG_5259.jpg"
   ],
   "Mercedes-Benz|Mercedes-Maybach GLS 600": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Mercedes-Benz_X167_IMG_5259.jpg/960px-Mercedes-Benz_X167_IMG_5259.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "Mercedes-Benz_X167_IMG_5259.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Mercedes-Maybach_GLS_600.jpg/960px-Mercedes-Maybach_GLS_600.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Mercedes-Maybach GLS 600.jpg"
   ],
   "Mercedes-Benz|G-Class G 500": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg/960px-Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -4962,8 +4962,8 @@ window.DX = {
    "BYD_Atto_3_1X7A6491.jpg"
   ],
   "BYD|M6 Superior": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/2018_BYD_Song_Max%2C_front_8.4.18.jpg/960px-2018_BYD_Song_Max%2C_front_8.4.18.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "2018_BYD_Song_Max,_front_8.4.18.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/BYD_Song_Max_2021_facelift_001.jpg/960px-BYD_Song_Max_2021_facelift_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "BYD Song Max 2021 facelift 001.jpg"
   ],
   "BYD|SEALION 5 Dynamic": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/BYD_Song_Pro_DM-i_2023_facelift_001_%28cropped%29.jpg/960px-BYD_Song_Pro_DM-i_2023_facelift_001_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -5010,8 +5010,8 @@ window.DX = {
    "2025_Mahindra_XUV_3XO_AX7L_front.jpg"
   ],
   "Mahindra|Pik-Up Single Cab S6 4x4": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Mahindra_Bilbao-_08_Marzo_30.jpg/960px-Mahindra_Bilbao-_08_Marzo_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "Mahindra_Bilbao-_08_Marzo_30.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Mahindra_Scorpio_Pik-Up_001.jpg/960px-Mahindra_Scorpio_Pik-Up_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Mahindra Scorpio Pik-Up 001.jpg"
   ],
   "JAECOO|J8": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Moscow%2C_Jaecoo_J8_July_2025_01_%28cropped%29.jpg/960px-Moscow%2C_Jaecoo_J8_July_2025_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -5025,25 +5025,17 @@ window.DX = {
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Jaecoo_J7_1.6T_4WD_%E2%80%93_f_21032025.jpg/960px-Jaecoo_J7_1.6T_4WD_%E2%80%93_f_21032025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "Jaecoo_J7_1.6T_4WD_–_f_21032025.jpg"
   ],
-  "JAECOO|J6": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ICar_03_001.jpg/960px-ICar_03_001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "ICar_03_001.jpg"
-  ],
   "JAECOO|J5 HEV": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2026_Jaecoo_J6_grey_front.jpg/960px-2026_Jaecoo_J6_grey_front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "2026_Jaecoo_J6_grey_front.jpg"
-  ],
-  "OMODA|C9": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Exeed_Yaoguang_C-DM_003_%28cropped%29.jpg/960px-Exeed_Yaoguang_C-DM_003_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "Exeed_Yaoguang_C-DM_003_(cropped).jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Jaecoo_J5_EV_Light_Sea_Green_01.jpg/960px-Jaecoo_J5_EV_Light_Sea_Green_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Jaecoo J5 EV Light Sea Green 01.jpg"
   ],
   "OMODA|C5": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/2023_Omoda_C5_front_view.png/960px-2023_Omoda_C5_front_view.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "2023_Omoda_C5_front_view.png"
   ],
   "OMODA|E5": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/2023_Omoda_C5_front_view.png/960px-2023_Omoda_C5_front_view.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "2023_Omoda_C5_front_view.png"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Omoda_E5_IMG_8107.jpg/960px-Omoda_E5_IMG_8107.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Omoda E5 IMG 8107.jpg"
   ],
   "MG|ZS MCE": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/MG_ZS_%28crossover%2C_second_generation%29_DSC_8542.jpg/960px-MG_ZS_%28crossover%2C_second_generation%29_DSC_8542.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -5070,16 +5062,12 @@ window.DX = {
    "MG4_Electric_–_f_21042025.jpg"
   ],
   "MG|U9": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Maxus_eTerron_9_IAA_Transportation_2024_%28DSC02709%29.jpg/960px-Maxus_eTerron_9_IAA_Transportation_2024_%28DSC02709%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "Maxus_eTerron_9_IAA_Transportation_2024_(DSC02709).jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/MG_U9_front.jpg/960px-MG_U9_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "MG U9 front.jpg"
   ],
   "Wuling|Binguo EV": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/2024_Wuling_BinguoEV_Long_Range_%28Indonesia%29_front_view.jpg/960px-2024_Wuling_BinguoEV_Long_Range_%28Indonesia%29_front_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "2024_Wuling_BinguoEV_Long_Range_(Indonesia)_front_view.jpg"
-  ],
-  "Wuling|Cloud EV": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Baojun_Yunduo_010.jpg/960px-Baojun_Yunduo_010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "Baojun_Yunduo_010.jpg"
   ],
   "Wuling|Eksion Plug-in Hybrid": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Wuling_Starlight_560_005.jpg/960px-Wuling_Starlight_560_005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -5118,12 +5106,12 @@ window.DX = {
    "2022_Tata_Tiago_XZA+_front_20230512.jpg"
   ],
   "Tata|Nexon.ev Creative": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Tata_Nexon_Blue_Dual_Tone.jpg/960px-Tata_Nexon_Blue_Dual_Tone.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "Tata_Nexon_Blue_Dual_Tone.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Tata_Nexon_EV_in_Hyderabad_02.jpg/960px-Tata_Nexon_EV_in_Hyderabad_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Tata Nexon EV in Hyderabad 02.jpg"
   ],
   "Tata|Nexon.ev Empowered+": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Tata_Nexon_Blue_Dual_Tone.jpg/960px-Tata_Nexon_Blue_Dual_Tone.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "Tata_Nexon_Blue_Dual_Tone.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Tata_Nexon_EV_in_Hyderabad_02.jpg/960px-Tata_Nexon_EV_in_Hyderabad_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Tata Nexon EV in Hyderabad 02.jpg"
   ],
   "Perodua|Bezza 1.0G AT": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Perodua_Bezza_Advance.jpg/960px-Perodua_Bezza_Advance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -5150,16 +5138,16 @@ window.DX = {
    "2022_Mitsubishi_Outlander_SE_Launch_Edition_(United_States)_front_view_04.png"
   ],
   "Toyota|Wigo": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2014_Daihatsu_Ayla_1.0_X_B100RS_%2820190615%29.jpg/960px-2014_Daihatsu_Ayla_1.0_X_B100RS_%2820190615%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "2014_Daihatsu_Ayla_1.0_X_B100RS_(20190615).jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Toyota_Wigo_1.0_G_2023_in_Silver_Metallic_%281%29.jpg/960px-Toyota_Wigo_1.0_G_2023_in_Silver_Metallic_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Toyota Wigo 1.0 G 2023 in Silver Metallic (1).jpg"
   ],
   "Toyota|Raize 1.0T": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/2021_Daihatsu_Rocky_1.0_TC_R_ADS_Package_%28Indonesia%29_front_view_02.jpg/960px-2021_Daihatsu_Rocky_1.0_TC_R_ADS_Package_%28Indonesia%29_front_view_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "2021_Daihatsu_Rocky_1.0_TC_R_ADS_Package_(Indonesia)_front_view_02.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/2021_Toyota_Raize_1.0T_G_%28Indonesia%29_front_view.jpg/960px-2021_Toyota_Raize_1.0T_G_%28Indonesia%29_front_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "2021 Toyota Raize 1.0T G (Indonesia) front view.jpg"
   ],
   "Toyota|Urban Cruiser Hyryder": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/2022_Suzuki_Grand_Vitara_GX_Smart_Hybrid_%28Indonesia%29_front_view.jpg/960px-2022_Suzuki_Grand_Vitara_GX_Smart_Hybrid_%28Indonesia%29_front_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "2022_Suzuki_Grand_Vitara_GX_Smart_Hybrid_(Indonesia)_front_view.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Toyota_Urban_Cruiser_Hyryder%2C_Goa%2C_India.jpg/960px-Toyota_Urban_Cruiser_Hyryder%2C_Goa%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Toyota Urban Cruiser Hyryder, Goa, India.jpg"
   ],
   "Toyota|Corolla Cross Hybrid": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl%2C_front_left.jpg/960px-2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl%2C_front_left.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -5225,14 +5213,6 @@ window.DX = {
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/2022_Haval_H6_GT_Ultra_front.jpg/500px-2022_Haval_H6_GT_Ultra_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "2022 Haval H6 GT Ultra front.jpg"
   ],
-  "Mahindra|Bolero MaXX Pik-Up City 1.5T": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Mahindra_Bolero_Pik-Up.jpg/500px-Mahindra_Bolero_Pik-Up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "Mahindra Bolero Pik-Up.jpg"
-  ],
-  "Mahindra|Bolero MaXX HD 1.7T": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Mahindra_Bolero_Pik-Up.jpg/500px-Mahindra_Bolero_Pik-Up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "Mahindra Bolero Pik-Up.jpg"
-  ],
   "Kaiyi|X3 Pro EV": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/2022_Kaiyi_X3_PRO_white_front.jpg/500px-2022_Kaiyi_X3_PRO_white_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "2022 Kaiyi X3 PRO white front.jpg"
@@ -5292,10 +5272,6 @@ window.DX = {
   "Perodua|Axia 1.0G AT": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/2023_Perodua_Axia_1.0_X.jpg/960px-2023_Perodua_Axia_1.0_X.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "2023 Perodua Axia 1.0 X.jpg"
-  ],
-  "Perodua|Ativa 1.0 Turbo": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Toyota_Raize_Z_rear.jpg/960px-Toyota_Raize_Z_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "Toyota Raize Z rear.jpg"
   ],
   "Perodua|Alza 1.5 MPV": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_01.jpg/960px-2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5390,16 +5366,12 @@ window.DX = {
    "Land Rover Defender (L663) V8 IMG 6604.jpg"
   ],
   "Land Rover|Defender 110 P400e PHEV": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Land_Rover_Range_Rover_Autobiography_2016.jpg/960px-Land_Rover_Range_Rover_Autobiography_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "Land Rover Range Rover Autobiography 2016.jpg"
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Land_Rover_Defender_%28L663%29_V8_IMG_6604.jpg/960px-Land_Rover_Defender_%28L663%29_V8_IMG_6604.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "Land Rover Defender (L663) V8 IMG 6604.jpg"
   ],
   "Land Rover|Range Rover Sport": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Land_Rover_Range_Rover_Sport_L461_Varesine_Blue_%2810%29.jpg/960px-Land_Rover_Range_Rover_Sport_L461_Varesine_Blue_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "Land Rover Range Rover Sport L461 Varesine Blue (10).jpg"
-  ],
-  "Honda|City RS Sedan": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/PDRM_-_7th_gen_Honda_City_patrol_car.jpg/960px-PDRM_-_7th_gen_Honda_City_patrol_car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "PDRM - 7th gen Honda City patrol car.jpg"
   ],
   "Honda|Vezel e:HEV Hybrid": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Honda_HR-V_Hybrid_1X7A0388.jpg/960px-Honda_HR-V_Hybrid_1X7A0388.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5453,14 +5425,6 @@ window.DX = {
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/2020_Livan_Maple_80V_%28front%29.jpg/960px-2020_Livan_Maple_80V_%28front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "2020 Livan Maple 80V (front).jpg"
   ],
-  "JMEV|EVEasy EWind EV": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/JMEV_EV3_2025031001.jpg/960px-JMEV_EV3_2025031001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "JMEV EV3 2025031001.jpg"
-  ],
-  "Isuzu|N-Series Commercial Truck": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_Isuzu_Elf_%D0%BD%D0%B0_%D0%A1%D0%B5%D0%B9%D1%84%D1%83%D0%BB%D0%BB%D0%B8%D0%BD%D0%B0-%D0%9A%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg/960px-%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_Isuzu_Elf_%D0%BD%D0%B0_%D0%A1%D0%B5%D0%B9%D1%84%D1%83%D0%BB%D0%BB%D0%B8%D0%BD%D0%B0-%D0%9A%D1%80%D0%B0%D0%BC%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "Алматы, Isuzu Elf на Сейфуллина-Крамского.jpg"
-  ],
   "Isuzu|D-Max 4x4 Double Cab": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Isuzu_D-Max_4x4_Rodeo_2021.jpg/960px-Isuzu_D-Max_4x4_Rodeo_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "Isuzu D-Max 4x4 Rodeo 2021.jpg"
@@ -5468,18 +5432,6 @@ window.DX = {
   "Ashok Leyland|Dost+ Light Truck": [
    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ashok_Leyland_Dost_%281%29.JPG/960px-Ashok_Leyland_Dost_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "Ashok Leyland Dost (1).JPG"
-  ],
-  "Ashok Leyland|Viking Passenger Bus": [
-   "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/APSRTC_Bus_07122014.jpg/960px-APSRTC_Bus_07122014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "APSRTC Bus 07122014.jpg"
-  ],
-  "Honri|Boma 200 EV": [
-   "assets/cars/hero_suv.jpg",
-   "Representative EV"
-  ],
-  "Honri|Boma 300 EV": [
-   "assets/cars/hero_suv.jpg",
-   "Representative EV"
   ]
  },
  "specSheets": {
