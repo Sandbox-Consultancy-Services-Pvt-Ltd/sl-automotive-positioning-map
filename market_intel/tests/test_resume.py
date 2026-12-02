@@ -69,3 +69,21 @@ def test_dead_run_does_not_block_a_restart_for_hours(site, tmp_path):
     con.execute("UPDATE runs SET status='running', finished_at=NULL, heartbeat=?", (stale,))
     res, out = go(tmp_path, site)
     assert res["ok"] and "another run is active" not in out
+
+
+def test_improved_extractor_is_never_skipped(site, tmp_path, monkeypatch):
+    from mi import vehicle_auto
+    c = cfg(id="fake", name="Fake Shop", discovery=["sitemap"])
+    run_sources([c], tmp_path / "db.sqlite", tmp_path / "datasets", Console(out=io.StringIO()), fetcher_factory=lambda x: site.fetcher())
+    con = connect(tmp_path / "db.sqlite")
+    assert rs.decide(con, c)[0] == "skip"                                   # same extractor: skipped
+    monkeypatch.setattr(vehicle_auto, "EXTRACTOR_VERSION", "next-version")
+    action, why = rs.decide(con, c)
+    assert action == "run" and "extractor was improved" in why
+
+
+def test_runs_from_before_the_marker_are_not_skipped(site, tmp_path):
+    go(tmp_path, site)
+    con = connect(tmp_path / "db.sqlite")
+    con.execute("UPDATE runs SET stats_json='{\"discovered\": 5}'")           # an old run: no extractor marker
+    assert rs.decide(con, cfg(id="fake", name="Fake Shop"))[0] == "run"

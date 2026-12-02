@@ -35,6 +35,15 @@ def is_complete(row) -> bool:
     return not st.get("limited") and not st.get("budget_deferred")
 
 
+def _extractor_changed(row) -> bool:
+    """True when the last run was made by an older (or unknown) extractor: every source type, profile or automatic. Old runs have no marker."""
+    from mi.vehicle_auto import EXTRACTOR_VERSION
+    try:
+        return json.loads(row["stats_json"] or "{}").get("extractor") != EXTRACTOR_VERSION
+    except ValueError:
+        return True
+
+
 def ago(delta: timedelta) -> str:
     m = int(delta.total_seconds() // 60)
     return f"{m} min" if m < 90 else f"{m // 60} h" if m < 60 * 48 else f"{m // 1440} days"
@@ -51,6 +60,8 @@ def decide(con, cfg, window_hours=None, force=False, now=None):
         return "run", "first run"
     started, finished = _dt(row["started_at"]), _dt(row["finished_at"])
     if is_complete(row) and finished and now - finished < timedelta(hours=window) and not cfg.get("limit"):
+        if _extractor_changed(row):      # an improved extractor must reach pages that have not changed: never skip those sources
+            return "run", "the extractor was improved since this source was collected: pages are re-read once"
         return "skip", f"finished {ago(now - finished)} ago, inside the {window:g} h freshness window"
     has_pages = con.execute("SELECT 1 FROM source_pages p JOIN sources s ON s.id=p.source_id WHERE s.name=? AND p.status IN ('active','error') LIMIT 1",
                             (cfg["name"],)).fetchone()

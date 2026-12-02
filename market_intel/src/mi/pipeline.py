@@ -462,6 +462,7 @@ class Pipeline:
         s["budget_deferred"] = getattr(self, "budget_deferred", 0)     # pages left for the next run by the crawl budget
         s["limited"] = bool(self.cfg.get("limit"))                      # a --limit test run never counts as complete
         s["resumed"] = bool(self.resume)
+        s["extractor"] = vehicle_auto.EXTRACTOR_VERSION                 # a source is only skipped while this still matches (see resume.decide)
         t = self.con.execute("SELECT COUNT(*) n, COALESCE(SUM(credits),0) c FROM api_calls WHERE run_id=?", (self.run_id,)).fetchone()
         s["tavily_calls"], s["tavily_credits"] = t["n"], t["c"]
         return s
