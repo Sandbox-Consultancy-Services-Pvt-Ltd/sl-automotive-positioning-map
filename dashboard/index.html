@@ -1861,6 +1861,7 @@
   @media print {
     .hero-show, .bento-head, .ov-brands-strip, .profile, .ceo-lens-wrap, .board-export-btn, .tour-trigger, #signout-modal, .grid-3:has(.visual-card) { display: none !important; }
     .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+    #ov-pane-ceo .ceo-guide, #ov-pane-ceo .ceo-matchup-strip, .ov-subtabs { display: none !important; }
     .ceo-brief-panel { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
   @media (max-width: 640px) {
@@ -3758,7 +3759,7 @@
             <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap the two companies" aria-label="Swap the two companies">VS</button>
             <div class="ceo-matchup-field">
               <label for="ceoRivalSelect" class="ceo-matchup-kicker">Compare with</label>
-              <select id="ceoRivalSelect" onchange="renderCeoCompareChart(true); renderCeoDecisionBrief();"></select>
+              <select id="ceoRivalSelect" onchange="ceoRivalManual = true; renderCeoCompareChart(true); renderCeoDecisionBrief();"></select>
             </div>
             <button class="ceo-brief-cta" onclick="exportBoardBrief()" title="Print / Save 1-Page CEO Brief">
               <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -5366,11 +5367,12 @@
   }
 
   // Keep the "Compare with" company different from "Your company"; default to the closest-priced rival.
+  let ceoRivalManual = false;
   function ensureCeoRival() {
     const sel = document.getElementById("ceoCompanySelect"), riv = document.getElementById("ceoRivalSelect");
     if (!sel || !riv) return;
     [...riv.options].forEach(o => { o.disabled = o.value === sel.value; });
-    if (riv.value && riv.value !== sel.value) return;
+    if (ceoRivalManual && riv.value && riv.value !== sel.value) return;
     // Most direct rival = the distributor with the most models within +/-20% of your prices
     const mine = sel.value === "ALL" ? currentData : currentData.filter(d => d.Distributor === sel.value);
     const overlap = dist => currentData.filter(o => o.Distributor === dist && mine.some(m => Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2)).length;
@@ -5441,6 +5443,7 @@
     const prevComp = sel.value;
     sel.value = riv.value;
     riv.value = prevComp;
+    ceoRivalManual = true;
     applyCeoLens(true);
   }
 
@@ -5466,6 +5469,7 @@
     const subEl = document.getElementById("ceoBriefSub");
     const gridEl = document.getElementById("ceoActionGrid");
     if (!gridEl) return;
+    ensureCeoRival();
     const all = currentData;
     const gapOfM = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
     const sign = v => (v >= 0 ? "+" : "") + v.toFixed(1);
@@ -5534,7 +5538,7 @@
     const t = topR || top;
     const threat = t
       ? card("", topR ? `Threat from ${rivalName}` : "Biggest threat", `${pressured}/${n}`, `${t.r.Brand} ${t.r.Model} vs your ${t.m.Model}`,
-          `Both are ${bodyGroup(t.m.Body_Type).toLowerCase()}s. ${t.r.Distributor} scores ${t.d.toFixed(1)} pts higher at LKR ${t.r.Std_Price_Mn.toFixed(1)}M vs your LKR ${t.m.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival of the same type within ±20% of price.`,
+          `Both are ${({ SUV: "SUVs", Pickup: "pickups", "People mover": "people movers", Sedan: "sedans" })[bodyGroup(t.m.Body_Type)] || bodyGroup(t.m.Body_Type).toLowerCase() + "s"}. ${t.r.Distributor} scores ${t.d.toFixed(1)} pts higher at LKR ${t.r.Std_Price_Mn.toFixed(1)}M vs your LKR ${t.m.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival of the same type within ±20% of price.`,
           `Close the ${t.d.toFixed(1)}-pt gap on the ${t.m.Model} (spec or price) before it loses share to the ${t.r.Model}.`)
       : card("", "Biggest threat", `0/${n}`, "No stronger rival nearby", `No same-type rival scores higher within ±20% of any of your prices${rivalName ? `, including ${rivalName}` : ""}.`,
           "Use this lead in sales messaging — your models out-spec their price peers.");
