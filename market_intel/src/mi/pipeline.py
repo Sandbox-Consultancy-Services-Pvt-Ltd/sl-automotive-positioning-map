@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from mi import discover as dsc
+from mi import scope
 from mi.clean import Cleaned, clean_html, diff_blocks, norm_text, sha256
 from mi.db import now
 from mi.extract import extract_vehicle, record_hash
@@ -449,6 +450,17 @@ class Pipeline:
             u = normalize(u)
             if host_allowed(urlsplit(u).hostname or "", self.cfg["allowed_domains"]):
                 cands.setdefault(u, None)
+        self.files_deferred = 0
+        if self.cfg.get("exclude_patterns"):          # corporate documents (annual reports, investor decks) are never fetched
+            for u in [u for u in cands if any(rx.search(u) for rx in self._excl)]:
+                del cands[u]
+                self.ev(u, "excluded", "corporate document")
+        mx = self.cfg.get("max_files")
+        if mx and len(cands) > mx:                    # brochures and spec sheets first, files we already have next, the rest on the next runs
+            known = {r[0] for r in self.con.execute("SELECT source_url FROM dataset_files WHERE source_id=? AND is_current=1", (self.sid,))}
+            order = sorted(cands, key=lambda u: (u not in known, scope.file_priority(u), u))
+            self.files_deferred = len([u for u in order[mx:] if u not in known])
+            cands = {u: cands[u] for u in order[:mx]}
         if self.cfg.get("limit"):
             cands = dict(sorted(cands.items())[:self.cfg["limit"]])
         FileProcessor(self).run(cands)
@@ -459,7 +471,7 @@ class Pipeline:
         s = {r["event"]: r["n"] for r in rows}
         s["discovered"] = self.con.execute("SELECT COUNT(*) n FROM source_pages WHERE source_id=?", (self.sid,)).fetchone()["n"]
         s["http_requests"] = self.f.request_count
-        s["budget_deferred"] = getattr(self, "budget_deferred", 0)     # pages left for the next run by the crawl budget
+        s["budget_deferred"] = getattr(self, "budget_deferred", 0) + getattr(self, "files_deferred", 0)   # pages + files left for the next run
         s["limited"] = bool(self.cfg.get("limit"))                      # a --limit test run never counts as complete
         s["resumed"] = bool(self.resume)
         s["extractor"] = vehicle_auto.EXTRACTOR_VERSION                 # a source is only skipped while this still matches (see resume.decide)
