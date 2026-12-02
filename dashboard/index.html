@@ -3045,7 +3045,7 @@
 
   /* ===== LANDING: transparent logo + footer ===== */
   .brand-mark.bm-clear { outline: none; border-radius: 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
-  .lp-foot-grid { grid-template-columns: 1.6fr 1fr 1fr; }
+  .lp-foot-grid { grid-template-columns: 2fr 1fr; }
   @media (max-width: 860px) { .lp-foot-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .lp-foot-grid { grid-template-columns: 1fr; } }
   .lp-foot-grid a.lp-foot-sandbox { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 99px; background: #FFFFFF; color: #043248; font-weight: 800; font-size: 13px; }
@@ -3055,6 +3055,31 @@
   .lp-foot-bottom a { color: inherit; text-decoration: none; }
   .lp-foot-bottom a:hover { color: #FFFFFF; }
   .lp-foot-site { font-weight: 700; color: #97D7FF !important; }
+  /* ===== CEO LENS: guide, clearer compare, brief actions (scoped) ===== */
+  #ov-pane-ceo .ceo-guide { background: #FFFFFF; border-radius: 18px; box-shadow: 0 1px 2px rgba(4,50,72,.04), 0 8px 24px rgba(4,50,72,.06); padding: 18px 20px; margin: 18px 0 18px 0; }
+  #ov-pane-ceo .cg-head h3 { font-size: 17px; font-weight: 800; color: #043248; letter-spacing: -.2px; }
+  #ov-pane-ceo .cg-head p { font-size: 12.8px; color: #5A7184; margin-top: 2px; }
+  #ov-pane-ceo .cg-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 0 0; padding: 0; }
+  #ov-pane-ceo .cg-steps li { display: flex; gap: 10px; align-items: flex-start; background: #EEF6FB; border-radius: 14px; padding: 12px 14px; }
+  #ov-pane-ceo .cg-steps li > b { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: #086288; color: #FFFFFF; font-size: 13px; }
+  #ov-pane-ceo .cg-steps strong { display: block; font-size: 13px; color: #043248; }
+  #ov-pane-ceo .cg-steps span { font-size: 11.8px; color: #5A7184; line-height: 1.45; }
+  @media (max-width: 860px) { #ov-pane-ceo .cg-steps { grid-template-columns: 1fr; } }
+  #ov-pane-ceo .ceo-compare-hint { max-width: 520px; line-height: 1.45; }
+  #ov-pane-ceo .ceo-compare-hint b { color: #043248; }
+  #ov-pane-ceo .cs-legend { margin-top: 8px; padding-top: 8px; border-top: 1px solid #DCE8F1; font-size: 10.8px; line-height: 1.45; color: #6B8496; }
+  #ov-pane-ceo .cs-legend span { color: #086288; font-size: 9px; }
+  #ov-pane-ceo .ceo-vs-pill:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  #ov-pane-ceo .ceo-ribbon-head { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4D8DBA; margin: 4px 0 10px 24px; }
+  #ceoBriefPanel .ceo-brief-how { margin-top: 8px; font-size: 12px; line-height: 1.55; color: rgba(214,236,250,.78); max-width: 900px; }
+  #ceoBriefPanel .ceo-brief-how b { color: #97D7FF; font-weight: 700; }
+  #ceoBriefPanel .ceo-act-card { display: flex; flex-direction: column; }
+  #ceoBriefPanel .ceo-do { margin-top: auto; padding-top: 12px; font-size: 12.2px; line-height: 1.5; color: #FFFFFF; }
+  #ceoBriefPanel .ceo-do b { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #97D7FF; margin-bottom: 3px; }
+  #ceoBriefPanel .ceo-act-card p { margin-bottom: 4px; }
+  #ceoBriefPanel .ceo-do { border-top: 1px solid rgba(151,215,255,.18); margin-top: auto; }
+  @media (max-width: 640px) { #ov-pane-ceo .ceo-ribbon-head { margin-left: 0; } }
+
 </style>
 </head>
 <body>
@@ -3483,15 +3508,9 @@
         <a href="#evolution">The Evolution</a>
         <a href="#lp-brands">Brands</a>
       </div>
-      <div>
-        <h5>Built by</h5>
-        <a class="lp-foot-sandbox" href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy &#8599;</a>
-        <p class="lp-foot-note">Executive coaching &amp; strategy, Colombo.</p>
-      </div>
     </div>
     <div class="lp-foot-bottom">
-      <span>&copy; 2026 <a href="https://sandbox.lk/" target="_blank" rel="noopener">Sandbox Consultancy Services (Pvt) Ltd</a></span>
-      <a class="lp-foot-site" href="https://sandbox.lk/" target="_blank" rel="noopener">sandbox.lk &#8599;</a>
+      <span>&copy; 2026 Sandbox Consultancy Services (Pvt) Ltd</span>
     </div>
   </footer>
 </div>
@@ -3720,6 +3739,17 @@
               <div class="ov-marquee-track" id="overviewBrandGrid"></div>
             </div>
           </div>
+          <div class="ceo-guide">
+            <div class="cg-head">
+              <h3>CEO Lens — see the market through one company's eyes</h3>
+              <p>Pick a company to read the whole market from its point of view, then pick a rival to compare it with.</p>
+            </div>
+            <ol class="cg-steps">
+              <li><b>1</b><div><strong>Your company</strong><span>Whose point of view to take. "Market-Wide" shows every distributor together.</span></div></li>
+              <li><b>2</b><div><strong>Compare with</strong><span>A rival to measure against. We pre-select the one whose prices overlap yours the most.</span></div></li>
+              <li><b>3</b><div><strong>Read the brief</strong><span>The chart, scoreboard and War-Room Brief below all update for this pair.</span></div></li>
+            </ol>
+          </div>
           <div class="ceo-matchup-strip">
             <div class="ceo-matchup-field">
               <label for="ceoCompanySelect" class="ceo-matchup-kicker">Your company</label>
@@ -3728,7 +3758,7 @@
             <button class="ceo-vs-pill" onclick="swapCeoMatchup()" title="Swap the two companies" aria-label="Swap the two companies">VS</button>
             <div class="ceo-matchup-field">
               <label for="ceoRivalSelect" class="ceo-matchup-kicker">Compare with</label>
-              <select id="ceoRivalSelect" onchange="renderCeoCompareChart(true)"></select>
+              <select id="ceoRivalSelect" onchange="renderCeoCompareChart(true); renderCeoDecisionBrief();"></select>
             </div>
             <button class="ceo-brief-cta" onclick="exportBoardBrief()" title="Print / Save 1-Page CEO Brief">
               <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -3739,13 +3769,14 @@
           <div class="ceo-compare" id="ceoCompare">
             <div class="ceo-compare-head">
               <h3 id="ceoCompareTitle">Head-to-head</h3>
-              <span class="ceo-compare-hint">Change either company and the chart updates</span>
+              <span class="ceo-compare-hint">Bars show each company's <b>average score</b> on the 6 feature pillars (0–100). Taller = better equipped for the money.</span>
             </div>
             <div class="ceo-compare-body">
               <div id="ceoCompareChart" style="width:100%; height:340px;"></div>
               <div class="ceo-score" id="ceoScoreboard"></div>
             </div>
           </div>
+          <div class="ceo-ribbon-head" id="ceoRibbonHead">Your company vs. the whole market</div>
           <div class="ceo-metrics-ribbon" id="ceoKpiGrid">
             <div class="ceo-metric-col">
               <div class="ceo-metric-label">Active Models</div>
@@ -3774,6 +3805,7 @@
               <div>
                 <div class="ceo-brief-title" id="ceoBriefTitle">CEO Decision Summary</div>
                 <div class="ceo-brief-sub" id="ceoBriefSub">Tailored portfolio blind spots, launch opportunity, and core moat priority.</div>
+                <div class="ceo-brief-how">Four findings from the model data, each with one recommended action: <b>Blind spot</b> — what your line-up is missing · <b>Threat</b> — where a rival out-specs you · <b>Launch bet</b> — an open gap to fill · <b>Strength</b> — what to lead with.</div>
               </div>
               <span class="badge dark" id="ceoBriefBadge">Calculated from the model data</span>
             </div>
@@ -5320,6 +5352,9 @@
     const mktAvgF = currentData.reduce((a, b) => a + b.Feature_Score, 0) / currentData.length;
 
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set("ceoRibbonHead", activeCeoCompany === "ALL" ? "The whole market at a glance" : `${activeCeoCompany} vs. the whole market`);
+    const vs = document.querySelector(".ceo-vs-pill");
+    if (vs) { vs.disabled = activeCeoCompany === "ALL"; vs.title = vs.disabled ? "Pick your company first to swap" : "Swap the two companies"; }
     set("ckModels", subset.length);
     set("ckMix", `${evC} EV • ${hybC} Hybrid • ${iceC} ICE`);
     set("ckPrice", `LKR ${avgP.toFixed(1)}M`);
@@ -5362,7 +5397,7 @@
       { x: labels, y: b, name: rivalName, type: "bar", marker: { color: "#97D7FF", line: { color: "#043248", width: 1 } }, text: b, textposition: "outside", cliponaxis: false }
     ], {
       barmode: "group", paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: plotFont,
-      margin: { l: 40, r: 10, t: 30, b: 40 }, bargap: 0.28,
+      margin: { l: 40, r: 10, t: 30, b: window.innerWidth < 640 ? 84 : 40 }, bargap: 0.28,
       yaxis: { range: [0, 110], gridcolor: "rgba(4,50,72,0.08)", title: "Pillar score (0-100)" },
       legend: { orientation: "h", y: 1.16 },
       transition: { duration: 450, easing: "cubic-in-out" }
@@ -5385,13 +5420,14 @@
     };
     const sb = document.getElementById("ceoScoreboard");
     if (sb) sb.innerHTML = `
-      <div class="cs-verdict"><b>${wonA}</b><span>pillars won</span><i>of 6</i><b>${wonB}</b></div>
+      <div class="cs-verdict"><b>${wonA}</b><span>of 6 pillars won</span><i>of 6</i><b>${wonB}</b></div>
       <div class="cs-names"><span class="cc-a">${mineName}</span><span class="cc-b">${rivalName}</span></div>
       ${row("Models", A.n, B.n, v => v, "none")}
       ${row("Avg price", A.price, B.price, v => "LKR " + v.toFixed(1) + "M", "low")}
-      ${row("Avg score", A.score, B.score, v => v.toFixed(1), "high")}
-      ${row("Above frontier", A.above, B.above, v => Math.round(v) + "%", "high")}
-      ${row("EV + Hybrid", A.nev, B.nev, v => Math.round(v) + "%", "high")}`;
+      ${row("Avg feature score", A.score, B.score, v => v.toFixed(1), "high")}
+      ${row("Good value models", A.above, B.above, v => Math.round(v) + "%", "high")}
+      ${row("EV + Hybrid share", A.nev, B.nev, v => Math.round(v) + "%", "high")}
+      <div class="cs-legend"><span>&#9650;</span> marks the stronger side on each row (for price, the cheaper side). "Good value" = models that score at or above what their price would predict (the Value Frontier).</div>`;
     if (flash) {
       const box = document.getElementById("ceoCompare");
       if (box) { box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash"); }
@@ -5433,7 +5469,8 @@
     const all = currentData;
     const gapOfM = m => m.Feature_Score - frontierScore(m.Std_Price_Mn);
     const sign = v => (v >= 0 ? "+" : "") + v.toFixed(1);
-    const card = (cls, tag, st, h, p) => `<div class="ceo-act-card ${cls}"><div class="ceo-act-tag">${tag}</div><div class="ceo-act-stat">${st}</div><h5>${h}</h5><p>${p}</p></div>`;
+    const card = (cls, tag, st, h, p, act) => `<div class="ceo-act-card ${cls}"><div class="ceo-act-tag">${tag}</div><div class="ceo-act-stat">${st}</div><h5>${h}</h5><p>${p}</p>${act ? `<div class="ceo-do"><b>Do this</b>${act}</div>` : ""}</div>`;
+    const bodyGroup = t => /SUV|Crossover/i.test(t) ? "SUV" : /Pickup|Truck/i.test(t) ? "Pickup" : /Van|Bus|MPV/i.test(t) ? "People mover" : /Sedan|Coupe/i.test(t) ? "Sedan" : t;
     const gaps = detectAutoGaps(all).slice().sort((a, b) => a.count - b.count);
 
     if (activeCeoCompany === "ALL") {
@@ -5446,10 +5483,14 @@
       titleEl.textContent = "CEO War-Room Brief — whole market";
       subEl.textContent = `${all.length} models from ${new Set(all.map(m => m.Distributor)).size} distributors. Pick your company above for a tailored brief.`;
       gridEl.innerHTML =
-        card("go", "Launch opportunity", `${g0.count} rivals`, g0.title, `${g0.pt} at LKR ${g0.x0}M–${g0.x1}M: ${g0.count ? `only ${g0.count} ${g0.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g0.y0}+ today.`) +
-        card("warn", "Value leader", `${lead[1]} models`, lead[0], `Has the most models scoring 3.5+ pts above the Value Frontier — the most features per rupee.`) +
-        card("", "Electrification", `${Math.round(nev / all.length * 100)}%`, "EV + Hybrid share of the line-up", `${nev} of ${all.length} models. BYD took 48.8% of brand-new cars in Oct 2026 (JB Securities).`) +
-        card("warn", "Pricing risk", `${over} models`, "Priced above their features", `Score 3.5+ pts below the Value Frontier — exposed when cheaper, better-equipped rivals arrive.`);
+        card("go", "Launch opportunity", `${g0.count} rivals`, g0.title, `${g0.pt} at LKR ${g0.x0}M–${g0.x1}M: ${g0.count ? `only ${g0.count} ${g0.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g0.y0}+ today.`,
+          `First distributor to land a ${g0.pt.toLowerCase()} here with a score of ${g0.y0}+ owns the band.`) +
+        card("warn", "Value leader", `${lead[1]} models`, lead[0], `Has the most models scoring 3.5+ pts above the Value Frontier — the most features per rupee.`,
+          `Benchmark your line-up against ${lead[0]} before setting next year's prices.`) +
+        card("", "Electrification", `${Math.round(nev / all.length * 100)}%`, "EV + Hybrid share of the line-up", `${nev} of ${all.length} brand-new models are EV or hybrid. BYD alone took 221 of 453 brand-new cars in Oct 2026.`,
+          "Any distributor without an EV or hybrid under LKR 25M is missing the fastest-growing segment.") +
+        card("warn", "Pricing risk", `${over} models`, "Priced above their features", `Score 3.5+ pts below the Value Frontier — exposed when cheaper, better-equipped rivals arrive.`,
+          "Re-price or re-spec these before a cheaper, better-equipped rival lands next to them.");
       return;
     }
 
@@ -5467,30 +5508,46 @@
     const worst = [...mine].sort((a, b) => gapOfM(a) - gapOfM(b))[0];
     const under25 = mine.some(m => m.Std_Price_Mn <= 25);
     let blind;
-    if (!ev) blind = card("warn", "Blind spot", "0 EV", "No electric model", `EVs are ${all.filter(m => m.Powertrain === "EV").length} of ${all.length} tracked models and pay the lower 60% luxury tax.`);
-    else if (!hy && ice) blind = card("warn", "Blind spot", "0 Hybrid", "No hybrid bridge", `Buyers unsure about charging have no in-between option; ${all.filter(m => m.Powertrain === "Hybrid" && m.Std_Price_Mn <= 25).length} rival hybrids sell at LKR 25M or less.`);
-    else if (!under25) blind = card("warn", "Blind spot", "0 under 25M", "Premium-only line-up", `No model at LKR 25M or less, where ${all.filter(m => m.Std_Price_Mn <= 25).length} of ${all.length} models compete.`);
-    else if (gapOfM(worst) < 0) blind = card("warn", "Blind spot", sign(gapOfM(worst)), `${worst.Model} is overpriced`, `It scores ${Math.abs(gapOfM(worst)).toFixed(1)} pts below the Value Frontier at LKR ${worst.Std_Price_Mn.toFixed(1)}M.`);
-    else blind = card("warn", "Blind spot", "None", "No obvious gap", "Every model sits on or above the Value Frontier.");
+    if (!ev) blind = card("warn", "Blind spot", "0 EV", "No electric model", `EVs are ${all.filter(m => m.Powertrain === "EV").length} of ${all.length} tracked models and pay the lower 60% luxury tax.`,
+        "Secure at least one EV franchise or model before the tax gap widens further.");
+    else if (!hy && ice) blind = card("warn", "Blind spot", "0 Hybrid", "No hybrid bridge", `Buyers unsure about charging have no in-between option; ${all.filter(m => m.Powertrain === "Hybrid" && m.Std_Price_Mn <= 25).length} rival hybrids sell at LKR 25M or less.`,
+        "Add a hybrid under LKR 25M to catch buyers moving off petrol but not ready for EV.");
+    else if (!under25) blind = card("warn", "Blind spot", "0 under 25M", "Premium-only line-up", `No model at LKR 25M or less, where ${all.filter(m => m.Std_Price_Mn <= 25).length} of ${all.length} models compete.`,
+        "Consider an entry model under LKR 25M to reach the volume market.");
+    else if (gapOfM(worst) < 0) blind = card("warn", "Blind spot", sign(gapOfM(worst)), `${worst.Model} is overpriced`, `It scores ${Math.abs(gapOfM(worst)).toFixed(1)} pts below the Value Frontier at LKR ${worst.Std_Price_Mn.toFixed(1)}M.`,
+        `Cut the ${worst.Model} price or add standard features until it reaches the frontier.`);
+    else blind = card("warn", "Blind spot", "None", "No obvious gap", "Every model sits on or above the Value Frontier.", "Hold prices and protect the line-up's value lead.");
 
     // 2. Biggest threat: strongest higher-scoring rival within +/-20% of one of your prices
-    let top = null, pressured = 0;
+    // Same type of vehicle (SUV vs SUV, pickup vs pickup) within ±20% of price
+    const rivalName = document.getElementById("ceoRivalSelect")?.value;
+    const beats = (m, pool) => pool.filter(o => o.Distributor !== dist && bodyGroup(o.Body_Type) === bodyGroup(m.Body_Type)
+      && Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2 && o.Feature_Score > m.Feature_Score)
+      .sort((x, y) => y.Feature_Score - x.Feature_Score)[0];
+    let top = null, topR = null, pressured = 0;
     mine.forEach(m => {
-      const r = all.filter(o => o.Distributor !== dist && Math.abs(o.Std_Price_Mn - m.Std_Price_Mn) <= m.Std_Price_Mn * 0.2 && o.Feature_Score > m.Feature_Score)
-        .sort((x, y) => y.Feature_Score - x.Feature_Score)[0];
+      const r = beats(m, all);
       if (r) { pressured++; const d = r.Feature_Score - m.Feature_Score; if (!top || d > top.d) top = { m, r, d }; }
+      const rr = rivalName ? beats(m, all.filter(o => o.Distributor === rivalName)) : null;
+      if (rr) { const d = rr.Feature_Score - m.Feature_Score; if (!topR || d > topR.d) topR = { m, r: rr, d }; }
     });
-    const threat = top
-      ? card("", "Biggest threat", `${pressured}/${n}`, `${top.r.Brand} ${top.r.Model} vs your ${top.m.Model}`, `${top.r.Distributor} scores ${top.d.toFixed(1)} pts higher at LKR ${top.r.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival within ±20% of price.`)
-      : card("", "Biggest threat", `0/${n}`, "No stronger rival nearby", "No rival scores higher within ±20% of any of your prices.");
+    const t = topR || top;
+    const threat = t
+      ? card("", topR ? `Threat from ${rivalName}` : "Biggest threat", `${pressured}/${n}`, `${t.r.Brand} ${t.r.Model} vs your ${t.m.Model}`,
+          `Both are ${bodyGroup(t.m.Body_Type).toLowerCase()}s. ${t.r.Distributor} scores ${t.d.toFixed(1)} pts higher at LKR ${t.r.Std_Price_Mn.toFixed(1)}M vs your LKR ${t.m.Std_Price_Mn.toFixed(1)}M. ${pressured} of ${n} of your models face a better-scoring rival of the same type within ±20% of price.`,
+          `Close the ${t.d.toFixed(1)}-pt gap on the ${t.m.Model} (spec or price) before it loses share to the ${t.r.Model}.`)
+      : card("", "Biggest threat", `0/${n}`, "No stronger rival nearby", `No same-type rival scores higher within ±20% of any of your prices${rivalName ? `, including ${rivalName}` : ""}.`,
+          "Use this lead in sales messaging — your models out-spec their price peers.");
 
     // 3. Launch bet: the thinnest white-space band you are not already in
     const g = gaps.find(x => !mine.some(m => m.Powertrain === x.pt && m.Std_Price_Mn >= x.x0 && m.Std_Price_Mn <= x.x1)) || gaps[0];
-    const bet = card("go", "Launch bet", `${g.count} rivals`, g.title, `${g.pt} at LKR ${g.x0}M–${g.x1}M: ${g.count ? `${g.count} ${g.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g.y0}+ today.`);
+    const bet = card("go", "Launch bet", `${g.count} rivals`, g.title, `${g.pt} at LKR ${g.x0}M–${g.x1}M: ${g.count ? `${g.count} ${g.count === 1 ? "model scores" : "models score"}` : "no model scores"} ${g.y0}+ today, and you have nothing here yet.`,
+        `Shortlist a ${g.pt.toLowerCase()} from your OEM partners priced LKR ${g.x0}M–${g.x1}M that scores ${g.y0}+.`);
 
     // 4. Strength to defend
     const best = [...mine].sort((a, b) => gapOfM(b) - gapOfM(a))[0];
-    const strength = card("go", "Strength", sign(gapOfM(best)), `Lead with the ${best.Model}`, `Your best value: ${best.Feature_Score.toFixed(1)} score at LKR ${best.Std_Price_Mn.toFixed(1)}M, ${gapOfM(best) >= 0 ? "above" : "below"} the Value Frontier.`);
+    const strength = card("go", "Strength", sign(gapOfM(best)), `Lead with the ${best.Model}`, `Your best value: ${best.Feature_Score.toFixed(1)} score at LKR ${best.Std_Price_Mn.toFixed(1)}M, ${gapOfM(best) >= 0 ? "above" : "below"} the Value Frontier.`,
+        `Put the ${best.Model} at the front of campaigns and showroom floors.`);
 
     gridEl.innerHTML = blind + threat + bet + strength;
   }
