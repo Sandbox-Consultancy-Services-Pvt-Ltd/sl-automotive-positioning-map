@@ -23,7 +23,7 @@ from pathlib import Path
 from mi.datasets.specs import slug
 from mi.db import now
 
-SCHEMA_VERSION = 5   # v2: source_id column; v3: qa_rejects.source_id; v4: sources.csv; v5: per-source shards (conflict-free) + generated combined/
+SCHEMA_VERSION = 6   # v2: source_id column; v3: qa_rejects.source_id; v4: sources.csv; v5: per-source shards (conflict-free) + generated combined/
 CONF_RANK = {"high": 2, "medium": 1, "low": 0}
 
 COLUMNS = {
@@ -34,6 +34,8 @@ COLUMNS = {
                       "page", "snippet", "extracted_at"],
     "vehicle_specs_resolved": ["model_key", "spec_key", "value_text", "value_num", "unit", "status", "n_candidates", "alternatives"],
     "price_evidence": ["source_id", "model_key", "price_type", "amount_lkr", "amount_lkr_max", "is_range", "published_at", "retrieved_at", "url", "snippet"],
+    "price_history": ["source_id", "model_key", "variant", "price_type", "amount_lkr", "amount_lkr_max", "currency", "basis", "observed_at",
+                      "source_url", "is_current"],
     "qa_rejects": ["source_id", "dataset", "model_key", "spec_key", "value", "reason", "source_url", "snippet"],
     "pages_index": ["source_id", "url", "kind", "category", "status", "exclude_reason", "discovered_via", "first_seen", "last_modified",
                     "title", "content_hash", "n_versions"],
@@ -46,6 +48,7 @@ COLUMNS = {
 SORT_KEYS = {   # total orders (last key = source_id) so concatenating shards is deterministic
     "vehicles": ["source_url", "source_id"], "vehicle_specs": ["model_key", "spec_key", "value_text", "source_url", "page", "source_id"],
     "vehicle_specs_resolved": ["model_key", "spec_key"], "price_evidence": ["model_key", "url", "amount_lkr", "price_type", "source_id"],
+    "price_history": ["model_key", "variant", "observed_at", "basis", "source_url", "amount_lkr", "source_id"],
     "qa_rejects": ["dataset", "model_key", "spec_key", "source_url", "value", "source_id"], "pages_index": ["url", "source_id"],
     "files_manifest": ["source_url", "source_id"], "sources": ["source_id"],
 }
@@ -227,6 +230,28 @@ def curate_vehicles(con, ids=None, only_sid=None):
     return out, sorted(boiler)
 
 
+def curate_price_history(con, ids=None, evidence_rows=()):
+    """Every price ever seen, one row per observation: nothing is overwritten. A price that changes adds a row, the older rows stay (is_current=false).
+    `vehicle_page` rows come from the stored versions of each vehicle record, `evidence` rows from the third-party price evidence.
+    observed_at is the time the value was collected, so a row only appears (and the file only changes) when a price is new."""
+    ids = ids or {}
+    out = []
+    for r in con.execute("SELECT payload,source_url,retrieved_at,source_id,is_current,price FROM extracted_records "
+                         "WHERE record_type='vehicle' AND price IS NOT NULL"):
+        p = json.loads(r["payload"])
+        out.append({"source_id": ids.get(r["source_id"], ""), "model_key": slug(f"{p.get('brand') or ''} {p.get('model') or ''}"),
+                    "variant": clean_text(p.get("variant")), "price_type": p.get("price_type") or "advertised", "amount_lkr": _num(r["price"]),
+                    "amount_lkr_max": "", "currency": p.get("currency") or "LKR", "basis": "vehicle_page", "observed_at": r["retrieved_at"] or "",
+                    "source_url": r["source_url"] or "", "is_current": "true" if r["is_current"] else "false"})
+    for e in evidence_rows:
+        if e.get("amount_lkr") in ("", None):
+            continue
+        out.append({"source_id": e["source_id"], "model_key": e["model_key"], "variant": "", "price_type": e["price_type"], "amount_lkr": e["amount_lkr"],
+                    "amount_lkr_max": e.get("amount_lkr_max", ""), "currency": "LKR", "basis": "evidence", "observed_at": e.get("retrieved_at", ""),
+                    "source_url": e.get("url", ""), "is_current": "true"})
+    return out
+
+
 def curate_rejects(con, ids=None):
     ids = ids or {}
     out = []
@@ -264,7 +289,7 @@ def curate_files(con, ids=None):
     return out
 
 
-SHARD_TABLES = ("vehicles", "vehicle_specs", "price_evidence", "qa_rejects", "pages_index", "files_manifest")
+SHARD_TABLES = ("vehicles", "vehicle_specs", "price_evidence", "price_history", "qa_rejects", "pages_index", "files_manifest")
 UNASSIGNED = "_unassigned"      # rows whose source is unknown: only possible in legacy / test mode (owned=None), never from `go`
 LEGACY_ROOT_FILES = tuple(f"{t}.csv" for t in SHARD_TABLES) + ("vehicle_specs_resolved.csv", "sources.csv", "MANIFEST.json", "page_text.jsonl")
 
@@ -379,7 +404,9 @@ def publish_sources(con, out_dir, ids_by_name=None, owned=None, meta_by_id=None,
     ids = source_ids(con, ids_by_name)
     known = set(ids.values())
     specs, _ = curate_specs(con, ids)
-    tables_all = {"vehicle_specs": specs, "price_evidence": curate_prices(con, ids), "qa_rejects": curate_rejects(con, ids),
+    evidence = curate_prices(con, ids)
+    tables_all = {"vehicle_specs": specs, "price_evidence": evidence, "price_history": curate_price_history(con, ids, evidence),
+                  "qa_rejects": curate_rejects(con, ids),
                   "pages_index": curate_pages(con, ids), "files_manifest": curate_files(con, ids)}
     if owned is None:
         targets = set(known)

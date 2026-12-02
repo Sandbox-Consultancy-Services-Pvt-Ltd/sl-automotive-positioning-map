@@ -107,6 +107,16 @@ def clean_model_name(title: str, brand: str | None):
     return name.title() if name.isupper() and len(name) > 4 and name.replace(" ", "").isalpha() else name   # "YARIS CROSS" yes, "E6 EV" no
 
 
+def variant_of(model: str):
+    """Trim words at the END of a model name: 'ATTO 1 Dynamic' -> 'Dynamic', 'Atto 3 Evo Advanced' -> 'Evo Advanced'. The model name itself is kept
+    unchanged (so model_key and the spec join do not move); None when the name has no trim suffix or is only trim words."""
+    toks = (model or "").split()
+    k = len(toks)
+    while k > 1 and toks[k - 1].lower() in VARIANT_WORDS:
+        k -= 1
+    return " ".join(toks[k:]) or None if k < len(toks) else None
+
+
 def name_from_url(url: str):
     """Fallback when the page title is generic ("Model overview"): the slug after /models/, /product/, /vehicle/ ... or the page file name."""
     segs = [s for s in urlsplit(url).path.split("/") if s]
@@ -189,7 +199,7 @@ def extract_vehicle_auto(company, cfg_brand, url, title, text, pdf_links, kind=N
     desc = next((ln for ln in text.split("\n") if len(ln) > 80), None)
     try:
         rec = VehicleRecord(
-            company=company, brand=brand, model=model, body_type=body, powertrain=pt,
+            company=company, brand=brand, model=model, variant=variant_of(model), body_type=body, powertrain=pt,
             engine_displacement_cc=int(cc) if cc and 600 <= cc <= 8000 else None,
             max_torque=re.sub(r"\s+", " ", tq.group(0)).strip() if tq else None,
             fuel_tank_l=int(found["fuel_tank_l"]) if "fuel_tank_l" in found and 20 <= found["fuel_tank_l"] <= 200 else None,

@@ -45,3 +45,11 @@ def test_same_model_pages_merge():
     assert len(out) == 2
     m = next(r for r in out if r["source_id"] == "s")
     assert m["engine_displacement_cc"] == 1497 and m["brochure_urls"] == ["a.pdf", "b.pdf"]
+
+
+def test_trim_words_become_the_variant_without_changing_the_model():
+    from mi.vehicle_auto import variant_of
+    assert variant_of("ATTO 1 Dynamic") == "Dynamic" and variant_of("Atto 3 Evo Advanced") == "Evo Advanced"
+    assert variant_of("Corolla Cross") is None and variant_of("Premium") is None and variant_of("") is None
+    out = extract_vehicle_auto("BYD Lanka", "BYD", "https://x.lk/product/byd-atto-1-dynamic/", "BYD ATTO 1 Dynamic", TXT, [])
+    assert out[0].model == "ATTO 1 Dynamic" and out[0].variant == "Dynamic"
