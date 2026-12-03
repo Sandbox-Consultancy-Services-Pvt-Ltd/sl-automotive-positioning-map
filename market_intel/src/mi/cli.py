@@ -59,6 +59,28 @@ def default_source():
     return on[0]
 
 
+def seed_cmd(a):
+    """seed-resellers <xlsx>: load the hand-collected sheet (dealers + brand->distributor claims), cross-check the claims, publish its shard."""
+    from mi import seed
+    from mi.config import load_registry as _load
+    from mi.datasets.publish import build, collected_here
+    from mi.datasets.qa import run_qa
+    if a.tr.name != "resellers":
+        print("error: seed-resellers belongs to the resellers track (add --track resellers)", file=sys.stderr)
+        return 2
+    if not a.target or not Path(a.target).exists():
+        print("error: give the path to the xlsx, e.g.  python -m mi seed-resellers \"../private_notes/RawData/Sri Lanka Vehicle Resellers.xlsx\" --track resellers", file=sys.stderr)
+        return 2
+    reg = load_registry()
+    con = connect(a.db)
+    dist = tracks.resolve("distributors")
+    dist_cfgs = _load(dist["registry"])
+    print(seed.run_seed(con, a.target, dist["out"], dist_cfgs, dist_db=dist["db"]))
+    ids_by_name = {c["name"]: c["id"] for c in reg}
+    print("published:", build(con, a.out, ids_by_name=ids_by_name, owned={seed.SEED_SOURCE_ID}, keep_ids={c["id"] for c in reg}, sources_meta=reg))
+    return 0
+
+
 def data_cmd(a):
     """Commands on the shared datasets/ folder (all sources): qa, publish, check, fetch-files."""
     from mi.datasets.publish import build, check, collected_here, combine, migrate_legacy
@@ -285,7 +307,7 @@ def _main(argv=None):
     load_env()
     ap = argparse.ArgumentParser(prog="mi")
     ap.add_argument("cmd", choices=["baseline", "monitor", "report", "audit", "schedule", "specs", "prices", "qa", "publish", "check", "fetch-files",
-                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog", "combine"])
+                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog", "combine", "seed-resellers"])
     ap.add_argument("target", nargs="?", help="enable/disable: source id | add: URL or company name | add-url: URL")
     ap.add_argument("--name", help="add: display name")
     ap.add_argument("--track", default=tracks.DEFAULT, help="which pipeline: " + " | ".join(tracks.TRACKS) + " (each has its own list, database and datasets folder)")
@@ -312,6 +334,8 @@ def _main(argv=None):
         a.db, a.out, a.inbox, a.kind = a.db or str(paths["db"]), a.out or str(paths["out"]), a.inbox or str(paths["inbox"]), a.kind or a.tr.kind
         if a.cmd in ("sources", "enable", "disable", "status"):
             return registry_cmd(a)
+        if a.cmd == "seed-resellers":
+            return seed_cmd(a)
         if a.cmd == "go":
             return go_cmd(a)
         if a.cmd == "run":

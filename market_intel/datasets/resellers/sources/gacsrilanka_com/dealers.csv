@@ -1,0 +1,4 @@
+source_id,dealer_key,name,branch,town,district,address,phones,brands_stated,category,website,listing_url,source_url,status,observed_at
+gacsrilanka_com,gac:gac-bambalapitiya,GAC Bambalapitiya,,Colombo 04,Colombo,"No.342, Galle Road , Colombo 04",+94112999555,GAC,car_new_authorised,,,https://gacsrilanka.com/dealership-details/,listed,2026-12-03T06:35:01Z
+gacsrilanka_com,gac:gac-kandy,GAC Kandy,,Kandy,Kandy,"No, 140, Katugasthota Road, kandy",+94716528528,GAC,car_new_authorised,,,https://gacsrilanka.com/dealership-details/,listed,2026-12-03T06:35:01Z
+gacsrilanka_com,gac:union-place-flagship-showroom,Union Place Flagship Showroom,,Colombo 02,Colombo,"No.257, Dr. Colvin R. De Silva Mawatha, Union Place, Colombo 02",+94112999555,GAC,car_new_authorised,,,https://gacsrilanka.com/dealership-details/,listed,2026-12-03T06:35:01Z

@@ -43,11 +43,17 @@ class RateLimiter:
 
     def __init__(self, min_delay: float):
         self.min_delay, self._last, self._lock = min_delay, {}, threading.Lock()
+        self._host_delay: dict = {}
+
+    def set_host_delay(self, host: str, seconds: float) -> None:
+        """A site's own robots.txt Crawl-delay: never go faster than it asks (a larger configured delay still wins)."""
+        with self._lock:
+            self._host_delay[host] = max(float(seconds), self._host_delay.get(host, 0.0))
 
     def wait(self, host: str) -> None:
         with self._lock:
             now = time.monotonic()
-            nxt = self._last.get(host, 0) + self.min_delay
+            nxt = self._last.get(host, 0) + max(self.min_delay, self._host_delay.get(host, 0.0))
             sleep = max(0.0, nxt - now)
             self._last[host] = now + sleep
         if sleep:

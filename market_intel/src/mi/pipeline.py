@@ -18,6 +18,7 @@ from mi.db import now
 from mi.extract import extract_vehicle, record_hash
 from mi.safety import host_allowed
 from mi.urlnorm import normalize
+from mi import dealer_extract
 from mi import vehicle_auto
 from mi.vehicle_auto import extract_vehicle_auto
 
@@ -119,8 +120,14 @@ class Pipeline:
             self.con.execute("UPDATE sources SET last_checked_at=? WHERE id=?", (now(), self.sid))
             discovered, totals = self.discover()
             self.register(discovered)
+            if self.expected_items:
+                self.con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                                 (f"expected_items:{self.sid}", str(self.expected_items)))
             self._stage("discover", discovered=discovered, totals=totals)
             self.process_pages()
+            if self.expected_items:
+                self.con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                                 (f"expected_items:{self.sid}", str(self.expected_items)))
             self._stage("pages")
             self.process_files(discovered)
             self._stage("files")
@@ -133,6 +140,9 @@ class Pipeline:
                 self.con.execute("UPDATE sources SET last_success_at=? WHERE id=?", (now(), self.sid))
                 # A source that was up to date (or brand new) is simply recorded. One that was outdated is recorded only after a COMPLETE pass
                 # (no --limit, nothing deferred by the crawl budget), otherwise some stored pages would still carry the old extraction.
+                if "dealer" in (self.cfg.get("extractors") or {}) and (not self.reextract or (not self.cfg.get("limit") and not self.budget_deferred)):
+                    self.con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                                     (f"dealer_parser:{self.sid}", str(dealer_extract.PARSERS_VERSION)))
                 if "*" in (self.cfg.get("extractors") or {}) and (not self.reextract or (not self.cfg.get("limit") and not self.budget_deferred)):
                     self.con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                                      (f"extractor:{self.sid}", vehicle_auto.EXTRACTOR_VERSION))
@@ -149,6 +159,7 @@ class Pipeline:
     def discover(self):
         c, base, found, totals = self.cfg, self.cfg["base_url"], [], {}
         self.discovery_ok = False
+        self.expected_items = None
         if self.resume:       # the pages found last time are in the database; nothing is requested, no Tavily credit is spent
             return [], {}
         for m in c["discovery"]:
@@ -162,6 +173,9 @@ class Pipeline:
                 found += dsc.rss(self.f, base, self.errors)
             elif m == "seeds":
                 found += dsc.seeds(c.get("seed_urls") or [])
+            elif m == "paginate":
+                items, self.expected_items = dsc.paginate(self.f, c, self.errors)
+                found += items
             elif m == "links":
                 found += dsc.links(self.f, base, self.errors, c["allowed_domains"], c.get("link_depth", 2), c.get("link_cap", 30))
             elif m == "tavily_map" and self.tav and self.tav.enabled:
@@ -242,6 +256,10 @@ class Pipeline:
     def _extractor_outdated(self) -> bool:
         """True when this source uses automatic vehicle detection and its stored pages were last read by an older extractor version.
         Improving the extractor would otherwise never reach pages whose content has not changed."""
+        if "dealer" in (self.cfg.get("extractors") or {}):
+            row = self.con.execute("SELECT value FROM meta WHERE key=?", (f"dealer_parser:{self.sid}",)).fetchone()
+            has_pages = self.con.execute("SELECT 1 FROM source_pages WHERE source_id=? AND last_hash IS NOT NULL LIMIT 1", (self.sid,)).fetchone()
+            return bool(has_pages) and (row is None or row[0] != str(dealer_extract.PARSERS_VERSION))
         if "*" not in (self.cfg.get("extractors") or {}):
             return False
         row = self.con.execute("SELECT value FROM meta WHERE key=?", (f"extractor:{self.sid}",)).fetchone()
@@ -296,8 +314,23 @@ class Pipeline:
             if "html" not in ct and "text" not in ct and ct:
                 self.ev(p["url"], "excluded", f"non-html content-type {ct}")
                 continue
-            cl = clean_html(r.text, p["url"], self.cfg["main_selectors"], self.cfg["strip_selectors"])
+            is_dealer = "dealer" in (self.cfg.get("extractors") or {})
+            html = dealer_extract.scrub(r.text) if is_dealer else r.text     # volatile counters out BEFORE hashing and parsing
+            cl = clean_html(html, p["url"], self.cfg["main_selectors"], self.cfg["strip_selectors"])
             meta = dict(etag=r.headers.get("etag"), last_modified=r.headers.get("last-modified"))
+            if is_dealer:                      # a listing page holds many dealers: extract from the raw HTML on every fetch (idempotent)
+                recs = self._dealer_records(p, html)
+                if self.cfg.get("count_regex"):        # the directory states its own total ("of 410 dealers"): remembered, and checked against what was extracted
+                    n = dealer_extract.total_items(html, self.cfg["count_regex"])
+                    if n:
+                        self.expected_items = max(self.expected_items or 0, n)
+                if recs:      # the page "content" is the dealers' own facts, so ads / rotating widgets / counters on the page can never make a new version
+                    text = "\n".join(sorted(f"{x.dealer_key}\t{dealer_extract.record_hash(x)}" for x in recs))
+                    cl = Cleaned(cl.title, text, [(None, text, sha256("\x1f" + text))], [], [], True)
+                self.store_page(p, cl, "http", meta)
+                if recs:
+                    self._save_dealers(p, recs)
+                continue
             if len(cl.text) < self.cfg["min_chars"] and self.tav and self.tav.enabled and self.cfg["use_tavily_fallback"]:
                 thin.append((p, cl, meta))
                 continue
@@ -439,6 +472,32 @@ class Pipeline:
             self.con.execute("UPDATE extracted_records SET is_current=1 WHERE source_url=? AND record_type='vehicle' AND content_hash=?", (p["url"], rh))
         if cur.rowcount and self.on_found:
             self.on_found("vehicle", f"{rec.brand or ''} {rec.model or ''}".strip())
+
+    def _dealer_records(self, p, html):
+        try:
+            recs = dealer_extract.extract_dealers(self.cfg["dealer_parser"], html, p["url"], {"default_category": self.cfg.get("default_category", "other")})
+        except Exception as e:                      # one unreadable page must not stop the run
+            self.ev(p["url"], "extract_failed", f"dealer parser: {type(e).__name__}: {e}")
+            return []
+        if not recs:
+            self.ev(p["url"], "extract_failed", "dealer parser found no dealers on this page")
+        return recs
+
+    def _save_dealers(self, p, recs):
+        """Every dealer on a listing page -> `dealers`, keyed by (source, dealer_key). A changed dealer gets a new row and the old one stops being
+        current; an unchanged one is only touched (last_seen). Nothing is deleted."""
+        new = 0
+        with self._tx():
+            for rec in recs:
+                rh = dealer_extract.record_hash(rec)
+                self.con.execute("UPDATE dealers SET is_current=0 WHERE source_id=? AND dealer_key=? AND content_hash<>?", (self.sid, rec.dealer_key, rh))
+                cur = self.con.execute("INSERT OR IGNORE INTO dealers(source_id,dealer_key,payload,source_url,status,retrieved_at,content_hash,is_current,last_seen) "
+                                       "VALUES(?,?,?,?,?,?,?,1,?)", (self.sid, rec.dealer_key, dealer_extract.payload(rec), p["url"], "listed", now(), rh, now()))
+                new += cur.rowcount
+                self.con.execute("UPDATE dealers SET is_current=1, last_seen=? WHERE source_id=? AND dealer_key=? AND content_hash=?", (now(), self.sid, rec.dealer_key, rh))
+        self.dealers_seen = getattr(self, "dealers_seen", 0) + len(recs)
+        if new and self.on_found:
+            self.on_found("dealer", f"{new} new/changed dealer(s) on {p['url'][-40:]}")
 
     # ---------- files ----------
     def process_files(self, discovered):

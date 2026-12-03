@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parents[2]            # market_intel/
 REGISTRY_PATH = ROOT / "registry" / "distributors.yaml"
 PROFILE_DIR = ROOT / "registry" / "profiles"
 KINDS = ("official_company", "distributor", "manufacturer", "marketplace", "news")
-EXTRACTORS = ("vehicle",)                              # names accepted in a registry entry's `extract:`
+EXTRACTORS = ("vehicle", "dealer")                            # names accepted in a registry entry's `extract:`
 _ID = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
 
 
@@ -99,11 +99,20 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
         cfg[k] = str(entry[k]) if entry.get(k) else cfg.get(k, "")
     cfg["brands"] = [str(b) for b in (entry.get("brands") or [])]
     wanted = entry.get("extract")                         # None = not stated in registry/distributors.yaml
-    if prof:
+    if "dealer" in (wanted or []):   # a dealer-directory source: never run vehicle detection on listing pages (it would invent vehicles from any 'Rs.' text)
+        cfg["extractors"] = {"dealer": "dealer"}
+        for k in ("dealer_parser", "default_category", "paginate", "count_regex"):
+            if entry.get(k) is not None:
+                cfg[k] = entry[k]
+        if not cfg.get("dealer_parser"):
+            raise RegistryError(f"{where}: extract: [dealer] needs `dealer_parser` (in the registry entry or its profile)")
+        if "dealer_extra" in entry:
+            cfg["dealer_extra"] = list(entry["dealer_extra"] or [])
+    elif prof:
         cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (wanted or [])}}
     else:   # auto mode: every page is examined and becomes a vehicle record only if it really is a vehicle page. `extract: []` turns it off.
         cfg["extractors"] = {"*": "vehicle"} if (wanted is None or "vehicle" in wanted) else {}
-    if not prof:
+    if not prof and "dealer" not in (wanted or []):
         if kind == "manufacturer":
             # global sites are huge: follow the navigation and let Tavily map them instead of downloading whole sitemaps,
             # and fetch at most `max_pages` pages per run (new, shallow pages first; the rest is picked up on the next runs)
@@ -112,8 +121,14 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
             cfg["exclude_patterns"] = list(cfg["exclude_patterns"]) + scope.MAKER_EXCLUDES      # no investor relations, newsroom, annual reports
         else:   # auto mode: also let Tavily map the site (uses free credits; skipped without a key or when the monthly cap is reached)
             cfg["discovery"] = list(cfg["discovery"]) + ["tavily_map"]
+    if cfg["extractors"] == {"dealer": "dealer"}:      # directory listing pages: exactly the generated pages / listed URLs, never a site crawl
+        cfg["discovery"] = (["paginate"] if cfg.get("paginate") else []) + ["seeds"]
+        cfg["link_cap"] = 0
     if entry.get("discovery"):
         cfg["discovery"] = [str(m) for m in entry["discovery"]]
+    for k in ("min_delay", "verify_interval_hours", "timeout"):       # politeness / freshness per source (registry entry wins over the profile)
+        if entry.get(k) is not None:
+            cfg[k] = float(entry[k])
     for k in ("max_pages", "max_files", "link_depth", "link_cap", "tavily_map_limit", "tavily_map_depth", "tavily_map_days"):
         if entry.get(k) is not None:
             cfg[k] = int(entry[k])

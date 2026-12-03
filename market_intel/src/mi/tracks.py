@@ -2,6 +2,7 @@
 
     distributors   local dealers / importers / brand sites in Sri Lanka   (the original pipeline)
     manufacturers  the global makers behind the brands
+    resellers      dealer / showroom directories in Sri Lanka (who sells, where, which brands)
 
 Each track has its own registry (registry/distributors.yaml / registry/manufacturers.yaml), inbox, SQLite database (+ downloaded PDFs next to it) and
 tracked output folder, so their data can never mix. Every command takes `--track <name>` (default: distributors)."""
@@ -27,6 +28,8 @@ class Track:
 TRACKS = {
     "distributors": Track("distributors", "Distributors / dealers (Sri Lanka)", "registry/distributors.yaml", "registry/inbox_distributors.txt", "data/mi.sqlite",
                           "datasets/distributors", "official_company", True, False),
+    "resellers": Track("resellers", "Resellers / dealer directories (Sri Lanka)", "registry/resellers.yaml", "registry/inbox_resellers.txt",
+                       "data/resellers/mi.sqlite", "datasets/resellers", "marketplace", True, False),
     "manufacturers": Track("manufacturers", "Manufacturers (global)", "registry/manufacturers.yaml", "registry/inbox_manufacturers.txt",
                            "data/manufacturers/mi.sqlite", "datasets/manufacturers", "manufacturer", False, True),
 }

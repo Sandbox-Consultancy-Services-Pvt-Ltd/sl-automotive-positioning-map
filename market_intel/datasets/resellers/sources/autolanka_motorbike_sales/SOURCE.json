@@ -1,0 +1,42 @@
+{
+  "files": {
+    "dealers.csv": {
+      "rows": 40,
+      "sha256": "edab192801994f09aebf8282ec1dcd8058bd8202d756f12e34319357c2257039"
+    },
+    "files_manifest.csv": {
+      "rows": 0,
+      "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
+    },
+    "pages_index.csv": {
+      "rows": 2,
+      "sha256": "b76ed68603b862bca116100452ec39e6e1271160cea9b8e35e9c5285c844530e"
+    },
+    "price_evidence.csv": {
+      "rows": 0,
+      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+    },
+    "price_history.csv": {
+      "rows": 0,
+      "sha256": "b7e021116476306615cecb08a15a24f6c4b8dfd5e5aebf173e3aaaa3c5aa58e5"
+    },
+    "qa_rejects.csv": {
+      "rows": 0,
+      "sha256": "1b926691d1695decaee921ac3faae20cbb19e29ee9c144a8466c1c4f2a185b0f"
+    },
+    "vehicle_specs.csv": {
+      "rows": 0,
+      "sha256": "946f82b6e7ecbaf4eb724d9073a964f6c27fe0b1a756e5ef7791cfce1adbafe0"
+    },
+    "vehicles.csv": {
+      "rows": 0,
+      "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
+    }
+  },
+  "generated_at": "2026-12-03T07:00:06Z",
+  "kind": "marketplace",
+  "name": "Auto-Lanka: Motorbike Sales shops",
+  "schema_version": 6,
+  "source_id": "autolanka_motorbike_sales",
+  "website": "https://auto-lanka.com/Shops/Default.aspx?type=Motorbike-Sales&page=1"
+}

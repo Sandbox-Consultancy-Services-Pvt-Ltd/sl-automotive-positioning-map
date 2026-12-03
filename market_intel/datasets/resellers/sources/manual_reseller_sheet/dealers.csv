@@ -1,0 +1,56 @@
+source_id,dealer_key,name,branch,town,district,address,phones,brands_stated,category,website,listing_url,source_url,status,observed_at
+manual_reseller_sheet,seed:auto-e-shop-negombo-gampaha,Auto E Shop,,Negombo,Gampaha,,+94773566390,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:baseline-motors-colombo-09-colombo,Baseline Motors,,Colombo 09,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:bavarian-motors-pvt-ltd-colombo-05-colombo,Bavarian Motors (Pvt) Ltd,,Colombo 05,Colombo,,+94777770777,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:c-k-motors-jaffna-jaffna,C.K Motors,,Jaffna,Jaffna,,,,vehicle_dealer,,,https://automobile.lk/motor-vehicle-dealers?page=5,seed_manual,2026-12-03
+manual_reseller_sheet,seed:car-gallery-pvt-ltd-kurunegala-kurunegala,Car Gallery (Pvt) Ltd,,Kurunegala,Kurunegala,,,,vehicle_dealer,,,https://automobile.lk/motor-vehicle-dealers?page=5,seed_manual,2026-12-03
+manual_reseller_sheet,seed:car-jail-motors-kalutara-kalutara,Car Jail Motors,,Kalutara,Kalutara,,,,vehicle_dealer,,,https://automobile.lk/motor-vehicle-dealers?page=5,seed_manual,2026-12-03
+manual_reseller_sheet,seed:car-wings-kandy-kandy,Car Wings,,Kandy,Kandy,,,,vehicle_dealer,,,https://automobile.lk/motor-vehicle-dealers?page=5,seed_manual,2026-12-03
+manual_reseller_sheet,seed:chanaka-motors-gampaha-gampaha,Chanaka Motors,,Gampaha,Gampaha,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:city-tvs-colombo-06-colombo,City TVS,,Colombo 06,Colombo,,,TVS,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:colombo-motors-colombo-10-colombo,Colombo Motors,,Colombo 10,Colombo,,+94787269659,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:damitha-motors-kegalle-kegalle,Damitha Motors,,Kegalle,Kegalle,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:damitha-motors-warakapola-kegalle,Damitha Motors,,Warakapola,Kegalle,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:deen-tvs-moratuwa-colombo,Deen TVS,,Moratuwa,Colombo,,,TVS,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:deen-tvs-panadura-kalutara,Deen TVS,,Panadura,Kalutara,,,TVS,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:dinuka-enterprises-kelaniya-gampaha,Dinuka Enterprises,,Kelaniya,Gampaha,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:dream-car-jp-gampaha-gampaha,Dream Car JP,,Gampaha,Gampaha,,+94777894527,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:dream-cars-piliyandala-colombo,Dream Cars,,Piliyandala,Colombo,,+94786868686,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:epic-motors-hanwella-colombo,Epic Motors,,Hanwella,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:euro-motors-pvt-ltd-nugegoda-colombo,Euro Motors (Pvt) Ltd,,Nugegoda,Colombo,,+94773951679,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:evotek-enterprises,Evotek Enterprises,,,,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:gac-bambalapitiya-colombo-04-colombo,GAC Bambalapitiya,,Colombo 04,Colombo,,+94112999555,GAC,car_new_authorised,,,https://gacsrilanka.com/dealership-details/,seed_official,2026-12-03
+manual_reseller_sheet,seed:gac-kandy-kandy-kandy,GAC Kandy,,Kandy,Kandy,,+94716528528,GAC,car_new_authorised,,,https://gacsrilanka.com/dealership-details/,seed_official,2026-12-03
+manual_reseller_sheet,seed:gac-union-place-flagship-showroom-colombo-02-colombo,GAC Union Place Flagship Showroom,,Colombo 02,Colombo,,+94112999555,GAC,car_new_authorised,,,https://gacsrilanka.com/dealership-details/,seed_official,2026-12-03
+manual_reseller_sheet,seed:ideal-motors-pvt-ltd-dambulla-dambulla-matale,Ideal Motors (Pvt) Ltd - Dambulla,,Dambulla,Matale,,+94717646673,,vehicle_dealer,,,https://lankainformation.com/directory/top-listings/vehicle-supports/vehicle-sale-centers/all,seed_manual,2026-12-03
+manual_reseller_sheet,seed:indra-traders-kelaniya-kelaniya-gampaha,Indra Traders - Kelaniya,,Kelaniya,Gampaha,,+94112910310,,vehicle_dealer,,,https://lankainformation.com/directory/top-listings/vehicle-supports/vehicle-sale-centers/all,seed_manual,2026-12-03
+manual_reseller_sheet,seed:janith-jayasala-pvt-ltd-nugegoda-colombo,Janith Jayasala (Pvt) Ltd,,Nugegoda,Colombo,,+94777305109,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:jay-s-investment-lanka-pvt-ltd-kotte-colombo,JAY'S Investment Lanka Pvt Ltd,,Kotte,Colombo,,+94774012144,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:kaduwela-car-sale-kaduwela-colombo,Kaduwela Car Sale,,Kaduwela,Colombo,,+94712015980,,vehicle_dealer,,,https://lankainformation.com/directory/top-listings/vehicle-supports/vehicle-sale-centers/all,seed_manual,2026-12-03
+manual_reseller_sheet,seed:ki-enterprises-kiribathgoda-gampaha,KI Enterprises,,Kiribathgoda,Gampaha,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:ki-enterprises-malabe-colombo,KI Enterprises,,Malabe,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:kn-enterprises-colombo-01-colombo,KN Enterprises,,Colombo 01,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:lakshan-enterprises,Lakshan Enterprises,,,,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:lanka-auto-mart-nugegoda-colombo,Lanka Auto Mart,,Nugegoda,Colombo,,+94777226976,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:maligawatta-bajaj-colombo-10-colombo,Maligawatta Bajaj,,Colombo 10,Colombo,,,Bajaj,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:maligawatta-tvs-colombo-10-colombo,Maligawatta TVS,,Colombo 10,Colombo,,,TVS,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:minu-warsha-motors-kottawa-colombo,Minu Warsha Motors,,Kottawa,Colombo,,,Bajaj;Honda;Hero;TVS,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:nalin-auto-enterprises-boralesgamuwa-colombo,Nalin Auto Enterprises,,Boralesgamuwa,Colombo,,+94773573866,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:new-epic-motors-hanwella-colombo,New Epic Motors,,Hanwella,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:otek-enterprise-nugegoda-colombo,Otek Enterprise,,Nugegoda,Colombo,,+94773908881,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:piliyandala-scooty-mart-piliyandala-colombo,Piliyandala Scooty Mart,,Piliyandala,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:prasanna-motor-house-maharagama-colombo,Prasanna Motor House,,Maharagama,Colombo,,+94773011213,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:premier-motors-colombo-06-colombo,Premier Motors,,Colombo 06,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:premium-cars-pvt-ltd-dehiwala-colombo,Premium Cars Pvt Ltd,,Dehiwala,Colombo,,+94777904702,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:ramanayake-car-sale-nugegoda-colombo,Ramanayake Car Sale,,Nugegoda,Colombo,,+94771253717,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:ranul-tvs-thalawathugoda-talawatugoda-colombo,Ranul TVS Thalawathugoda,,Talawatugoda,Colombo,,,Bajaj;TVS,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:roadro-enterprise-moratuwa-colombo,Roadro Enterprise,,Moratuwa,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:roadro-enterprise-piliyandala-colombo,Roadro Enterprise,,Piliyandala,Colombo,,,Bajaj,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:sachin-auto-pvt-ltd-nugegoda-colombo,Sachin Auto (Pvt) Ltd,,Nugegoda,Colombo,,+94112828888,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:senanayake-motor-traders-panadura-kalutara,Senanayake Motor Traders,,Panadura,Kalutara,,+94703056039,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:sun-trading-company-kurunegala-kurunegala,Sun Trading Company,,Kurunegala,Kurunegala,,+94372233775,,vehicle_dealer,,,https://lankainformation.com/directory/top-listings/vehicle-supports/vehicle-sale-centers/all,seed_manual,2026-12-03
+manual_reseller_sheet,seed:suncity-motors-colombo,Suncity Motors,,,Colombo,,,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:sunrise-cabs-colombo,Sunrise Cabs,,,Colombo,,+94777810341,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:vinro-enterprises-ratmalana-colombo,Vinro Enterprises,,Ratmalana,Colombo,,,,motorbike_3w,,,https://motorguide.lk/en/dealers?categories=402,seed_manual,2026-12-03
+manual_reseller_sheet,seed:vtc-car-sale-matara-matara,VTC Car Sale,,Matara,Matara,,+94718034306,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03
+manual_reseller_sheet,seed:zeon-hybrid-lanka-pvt-ltd-nugegoda-colombo,Zeon Hybrid Lanka (Pvt) Ltd,,Nugegoda,Colombo,,+94114266666,,car_sales,,,https://auto-lanka.com/Shops/?type=Car-Sales,seed_manual,2026-12-03

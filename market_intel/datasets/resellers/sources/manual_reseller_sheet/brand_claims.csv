@@ -1,0 +1,44 @@
+source_id,brand,claimed_distributor,status,note,claimed_source_ids,evidence_source_ids
+manual_reseller_sheet,Aprilia,Abans Auto,unverified,no collected source shows this brand,hyundaisrilanka_lk,
+manual_reseller_sheet,Ashok Leyland,Lanka Ashok Leyland,agreed,,lal_lk,lal_lk
+manual_reseller_sheet,Ather,Evolution Auto,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Audi,Drive One,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,BMW,Mels Automobiles / Prestige,conflict,sheet flags this claim: 'check',,
+manual_reseller_sheet,BYD,John Keells CG Auto,agreed,,johnkeellscgauto_com,johnkeellscgauto_com
+manual_reseller_sheet,Bajaj,David Pieris Motor Company,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,DFSK,United Motors,unverified,no collected source shows this brand,unitedmotors_lk,
+manual_reseller_sheet,Denza,John Keells CG Auto,agreed,,johnkeellscgauto_com,johnkeellscgauto_com
+manual_reseller_sheet,Eicher,Senok,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Ford,Future Automobiles,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Forthing,United Motors,unverified,no collected source shows this brand,unitedmotors_lk,
+manual_reseller_sheet,Foton,Indra Traders,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Fuso,United Motors,unverified,no collected source shows this brand,unitedmotors_lk,
+manual_reseller_sheet,GAC,Automobile Technologies,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,GWM,David Pieris Automobiles,unlinked,brand collected from other site(s); their collected text does not name the claimed distributor: confirm by hand,,gwm_lk;gwmsrilanka_lk
+manual_reseller_sheet,Hero,Abans Auto,unverified,no collected source shows this brand,hyundaisrilanka_lk,
+manual_reseller_sheet,Honda,Stafford Motor,agreed,,honda_lk,honda_lk
+manual_reseller_sheet,Hyundai,Abans Auto,agreed,,hyundaisrilanka_lk,hyundaisrilanka_lk
+manual_reseller_sheet,Hyundai commercial,Senok,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Isuzu,Sathosa Motors,agreed,,sathosamotorsplc_com,sathosamotorsplc_com
+manual_reseller_sheet,JMC,United Motors,unverified,no collected source shows this brand,unitedmotors_lk,
+manual_reseller_sheet,Jeep,DIMO,unverified,no collected source shows this brand,dimolanka_com,
+manual_reseller_sheet,KTM,David Pieris Motor Company,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Kia,Kia Motors (Lanka),agreed,,kia_lk,kia_lk
+manual_reseller_sheet,MINI,Prestige Automobile,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Mazda,Colonial Motors,unverified,no collected source shows this brand,mazdalanka_lk,
+manual_reseller_sheet,Mercedes-Benz,DIMO,unlinked,brand collected from other site(s); their collected text does not name the claimed distributor: confirm by hand,dimolanka_com,mercedes_benz_lk
+manual_reseller_sheet,Mitsubishi,United Motors,unverified,no collected source shows this brand,unitedmotors_lk,
+manual_reseller_sheet,New Holland,AMW,unverified,no collected source shows this brand,amwltd_com,
+manual_reseller_sheet,Nissan,AMW,unlinked,brand collected from other site(s); their collected text does not name the claimed distributor: confirm by hand,amwltd_com,nissanlk_com
+manual_reseller_sheet,Perodua,United Motors,unlinked,brand collected from other site(s); their collected text does not name the claimed distributor: confirm by hand,unitedmotors_lk,peroduasl_lk
+manual_reseller_sheet,Piaggio,Abans Auto,unverified,no collected source shows this brand,hyundaisrilanka_lk,
+manual_reseller_sheet,Renault,AMW,unlinked,brand collected from other site(s); their collected text does not name the claimed distributor: confirm by hand,amwltd_com,renault_lk
+manual_reseller_sheet,Sonalika,TVS Lanka,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Suzuki,AMW,unlinked,brand collected from other site(s); their collected text does not name the claimed distributor: confirm by hand,amwltd_com,suzuki_lk
+manual_reseller_sheet,TVS,Abans Auto / TVS Lanka,conflict,sheet flags this claim: 'conflict',hyundaisrilanka_lk,
+manual_reseller_sheet,Tata,DIMO,unlinked,brand collected from other site(s); their collected text does not name the claimed distributor: confirm by hand,dimolanka_com,cars_tatamotors_lk
+manual_reseller_sheet,Toyota,Toyota Lanka,agreed,,toyota_lk,toyota_lk
+manual_reseller_sheet,UD,Senok,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Vespa,Abans Auto,unverified,no collected source shows this brand,hyundaisrilanka_lk,
+manual_reseller_sheet,XPENG,Evolution Auto,unverified,no collected source shows this brand; claimed distributor has no source yet,,
+manual_reseller_sheet,Yamaha,AMW,unverified,no collected source shows this brand,amwltd_com,

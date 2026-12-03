@@ -58,6 +58,14 @@ CREATE TABLE IF NOT EXISTS branches(
   id INTEGER PRIMARY KEY, source_id INTEGER, name TEXT NOT NULL, branch_type TEXT, district TEXT,
   address TEXT, phone TEXT, source_url TEXT NOT NULL, retrieved_at TEXT, content_hash TEXT, is_current INTEGER DEFAULT 1,
   UNIQUE(source_id,name,address));
+CREATE TABLE IF NOT EXISTS dealers(
+  id INTEGER PRIMARY KEY, source_id INTEGER NOT NULL, dealer_key TEXT NOT NULL, payload TEXT NOT NULL, source_url TEXT NOT NULL,
+  status TEXT DEFAULT 'listed', retrieved_at TEXT, content_hash TEXT NOT NULL, is_current INTEGER DEFAULT 1, last_seen TEXT,
+  UNIQUE(source_id,dealer_key,content_hash));
+CREATE INDEX IF NOT EXISTS ix_dealers_key ON dealers(source_id,dealer_key,is_current);
+CREATE TABLE IF NOT EXISTS brand_claims(
+  id INTEGER PRIMARY KEY, source_id INTEGER NOT NULL, brand TEXT NOT NULL, claimed_distributor TEXT, status TEXT, note TEXT,
+  claimed_source_ids TEXT, evidence_source_ids TEXT, checked_at TEXT, UNIQUE(source_id,brand,claimed_distributor));
 CREATE TABLE IF NOT EXISTS registrations(
   id INTEGER PRIMARY KEY, source_id INTEGER, period TEXT NOT NULL, brand_or_class TEXT NOT NULL, fuel TEXT,
   units INTEGER, source_type TEXT, source_url TEXT NOT NULL, reported_total INTEGER, notes TEXT, retrieved_at TEXT,

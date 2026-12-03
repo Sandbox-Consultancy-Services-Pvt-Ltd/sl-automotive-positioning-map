@@ -1,0 +1,117 @@
+# Registry of RESELLER / DEALER DIRECTORIES (who sells vehicles in Sri Lanka, where, which brands). Separate track:
+# own database (data/resellers/), own published data (datasets/resellers/). Raw hand-collected seed: private_notes/RawData (never committed).
+#
+#   python -m mi probe --track resellers --source autolanka_car_sales    look first (robots, page 1) - downloads nothing else
+#   python -m mi run   --track resellers --source autolanka_car_sales    collect -> dealers table -> datasets/resellers/
+#   python -m mi seed-resellers "<xlsx>" --track resellers               load the hand-collected sheet as `seed_manual` rows + brand claims
+#   python -m mi go --track resellers
+#
+# Fields: id | name (unique, DB key) | kind: marketplace | urls: [first page] | extract: [dealer]
+#         dealer_parser: autolanka | motorguide | gac        (see src/mi/dealer_extract.py)
+#         default_category: car_sales | car_brandnew_listed | car_new_authorised | motorbike_3w | commercial | vehicle_dealer
+#         paginate: {template: ".../page={n}", count_regex: "of ([\d,]+) ads", per_page: 20}   page list is rebuilt from the site's own total EVERY run
+#         min_delay: seconds between requests (robots.txt Crawl-delay is honoured on top of this) | verify_interval_hours: how often listing pages are re-read
+#
+# NOT collectable today (kept so the reason is on record; enabled: false):
+#   rainbowpages.lk      Cloudflare "Attention Required" challenge on every URL: not bypassed.
+#   automobile.lk        the domain does not resolve (DNS) from here: unreachable, nothing to collect.
+#   lankainformation     the .com URL in the sheet returns 404; robots.txt points to lankainformation.lk whose list URL also 404s: needs the right path.
+#   autostream.lk        /dealers-list is JavaScript-only (8 KB shell) and its sitemap lists no dealer profiles: needs a rendered fetch (Tavily) - not done yet.
+#   amwltd.com showrooms Elementor/AJAX list, empty in the HTML. AMW is already a distributors source (data/distributors); revisit its wp-json.
+sources:
+
+  - id: autolanka_car_sales
+    name: "Auto-Lanka: Car Sales shops"
+    kind: marketplace
+    urls: ["https://auto-lanka.com/Shops/Default.aspx?type=Car-Sales&page=1"]
+    extract: [dealer]
+    dealer_parser: autolanka
+    default_category: car_sales
+    paginate: {template: "https://auto-lanka.com/Shops/Default.aspx?type=Car-Sales&page={n}", count_regex: 'of ([\d,]+) ads', per_page: 20, max_pages: 80}
+    min_delay: 2
+    verify_interval_hours: 72
+    enabled: true
+
+  - id: autolanka_brandnew_dealers
+    name: "Auto-Lanka: Brandnew Dealers"
+    kind: marketplace
+    urls: ["https://auto-lanka.com/Shops/Default.aspx?type=Dealers&page=1"]
+    extract: [dealer]
+    dealer_parser: autolanka
+    default_category: car_brandnew_listed
+    paginate: {template: "https://auto-lanka.com/Shops/Default.aspx?type=Dealers&page={n}", count_regex: 'of ([\d,]+) ads', per_page: 20, max_pages: 20}
+    min_delay: 2
+    verify_interval_hours: 72
+    enabled: true
+
+  - id: autolanka_motorbike_sales
+    name: "Auto-Lanka: Motorbike Sales shops"
+    kind: marketplace
+    urls: ["https://auto-lanka.com/Shops/Default.aspx?type=Motorbike-Sales&page=1"]
+    extract: [dealer]
+    dealer_parser: autolanka
+    default_category: motorbike_3w
+    paginate: {template: "https://auto-lanka.com/Shops/Default.aspx?type=Motorbike-Sales&page={n}", count_regex: 'of ([\d,]+) ads', per_page: 20, max_pages: 30}
+    min_delay: 2
+    verify_interval_hours: 72
+    enabled: true
+
+  - id: motorguide_car_dealers
+    name: "MotorGuide: Cars dealers"
+    kind: marketplace
+    urls: ["https://motorguide.lk/en/dealers?categories=392"]
+    extract: [dealer]
+    dealer_parser: motorguide
+    count_regex: 'of ([\d,]+) dealers'
+    default_category: car_sales
+    min_delay: 2
+    timeout: 90
+    verify_interval_hours: 72
+    enabled: true
+
+  - id: motorguide_motorbike_dealers
+    name: "MotorGuide: Motorbike dealers"
+    kind: marketplace
+    urls: ["https://motorguide.lk/en/dealers?categories=402"]
+    extract: [dealer]
+    dealer_parser: motorguide
+    count_regex: 'of ([\d,]+) dealers'
+    default_category: motorbike_3w
+    min_delay: 2
+    timeout: 90
+    verify_interval_hours: 72
+    enabled: true
+
+  - id: motorguide_three_wheeler_dealers
+    name: "MotorGuide: Three Wheeler dealers"
+    kind: marketplace
+    urls: ["https://motorguide.lk/en/dealers?categories=911"]
+    extract: [dealer]
+    dealer_parser: motorguide
+    count_regex: 'of ([\d,]+) dealers'
+    default_category: motorbike_3w
+    min_delay: 2
+    timeout: 90
+    verify_interval_hours: 72
+    enabled: true
+
+  - id: gacsrilanka_com
+    name: "GAC Sri Lanka dealerships"
+    kind: official_company
+    brand: GAC
+    urls: ["https://gacsrilanka.com/dealership-details/"]
+    extract: [dealer]
+    dealer_parser: gac
+    default_category: car_new_authorised
+    min_delay: 2
+    verify_interval_hours: 72
+    enabled: true
+
+  # The hand-collected sheet (private_notes/RawData/*.xlsx). Never fetched (enabled: false); `python -m mi seed-resellers <xlsx>` fills it.
+  - id: manual_reseller_sheet
+    name: "Manual reseller sheet (hand-collected)"
+    kind: marketplace
+    urls: ["https://manual-sheet.invalid/"]
+    extract: [dealer]
+    dealer_parser: autolanka
+    enabled: false

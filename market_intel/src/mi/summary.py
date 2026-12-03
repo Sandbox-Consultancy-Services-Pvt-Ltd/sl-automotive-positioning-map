@@ -162,6 +162,9 @@ def extract_summary(con, sid, spec_stats=None):
         st = r[0] or "?"
         files["duplicate" if st.startswith("duplicate_of") else st] += 1
     recs = {r[0]: r[1] for r in con.execute("SELECT record_type,COUNT(*) FROM extracted_records WHERE source_id=? AND is_current=1 GROUP BY 1", (sid,))}
+    dealers = con.execute("SELECT COUNT(*) FROM dealers WHERE source_id=? AND is_current=1", (sid,)).fetchone()[0]
+    if dealers:
+        recs["dealer"] = dealers
     specs = con.execute("SELECT COUNT(*) FROM vehicle_specs WHERE source_id=? AND is_current=1", (sid,)).fetchone()[0]
     if specs:
         recs["specs"] = specs
@@ -175,7 +178,10 @@ def extract_summary(con, sid, spec_stats=None):
                          "(add the model page to the inbox, or the file name must contain the model name).")
     vehicles = recs.get("vehicle", 0)
     pages_n = sum(cats.values())
-    if "vehicle" not in recs and pages_n >= 20:
+    exp = con.execute("SELECT value FROM meta WHERE key=?", (f"expected_items:{sid}",)).fetchone()
+    if dealers and exp and int(exp[0]) - dealers > max(2, int(exp[0]) * 0.02):    # the directory states its own total: anything short of it is reported, never hidden
+        warns.append(f"completeness: the directory lists {exp[0]} dealers but {dealers} were extracted ({int(exp[0]) - dealers} missing): see `mi report` / url_events.")
+    if "vehicle" not in recs and not dealers and pages_n >= 20:
         warns.append(f"{pages_n} pages collected but no vehicle pages recognised: this site may list specs only inside PDFs or JavaScript widgets.")
     if files.get("no_text_layer"):
         warns.append(f"{files['no_text_layer']} PDF(s) have no text layer, so nothing was extracted from them (OCR not enabled).")
