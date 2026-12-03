@@ -1,0 +1,147 @@
+{
+ "_note": "Series behind the Demand & Macro charts and the SCALE strategy canvas. Sources are named in each chart's card on the page.",
+ "revenue": {
+  "years": [
+   "FY 2023/24",
+   "FY 2024/25",
+   "FY 2025/26"
+  ],
+  "series": [
+   {
+    "name": "DIMO Group (Rs Bn)",
+    "y": [
+     43.6,
+     50.2,
+     103.6
+    ]
+   },
+   {
+    "name": "United Motors Lanka (Rs Bn)",
+    "y": [
+     11.6,
+     11.8,
+     52.4
+    ]
+   },
+   {
+    "name": "Lanka Ashok Leyland (Rs Bn)",
+    "y": [
+     5.4,
+     9.0,
+     null
+    ]
+   }
+  ]
+ },
+ "registrationsByType": {
+  "labels": [
+   "Motorcycles",
+   "Motor Cars",
+   "3-Wheelers",
+   "Buses"
+  ],
+  "units": [
+   254817,
+   68047,
+   17332,
+   2096
+  ]
+ },
+ "industryGdp": {
+  "years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "current": [
+   2665,
+   5174,
+   6131,
+   7007,
+   9982
+  ],
+  "constant": [
+   3241,
+   3373,
+   3471,
+   3636,
+   3365
+  ]
+ },
+ "trade": {
+  "years": [
+   "2020",
+   "2021",
+   "2022"
+  ],
+  "imports": [
+   102.2,
+   49.9,
+   22.0
+  ],
+  "exports": [
+   9.2,
+   16.2,
+   25.7
+  ]
+ },
+ "importsByOrigin": {
+  "countries": [
+   "India",
+   "China",
+   "Japan"
+  ],
+  "series": [
+   {
+    "name": "Jun 2026",
+    "y": [
+     36307,
+     8165,
+     null
+    ]
+   },
+   {
+    "name": "Jul 2026",
+    "y": [
+     33201,
+     7626,
+     6050
+    ]
+   }
+  ]
+ },
+ "strategyCanvas": {
+  "factors": [
+   "Price Level",
+   "Brand Heritage",
+   "Dealer & Service",
+   "Engine Refinement",
+   "Low Running Cost",
+   "In-Car Tech & OTA",
+   "Driver Assist",
+   "Model Refresh"
+  ],
+  "traditionalIce": [
+   4.2,
+   5.0,
+   5.0,
+   5.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "chineseEv": [
+   2.0,
+   1.2,
+   2.2,
+   1.0,
+   5.0,
+   5.0,
+   4.2,
+   5.0
+  ]
+ }
+}

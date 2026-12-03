@@ -1,0 +1,200 @@
+[
+ {
+  "id": "toyota",
+  "company": "Toyota Lanka",
+  "seg": "PV",
+  "exec": 4.58,
+  "vision": 3.88,
+  "ec": 60,
+  "vc": 40,
+  "status": "Plotted",
+  "quad": "Leaders"
+ },
+ {
+  "id": "toyota",
+  "company": "Toyota Lanka",
+  "seg": "CV",
+  "exec": 4.58,
+  "vision": 3.88,
+  "ec": 60,
+  "vc": 40,
+  "status": "Plotted",
+  "quad": "Leaders"
+ },
+ {
+  "id": "dimo",
+  "company": "DIMO",
+  "seg": "PV",
+  "exec": 3.7,
+  "vision": 3.67,
+  "ec": 50,
+  "vc": 30,
+  "status": "Plotted",
+  "quad": "Challengers"
+ },
+ {
+  "id": "dimo",
+  "company": "DIMO",
+  "seg": "CV",
+  "exec": 3.7,
+  "vision": 3.67,
+  "ec": 50,
+  "vc": 30,
+  "status": "Plotted",
+  "quad": "Niche players"
+ },
+ {
+  "id": "uml",
+  "company": "United Motors (UNIMO)",
+  "seg": "PV",
+  "exec": 4,
+  "vision": 3.4,
+  "ec": 55,
+  "vc": 25,
+  "status": "Plotted",
+  "quad": "Challengers"
+ },
+ {
+  "id": "uml",
+  "company": "United Motors (UNIMO)",
+  "seg": "CV",
+  "exec": 4,
+  "vision": 3.4,
+  "ec": 40,
+  "vc": 25,
+  "status": "Plotted",
+  "quad": "Challengers"
+ },
+ {
+  "id": "jkh",
+  "company": "John Keells - BYD",
+  "seg": "PV",
+  "exec": 3.43,
+  "vision": 4.62,
+  "ec": 35,
+  "vc": 40,
+  "status": "Plotted",
+  "quad": "Visionaries"
+ },
+ {
+  "id": "jkh",
+  "company": "John Keells - BYD",
+  "seg": "EV",
+  "exec": 3.43,
+  "vision": 4.62,
+  "ec": 35,
+  "vc": 40,
+  "status": "Plotted",
+  "quad": "Leaders"
+ },
+ {
+  "id": "evo",
+  "company": "Evolution Auto",
+  "seg": "PV",
+  "exec": 3.43,
+  "vision": 4.5,
+  "ec": 35,
+  "vc": 30,
+  "status": "Plotted",
+  "quad": "Visionaries"
+ },
+ {
+  "id": "evo",
+  "company": "Evolution Auto",
+  "seg": "EV",
+  "exec": 3.43,
+  "vision": 4.5,
+  "ec": 35,
+  "vc": 30,
+  "status": "Plotted",
+  "quad": "Leaders"
+ },
+ {
+  "id": "dpa",
+  "company": "David Pieris (GWM/BAIC)",
+  "seg": "EV",
+  "exec": 3,
+  "vision": 4,
+  "ec": 15,
+  "vc": 25,
+  "status": "Watch",
+  "quad": "Watch"
+ },
+ {
+  "id": "lal",
+  "company": "Lanka Ashok Leyland",
+  "seg": "CV",
+  "exec": 4,
+  "vision": 4,
+  "ec": 55,
+  "vc": 20,
+  "status": "Plotted",
+  "quad": "Leaders"
+ },
+ {
+  "id": "dpmc",
+  "company": "DPMC (Bajaj/KTM)",
+  "seg": "TW",
+  "exec": 4.43,
+  "vision": 4,
+  "ec": 35,
+  "vc": 25,
+  "status": "Plotted",
+  "quad": "Leaders"
+ },
+ {
+  "id": "tvs",
+  "company": "TVS Lanka",
+  "seg": "TW",
+  "exec": 4,
+  "vision": 4,
+  "ec": 45,
+  "vc": 25,
+  "status": "Plotted",
+  "quad": "Leaders"
+ },
+ {
+  "id": "micro",
+  "company": "Micro Cars",
+  "seg": "MF",
+  "exec": 3,
+  "vision": 4.2,
+  "ec": 15,
+  "vc": 50,
+  "status": "Watch",
+  "quad": "Watch"
+ },
+ {
+  "id": "ceat",
+  "company": "CEAT Kelani",
+  "seg": "MF",
+  "exec": 4,
+  "vision": 4,
+  "ec": 15,
+  "vc": 10,
+  "status": "Watch",
+  "quad": "Watch"
+ },
+ {
+  "id": "harness",
+  "company": "Lanka Harness",
+  "seg": "MF",
+  "exec": 3,
+  "vision": 3.5,
+  "ec": 15,
+  "vc": 20,
+  "status": "Watch",
+  "quad": "Watch"
+ },
+ {
+  "id": "chargenet",
+  "company": "ChargeNET",
+  "seg": "EV",
+  "exec": 5,
+  "vision": 4.27,
+  "ec": 15,
+  "vc": 55,
+  "status": "Watch",
+  "quad": "EV Infra"
+ }
+]

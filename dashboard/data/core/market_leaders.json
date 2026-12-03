@@ -1,0 +1,91 @@
+[
+ {
+  "total": 1062,
+  "src": "JB Securities via Daily FT, 31 Aug 2026 — total brand-new cars 1,062.",
+  "rows": [
+   [
+    "BYD",
+    800,
+    "Atto 1: 612 • Dolphin Dynamic: 180"
+   ],
+   [
+    "BAW",
+    63,
+    "E7"
+   ],
+   [
+    "Wuling",
+    53,
+    ""
+   ],
+   [
+    "Perodua",
+    27,
+    ""
+   ]
+  ]
+ },
+ {
+  "total": 998,
+  "src": "JB Securities via Daily FT, Jul 2026 — total brand-new cars 998.",
+  "rows": [
+   [
+    "BYD",
+    519,
+    "Atto 1: 373 • Dolphin Dynamic: 131"
+   ],
+   [
+    "Perodua",
+    160,
+    "Bezza: 82 • Axia: 78"
+   ],
+   [
+    "BAW",
+    108,
+    "E7"
+   ],
+   [
+    "Kaiyi",
+    56,
+    ""
+   ]
+  ]
+ },
+ {
+  "total": 1110,
+  "src": "HNB Stockbrokers via Daily FT, 11 Jun 2026 — HNB basis 1,110 brand-new cars; EVs = 91% of them.",
+  "rows": [
+   [
+    "BAW",
+    519,
+    "BAW led May"
+   ],
+   [
+    "BYD",
+    436,
+    ""
+   ],
+   [
+    "Perodua",
+    65,
+    ""
+   ]
+  ]
+ },
+ {
+  "total": 587,
+  "src": "HNB Stockbrokers (Jul 2025 report) via Daily Mirror — Mar–May 2025 cumulative; total derived from Perodua's 60% share.",
+  "rows": [
+   [
+    "Perodua",
+    352,
+    "60% share — early post-ban leader"
+   ],
+   [
+    "BYD",
+    178,
+    "30% • Seal: 95 • Dolphin: 78"
+   ]
+  ]
+ }
+]
