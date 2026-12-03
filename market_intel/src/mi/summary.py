@@ -165,6 +165,9 @@ def extract_summary(con, sid, spec_stats=None):
     dealers = con.execute("SELECT COUNT(*) FROM dealers WHERE source_id=? AND is_current=1", (sid,)).fetchone()[0]
     if dealers:
         recs["dealer"] = dealers
+    ads = con.execute("SELECT COUNT(*) FROM dealer_stock WHERE source_id=? AND is_current=1 AND status='listed'", (sid,)).fetchone()[0]
+    if ads:
+        recs["ads"] = ads
     specs = con.execute("SELECT COUNT(*) FROM vehicle_specs WHERE source_id=? AND is_current=1", (sid,)).fetchone()[0]
     if specs:
         recs["specs"] = specs
@@ -181,7 +184,7 @@ def extract_summary(con, sid, spec_stats=None):
     exp = con.execute("SELECT value FROM meta WHERE key=?", (f"expected_items:{sid}",)).fetchone()
     if dealers and exp and int(exp[0]) - dealers > max(2, int(exp[0]) * 0.02):    # the directory states its own total: anything short of it is reported, never hidden
         warns.append(f"completeness: the directory lists {exp[0]} dealers but {dealers} were extracted ({int(exp[0]) - dealers} missing): see `mi report` / url_events.")
-    if "vehicle" not in recs and not dealers and pages_n >= 20:
+    if "vehicle" not in recs and not dealers and not ads and pages_n >= 20:
         warns.append(f"{pages_n} pages collected but no vehicle pages recognised: this site may list specs only inside PDFs or JavaScript widgets.")
     if files.get("no_text_layer"):
         warns.append(f"{files['no_text_layer']} PDF(s) have no text layer, so nothing was extracted from them (OCR not enabled).")

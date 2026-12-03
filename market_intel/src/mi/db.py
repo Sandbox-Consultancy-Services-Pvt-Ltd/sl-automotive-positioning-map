@@ -63,6 +63,12 @@ CREATE TABLE IF NOT EXISTS dealers(
   status TEXT DEFAULT 'listed', retrieved_at TEXT, content_hash TEXT NOT NULL, is_current INTEGER DEFAULT 1, last_seen TEXT,
   UNIQUE(source_id,dealer_key,content_hash));
 CREATE INDEX IF NOT EXISTS ix_dealers_key ON dealers(source_id,dealer_key,is_current);
+CREATE TABLE IF NOT EXISTS dealer_stock(
+  id INTEGER PRIMARY KEY, source_id INTEGER NOT NULL, dealer_key TEXT NOT NULL, ad_id TEXT NOT NULL, payload TEXT NOT NULL, ad_url TEXT NOT NULL,
+  source_url TEXT NOT NULL, status TEXT DEFAULT 'listed', first_seen TEXT, last_seen TEXT, delisted_at TEXT, retrieved_at TEXT,
+  content_hash TEXT NOT NULL, is_current INTEGER DEFAULT 1, detail_done INTEGER DEFAULT 0,
+  UNIQUE(source_id,ad_id,content_hash));
+CREATE INDEX IF NOT EXISTS ix_stock_dealer ON dealer_stock(source_id,dealer_key,is_current);
 CREATE TABLE IF NOT EXISTS brand_claims(
   id INTEGER PRIMARY KEY, source_id INTEGER NOT NULL, brand TEXT NOT NULL, claimed_distributor TEXT, status TEXT, note TEXT,
   claimed_source_ids TEXT, evidence_source_ids TEXT, checked_at TEXT, UNIQUE(source_id,brand,claimed_distributor));
