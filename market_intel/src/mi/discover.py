@@ -33,6 +33,20 @@ def seeds(urls):
     return [Disc(normalize(u), "seeds", "pdf" if u.lower().split("?")[0].endswith(".pdf") else None) for u in urls]
 
 
+def dealer_pages(con, host):
+    """The shop page of every current dealer whose `listing_url` is on `host` (the dealers come from the directory sources of the same track,
+    so 500+ shop URLs never have to be typed into the registry). Rebuilt on every run, sorted, one page per shop."""
+    import json as _json
+    from urllib.parse import urlsplit
+    host, urls = host.lower().lstrip("."), set()
+    for r in con.execute("SELECT payload FROM dealers WHERE is_current=1"):
+        u = (_json.loads(r["payload"]).get("listing_url") or "").strip()
+        h = (urlsplit(u).hostname or "").lower()
+        if u and (h == host or h.endswith("." + host)):
+            urls.add(normalize(u))
+    return [Disc(u, "dealer_pages", "shop") for u in sorted(urls)]
+
+
 def paginate(fetcher, cfg, errors):
     """Generated listing pages `template.format(n=1..N)`. N comes from the site itself (page 1 states the total, e.g. 'Showing 1 - 20 of 977 ads'),
     so the list is rebuilt on EVERY run (otherwise miss_threshold would mark generated pages as removed) and nothing past the last page is requested.

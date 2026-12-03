@@ -107,6 +107,25 @@ sources:
     verify_interval_hours: 72
     enabled: true
 
+  # WHAT the dealers sell. Reads the ikman.lk shop page of every dealer above whose listing_url is on ikman.lk (MotorGuide links its dealers to
+  # them): the ads (title, km, condition, engine, price, town) go to dealer_stock, one row per ad with listed/delisted history. Ad pages are opened
+  # once per NEW ad for brand/model/trim/year/fuel/transmission, at most `detail_cap` per run, so a first full run fills over a few days. Plain
+  # HTTP (robots.txt allows /en/shops and /en/ad): no Tavily credits. Must come AFTER the directory sources (it needs their shop URLs).
+  # Auto-Lanka shop pages list no ads at all, so those dealers have no stock here (nothing is guessed from their name).
+  - id: ikman_dealer_stock
+    name: "ikman.lk: dealer shop stock"
+    kind: marketplace
+    urls: ["https://ikman.lk/en/shops"]
+    extract: [stock]
+    stock_parser: ikman_shop
+    stock_from: ikman.lk
+    detail_cap: 1500
+    min_delay: 2
+    timeout: 60
+    verify_interval_hours: 24
+    fresh_hours: 12      # a finished run is repeated after 12 h (new ads get their detail pages, sold ads get delisted)
+    enabled: true
+
   # The hand-collected sheet (private_notes/RawData/*.xlsx). Never fetched (enabled: false); `python -m mi seed-resellers <xlsx>` fills it.
   - id: manual_reseller_sheet
     name: "Manual reseller sheet (hand-collected)"
