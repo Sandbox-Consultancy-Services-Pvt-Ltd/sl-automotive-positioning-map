@@ -196,7 +196,7 @@ def test_catalog_before_anything_is_published_and_no_rewrite_when_unchanged(tmp_
     root.mkdir()
     p = catalog.write_catalog(root)
     text = p.read_text(encoding="utf-8")
-    assert text.count("_Nothing published yet._") == 2 and "python -m mi go --track manufacturers" in text
+    assert text.count("_Nothing published yet._") == 3 and "python -m mi go --track manufacturers" in text
     mtime = p.stat().st_mtime_ns
     catalog.write_catalog(root)
     assert p.stat().st_mtime_ns == mtime                                                                     # identical content is not rewritten

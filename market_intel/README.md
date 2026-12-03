@@ -2,6 +2,8 @@
 
 > **New here? Read [GUIDE.md](GUIDE.md)**: setup, every command, how to read the report, troubleshooting.
 >
+> A third track, **resellers** (dealer / showroom directories: `registry/resellers.yaml`, `python -m mi go --track resellers`, `python -m mi seed-resellers <xlsx> --track resellers`), is described at the end of [datasets/README.md](datasets/README.md).
+>
 > Two separate tracks: **distributors** (local dealers; `inbox.txt`, `python -m mi go`) and **manufacturers** (global makers; `inbox_manufacturers.txt`, `python -m mi go --track manufacturers`).
 > Published data is one folder per source (`datasets/distributors/sources/<id>/`, `datasets/manufacturers/sources/<id>/`), so two people collecting different sources never get a Git conflict.
 > After every `git pull` run `python -m mi combine` to rebuild the all-sources view (`combined/`, `CATALOG.md`: generated, git-ignored).

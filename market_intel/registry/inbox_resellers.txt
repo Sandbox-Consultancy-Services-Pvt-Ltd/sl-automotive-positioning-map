@@ -1,0 +1,12 @@
+# =====================================================================================
+#  RESELLERS INBOX: dealer / showroom directories in Sri Lanka.   Run:  python -m mi go --track resellers
+# =====================================================================================
+#  A directory only works once its parser exists (src/mi/dealer_extract.py) and it is in registry/resellers.yaml with
+#  `extract: [dealer]` + `dealer_parser`. Adding a bare URL here registers it, but nothing is extracted until a parser is chosen.
+#  Sources found but not collectable yet, and why, are listed at the top of registry/resellers.yaml.
+#
+#  Rules (same as the other inboxes): one item per line, # starts a note, duplicates / www / http variants are ignored.
+#
+# Candidates to evaluate next (none are enabled):
+# https://www.amwltd.com/find-a-showroom/
+# https://www.autostream.lk/dealers-list

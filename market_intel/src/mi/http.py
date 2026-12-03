@@ -69,6 +69,12 @@ class Fetcher:
                 if r.status_code == 200:
                     rp.parse(r.text.splitlines())
                     self._robots[key] = rp
+                    try:
+                        cd = rp.crawl_delay(self.ua) or rp.crawl_delay("*")
+                    except Exception:
+                        cd = None
+                    if cd:
+                        self.limiter.set_host_delay(p.netloc, min(float(cd), 30.0))   # honour Crawl-delay (capped so one odd value cannot stall a run)
                 elif r.status_code in (401, 403) and not _is_missing_file_error(r):
                     rp.disallow_all = True               # ambiguous denial (firewall, login wall): stay conservative
                     self._robots[key] = rp

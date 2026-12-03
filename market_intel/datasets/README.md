@@ -1,6 +1,6 @@
 # datasets/: published data (committed, generated)
 
-Two independent tracks, each in its own folder, never mixed: `distributors/` (local dealers and brand sites in Sri Lanka) and `manufacturers/` (the global makers).
+Three independent tracks, each in its own folder, never mixed: `distributors/` (local importers and brand sites in Sri Lanka), `manufacturers/` (the global makers) and `resellers/` (dealer / showroom directories: who sells where; see the dealer tables at the end).
 
 **Conflict-free layout.** What is committed is `datasets/<track>/sources/<source_id>/` (that source's own CSVs + `SOURCE.json`), written only by whoever collected the source,
 so two people never edit the same file. The all-sources view is **generated locally** (`python -m mi combine`, git-ignored) into `datasets/<track>/combined/`, together with
@@ -51,3 +51,19 @@ filled when the page states a price.
   `toyota-hiace` even though it is the Ace page. Specs under `toyota-hiace` come from the Hiace brochure — don't attribute them to the Ace.
 - `files_manifest.extraction_status = no_text_layer`: scanned PDFs, no specs extracted (would need OCR). `duplicate`: same bytes as `duplicate_of`.
 - Prices are `third_party_estimate` unless `official_promo`; `price_type=not_published` rows mean nothing was found.
+
+---
+## Resellers track (`datasets/resellers/`)
+Collected with `python -m mi go --track resellers` (registry `registry/resellers.yaml`) plus `python -m mi seed-resellers <xlsx> --track resellers` for the hand-collected sheet
+(`private_notes/RawData/`, never committed). Per source (committed): `dealers.csv` (+ `brand_claims.csv` in the sheet's own folder `manual_reseller_sheet`). Generated in `combined/`: `dealers_merged.csv`.
+
+| File | Grain | Notes |
+|---|---|---|
+| `dealers.csv` | one row per dealer per source (`source_id`, `dealer_key`) | the directory's own shop id / slug is the key. `phones` are normalised to `+94...` (`;`-separated, as published). `category`: `car_sales`, `car_brandnew_listed` (the directory's own "Brandnew Dealers" label, **not** proof of authorisation), `car_new_authorised` (the distributor's own site), `motorbike_3w`, `vehicle_dealer`. `status`: `listed` (seen on the directory), `seed_manual` (sheet row marked unverified), `seed_official` (sheet row from a distributor's own site). Empty = not published, never guessed |
+| `dealers_merged.csv` | one row per business **and town** across sources | same name in another town = a branch, kept apart; without a town rows merge only on a shared phone. `n_sources`/`sources` keep every directory as evidence. `district_basis=inferred_from_town` means the district was filled from another row that shows that town with a district (MotorGuide gives none) |
+| `brand_claims.csv` | one row per brand claimed by the sheet | `agreed` (brand site is the distributor's, or its text names it) · `unlinked` (brand collected from another site; confirm by hand) · `conflict` (the sheet itself flags it: BMW, TVS) · `unverified` (no collected source shows the brand). Never auto-resolved |
+
+Not collectable today (reasons in `registry/resellers.yaml`): Rainbowpages (Cloudflare challenge, not bypassed), automobile.lk (domain does not resolve), Lankainformation (listed URL 404), AutoStream (JavaScript-only list), AMW showroom finder (AJAX, empty in the HTML).
+Volatile counters ("Views: 28013") are removed before hashing/parsing and a listing page's version is derived from its dealers' own facts, so a re-run with unchanged dealers produces an empty git diff (verified: a second full run was byte-identical, except MotorGuide's car list, which rotates by 1-2 dealers between fetches and so changes `pages_index.csv`).
+Each source's `expected_items` (the directory's own "of N ads/dealers" total) is compared with what was extracted and any real shortfall is reported as a `completeness` warning. **Dealers that disappear from a directory are not marked as delisted yet**: they stay `listed`.
+`brand_claims.csv` statuses depend on the distributors' collected page text **on the machine that ran `seed-resellers`**: without that local database (this machine has only Toyota's) brands found on a non-matching site stay `unlinked`, never `agreed`. The empty `vehicles.csv` / `vehicle_specs.csv` / `price_*.csv` files in each resellers shard are placeholders of the shared layout, not missing data.

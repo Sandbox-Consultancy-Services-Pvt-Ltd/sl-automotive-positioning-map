@@ -18,6 +18,9 @@ WHAT = {
     "qa_rejects.csv": "records excluded by the quality rules, with the reason (nothing is silently dropped)",
     "pages_index.csv": "every web page discovered, with status and exclusion reason",
     "files_manifest.csv": "every PDF with its sha256, so it can be re-downloaded and verified",
+    "dealers.csv": "resellers track: one row per dealer per directory (name, town, district, phones as published, brands stated, category, source)",
+    "dealers_merged.csv": "resellers track: the same business seen in several directories merged into one row (branches stay separate); district_basis says if it was inferred",
+    "brand_claims.csv": "resellers track: brand -> distributor claims from the hand-collected sheet, cross-checked (agreed / unlinked / conflict / unverified)",
     "page_text.jsonl": "full cleaned page text (only with --with-text)",
 }
 ORDER = list(WHAT)
@@ -32,6 +35,8 @@ def health(r) -> str:
     n = lambda k: int(r.get(k) or 0)
     if not n("pages"):
         return "EMPTY: nothing collected (blocked, JavaScript-only or never run)"
+    if n("dealers"):
+        return f"ok: {n('dealers')} dealers"
     if not n("vehicles"):
         return "no vehicles: corporate/news site, or collected by an older extractor" if n("files") else "no vehicles: no model pages found"
     if not n("spec_rows"):
@@ -59,10 +64,10 @@ def build_catalog(root: Path) -> str:
             out.append(f"| `{f}` | {m['files'][f]['rows']} | {WHAT.get(f, '')} |")
         out.append("")
         if src:
-            out += ["| source | name | kind | country | brands found | pages | files | vehicles | specs | prices | health |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+            out += ["| source | name | kind | country | brands found | pages | files | vehicles | dealers | specs | prices | health |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for r in src:
                 out.append(f"| {r['source_id']} | {r['name']} | {r['kind']} | {r['country'] or '-'} | {r['brands_found'].replace(';', ', ') or '-'} | "
-                           f"{r['pages']} | {r['files']} | {r['vehicles']} | {r['spec_rows']} | {r['price_rows']} | {health(r)} |")
+                           f"{r['pages']} | {r['files']} | {r['vehicles']} | {r.get('dealers') or 0} | {r['spec_rows']} | {r['price_rows']} | {health(r)} |")
             out.append("")
     return "\n".join(out).rstrip() + "\n"
 

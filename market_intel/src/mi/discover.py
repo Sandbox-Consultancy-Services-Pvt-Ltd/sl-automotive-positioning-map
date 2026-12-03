@@ -33,6 +33,30 @@ def seeds(urls):
     return [Disc(normalize(u), "seeds", "pdf" if u.lower().split("?")[0].endswith(".pdf") else None) for u in urls]
 
 
+def paginate(fetcher, cfg, errors):
+    """Generated listing pages `template.format(n=1..N)`. N comes from the site itself (page 1 states the total, e.g. 'Showing 1 - 20 of 977 ads'),
+    so the list is rebuilt on EVERY run (otherwise miss_threshold would mark generated pages as removed) and nothing past the last page is requested.
+    Returns (Disc list, expected_items or None)."""
+    pg = cfg["paginate"]
+    tpl, per = pg["template"], int(pg.get("per_page") or 0)
+    first = tpl.format(n=pg.get("start", 1))
+    cap, expected, n_pages = int(pg.get("max_pages") or 200), None, int(pg.get("pages") or 1)
+    if pg.get("count_regex"):
+        r = fetcher.get(first)
+        if r.ok:
+            m = re.search(pg["count_regex"], r.text)
+            if m and per:
+                expected = int(m.group(1).replace(",", ""))
+                n_pages = -(-expected // per)
+            else:
+                errors.append(f"paginate: total not found on {first} (regex {pg['count_regex']!r}); only {n_pages} page(s) listed")
+        else:
+            errors.append(f"paginate: {first}: {r.error}")
+    n_pages = min(n_pages, cap)
+    start = int(pg.get("start", 1))
+    return [Disc(normalize(tpl.format(n=i)), "paginate", "listing") for i in range(start, start + n_pages)], expected
+
+
 _ASSET = re.compile(r"\.(?:jpe?g|png|gif|svg|webp|ico|css|js|mjs|json|xml|woff2?|ttf|eot|mp[34]|avi|mov|zip|rar|gz|docx?|xlsx?|pptx?)(?:\?|$)", re.I)
 
 

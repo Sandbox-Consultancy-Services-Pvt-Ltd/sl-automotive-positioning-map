@@ -20,6 +20,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from mi.datasets.dealers import curate_claims, curate_dealers, merge_dealers
 from mi.datasets.specs import slug
 from mi.db import now
 
@@ -40,8 +41,13 @@ COLUMNS = {
     "pages_index": ["source_id", "url", "kind", "category", "status", "exclude_reason", "discovered_via", "first_seen", "last_modified",
                     "title", "content_hash", "n_versions"],
     "sources": ["source_id", "name", "kind", "group", "country", "brands_declared", "brands_found", "website", "enabled",
-                "pages", "files", "vehicles", "spec_rows", "price_rows"],
+                "pages", "files", "vehicles", "spec_rows", "price_rows", "dealers"],
     "brands": ["brand", "parent_group", "group_verified", "sources", "n_models", "n_with_specs", "n_with_price"],
+    "dealers": ["source_id", "dealer_key", "name", "branch", "town", "district", "address", "phones", "brands_stated", "category",
+                "website", "listing_url", "source_url", "status", "observed_at"],
+    "brand_claims": ["source_id", "brand", "claimed_distributor", "status", "note", "claimed_source_ids", "evidence_source_ids"],
+    "dealers_merged": ["dealer_group_key", "name", "town", "district", "district_basis", "address", "phones", "brands_stated", "category", "website",
+                       "n_sources", "sources", "listing_urls", "statuses"],
     "files_manifest": ["source_id", "source_url", "file_name", "doc_type", "title", "published_at", "reporting_period", "size", "sha256",
                        "extraction_status", "duplicate_of"],
 }
@@ -52,6 +58,7 @@ SORT_KEYS = {   # total orders (last key = source_id) so concatenating shards is
     "price_history": ["model_key", "variant", "observed_at", "basis", "source_url", "amount_lkr", "source_id"],
     "qa_rejects": ["dataset", "model_key", "spec_key", "source_url", "value", "source_id"], "pages_index": ["url", "source_id"],
     "files_manifest": ["source_url", "source_id"], "sources": ["source_id"], "brands": ["brand"],
+    "dealers": ["dealer_key", "source_id"], "brand_claims": ["brand", "source_id"], "dealers_merged": ["dealer_group_key", "sources"],
 }
 
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​﻿]")
@@ -291,6 +298,7 @@ def curate_files(con, ids=None):
 
 
 SHARD_TABLES = ("vehicles", "vehicle_specs", "price_evidence", "price_history", "qa_rejects", "pages_index", "files_manifest")
+OPTIONAL_TABLES = ("dealers", "brand_claims")   # written only when a source has rows (or already has the file), so the other tracks' shards never gain empty files
 UNASSIGNED = "_unassigned"      # rows whose source is unknown: only possible in legacy / test mode (owned=None), never from `go`
 LEGACY_ROOT_FILES = tuple(f"{t}.csv" for t in SHARD_TABLES) + ("vehicle_specs_resolved.csv", "sources.csv", "MANIFEST.json", "page_text.jsonl")
 
@@ -303,7 +311,7 @@ def collected_here(con, ids_by_name=None) -> set:
 
 def sources_table(meta: list, data: dict) -> list:
     """Master list of the track's sources: registry facts + what the published tables hold for each (so coverage gaps are visible)."""
-    n = {t: Counter(r.get("source_id") for r in data[t]) for t in ("pages_index", "files_manifest", "vehicles", "vehicle_specs", "price_evidence")}
+    n = {t: Counter(r.get("source_id") for r in data.get(t, [])) for t in ("pages_index", "files_manifest", "vehicles", "vehicle_specs", "price_evidence", "dealers")}
     brands = defaultdict(set)
     for v in data["vehicles"]:
         if v.get("brand"):
@@ -314,7 +322,8 @@ def sources_table(meta: list, data: dict) -> list:
         out.append({"source_id": sid, "name": c["name"], "kind": c.get("source_type", ""), "group": c.get("group", ""), "country": c.get("country", ""),
                     "brands_declared": ";".join(c.get("brands") or []), "brands_found": ";".join(sorted(brands[sid])), "website": c["base_url"],
                     "enabled": "true" if c.get("enabled", True) else "false", "pages": n["pages_index"][sid], "files": n["files_manifest"][sid],
-                    "vehicles": n["vehicles"][sid], "spec_rows": n["vehicle_specs"][sid], "price_rows": n["price_evidence"][sid]})
+                    "vehicles": n["vehicles"][sid], "spec_rows": n["vehicle_specs"][sid], "price_rows": n["price_evidence"][sid],
+                    "dealers": n["dealers"][sid]})
     return out
 
 
@@ -357,6 +366,10 @@ def write_source_shard(out_dir, sid, tables: dict, meta: dict | None = None, tex
     for name in SHARD_TABLES:
         rows = tables.get(name, [])
         files[f"{name}.csv"] = {"rows": len(rows), "sha256": _write_csv(d / f"{name}.csv", name, rows)}
+    for name in OPTIONAL_TABLES:
+        rows = tables.get(name, [])
+        if rows or (d / f"{name}.csv").exists():
+            files[f"{name}.csv"] = {"rows": len(rows), "sha256": _write_csv(d / f"{name}.csv", name, rows)}
     tp = d / "page_text.jsonl"
     if text_rows is not None:
         text_rows = sorted(text_rows, key=lambda r: r["url"])
@@ -408,7 +421,7 @@ def publish_sources(con, out_dir, ids_by_name=None, owned=None, meta_by_id=None,
     evidence = curate_prices(con, ids)
     tables_all = {"vehicle_specs": specs, "price_evidence": evidence, "price_history": curate_price_history(con, ids, evidence),
                   "qa_rejects": curate_rejects(con, ids),
-                  "pages_index": curate_pages(con, ids), "files_manifest": curate_files(con, ids)}
+                  "pages_index": curate_pages(con, ids), "files_manifest": curate_files(con, ids), "dealers": curate_dealers(con, ids), "brand_claims": curate_claims(con, ids)}
     if owned is None:
         targets = set(known)
         if any(not r.get("source_id") for rows in tables_all.values() for r in rows) or any(not v["source_id"] for v in curate_vehicles(con, ids)[0]):
@@ -468,6 +481,16 @@ def combine(out_dir, meta: list | None = None, only_ids=None, report: dict | Non
         for t in SHARD_TABLES:
             data[t] += _read_csv(shards / sid / f"{t}.csv")
     data["vehicle_specs_resolved"] = resolve_specs(data["vehicle_specs"])
+    dealers = []
+    for sid in wanted:
+        dealers += _read_csv(shards / sid / "dealers.csv")
+    claims = []
+    for sid in wanted:
+        claims += _read_csv(shards / sid / "brand_claims.csv")
+    if dealers:                                   # only tracks that collect dealers get these files
+        data["dealers"], data["dealers_merged"] = dealers, merge_dealers(dealers)
+    if claims:
+        data["brand_claims"] = claims
     if meta is not None:
         data["sources"] = sources_table(meta, data)
     from mi.brands import brands_table
