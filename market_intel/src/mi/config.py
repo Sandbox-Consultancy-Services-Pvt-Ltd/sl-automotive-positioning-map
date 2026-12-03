@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parents[2]            # market_intel/
 REGISTRY_PATH = ROOT / "registry" / "distributors.yaml"
 PROFILE_DIR = ROOT / "registry" / "profiles"
 KINDS = ("official_company", "distributor", "manufacturer", "marketplace", "news")
-EXTRACTORS = ("vehicle", "dealer")                            # names accepted in a registry entry's `extract:`
+EXTRACTORS = ("vehicle", "dealer", "stock")                            # names accepted in a registry entry's `extract:`
 _ID = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
 
 
@@ -108,11 +108,19 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
             raise RegistryError(f"{where}: extract: [dealer] needs `dealer_parser` (in the registry entry or its profile)")
         if "dealer_extra" in entry:
             cfg["dealer_extra"] = list(entry["dealer_extra"] or [])
+    elif "stock" in (wanted or []):   # dealer stock: the ads on each dealer's own shop page (shop URLs come from the dealers of the same track)
+        cfg["extractors"] = {"stock": "stock"}
+        for k in ("stock_parser", "stock_from", "detail_cap"):
+            if entry.get(k) is not None:
+                cfg[k] = entry[k]
+        if not cfg.get("stock_parser") or not cfg.get("stock_from"):
+            raise RegistryError(f"{where}: extract: [stock] needs `stock_parser` and `stock_from` (the host whose dealer shop pages are read)")
+        cfg["detail_cap"] = int(cfg.get("detail_cap", 1500))
     elif prof:
         cfg["extractors"] = {**(cfg.get("extractors") or {}), **{x: x for x in (wanted or [])}}
     else:   # auto mode: every page is examined and becomes a vehicle record only if it really is a vehicle page. `extract: []` turns it off.
         cfg["extractors"] = {"*": "vehicle"} if (wanted is None or "vehicle" in wanted) else {}
-    if not prof and "dealer" not in (wanted or []):
+    if not prof and "dealer" not in (wanted or []) and "stock" not in (wanted or []):
         if kind == "manufacturer":
             # global sites are huge: follow the navigation and let Tavily map them instead of downloading whole sitemaps,
             # and fetch at most `max_pages` pages per run (new, shallow pages first; the rest is picked up on the next runs)
@@ -124,9 +132,12 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
     if cfg["extractors"] == {"dealer": "dealer"}:      # directory listing pages: exactly the generated pages / listed URLs, never a site crawl
         cfg["discovery"] = (["paginate"] if cfg.get("paginate") else []) + ["seeds"]
         cfg["link_cap"] = 0
+    if cfg["extractors"] == {"stock": "stock"}:
+        cfg["discovery"] = ["dealer_pages"] + (["seeds"] if entry.get("extra_urls") else [])
+        cfg["link_cap"] = 0
     if entry.get("discovery"):
         cfg["discovery"] = [str(m) for m in entry["discovery"]]
-    for k in ("min_delay", "verify_interval_hours", "timeout"):       # politeness / freshness per source (registry entry wins over the profile)
+    for k in ("min_delay", "verify_interval_hours", "timeout", "fresh_hours"):       # politeness / freshness per source (registry entry wins over the profile)
         if entry.get(k) is not None:
             cfg[k] = float(entry[k])
     for k in ("max_pages", "max_files", "link_depth", "link_cap", "tavily_map_limit", "tavily_map_depth", "tavily_map_days"):
@@ -135,6 +146,8 @@ def build_source_cfg(entry: dict, profile_dir=PROFILE_DIR) -> dict:
     # explicit URLs are fetched as "seeds". With a profile (hand-tuned site) only the extras are seeded, so existing behaviour is unchanged;
     # without one the start URLs are seeded too, which makes a site with no sitemap/REST/RSS still work.
     cfg["seed_urls"] = extra + (urls[1:] if prof else urls)
+    if cfg["extractors"] == {"stock": "stock"}:        # the start URL only names the host; the shop pages come from the dealers table
+        cfg["seed_urls"] = extra
     if cfg["seed_urls"] and "seeds" not in cfg["discovery"]:
         cfg["discovery"] = list(cfg["discovery"]) + ["seeds"]
     if entry.get("scope"):   # pages-only source: fetch exactly the listed URLs, never crawl the rest of the (possibly global) site

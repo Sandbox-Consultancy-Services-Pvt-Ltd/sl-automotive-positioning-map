@@ -19,6 +19,7 @@ from mi.extract import extract_vehicle, record_hash
 from mi.safety import host_allowed
 from mi.urlnorm import normalize
 from mi import dealer_extract
+from mi import stock_extract
 from mi import vehicle_auto
 from mi.vehicle_auto import extract_vehicle_auto
 
@@ -173,6 +174,8 @@ class Pipeline:
                 found += dsc.rss(self.f, base, self.errors)
             elif m == "seeds":
                 found += dsc.seeds(c.get("seed_urls") or [])
+            elif m == "dealer_pages":
+                found += dsc.dealer_pages(self.con, c["stock_from"])
             elif m == "paginate":
                 items, self.expected_items = dsc.paginate(self.f, c, self.errors)
                 found += items
@@ -293,6 +296,8 @@ class Pipeline:
         if self.cfg.get("limit"):                      # test mode (--limit N): look at only the first N pages
             pages = pages[:self.cfg["limit"]]
         thin = []
+        is_stock = "stock" in (self.cfg.get("extractors") or {})
+        self.detail_left = int(self.cfg.get("detail_cap", 0)) if is_stock else 0
         for i, p in enumerate(pages):
             self._progress("pages", i, len(pages), p["url"])
             need, why = self._needs_fetch(p)
@@ -308,11 +313,16 @@ class Pipeline:
                                  (now(), now(), self._hints.get(p["url"]) or p["hint_modified"], p["id"]))
                 continue
             if not r.ok:
+                if is_stock and r.status in (404, 410):
+                    self._stock_gone(p)
                 self._fail(p, r)
                 continue
             ct = r.headers.get("content-type", "")
             if "html" not in ct and "text" not in ct and ct:
                 self.ev(p["url"], "excluded", f"non-html content-type {ct}")
+                continue
+            if is_stock:
+                self._stock_page(p, r)
                 continue
             is_dealer = "dealer" in (self.cfg.get("extractors") or {})
             html = dealer_extract.scrub(r.text) if is_dealer else r.text     # volatile counters out BEFORE hashing and parsing
@@ -498,6 +508,123 @@ class Pipeline:
         self.dealers_seen = getattr(self, "dealers_seen", 0) + len(recs)
         if new and self.on_found:
             self.on_found("dealer", f"{new} new/changed dealer(s) on {p['url'][-40:]}")
+
+    # ---------- dealer stock ----------
+    def _stock_page(self, p, r):
+        """One dealer's shop page (all of its pages) -> its current ads. Delisting needs a COMPLETE read: the page's own total must be reached."""
+        parser, url = self.cfg["stock_parser"], p["url"]
+        dkey = f"ikman:{stock_extract.shop_slug(url)}"
+        html = dealer_extract.scrub(r.text)
+        counts = stock_extract.page_counts(html)
+        total = counts[2] if counts else None
+        recs = {x.ad_id: x for x in stock_extract.extract_stock(parser, html, dkey, url)}
+        pg = 2
+        while total is not None and len(recs) < total and pg <= 40:       # the shop's own total says there are more pages
+            r2 = self.f.get(f"{url}?page={pg}")
+            if not r2.ok:
+                break
+            more = {x.ad_id: x for x in stock_extract.extract_stock(parser, dealer_extract.scrub(r2.text), dkey, url) if x.ad_id not in recs}
+            if not more:
+                break
+            recs.update(more)
+            pg += 1
+        complete = total is not None and len(recs) == total
+        if total is None and not recs:
+            self.ev(url, "extract_failed", "stock parser: no ad count and no ads on this shop page")
+        elif not complete:
+            self.ev(url, "stock_incomplete", f"shop states {total} ads, {len(recs)} read: nothing is delisted from this page")
+        text = "\n".join(sorted(f"{a}\t{stock_extract.card_hash(x)}" for a, x in recs.items())) or "(no ads)"
+        cl = Cleaned(None, text, [(None, text, sha256("\x1f" + text))], [], [], True)
+        self.store_page(p, cl, "http", dict(etag=r.headers.get("etag"), last_modified=r.headers.get("last-modified")))
+        self._save_stock(p, dkey, list(recs.values()), complete, total)
+
+    def _stock_reject(self, rec, reason):
+        exists = self.con.execute("SELECT 1 FROM qa_rejects WHERE dataset='dealer_stock' AND ref=? AND reason=?", (rec.ad_id, reason)).fetchone()
+        if not exists:
+            self.con.execute("INSERT INTO qa_rejects(dataset,ref,reason,payload,ts) VALUES('dealer_stock',?,?,?,?)",
+                             (rec.ad_id, reason, json.dumps({"source_id": self.sid, "url": rec.ad_url, "amount_lkr": rec.price_lkr,
+                                                             "snippet": f"{rec.title} | {rec.price_text or ''}"}), now()))
+
+    def _stock_detail(self, rec):
+        """Open the ad page once (new ads only) for brand/model/trim/year/fuel/transmission. A failed fetch is retried on the next run."""
+        r = self.f.get(rec.ad_url)
+        if not r.ok:
+            self.ev(rec.ad_url, "failed", f"stock detail: {r.error}")
+            return False
+        det = stock_extract.parse_ikman_ad(dealer_extract.scrub(r.text))
+        dprice = det.pop("detail_price_lkr", None)
+        for k, v in det.items():
+            setattr(rec, k, v)
+        rec.detail_fetched = True
+        if dprice and rec.price_lkr and dprice != rec.price_lkr:
+            rec.flags.append("price_mismatch_card_vs_ad")
+        return True
+
+    def _save_stock(self, p, dkey, recs, complete, total):
+        new = changed = delisted = 0
+        seen = set()
+        for rec in recs:
+            bad, flags = stock_extract.qa(rec)
+            if bad:
+                with self._tx():
+                    self._stock_reject(rec, bad)
+                continue
+            rec.flags = flags
+            rh = stock_extract.card_hash(rec)
+            seen.add(rec.ad_id)
+            cur = self.con.execute("SELECT * FROM dealer_stock WHERE source_id=? AND ad_id=? AND is_current=1", (self.sid, rec.ad_id)).fetchone()
+            first, done = now(), 0
+            if cur:
+                old = stock_extract.StockRecord(**json.loads(cur["payload"]))
+                first, done = cur["first_seen"], cur["detail_done"]
+                if done:        # facts read from the ad page stay; the card only decides price / km / title changes
+                    for k in ("brand", "model", "trim", "year", "fuel", "transmission", "posted_text", "detail_fetched"):
+                        setattr(rec, k, getattr(old, k))
+                    rec.flags = sorted(set(rec.flags) | {f for f in old.flags if f in ("price_mismatch_card_vs_ad", "brand_title_mismatch")})
+            if not done and self.detail_left > 0:
+                self._heartbeat()
+                self.detail_left -= 1
+                title_brand = rec.brand
+                if self._stock_detail(rec):
+                    done = 1
+                    if title_brand and rec.brand and title_brand.lower() != rec.brand.lower():
+                        rec.flags.append("brand_title_mismatch")
+                    rec.flags = sorted(set(rec.flags) - {"brand_unknown"} if rec.brand else set(rec.flags))
+            with self._tx():
+                if cur and cur["content_hash"] == rh:
+                    self.con.execute("UPDATE dealer_stock SET payload=?, last_seen=?, status='listed', delisted_at=NULL, source_url=?, detail_done=? WHERE id=?",
+                                     (stock_extract.payload(rec), now(), p["url"], done, cur["id"]))
+                    continue
+                if cur:
+                    self.con.execute("UPDATE dealer_stock SET is_current=0 WHERE id=?", (cur["id"],))
+                    changed += 1
+                else:
+                    new += 1
+                self.con.execute("INSERT OR IGNORE INTO dealer_stock(source_id,dealer_key,ad_id,payload,ad_url,source_url,status,first_seen,last_seen,"
+                                 "retrieved_at,content_hash,is_current,detail_done) VALUES(?,?,?,?,?,?,'listed',?,?,?,?,1,?)",
+                                 (self.sid, dkey, rec.ad_id, stock_extract.payload(rec), rec.ad_url, p["url"], first, now(), now(), rh, done))
+                self.con.execute("UPDATE dealer_stock SET is_current=1, status='listed', delisted_at=NULL, last_seen=? WHERE source_id=? AND ad_id=? AND content_hash=?",
+                                 (now(), self.sid, rec.ad_id, rh))
+        with self._tx():
+            if complete:        # the shop was read to its own stated total: whatever it no longer lists is delisted (history stays)
+                for row in self.con.execute("SELECT id,ad_id FROM dealer_stock WHERE source_id=? AND dealer_key=? AND is_current=1 AND status='listed'",
+                                            (self.sid, dkey)).fetchall():
+                    if row["ad_id"] not in seen:
+                        self.con.execute("UPDATE dealer_stock SET status='delisted', delisted_at=? WHERE id=?", (now(), row["id"]))
+                        delisted += 1
+            self.con.execute("UPDATE dealers SET status='listed' WHERE status='shop_gone' AND is_current=1 AND payload LIKE ?",
+                             (f'%"listing_url": "{p["url"]}"%',))
+        self.stock_seen = getattr(self, "stock_seen", 0) + len(seen)
+        if (new or changed or delisted) and self.on_found:
+            self.on_found("stock", f"{p['url'].rsplit('/', 1)[-1]}: {new} new, {changed} changed, {delisted} delisted")
+
+    def _stock_gone(self, p):
+        """The shop page is gone (404/410): its ads are delisted and the dealer is marked `shop_gone` (rows and history are kept)."""
+        dkey = f"ikman:{stock_extract.shop_slug(p['url'])}"
+        with self._tx():
+            self.con.execute("UPDATE dealer_stock SET status='delisted', delisted_at=? WHERE source_id=? AND dealer_key=? AND is_current=1 AND status='listed'",
+                             (now(), self.sid, dkey))
+            self.con.execute("UPDATE dealers SET status='shop_gone' WHERE is_current=1 AND payload LIKE ?", (f'%"listing_url": "{p["url"]}"%',))
 
     # ---------- files ----------
     def process_files(self, discovered):

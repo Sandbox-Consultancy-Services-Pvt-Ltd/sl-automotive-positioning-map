@@ -20,6 +20,8 @@ WHAT = {
     "files_manifest.csv": "every PDF with its sha256, so it can be re-downloaded and verified",
     "dealers.csv": "resellers track: one row per dealer per directory (name, town, district, phones as published, brands stated, category, source)",
     "dealers_merged.csv": "resellers track: the same business seen in several directories merged into one row (branches stay separate); district_basis says if it was inferred",
+    "dealer_stock.csv": "resellers track: every ad a dealer lists (brand, model, year, condition, km, price, town, ad URL) with listed/delisted status and first/last seen",
+    "dealer_profile.csv": "resellers track: what each dealer sells, summed up (brands, models, condition mix, price min/median/max, mileage), from its listed ads",
     "brand_claims.csv": "resellers track: brand -> distributor claims from the hand-collected sheet, cross-checked (agreed / unlinked / conflict / unverified)",
     "page_text.jsonl": "full cleaned page text (only with --with-text)",
 }
@@ -35,6 +37,8 @@ def health(r) -> str:
     n = lambda k: int(r.get(k) or 0)
     if not n("pages"):
         return "EMPTY: nothing collected (blocked, JavaScript-only or never run)"
+    if n("ads"):
+        return f"ok: {n('ads')} ads"
     if n("dealers"):
         return f"ok: {n('dealers')} dealers"
     if not n("vehicles"):
@@ -64,10 +68,10 @@ def build_catalog(root: Path) -> str:
             out.append(f"| `{f}` | {m['files'][f]['rows']} | {WHAT.get(f, '')} |")
         out.append("")
         if src:
-            out += ["| source | name | kind | country | brands found | pages | files | vehicles | dealers | specs | prices | health |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            out += ["| source | name | kind | country | brands found | pages | files | vehicles | dealers | ads | specs | prices | health |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for r in src:
                 out.append(f"| {r['source_id']} | {r['name']} | {r['kind']} | {r['country'] or '-'} | {r['brands_found'].replace(';', ', ') or '-'} | "
-                           f"{r['pages']} | {r['files']} | {r['vehicles']} | {r.get('dealers') or 0} | {r['spec_rows']} | {r['price_rows']} | {health(r)} |")
+                           f"{r['pages']} | {r['files']} | {r['vehicles']} | {r.get('dealers') or 0} | {r.get('ads') or 0} | {r['spec_rows']} | {r['price_rows']} | {health(r)} |")
             out.append("")
     return "\n".join(out).rstrip() + "\n"
 
