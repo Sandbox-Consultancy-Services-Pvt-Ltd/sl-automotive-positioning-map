@@ -2,7 +2,7 @@
   "files": {
     "dealers.csv": {
       "rows": 7,
-      "sha256": "8e1ca2858a6b61b44fc8ced65baf6bc564af166731d0173aed45cb5a52a659ad"
+      "sha256": "7fb8c95a384de15ff6dc2a9e6f3901f638f20139f096a572364e579ace4f8f5d"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 1,
-      "sha256": "cb842a1856c95b55ce26eac9df52dd92f0f08eb244ad2633400d000a8b45a973"
+      "sha256": "ab15b3d243c579edb950c98638a25709331fc82398cb51fdf1fd9350405052e5"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T07:00:00Z",
+  "generated_at": "2026-12-03T08:05:04Z",
   "kind": "marketplace",
   "name": "Auto-Lanka: Brandnew Dealers",
   "schema_version": 6,

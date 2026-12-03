@@ -1,8 +1,8 @@
 {
   "files": {
     "dealers.csv": {
-      "rows": 412,
-      "sha256": "af6611b31e02d78f0799d826e2443a0f46c66aaf87b0ec4cf9d1694dc779548c"
+      "rows": 411,
+      "sha256": "932516845604cc6332106d28dc5a8588b4a4e0b96599469add0c06251393668f"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 1,
-      "sha256": "5ed03a318badf8e25804074a3edfaad5a512ba9483611b2996d0c17c324ddd55"
+      "sha256": "42932728b3d3ccd789fae6293c6a52aded26240760420a665e8c654dca8695d1"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T07:03:31Z",
+  "generated_at": "2026-12-03T08:05:15Z",
   "kind": "marketplace",
   "name": "MotorGuide: Cars dealers",
   "schema_version": 6,

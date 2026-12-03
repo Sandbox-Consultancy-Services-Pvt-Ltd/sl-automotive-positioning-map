@@ -2,7 +2,7 @@
   "files": {
     "dealers.csv": {
       "rows": 977,
-      "sha256": "37c3f12d1a77023c78937c5e437656f18abe6ae0b6ecedd7e5c9024d870108e3"
+      "sha256": "1e4dfd9b552b71f34e7a6e3cdae88e3c8803aab55bb167109df66ecf53179ebf"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 49,
-      "sha256": "af74e58367324fcb1cdc42ef410cd0d4c0cd6e335564324b00b5c4b1a165e3c8"
+      "sha256": "f3178ed67729515653eca8a7aadf7ec75f252e64b7264f69cf982cc482b24d8f"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T06:59:55Z",
+  "generated_at": "2026-12-03T08:04:57Z",
   "kind": "marketplace",
   "name": "Auto-Lanka: Car Sales shops",
   "schema_version": 6,
