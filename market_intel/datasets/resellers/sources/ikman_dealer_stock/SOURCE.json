@@ -1,16 +1,26 @@
 {
   "files": {
     "dealer_stock.csv": {
+<<<<<<< HEAD
       "rows": 21366,
       "sha256": "07bf057b68f2f1a1ccb176386bc93a97f5aaa9a88936255e48190e5deb735fa9"
+=======
+      "rows": 21393,
+      "sha256": "35bcb4487e900ced25c9f009cd1d59935a73590afd39fcaf81d9a78f7b6d8454"
+>>>>>>> 7b80ffb51ffcdf7504d807df7aea17c15e2ae24b
     },
     "files_manifest.csv": {
       "rows": 0,
       "sha256": "5cb27d9c9a38620b24f20aae3bf4de7634ddecf3e62d671ff1a724b08c0418aa"
     },
     "pages_index.csv": {
+<<<<<<< HEAD
       "rows": 540,
       "sha256": "24a8cb19fccefbf03d3f6b26a6e2c45043d177eeac3a7d4e69b825294f816fe8"
+=======
+      "rows": 539,
+      "sha256": "2104dabb08bc57f650de26f80a19bb27eb5303115410ba87a38eec30b40516fb"
+>>>>>>> 7b80ffb51ffcdf7504d807df7aea17c15e2ae24b
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +43,11 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
+<<<<<<< HEAD
   "generated_at": "2026-12-04T07:57:19Z",
+=======
+  "generated_at": "2026-12-04T08:04:11Z",
+>>>>>>> 7b80ffb51ffcdf7504d807df7aea17c15e2ae24b
   "kind": "marketplace",
   "name": "ikman.lk: dealer shop stock",
   "schema_version": 6,
