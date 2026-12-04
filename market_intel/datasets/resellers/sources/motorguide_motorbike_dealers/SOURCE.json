@@ -1,8 +1,8 @@
 {
   "files": {
     "dealers.csv": {
-      "rows": 145,
-      "sha256": "89aca04f132fdd314555c5b3aa1a0bec66dba7143f164e3872aa6cd55c92de33"
+      "rows": 143,
+      "sha256": "26eb808e9899e28d871623223bd21db5e2fadc3f4b0ce52b5c3731e6efdc2200"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 1,
-      "sha256": "4332f4431169385ad583e394c48f40f22950e546bf0b49e00259c80c956e5bb1"
+      "sha256": "90f579afa56607ee8829423e3b531ddfa25d38435839628183e3304544868903"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T07:00:16Z",
+  "generated_at": "2026-12-03T08:05:21Z",
   "kind": "marketplace",
   "name": "MotorGuide: Motorbike dealers",
   "schema_version": 6,

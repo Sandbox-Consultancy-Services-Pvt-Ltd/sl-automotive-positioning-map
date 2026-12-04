@@ -2,7 +2,7 @@
   "files": {
     "dealers.csv": {
       "rows": 40,
-      "sha256": "edab192801994f09aebf8282ec1dcd8058bd8202d756f12e34319357c2257039"
+      "sha256": "651239d93123b9df5b9a13b7d88f186bd5693c4ddf1399e7f7f0e5e5f7d6c4b5"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 2,
-      "sha256": "b76ed68603b862bca116100452ec39e6e1271160cea9b8e35e9c5285c844530e"
+      "sha256": "2b420f88623c4525aae6f4feff6d03284dd27a7273c7d8a6c6bf7c73d4b88dad"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T07:00:06Z",
+  "generated_at": "2026-12-03T08:05:11Z",
   "kind": "marketplace",
   "name": "Auto-Lanka: Motorbike Sales shops",
   "schema_version": 6,

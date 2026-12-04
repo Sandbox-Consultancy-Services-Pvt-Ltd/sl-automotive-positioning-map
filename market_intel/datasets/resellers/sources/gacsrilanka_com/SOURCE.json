@@ -2,7 +2,7 @@
   "files": {
     "dealers.csv": {
       "rows": 3,
-      "sha256": "ee9726bc433ed81d54ee2e138d630ca0c8e0681d5b0dc287b633f1eb0450f68e"
+      "sha256": "11f6572ec3aa13e1aa22231f1b3a50be1e8925f7e99f2d229617b9b9dc48d09d"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 1,
-      "sha256": "f8aef3f023325fb0c33d54b41d987e2a6c4811ae0a460acd2d93ddaaab50e0af"
+      "sha256": "e49dbea44d264acadeac2772c2c2ebd63fc70986df5e73aa08ac51fb55a84caa"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T06:35:01Z",
+  "generated_at": "2026-12-03T08:05:30Z",
   "kind": "official_company",
   "name": "GAC Sri Lanka dealerships",
   "schema_version": 6,
