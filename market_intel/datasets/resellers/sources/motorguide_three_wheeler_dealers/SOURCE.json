@@ -2,7 +2,7 @@
   "files": {
     "dealers.csv": {
       "rows": 45,
-      "sha256": "8eeaaa3a65e2b730d6e47515b69284cf5f323fe867e697e80117d4def065557d"
+      "sha256": "0870e9e28674abbe9ebc3094539f91f93f614747c598b379bbce6c0a2085a2fa"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 1,
-      "sha256": "f5d2fba43f4d64bb53f43c65f9af65ce4da3c280c7dd761bfd583194f3db56fe"
+      "sha256": "2357c6449548507ec8be0e5ae8923fdfa9496ef06f14e8eb35ebb541483d27c2"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T08:05:27Z",
+  "generated_at": "2026-12-04T07:32:56Z",
   "kind": "marketplace",
   "name": "MotorGuide: Three Wheeler dealers",
   "schema_version": 6,

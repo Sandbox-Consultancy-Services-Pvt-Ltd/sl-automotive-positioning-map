@@ -376,3 +376,16 @@ Add a new source type of structured data in `extract.py`; tune one site in `conf
 - **An improved extractor re-reads everything once.** After a `git pull` that changes how pages are read, sources are NOT skipped even if recent, so old pages benefit from the improvement.
 - **Overrides:** `--fresh` starts every source from the beginning; `--window HOURS` changes the 30-day window for one run; `fresh_hours:` in a registry entry changes it for one source.
 - Unchanged pages are still skipped inside a run, and a price that changes is **added** to `price_history.csv`, never overwritten.
+
+
+## Run it anywhere (any device, any time)
+Nothing here depends on one person's laptop. Pick the part that fits the device:
+
+| What | Command (from `market_intel/`, `PYTHONPATH=src`) | Needs | Notes |
+|---|---|---|---|
+| Free public APIs: OpenStreetMap charging stations / car dealers, World Bank indicators, UN Comtrade (latest year) | `python -m mi enrich` (or `enrich osm,worldbank,comtrade`) | internet only, no keys, no Tavily credits | Safe to repeat: only missing rows are added; one failing API never stops the others. Also runs on GitHub: **Actions -> Refresh public data -> Run workflow** (monthly too) and opens a PR. |
+| Website scraping (brands, dealers, ikman stock) | `python -m mi go` / `go --track resellers` / `go --track manufacturers` | a device the sites accept; Tavily key for JS-only pages | Resumable. Ikman ad pages are read in batches of `detail_cap` (1500) per run, vehicle categories only; ads read by an older parser are re-read once automatically (`DETAIL_REV`). Repeat the run until `with fuel` / `with model` in `CATALOG.md` stops growing. |
+| Scanned brochures (OCR) | nothing extra: `go` does it | `pip install -r requirements.txt` (includes `rapidocr-onnxruntime`) | After specs are built, a PDF without a text layer is read page by page (cached in `data/ocr_cache/`), status `ok_ocr`. Without the package they stay `no_text_layer`. On a device that did not download the PDFs: `python -m mi fetch-files`, then `python -m mi specs --source <id>`, then `python -m mi publish`. |
+| Refresh the map of everything | `python -m mi combine` then `python -m mi catalog` | the committed shards | `enrich` does both. `datasets/CATALOG.md` lists every table (distributors, resellers, manufacturers, market_context) with row counts and empty columns. |
+
+Rule of thumb: collect on whichever device works, `git pull`, run `python -m mi enrich` (or just `combine` + `catalog`), and read `CATALOG.md` to see what is still thin.

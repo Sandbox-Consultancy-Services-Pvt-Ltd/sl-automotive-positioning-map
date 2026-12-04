@@ -2,33 +2,37 @@
   "files": {
     "files_manifest.csv": {
       "rows": 42,
-      "sha256": "5cd6fdaa5d1e9a78125fd3734c939428e605aa7e4c3f4e848649f63bbfb2166c"
+      "sha256": "b0a7bdbafd59886521420e937322873a3c7419633865989a8e031f1d711bef55"
     },
     "pages_index.csv": {
       "rows": 232,
-      "sha256": "32595014a58bd20750601b544b038b65a0d30d3abcac6b60b139e47f93753186"
+      "sha256": "23b4bb61d9ce910c75a976ca31128a39763f20ed8ea9a10a5316c0c50fa597e3"
     },
     "price_evidence.csv": {
-      "rows": 0,
-      "sha256": "f38838b0f51fbdc5204e9f7936ce6e462d2e34edb4016c96cddd5eaeddc144e0"
+      "rows": 25,
+      "sha256": "c66a9b86d241f7b83fde6b5fbfdb61d964f97439a1e9b512600a9c3808e3748f"
+    },
+    "price_history.csv": {
+      "rows": 25,
+      "sha256": "6e88c6e84f70c0e501db55e9aa80a77257e8e696c474830326f69bffa42f37fd"
     },
     "qa_rejects.csv": {
-      "rows": 1,
-      "sha256": "79fea120462097f8b918542a052c265cf6012f0dc13f500e50f0cfe01cbc0b14"
+      "rows": 3,
+      "sha256": "23d465d7e949806e03264010ce4a9c9b63254c3c3c967fcab90b58ddf1c50e9f"
     },
     "vehicle_specs.csv": {
-      "rows": 175,
-      "sha256": "38f940a1571031f83c5632aeb0fa8ca700e6ff5be8d4e2365737968b08b23292"
+      "rows": 203,
+      "sha256": "ebe8bc1fe73f3c647dc4242f9fa75657596b74e7156fe874675788825903dcb9"
     },
     "vehicles.csv": {
       "rows": 19,
-      "sha256": "17e5453235770e63212054ffb05821eecf6964278eab371583a0444f76b1d024"
+      "sha256": "5ad00365438400d0c2652f6355e2e197e521bcb5ab93cb84158b511d6a4f60e0"
     }
   },
-  "generated_at": "2026-12-01T11:41:14Z",
+  "generated_at": "2026-12-04T06:38:08Z",
   "kind": "official_company",
   "name": "Toyota Lanka",
-  "schema_version": 5,
+  "schema_version": 6,
   "source_id": "toyota_lk",
   "website": "https://www.toyota.lk/"
 }

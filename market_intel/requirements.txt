@@ -6,3 +6,4 @@ PyYAML>=6
 PyMuPDF>=1.24
 pytest>=8
 rich>=13
+rapidocr-onnxruntime>=1.3   # optional: reads scanned brochures (OCR); without it they stay no_text_layer

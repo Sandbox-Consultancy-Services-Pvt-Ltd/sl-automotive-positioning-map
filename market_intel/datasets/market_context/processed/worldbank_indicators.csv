@@ -1,191 +1,480 @@
 indicator,name,year,value,source
-EG.ELC.ACCS.ZS,Access to electricity (%),2024,100.0,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2023,100.0,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2022,100.0,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2021,100.0,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2020,100.0,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2019,99.8,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2018,99.6,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2017,97.5,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2016,97.5,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2015,94.3,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2014,92.7,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2013,90.2,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2012,87.0,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2011,87.8,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2010,85.3,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2009,87.1,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2008,82.9,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2007,80.0,World Bank WDI API
-EG.ELC.ACCS.ZS,Access to electricity (%),2006,82.0,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2005,1975536000,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2006,2166770000,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2007,2507300000,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2008,2924500000,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2009,3336700000,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2010,4123130000,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2011,5153010000,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2012,5999552324.37494,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2013,6422186627.14356,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2014,7036326550.64495,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2015,6999731474.7887,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2016,7261851525.12139,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2017,7190296015.03347,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2018,7043039552.3926,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2019,6748702044.3482,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2020,7140414362.13216,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2021,5521864470.5955,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2022,3819373806.84977,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2023,6022594532.62525,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2024,6721617581.91647,World Bank WDI API
+BX.TRF.PWKR.CD.DT,Workers' remittances received (USD),2025,8305632652.79452,World Bank WDI API
 EG.ELC.ACCS.ZS,Access to electricity (%),2005,78.1,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2024,6093946546.37436,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2023,4405117005.00662,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2022,1896231717.15846,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2021,3136991506.34787,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2020,5663994385.32783,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2019,7648305273.42442,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2018,6920825566.09992,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2017,7959047614.93675,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2016,6008199165.17799,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2015,7302096590.22384,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2014,8210750127.74158,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2013,7500000871.53902,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2012,7106460348.66884,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2011,6739196545.08981,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2010,7195358507.0,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2009,5353610216.2272,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2008,2616559583.33782,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2007,3518418228.00437,World Bank WDI API
-FI.RES.TOTL.CD,Total reserves (USD),2006,2832098098.88231,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2006,82.0,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2007,80.0,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2008,82.9,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2009,87.1,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2010,85.3,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2011,87.8,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2012,87.0,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2013,90.2,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2014,92.7,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2015,94.3,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2016,97.5,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2017,97.5,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2018,99.6,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2019,99.8,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2020,100.0,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2021,100.0,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2022,100.0,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2023,100.0,World Bank WDI API
+EG.ELC.ACCS.ZS,Access to electricity (%),2024,100.0,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2005,6.3153,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2006,5.988,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2007,6.5694,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2008,6.0217,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2009,5.499,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2010,6.9208,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2011,7.3827,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2012,7.9824,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2013,7.7239,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2014,8.0256,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2015,9.2297,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2016,11.2888,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2017,10.4485,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2018,9.9507,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2019,10.1975,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2020,8.8874,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2021,10.127,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2022,8.7878,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2023,9.7939,World Bank WDI API
+EN.GHG.CO2.TR.MT.CE.AR5,CO2 emissions from transport (Mt CO2e),2024,10.3154,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2005,322.381183224366,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2006,324.548094402807,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2007,326.782730027109,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2008,328.964726518896,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2009,330.990830808484,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2010,332.946723010684,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2011,335.019103811194,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2012,337.577069047999,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2013,328.257056290863,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2014,331.334715356403,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2015,338.810527846445,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2016,342.672030762768,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2017,346.614318258931,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2018,350.284495021337,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2019,352.431694638296,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2020,354.332363401229,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2021,358.163595215002,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2022,358.567733591982,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2023,356.239896540576,World Bank WDI API
+EN.POP.DNST,Population density (per km2),2024,354.283866795991,World Bank WDI API
 FI.RES.TOTL.CD,Total reserves (USD),2005,2734967767.26121,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2024,-0.42936004906973,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2023,16.5411742279831,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2022,49.7211021114327,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2021,7.01478071238194,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2020,6.15394508391737,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2019,3.52839358231811,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2018,2.135037737132,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2017,7.70413767850601,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2016,3.95888846593069,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2015,3.76836783062096,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2014,3.17900228236059,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2013,6.90845034828452,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2012,7.54291373239437,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2011,6.7167684358854,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2010,6.2176488930462,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2009,3.46496322106074,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2008,22.5644955300126,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2007,15.8421114924843,World Bank WDI API
-FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2006,10.0201836057034,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2006,2832098098.88231,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2007,3518418228.00437,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2008,2616559583.33782,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2009,5353610216.2272,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2010,7195358507.0,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2011,6739196545.08981,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2012,7106460348.66884,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2013,7500000871.53902,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2014,8210750127.74158,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2015,7302096590.22384,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2016,6008199165.17799,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2017,7959047614.93675,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2018,6920825566.09992,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2019,7648305273.42442,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2020,5663994385.32783,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2021,3136991506.34787,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2022,1896231717.15846,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2023,4405117005.00662,World Bank WDI API
+FI.RES.TOTL.CD,Total reserves (USD),2024,6093946546.37436,World Bank WDI API
 FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2005,11.6396860971118,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2024,19680136442.1892,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2023,17320146764.9548,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2022,15984910773.0554,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2021,14985052392.6152,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2020,13036289408.4338,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2019,19422660165.2782,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2018,20255985244.1513,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2017,19085446205.5468,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2016,17445193522.1031,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2015,16927340151.1628,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2009,8972038339.48688,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2008,10113919886.6377,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2007,9418771913.85285,World Bank WDI API
-NE.EXP.GNFS.CD,Exports of goods and services (USD),2006,8516554444.01693,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2006,10.0201836057034,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2007,15.8421114924843,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2008,22.5644955300126,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2009,3.46496322106074,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2010,6.2176488930462,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2011,6.7167684358854,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2012,7.54291373239437,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2013,6.90845034828452,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2014,3.17900228236059,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2015,3.76836783062096,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2016,3.95888846593069,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2017,7.70413767850601,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2018,2.135037737132,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2019,3.52839358231811,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2020,6.15394508391737,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2021,7.01478071238194,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2022,49.7211021114327,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2023,16.5411742279831,World Bank WDI API
+FP.CPI.TOTL.ZG,"Inflation, consumer prices (%)",2024,-0.42936004906973,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2005,10.7641666666667,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2006,12.85,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2007,17.0766666666667,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2008,18.8916666666667,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2009,15.6716666666667,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2010,10.2175,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2011,9.41175,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2012,13.2823333333333,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2013,12.4533333333333,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2014,7.8375,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2015,6.9575,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2016,10.4933333333333,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2017,11.57,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2018,11.5541666666667,World Bank WDI API
+FR.INR.LEND,Lending interest rate (%),2019,11.2441666666667,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2005,0.312845406913684,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2006,1.41356267376407,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2007,2.67321360043593,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2008,2.20469047473136,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2009,9.2480117913198,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2010,-13.1700417408982,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2011,5.22391262563151,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2012,2.55187233895319,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2013,5.83555736886662,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2014,5.80537155826198,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2015,3.82773663752955,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2016,4.7894132333765,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2017,5.78078147698666,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2018,6.95991098583695,World Bank WDI API
+FR.INR.RINR,Real interest rate (%),2019,7.09887513185031,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2005,1.792000055,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2006,2.53756612897332,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2007,3.88,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2008,4.824500084,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2009,5.868500233,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2010,6.912399769,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2011,7.956399918,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2012,9.00039959,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2013,10.04440022,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2014,10.5000026214106,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2015,15.26249981,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2016,22.19,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2017,25.07550049,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2018,28.33620071,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2019,32.02090073,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2020,36.18473435,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2021,44.45308724,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2022,48.3,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2023,51.2,World Bank WDI API
+IT.NET.USER.ZS,Internet users (%),2024,54.59,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2016,1.72108360259054,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2017,-1.73558469614252,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2018,3.68429051422086,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2019,3.1916901160896,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2020,-6.26256651876201,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2021,1.59741749438747,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2022,1.08284793379447,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2023,-0.378893945521284,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2024,5.35697651368747,World Bank WDI API
+NE.CON.PRVT.PC.KD.ZG,Household consumption per capita growth (%),2025,7.04212122433998,World Bank WDI API
 NE.EXP.GNFS.CD,Exports of goods and services (USD),2005,7892069651.74129,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2024,22277780953.8684,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2023,19126705821.4167,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2022,18626984767.9622,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2021,21525852974.0925,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2020,18243032009.0896,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2019,24565416614.3158,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2018,26788997949.0932,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2017,25400652317.36,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2016,23449857058.2692,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2015,22995302384.2399,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2009,11703149676.6582,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2008,15686042402.1272,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2007,12775598413.4002,World Bank WDI API
-NE.IMP.GNFS.CD,Imports of goods and services (USD),2006,11627135436.7064,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2006,8516554444.01693,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2007,9418771913.85285,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2008,10113919886.6377,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2009,8972038339.48688,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2015,16927340151.1628,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2016,17445193522.1031,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2017,19085446205.5468,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2018,20255985244.1513,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2019,19422660165.2782,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2020,13036289408.4338,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2021,14985052392.6152,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2022,15984910773.0554,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2023,17320146764.9548,World Bank WDI API
+NE.EXP.GNFS.CD,Exports of goods and services (USD),2024,19680136442.1892,World Bank WDI API
 NE.IMP.GNFS.CD,Imports of goods and services (USD),2005,10071562189.0547,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2024,4.99241614398109,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2023,-2.0289296690344,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2022,-7.34919311146656,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2021,4.2074764950026,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2020,-4.62451503712715,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2019,-0.220483886824823,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2018,2.31008425504933,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2017,6.46068127080994,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2016,5.05362488993089,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2015,4.20595547501601,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2014,6.37797889684965,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2013,4.0517463303875,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2012,8.6321813769906,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2011,8.66948301160571,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2010,8.01596737040464,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2009,3.53891205317842,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2008,5.95008814473897,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2007,6.79682611892866,World Bank WDI API
-NY.GDP.MKTP.KD.ZG,GDP growth (%),2006,7.66829190107919,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2006,11627135436.7064,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2007,12775598413.4002,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2008,15686042402.1272,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2009,11703149676.6582,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2015,22995302384.2399,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2016,23449857058.2692,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2017,25400652317.36,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2018,26788997949.0932,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2019,24565416614.3158,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2020,18243032009.0896,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2021,21525852974.0925,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2022,18626984767.9622,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2023,19126705821.4167,World Bank WDI API
+NE.IMP.GNFS.CD,Imports of goods and services (USD),2024,22277780953.8684,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2005,19.5129856628106,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2006,19.2258769243334,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2007,18.4979243789903,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2008,17.9540941740982,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2009,18.1077341124933,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2010,18.4566842207205,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2011,18.6156868794475,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2012,19.7379423600008,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2013,18.0646306474511,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2014,17.1564291875524,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2015,16.1769598771991,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2016,16.018659247464,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2017,14.891296047659,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2018,15.0327786139962,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2019,16.160801717524,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2020,16.2859641029035,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2021,17.9651186199509,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2022,19.6510544330762,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2023,17.9723933987226,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2024,17.4915508731994,World Bank WDI API
+NV.IND.MANF.ZS,Manufacturing value added (% of GDP),2025,17.1158915361628,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2005,24405791044.7761,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2006,28267410542.5164,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2007,32350238760.4239,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2008,40713826215.0093,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2009,42066224093.0065,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2010,58636049581.1712,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2011,67753285882.299,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2012,70447216891.3366,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2013,76976204074.978,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2014,82531125461.843,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2015,85090300895.6546,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2016,88000210878.1236,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2017,94369350439.4732,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2018,94450015982.806,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2019,88998706177.9986,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2020,84335574372.2997,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2021,88556699052.2008,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2022,74143020303.663,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2023,84080307355.5983,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2024,99616111265.7633,World Bank WDI API
+NY.GDP.MKTP.CD,GDP (current USD),2025,108825231671.196,World Bank WDI API
 NY.GDP.MKTP.KD.ZG,GDP growth (%),2005,6.24174804376447,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2024,4545.36006870612,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2023,3815.41531767474,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2022,3342.63650438046,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2021,3996.96240531688,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2020,3847.60136741182,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2019,4081.94772178134,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2018,4358.56095905888,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2017,4398.88828786059,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2016,4149.19189391879,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2015,4057.71582716521,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2014,3972.04377042271,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2013,3739.43182292825,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2012,3327.77612404326,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2011,3224.95745082305,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2010,2808.36245207687,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2009,2026.65939950702,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2008,1973.58476901287,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2007,1578.63451125392,World Bank WDI API
-NY.GDP.PCAP.CD,GDP per capita (current USD),2006,1388.89739119932,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2006,7.66829190107919,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2007,6.79682611892866,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2008,5.95008814473897,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2009,3.53891205317842,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2010,8.01596737040464,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2011,8.66948301160571,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2012,8.6321813769906,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2013,4.0517463303875,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2014,6.37797889684965,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2015,4.20595547501601,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2016,5.05362488993089,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2017,6.46068127080994,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2018,2.31008425504933,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2019,-0.220483886824823,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2020,-4.62451503712715,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2021,4.2074764950026,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2022,-7.34919311146656,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2023,-2.0289296690344,World Bank WDI API
+NY.GDP.MKTP.KD.ZG,GDP growth (%),2024,4.99241614398109,World Bank WDI API
 NY.GDP.PCAP.CD,GDP per capita (current USD),2005,1207.21994764165,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2024,302.116066666666,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2023,327.506533333333,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2022,322.632674256474,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2021,198.764316844656,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2020,185.592557772212,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2019,178.744925045847,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2018,162.464858736778,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2017,152.446413948767,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2016,145.581667492025,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2015,135.856912797088,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2014,130.564685218829,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2013,129.069030932887,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2012,127.60335350681,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2011,110.565207851396,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2010,113.064480448821,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2009,114.944783333333,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2008,108.333762719298,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2007,110.623233333333,World Bank WDI API
-PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2006,103.914445833333,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2006,1388.89739119932,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2007,1578.63451125392,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2008,1973.58476901287,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2009,2026.65939950702,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2010,2808.36245207687,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2011,3224.95745082305,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2012,3327.77612404326,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2013,3739.43182292825,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2014,3972.04377042271,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2015,4057.71582716521,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2016,4149.19189391879,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2017,4398.88828786059,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2018,4358.56095905888,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2019,4081.94772178134,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2020,3847.60136741182,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2021,3996.96240531688,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2022,3342.63650438046,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2023,3815.41531767474,World Bank WDI API
+NY.GDP.PCAP.CD,GDP per capita (current USD),2024,4545.36006870612,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2005,5620,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2006,6190,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2007,6760,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2008,7170,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2009,7500,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2010,8150,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2011,8990,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2012,10070,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2013,11000,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2014,11460,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2015,11940,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2016,12750,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2017,13280,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2018,13820,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2019,13720,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2020,12590,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2021,13990,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2022,13830,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2023,14070,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2024,15290,World Bank WDI API
+NY.GNP.PCAP.PP.CD,"GNI per capita, PPP (current intl $)",2025,16750,World Bank WDI API
 PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2005,100.498051666666,World Bank WDI API
-SP.POP.TOTL,Population,2024,21916000.0,World Bank WDI API
-SP.POP.TOTL,Population,2023,22037000.0,World Bank WDI API
-SP.POP.TOTL,Population,2022,22181000.0,World Bank WDI API
-SP.POP.TOTL,Population,2021,22156000.0,World Bank WDI API
-SP.POP.TOTL,Population,2020,21919000.0,World Bank WDI API
-SP.POP.TOTL,Population,2019,21803000.0,World Bank WDI API
-SP.POP.TOTL,Population,2018,21670000.0,World Bank WDI API
-SP.POP.TOTL,Population,2017,21453000.0,World Bank WDI API
-SP.POP.TOTL,Population,2016,21209000.0,World Bank WDI API
-SP.POP.TOTL,Population,2015,20970000.0,World Bank WDI API
-SP.POP.TOTL,Population,2014,20778000.0,World Bank WDI API
-SP.POP.TOTL,Population,2013,20585000.0,World Bank WDI API
-SP.POP.TOTL,Population,2012,21169458.0,World Bank WDI API
-SP.POP.TOTL,Population,2011,21009048.0,World Bank WDI API
-SP.POP.TOTL,Population,2010,20879089.0,World Bank WDI API
-SP.POP.TOTL,Population,2009,20756435.0,World Bank WDI API
-SP.POP.TOTL,Population,2008,20629378.0,World Bank WDI API
-SP.POP.TOTL,Population,2007,20492545.0,World Bank WDI API
-SP.POP.TOTL,Population,2006,20352411.0,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2006,103.914445833333,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2007,110.623233333333,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2008,108.333762719298,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2009,114.944783333333,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2010,113.064480448821,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2011,110.565207851396,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2012,127.60335350681,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2013,129.069030932887,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2014,130.564685218829,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2015,135.856912797088,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2016,145.581667492025,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2017,152.446413948767,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2018,162.464858736778,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2019,178.744925045847,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2020,185.592557772212,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2021,198.764316844656,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2022,322.632674256474,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2023,327.506533333333,World Bank WDI API
+PA.NUS.FCRF,"Exchange rate (LKR per USD, period avg)",2024,302.116066666666,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2005,7.67,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2006,6.5,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2007,5.97,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2008,5.22,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2009,5.85,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2010,4.784,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2011,4.118,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2012,3.88,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2013,4.186,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2014,4.157,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2015,4.519,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2016,4.242,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2017,4.046,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2018,4.318,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2019,4.67,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2020,5.364,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2021,4.981,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2022,4.528,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2023,4.528,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2024,4.239,World Bank WDI API
+SL.UEM.TOTL.ZS,Unemployment (%),2025,4.005,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2005,67.5411987851819,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2006,67.5188163210737,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2007,67.4636630052539,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2008,67.3810281628462,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2009,67.2767866928979,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2010,67.1532316376447,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2011,67.0063893423443,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2012,66.8511754056245,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2013,66.6806889722923,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2014,66.492093080501,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2015,66.3165734018565,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2016,66.1761491978432,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2017,66.0772312982869,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2018,66.010996751107,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2019,65.9700520980039,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2020,65.9468366164111,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2021,65.9383621554748,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2022,65.9272611103192,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2023,65.9000169644131,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2024,65.8657736558357,World Bank WDI API
+SP.POP.1564.TO.ZS,Population ages 15-64 (%),2025,65.8244706869233,World Bank WDI API
+SP.POP.GROW,Population growth (%),2005,0.639733163202014,World Bank WDI API
+SP.POP.GROW,Population growth (%),2006,0.669909171598541,World Bank WDI API
+SP.POP.GROW,Population growth (%),2007,0.686177993870037,World Bank WDI API
+SP.POP.GROW,Population growth (%),2008,0.665501489405385,World Bank WDI API
+SP.POP.GROW,Population growth (%),2009,0.614014271918797,World Bank WDI API
+SP.POP.GROW,Population growth (%),2010,0.589181271319281,World Bank WDI API
+SP.POP.GROW,Population growth (%),2011,0.620507027958285,World Bank WDI API
+SP.POP.GROW,Population growth (%),2012,0.760628047767682,World Bank WDI API
+SP.POP.GROW,Population growth (%),2013,-2.79968273298027,World Bank WDI API
+SP.POP.GROW,Population growth (%),2014,0.933207942647201,World Bank WDI API
+SP.POP.GROW,Population growth (%),2015,0.91981102654886,World Bank WDI API
+SP.POP.GROW,Population growth (%),2016,1.13327749793807,World Bank WDI API
+SP.POP.GROW,Population growth (%),2017,1.14388758411593,World Bank WDI API
+SP.POP.GROW,Population growth (%),2018,1.0064319813899,World Bank WDI API
+SP.POP.GROW,Population growth (%),2019,0.611875945764341,World Bank WDI API
+SP.POP.GROW,Population growth (%),2020,0.530626559530355,World Bank WDI API
+SP.POP.GROW,Population growth (%),2021,1.07544995696428,World Bank WDI API
+SP.POP.GROW,Population growth (%),2022,0.112772639779474,World Bank WDI API
+SP.POP.GROW,Population growth (%),2023,-0.651320770103285,World Bank WDI API
+SP.POP.GROW,Population growth (%),2024,-0.550589519145017,World Bank WDI API
+SP.POP.GROW,Population growth (%),2025,-0.732738211545502,World Bank WDI API
 SP.POP.TOTL,Population,2005,20216524.0,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2024,20.2996997058686,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2023,20.1455348442463,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2022,19.9877933196367,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2021,19.8266275195269,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2020,19.6621898312161,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2019,19.4946326418437,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2018,19.3241083384127,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2017,19.1507693078088,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2016,18.9747679368162,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2015,18.796256612131,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2014,18.6153877203724,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2013,18.4323136480916,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2012,18.2617686748284,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2011,17.7881192817964,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2010,17.2486209380693,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2009,16.7428136405592,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2008,16.2762363395441,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2007,15.8544279853018,World Bank WDI API
-SP.URB.TOTL.IN.ZS,Urban population (%),2006,15.4829275281105,World Bank WDI API
+SP.POP.TOTL,Population,2006,20352411.0,World Bank WDI API
+SP.POP.TOTL,Population,2007,20492545.0,World Bank WDI API
+SP.POP.TOTL,Population,2008,20629378.0,World Bank WDI API
+SP.POP.TOTL,Population,2009,20756435.0,World Bank WDI API
+SP.POP.TOTL,Population,2010,20879089.0,World Bank WDI API
+SP.POP.TOTL,Population,2011,21009048.0,World Bank WDI API
+SP.POP.TOTL,Population,2012,21169458.0,World Bank WDI API
+SP.POP.TOTL,Population,2013,20585000.0,World Bank WDI API
+SP.POP.TOTL,Population,2014,20778000.0,World Bank WDI API
+SP.POP.TOTL,Population,2015,20970000.0,World Bank WDI API
+SP.POP.TOTL,Population,2016,21209000.0,World Bank WDI API
+SP.POP.TOTL,Population,2017,21453000.0,World Bank WDI API
+SP.POP.TOTL,Population,2018,21670000.0,World Bank WDI API
+SP.POP.TOTL,Population,2019,21803000.0,World Bank WDI API
+SP.POP.TOTL,Population,2020,21919000.0,World Bank WDI API
+SP.POP.TOTL,Population,2021,22156000.0,World Bank WDI API
+SP.POP.TOTL,Population,2022,22181000.0,World Bank WDI API
+SP.POP.TOTL,Population,2023,22037000.0,World Bank WDI API
+SP.POP.TOTL,Population,2024,21916000.0,World Bank WDI API
 SP.URB.TOTL.IN.ZS,Urban population (%),2005,15.167273918248,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2006,15.4829275281105,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2007,15.8544279853018,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2008,16.2762363395441,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2009,16.7428136405592,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2010,17.2486209380693,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2011,17.7881192817964,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2012,18.2617686748284,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2013,18.4323136480916,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2014,18.6153877203724,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2015,18.796256612131,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2016,18.9747679368162,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2017,19.1507693078088,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2018,19.3241083384127,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2019,19.4946326418437,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2020,19.6621898312161,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2021,19.8266275195269,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2022,19.9877933196367,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2023,20.1455348442463,World Bank WDI API
+SP.URB.TOTL.IN.ZS,Urban population (%),2024,20.2996997058686,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2005,8834000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2006,10258000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2007,11301000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2008,13953000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2009,10049000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2010,13512000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2011,20269000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2012,19190000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2013,18003000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2014,19417000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2015,18935000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2016,19183000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2017,20980000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2018,22233000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2019,19937000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2020,16055000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2021,20637000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2022,18291000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2023,16811000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2024,18842000000,World Bank WDI API
+TM.VAL.MRCH.CD.WT,Merchandise imports (USD),2025,21480000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2005,6347000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2006,6886000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2007,7740000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2008,8452000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2009,7345000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2010,8602000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2011,10236000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2012,9380000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2013,10208000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2014,11298000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2015,10547000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2016,10310000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2017,11360000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2018,11890000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2019,11940000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2020,10047000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2021,12499000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2022,13107000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2023,11911000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2024,12772000000,World Bank WDI API
+TX.VAL.MRCH.CD.WT,Merchandise exports (USD),2025,13581000000,World Bank WDI API

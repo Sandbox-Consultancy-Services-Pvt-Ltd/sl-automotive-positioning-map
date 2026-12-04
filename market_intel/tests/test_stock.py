@@ -303,3 +303,31 @@ def test_delisted_ads_are_not_in_the_profile_mix(con):
     rows = curate_stock(con)
     _, prof = attach_stock([{"dealer_group_key": "a", "name": "A", "town": "", "district": "", "listing_urls": "https://ikman.lk/en/shops/shop-a"}], rows)
     assert (prof[0]["n_ads_listed"], prof[0]["n_ads_delisted"]) == (24, 1)
+
+
+def test_ad_page_fuel_and_body_labels():
+    """ikman labels these 'Fuel:' and 'Body:' (not 'Fuel type' / 'Body type'); they were never captured before."""
+    row = lambda k, v: f'<div class="full-width--x"><div class="label--3oVZK">{k}: </div><div class="value--1lKHt">{v}</div></div>'
+    d = se.parse_ikman_ad("<html><body>" + row("Brand", "Daihatsu") + row("Fuel", "Petrol") + row("Body", "Saloon") + row("Transmission", "Automatic") + "</body></html>")
+    assert (d["brand"], d["fuel"], d["body_type"], d["transmission"]) == ("Daihatsu", "Petrol", "Saloon", "Automatic")
+
+
+def test_ads_read_by_an_older_parser_are_reread_once(con):
+    """After a parser improvement (DETAIL_REV bump) ads whose page was read by the old parser are queued for ONE re-read, then left alone."""
+    seed_dealers(con, "shop-a", "shop-b")
+    d = Ikman()
+    run(con, d)
+    old = current(con, "ikman:shop-b")[0]
+    p = json.loads(old["payload"])
+    p["detail_rev"], p["fuel"] = 0, None                                   # as stored before the fix
+    con.execute("UPDATE dealer_stock SET payload=? WHERE id=?", (json.dumps(p), old["id"]))
+    d.hits.clear()
+    force_refetch(con)
+    run(con, d)
+    assert len([u for u in d.hits if "/en/ad/" in u]) == 1                 # only the old-parser ad is opened again
+    q = json.loads(current(con, "ikman:shop-b")[0]["payload"])
+    assert q["detail_rev"] == se.DETAIL_REV
+    d.hits.clear()
+    force_refetch(con)
+    run(con, d)
+    assert not [u for u in d.hits if "/en/ad/" in u]                       # and never again

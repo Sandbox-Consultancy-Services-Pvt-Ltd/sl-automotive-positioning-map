@@ -147,7 +147,9 @@ def build_specs(con, source_id: int, log=print, aliases: dict | None = None) -> 
     all_models = set(linked.values()) | set(models)
     stats = {"files": 0, "skipped_no_text": 0, "skipped_other": 0, "specs": 0, "unmapped": 0}
     files = con.execute("SELECT * FROM dataset_files WHERE source_id=? AND is_current=1 AND doc_type IN ('brochure','other','technical') "
-                        "AND extraction_status='ok' AND local_path IS NOT NULL", (source_id,)).fetchall()
+                        "AND extraction_status IN ('ok','ok_ocr','no_text_layer') AND local_path IS NOT NULL", (source_id,)).fetchall()
+    from mi import ocr
+    ocr_dir = str(Path(files[0]["local_path"]).parent.parent / "ocr_cache") if files else None
     for f in files:
         # 1) the vehicle page links this very PDF (high)  2) alias / model name in the file name, Toyota rules (medium)
         # 3) the model's identifying words are all in the file name (medium; low when one leaflet matches several models)
@@ -168,8 +170,13 @@ def build_specs(con, source_id: int, log=print, aliases: dict | None = None) -> 
         mk = mks[0]
         stats["files"] += 1
         try:
-            with fitz.open(f["local_path"]) as doc:
-                pages = [(i + 1, pg.get_text()) for i, pg in enumerate(doc)]
+            texts, n_ocr = ocr.page_texts(f["local_path"], ocr_dir)
+            pages = [(i + 1, t) for i, t in enumerate(texts)]
+            if f["extraction_status"] == "no_text_layer":
+                if not any(t.strip() for t in texts):
+                    continue                                   # still nothing readable (OCR off or blank images): stays no_text_layer
+                con.execute("UPDATE dataset_files SET extraction_status='ok_ocr' WHERE id=?", (f["id"],))
+                log(f"  OCR: {f['file_name']} ({n_ocr} page(s) read)")
         except Exception as e:
             stats["skipped_other"] += 1
             log(f"  cannot read {f['file_name']}: {e}")
