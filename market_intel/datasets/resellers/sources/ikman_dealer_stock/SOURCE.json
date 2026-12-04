@@ -1,8 +1,8 @@
 {
   "files": {
     "dealer_stock.csv": {
-      "rows": 21387,
-      "sha256": "12d1a76be831aa06f77ca57cbcf138f69dc2f75b1242ff55b2d4267504f05b73"
+      "rows": 21393,
+      "sha256": "35bcb4487e900ced25c9f009cd1d59935a73590afd39fcaf81d9a78f7b6d8454"
     },
     "files_manifest.csv": {
       "rows": 0,
@@ -10,7 +10,7 @@
     },
     "pages_index.csv": {
       "rows": 539,
-      "sha256": "afcf8527526b72eede8e2687e99e4a87cd6231b3d655872af79c67434862ad86"
+      "sha256": "2104dabb08bc57f650de26f80a19bb27eb5303115410ba87a38eec30b40516fb"
     },
     "price_evidence.csv": {
       "rows": 0,
@@ -33,7 +33,7 @@
       "sha256": "d82711a41063037460848f35de53ce35499626bc9cb4f3b3b34f07ccf263f682"
     }
   },
-  "generated_at": "2026-12-03T11:51:21Z",
+  "generated_at": "2026-12-04T08:04:11Z",
   "kind": "marketplace",
   "name": "ikman.lk: dealer shop stock",
   "schema_version": 6,
