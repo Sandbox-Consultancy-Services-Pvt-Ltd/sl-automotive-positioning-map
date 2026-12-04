@@ -554,8 +554,11 @@ class Pipeline:
         det = stock_extract.parse_ikman_ad(dealer_extract.scrub(r.text))
         dprice = det.pop("detail_price_lkr", None)
         for k, v in det.items():
+            if k == "body_type" and rec.body_type:      # a card field: keep the card's value, or the record would be versioned on every run
+                continue
             setattr(rec, k, v)
         rec.detail_fetched = True
+        rec.detail_rev = stock_extract.DETAIL_REV
         if dprice and rec.price_lkr and dprice != rec.price_lkr:
             rec.flags.append("price_mismatch_card_vs_ad")
         return True
@@ -577,11 +580,13 @@ class Pipeline:
             if cur:
                 old = stock_extract.StockRecord(**json.loads(cur["payload"]))
                 first, done = cur["first_seen"], cur["detail_done"]
+                if done and old.detail_rev < stock_extract.DETAIL_REV and (rec.category or "").lower() in stock_extract.DETAIL_CATEGORIES:
+                    done = 0    # read by an older parser (no fuel / body): queue one re-read, within the normal per-run detail cap
                 if done:        # facts read from the ad page stay; the card only decides price / km / title changes
-                    for k in ("brand", "model", "trim", "year", "fuel", "transmission", "posted_text", "detail_fetched"):
+                    for k in ("brand", "model", "trim", "year", "fuel", "transmission", "posted_text", "detail_fetched", "detail_rev"):
                         setattr(rec, k, getattr(old, k))
                     rec.flags = sorted(set(rec.flags) | {f for f in old.flags if f in ("price_mismatch_card_vs_ad", "brand_title_mismatch")})
-            if not done and self.detail_left > 0:
+            if not done and self.detail_left > 0 and (rec.category or "").lower() in stock_extract.DETAIL_CATEGORIES:
                 self._heartbeat()
                 self.detail_left -= 1
                 title_brand = rec.brand

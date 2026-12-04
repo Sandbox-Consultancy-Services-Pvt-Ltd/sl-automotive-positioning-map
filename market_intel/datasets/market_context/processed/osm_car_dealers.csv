@@ -1,0 +1,633 @@
+osm_id,name,lat,lon,shop,amenity,brand,operator,brand:wikidata,website,phone,opening_hours,addr:street,addr:city,addr:district,collected_at,source
+node/10030781116,A&S Traders,6.8747146,79.898158,car,,,,,,+94 11 2816191,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/10314920569,Wincent Motors,6.6993805,79.9198947,car_repair,,,Wincent Perera,,,,24/7,Sri Sudharmarama Road,Panadura,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/10575742748,,5.9512809,80.5351174,motorcycle,,,,,,+94412223288,"Mo-Sa 09:00-18:00, Su 11:30-14:30",Matara-Akuressa Road,Matara,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/10609583705,Tuktuk rental,7.1673624,79.8672748,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/10801196507,,7.2904249,80.6366542,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/10804559705,Motorbike rental,7.9516039,80.7537878,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/10962256388,New Gajanayaka Enterprises Motorbike Showroom,5.9744478,80.4364391,motorcycle,,,,,,0711493325,Mo-Sa 09:00-18:00,Matara Road,Weligama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11214947037,,7.7193982,81.6805313,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11225627229,Guruge Engineering Works,6.7150133,80.0611392,car_repair,,,,,,+94 342 263 197,,Grace Land Circular Road,Horana,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11359464564,Deen Motors shop,7.7782094,81.600014,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11436812443,BISHOP LAND,8.2910782,81.3943562,car,,Land Rover,,Q26777551,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11486577169,,6.8753914,81.0678981,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11493925069,,6.2835774,81.280585,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11553872970,,8.1470074,80.3380795,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11704167171,Ishara Enterprise,6.8348571,79.8851138,,car_rental,Enterprise,,Q17085454,,+94 71 339 1431,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11775199839,,6.965125,80.2596084,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11938888724,Van&Car rendal& hiar - Car rental agency,7.6986931,81.7191638,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11961040106,,6.9280146,80.6089941,car_repair,,,,,,,,Kotagala Railway Station Road,kotagala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12022106194,Audi Colombo - Service Center,6.975662,79.8881096,car_repair,,Volvo,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12022127181,Dhulanjali enterprices - Store,6.975916,79.8884821,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12023079028,S S Motors,6.9738979,79.8873653,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12023101100,Eco Emissions Center,6.9743252,79.8875671,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12023995475,Garage 161,6.9717919,79.8922254,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12091187904,Vehicle Repair Shop,6.7946747,79.9126832,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12100573158,Paint Mater Sri Lanka,7.0208172,79.9029687,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12100573159,Perera Enterprise,7.0217999,79.8998502,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12105508718,Universal Battery Works,6.9193724,79.8731924,car_repair,,,,,,,,P De S Kularatne Mawatha,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12107998116,Toyota Lanka - Hyde Park,6.9184475,79.8607082,car_repair,,Toyota,,Q53268,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12119746174,Mottuvil Motors,6.8716561,81.830131,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12223406474,Benson Motor,6.9032517,79.858162,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12336703315,,5.9422875,80.5259409,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12389487412,,7.265931,80.552812,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12612594105,,6.8346627,80.6151637,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12620148485,G S Lorry Body,7.1972101,80.1112447,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12750668688,SIXT,7.1551981,79.8715207,,car_rental,SIXT,,Q705664,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12770414402,,7.4862923,80.6239506,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12880825215,Nimal car point,6.8576335,80.0922645,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13077669675,Gayan motors,7.9511889,80.740841,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13092515597,Geeth Auto repair,5.942946,80.5040606,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13208009201,Galaha Motors,7.1966045,80.6708155,car_parts,,,,,,,,Deltota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13282302054,LDS Motor House,6.9342457,79.8657477,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13282325628,Wheels Lanka,6.9397545,79.8785364,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13432061993,KYB Shock Absorbers Taas agencies,6.9186191,79.8606162,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13475413197,NAM Lanka (Pvt) Ltd,6.8487482,79.8665139,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13505164682,Ananda Auto Service,6.8542544,79.9800893,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13505186603,Motorcycle Shop,6.8718228,79.9970295,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13569933772,,6.7669644,80.9547087,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376693010,Ishara Motors,6.9219146,79.8613587,car,,,,,,,,T.B. Jaya Mawatha,Union Place,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376693014,United Motors - Mitsubishi Showroom,6.9175163,79.8642187,car,,Mitsubishi,,Q36033,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376693016,Carplan - KIA Showroom,6.9204198,79.8584358,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376693017,United Motors Headoffice,6.9168411,79.8594121,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376693018,Future Motors - FORD Showroom,6.9176666,79.8639021,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376693022,UNIMO,6.9170361,79.8598058,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376770719,Indra Traders,6.9141252,79.8560915,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376770720,SPREYMECH,6.9148709,79.8573473,car_repair,,,,,,,,W. A. D. Ramanayake Mawatha,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376877209,United Motors Garage,6.9476402,79.8806883,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1376883882,"Toyota Lanka (Pvt) Ltd, Wattala",6.9870505,79.8894291,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1377290951,DIMO,6.9039469,79.8544235,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13874739601,Hasan Motors,6.569782,79.974278,car_repair,,,,,,,,Henatiyangala Rd,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13890134701,Anura Automobile,6.8331517,80.039068,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14031511145,MK Motors,6.9234136,79.9129669,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14038983920,Irahanda Motors,6.9278909,79.9165311,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14120537041,Drive-Thru Garage (Pvt) Ltd,6.7401902,80.1526077,car_repair,,,Drive-Thru Garage,,https://drive-thru.com.lk,+94774807488,Tue-Mo 09.00 - 18.00,Drive-Thru Garage (Pvt) Ltd,ingiriya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14129095529,Drive -Thru Garage,6.7403091,80.1524146,car_repair,,,,,https://drive-thru.com.lk,0774807488,Wd-Mo 9.00-18.00,Drive-Thru Garage,ingiriya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14157438463,BYD,6.0335441,80.2452161,car,,BYD,,Q27423,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14219963045,Bajaj,5.9470083,80.5325128,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14317150425,,6.0358835,80.231261,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14345952730,Jampare Battery Mobile Jump Start Service,6.8782634,79.9234306,car_parts,,,,,https://jampare.lk/,+94 76 609 6969,24/7,Kotte Road,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14422588810,Gamini TVS,6.0602997,80.2196142,car_repair,,,,,,0713138898,Mo-Sa 07:30-17:00,Old Negombo road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1468601011,wheelsmart,6.9465989,79.8779513,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1474112290,Sivas,7.3619722,79.8814205,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1593223732,DRG Car Mart,6.8683845,79.8834208,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1593223739,Janith Jaya Sala (Pvt) Ltd,6.8694528,79.8811573,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1650228786,Motor Bikes,6.8510656,79.9214585,motorcycle,,,,,,,,,Wattegedara Junction,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1650228787,Motor Bikes,6.8511726,79.92095,motorcycle,,,,,,,,,Wattegedara Junction,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1650229369,Maduranga Enterprises,6.85629,79.9107981,motorcycle,,,,,,,,,Nawinna,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651212804,Dammika Engineers (Pvt) Ltd,6.8495466,79.9166418,car_repair,,,,,,,,Purana Road,Maharagama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294556,,6.8788127,79.8711534,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294560,Sunil Motor Traders,6.8864392,79.8650058,car,,,,,,,,,Thimbirigasyaya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294562,Victory,6.865783,79.8943385,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294567,,6.8656738,79.8949017,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294570,,6.8659374,79.8939764,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294572,Car Sale,6.8764294,79.8803856,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294573,Gandhara,6.875548,79.8808067,car,,,,,,,,,Kirulapone,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1651294575,Car Sale,6.8760033,79.8806324,car,,,,,,,,,Kirulapone,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1655634072,Senok,6.887057,79.8602449,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1655634093,Senok Auto Mobile,6.8872887,79.8594992,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1655728801,,6.8773731,79.8798779,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1655728805,Motohub,6.8774533,79.8796083,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1661966141,,6.8651333,79.8968913,car,,,,,,,,,Gamsabha Junction,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1684193286,Dhammika Motors,6.8663919,79.8786489,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1684193287,Dhammika Motors,6.8662348,79.8787026,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1723585484,Yamaha Show Room,6.9206184,79.8618971,motorcycle,,Yamaha,,Q158888,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1723585486,Car Mart Ltd,6.9181954,79.8621493,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1735979954,Matara Garage Ltd,6.8734922,79.8827808,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1737485278,Mazna Motors,6.8566007,79.891185,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1789549477,Moto Base,6.8776197,79.8795836,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1814490237,Ishara Traders,6.8793373,79.8712715,car,,,,,,,,H. Sri Nissanka Mawatha,Kirulapona,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1814490239,Mannapperuma Car Sale,6.8866948,79.8574393,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1814503077,Nanda Motors,6.9096552,79.8633043,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1838377730,Nagoya Moters,6.8728638,79.8829659,car,,,,,,,,High Level Road,Nugegoda WP,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1838377734,,6.8723202,79.8819446,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1839459850,AMW,6.9216835,79.8556154,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1845071181,Toyota Lanka Service Station - Maharagama,6.8539792,79.9144273,car_repair,,Toyota,,Q53268,,,,,Nawinna,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1856520396,Ravi Motors,6.942083,80.1333145,car_repair,,,,,,,,High Level Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1895968903,Toyota Lanka,6.8157047,79.8770665,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1903594744,Senok Work Shop,6.975136,79.8880594,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1912464487,AMW Services Centre,6.9049744,79.9014039,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1924772370,Regency Auto Mobiles,6.9577678,79.8894381,car,,,,,,,,,Peliyagoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1924772412,AMW,6.9614726,79.8860907,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/1924788480,DIMO,6.9444806,79.866135,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2046137613,,6.8451376,79.9430788,motorcycle,,,,,,,,,Pannipitiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2096415538,,6.9324645,79.8893547,car_repair,,,,,,,,,Kolonnawa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2122142051,Eranga Motors,6.8596512,79.8993772,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2340215064,Ajith - Mechanic,7.2542509,80.4452762,car_repair,,,,,,,,,Mawanella,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2341606600,DIMO,7.2826849,80.7204186,car,,,,,,,,Kandy - Mahiyanganaya- Padiyathalawa Road,Balagolla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2402351716,Automobile Association of Ceylon,6.9270925,79.8465968,car_repair,,,,,https://www.aaceylon.lk/,,,Sir Mohamed Macan Marker Mawatha,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2509257557,Auto Miraj,6.8889682,79.8766908,car,,,,,,,,Park Road,Narahenpita,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2631866046,Sajith Motors - body shop,6.6993255,79.9217216,car_repair,,,,,,+94 38 223 8828,08:00-17:00,Dibbedda-Mahawila Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2800835319,Preethi Motors,5.9459161,80.5291188,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2822232345,Nippon Moters,7.9411553,81.0165719,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2834994201,Jayasiri Automart,8.2581397,80.5111338,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2836173188,Susantha Motors,7.9329769,81.0015368,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2907650970,Shantha's Auto Repair Shop,7.2638999,80.5629383,car_repair,,,,,,+94779047034,,,Pilimathalawa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2907671128,Gamini's Garage,7.2657525,80.563788,car_repair,,,,,,,,,Ambilmeegama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2907699791,Willys Auto Shop,7.2654974,80.5850144,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2907701112,Negambo Auto Parts,7.2653449,80.5841525,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2907701895,Car Trim Shop,7.2652497,80.5844766,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2908792931,Car Repair and Scanning service,7.2675519,80.575483,car_repair,,,,,,,,,Kiribathkumbura,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2908792932,Thilak Motors and Emergency Car Carrier Service,7.2675669,80.5739182,car_repair,,,,,,,,,Kiribathkumbura,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2911514473,Gihan motores,6.8967843,80.9192252,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/2992431852,,6.4124187,81.3425391,car_repair,,,,,,,,,Katharagama UP,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3070014274,ADVAN CAR AUDIO,6.8415721,79.9045027,car_repair,,,ADVAN,,,+94777115511,,Maharagama-Dehiwala Road,Boralesgamuwa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3120541020,Pathirana Engineers,7.3145072,80.315405,car_repair,,,,,,,,Polgahawela-Kegalle Road,Moragolla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3136329694,Mag City,6.9237873,79.8615806,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3136329840,,6.9209223,79.8619293,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3141353101,"Malkey Rent A Car (Airport Pickup/Drop Off Point), Katunayake",7.1546447,79.8720059,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3141353440,Malkey Rent A Car (Pvt)Ltd,6.8772147,79.8709819,,car_rental,,Mahesh Mallawarachchi Enterprises,,,+94 11 2 36 52 51,,Pamankada Road,Colombo 06,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3155746293,Indra Traders,6.3244265,80.8630962,car,,,,,,,,,Embilipitiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3171676646,DIMO,7.4449984,80.3422397,car_parts,,,,,,,,,Kurunegala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3171690378,United Motors,7.4653775,80.3474881,car,,,,,,,,Ambepussa- Kurunegala Road,Kurunegala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3172207281,Micro Cars,6.9110338,79.8785439,car,,,Micro Cars,,,,,Dudley Senanayake Mawatha,Borella,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3192311979,Mini Minor,6.9114676,79.8762314,car,,Mini,,Q116232,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3254715384,AutoZone,6.846703,79.9709794,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3298298261,David Peiris,6.9879678,81.0604738,motorcycle,,,,,,,,,Badulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3298298265,Toyota Lanka,6.9888287,81.0598988,car_repair,,Toyota,,Q53268,,,,,Badulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3298298283,Fareena Motors,6.9883157,81.0593237,car_parts,,,,,,,,,Badulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3301935945,Chandrasoma Service Station,7.0149115,81.0555868,car_repair,,,,,,,,,Badulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3301935957,Sunshine Auto Service,7.0070695,81.0567087,car_repair,,,,,,,,,Badulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3354057802,Athula Auto Service,6.0700899,80.2241885,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3355430540,Janashakthi Auto Centre,6.9154356,79.8578465,car_repair,,,,,,,,W A D Ramanayake Mawatha,Colombo 2,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3371466144,J.K Cab Service,6.8503822,79.9288691,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3379322693,Sampath Spare Parts Shop,6.8549953,79.9136734,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3379322722,,6.8552821,79.9137338,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3393564864,Romec Tyre Shop,6.9760105,80.7651635,car_repair,,,,,,,,,Nuwara Eliya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3401467582,US Motors,6.8511995,79.867361,car_parts,,,,,,,,,Dehiwala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3474440131,Vinayagar Reparing and Parts Sales Centre,9.3834148,80.4160642,motorcycle,,,,,,,,,Ratnapuram,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3499457578,Malabe Car Sale,6.9066992,79.9466543,car,,,,,,,,New Kandy Road,Thalahena,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3499461948,Punchi Car Niwasa,6.9075189,79.9652823,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3502881114,Chithrasumana Motors,6.9088852,79.9440065,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3506435345,,6.9085924,79.9439019,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3506435346,Sampatha Auto Mart,6.9029607,79.9118178,car,,,,,,,,New Kandy Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3506435528,Marina Shock Absorbers,6.902858,79.9120753,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3537889946,Perera Wheel Alignment Service,6.9048209,79.9513896,car_repair,,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3537910732,Ajith Motors,6.8742311,79.9532069,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3555250845,DIMO,9.6598976,80.0540919,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3621414261,,6.0040914,80.5190469,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3621446515,Demo,5.9461371,80.5306655,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3688191426,Sterling Automobiles Lanka (PVT) Ltd,6.0425382,80.2196784,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3713402009,,6.8663171,79.8829488,car,,,,,,,,Hospital Road,Kohuwala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3716242925,New Samudaya motors ,6.7174527,80.0664902,car_parts,,,,,,+94 (0)34 4929713,,Rathnapura road ,Horana,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3716273525,Horana lubricants,6.7169032,80.0628898,car_parts,,Called,,,,+94 (0)34 2261232,,Rathnapura road,Horana,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3726517372,B.C.R Trading Company,6.9089203,79.8975132,car,,,,,,,,Sri Jayawardenapura Mawatha,Rajagiriya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3727797012,Ridie Automart,6.0561871,80.2050992,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3728589108,Pokunuwita seat Center,6.7264191,80.0335777,car_repair,,,,,,+94 (0)344283413,,Colombo road,Pokunuwita,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3728673124,Abenayaka Auto Services,6.0608809,80.2011318,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3730057209,Austin Motors,7.0141344,80.0245091,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3733218835,Sudath Motors,6.0657966,80.1985591,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3735584925,Ceat World,6.8834539,79.9330708,car_parts,,Maxxis;Bridgestone;Goodyear,,,,+94 11 2773232,,Pannipitiya Road,Battaramulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3735998925,Auto vision,6.760013,79.947647,car_parts,,,,,,0112620445,,Bandaragama road,Kesbewa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3738516909,Hybrid Cars,6.863814,79.9125478,car,,,,,,,,,Udahamulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3738520747,Laugfs Eco-Sri Emission Test Service,6.8667943,79.9108148,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3738555779,Junson Tyre Center,7.2654406,80.5561909,car_repair,,,,,,,,Colombo-Kandy Road,Gadaladeniya Junction,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3742323074,Ishara Traders,6.8741245,79.8712544,car,,,,,,,,Dutugamunu Street,Pamankada,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3753933972,Edirisinghe Brothers,6.9508711,79.8736817,car_repair,,,,,,,,Prince of Wales Avenue,Colombo,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3756785061,ISJ Auto Engineering,7.1869804,80.5893598,car_repair,,,,,,,,Peradeniya-Badulla Road,Kaluwahalkada,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3763867732,,8.7805087,80.484472,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3769943277,,7.0011385,81.0571841,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3771327333,Micro Cars Workshop,6.9680567,79.9021786,car_repair,,,,,,,,Kandy Road,Wedamulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3771350531,Berty Auto,6.045153,80.7377578,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3771432751,Saranga Enrerprises,6.0291733,80.7955772,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3779141955,Last Chance Auto Parts,7.1353206,80.570544,car_parts,,,,,,,,gampola-Nawalapitiya Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3788902811,Orient Engineers,7.2521285,80.34135,car_repair,,,,,,,,Nidahas Mawatha,kegalle,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3788986011,Hero Motors,7.2549549,80.3549219,motorcycle,,,,,,,,Colombo-Kandy Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3791057488,AMW Branch,8.3208948,80.3950111,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3791057490,Micro car sale,8.3231957,80.3970113,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3819385457,Rathnayaka Garage,6.9848342,81.0683975,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3827227157,Air condition/Fridge repair,6.9932892,81.0517637,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3837541297,Jagath Motors,7.099008,80.0837675,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3844206486,DRI mount house,6.8391693,79.9880453,car_parts,,,,,,,Mo-Su 09:00-18:00,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3871077052,Vagitha Garage,9.6724271,80.0173035,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3871091885,Yaso Motors,9.6688207,80.0143612,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3907649785,New Auto Mart Badulla,7.0004686,81.056721,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3907651442,Gamini Motors.,7.0075221,81.0569894,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3922317057,,6.9230882,79.8628237,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3922506092,M M Organization,6.9330893,79.8659238,car_parts,,,,,,,,Phanchakawatta Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3922514395,Namaratne Associates,6.931331,79.8649619,car_parts,,,,,,,,Phanchakawatta Road,Panchikawatte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3922521624,Toyota Lanka,6.9314465,79.8652452,car_repair,,Toyota,,Q53268,,,,Phanchakawatta Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3922528079,G. S. Auto,6.9319492,79.8650079,car_parts,,,,,,,,Phanchakawatta Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3925585451,Micro Car Showroom Ambalangoda,6.2413566,80.0537823,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3925585452,Sumith Enterprises,6.2415434,80.0537484,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3931983999,Ismayil Naana's Repair and Wash,8.7739092,80.475517,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3932323889,Tharmini Tyre Work Shop,8.7532214,80.3770958,motorcycle,,,,,,,,8th mile post,Poovarasankulam,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3937908465,Sathosa Motors,6.9303103,79.8651543,car_parts,,,,,,,,Phanchakawatta Road,Panchikawatte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3953137925,Kugan Motors,8.7518371,80.4991212,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3953228262,Kugan Motors,8.7546259,80.4995718,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3953230695,Kala Battery Stores,8.7534489,80.5016156,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3954719879,NS Ratnam,8.7531175,80.4980396,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3958933607,Hero Show Room,9.6625306,80.0787852,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4013120834,Tata,7.9410783,81.0176324,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019044849,Chandrasiri Motor Engineering Company,7.3184032,80.6295726,car_repair,,,,,,,,Katugastota Road,Mawilmada,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019044850,Galle Windscreen Centre,7.3178818,80.6296745,car_parts,,,,,,,,Katugastota Road,Mawilmada,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019181846,Asma Car Plaza,7.3148623,80.6315279,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019181854,Winter Auto Air Con. Engineers (Pvt),7.3164452,80.6329763,car_repair,,,,,,,,Niththawela Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019181856,Car Wings,7.3146042,80.6317881,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019181857,Roomy Traders,7.3144419,80.6319973,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019181860,Nippon Traders,7.31356,80.6323205,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019181861,Beligolla Enterprises,7.3133365,80.632916,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244697,Royal Car Sale,7.3125357,80.6331601,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244698,Midland Enterprises,7.3121713,80.6332781,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244699,David Pieris Motor Company,7.3123415,80.6333827,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244702,Ishara Traders,7.3123947,80.6339647,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244706,Wheel's Lanka,7.3111151,80.6351878,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244709,Indra Traders (Pvt),7.309306,80.6365799,car,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244722,Thilaka Auto Engineering,7.3084494,80.6371083,car_repair,,,,,,,,Katugastota Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4019244723,Car Sale,7.3071431,80.6358396,car,,,,,,,,Katugastota Road,Mahaiyawa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4067952720,Sun Lanka Auto Traders (Pvt) Ltd,7.4824284,80.3529212,car_parts,,,,,,,,Kurunegala-Negombo Road,Puwakgas Junction,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4074686946,,6.9272703,79.8611084,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4077727426,Mahinda Motors,7.3064491,80.767703,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4077727429,Rathnasiri Motors (TVS),7.3062709,80.7679672,motorcycle,,,,,,,,Kandy - Mahiyanganaya- Padiyathalawa Road,Teladeniya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4077727430,Mahinda Auto Centre (Bajaj Three Wheeler),7.3051269,80.7672738,car_repair,,,,,,,,Kandy - Mahiyanganaya- Padiyathalawa Road,Teladeniya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4077727431,Ranasinghe Motors (Three Wheeler Paint),7.304926,80.7673208,car_repair,,,,,,,,Kandy - Mahiyanganaya- Padiyathalawa Road,Teladeniya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4082996327,Tire Shop,6.8644465,80.0238733,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4082996329,,6.8654154,80.0226168,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4116033652,Motorbike repair,9.0581281,80.6582838,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4167631815,Ocean Rent a Car,6.9043859,79.9607689,,car_rental,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4167708755,J.K Automobiles,6.9041017,79.960618,car_parts,,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4168480190,Lakwijaya Motors,6.9039916,79.9597415,car_parts,,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4168502919,Mahanama Car Sale,6.903678,79.9587615,car,,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4173389924,WORLD LANKA TRADING (PVT) LTD,6.9069505,79.9017716,car,,,,,,,,Sri Jayawardenapura Mawatha,colombo,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4173389925,,6.9083928,79.8983982,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4191048463,Sun Lanka,6.9258248,79.8619778,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4196855396,Micro,7.277241,80.6170705,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4197176089,G S Auto Spares,6.9694346,79.912976,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4252220696,H.L.W.ENGINEERING SERVICES,6.6515235,80.6981067,car_parts,,,Samantha,,,045-2287159,Mo-Su 07:30-18:00,Ratnapura - Wellawaya Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4254056970,Golden Bikes,6.8835945,79.9396622,motorcycle,,,,,,+94718439339,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4283670932,Auto Base,6.8567071,79.9095648,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4283895195,Auto Electrical Repaire Shop,7.263049,80.5564044,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4342449589,Vithanawasam service Center,6.0394847,80.2956426,car_repair,,,,,,,,Ankokkawala Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4357759398,Morris Bike Repair Shop,9.6614921,80.0329602,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4357788891,Bike Repair & Wash,9.6610282,80.0374196,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4361177191,,6.8743018,81.0468068,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4367341414,Orientel Motor Centre,7.2912274,80.238669,car_parts,,,,,,,,Ambepussa-Kurunegala Road,alawwa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4369428103,Unimo Motors (Mitshubushi),9.6647228,80.0136134,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4371565430,Mahindra Automobile,9.6610632,80.0371145,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4374453491,,9.8061696,80.2226493,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4374864989,,9.6811482,80.0389597,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4375325296,,9.6789327,80.0370195,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4430210782,Selva motors,8.7525267,80.5015463,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4443268690,,6.4395695,80.8864919,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451072599,,7.11579,80.130944,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451135489,,7.112427,80.134933,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451148892,Mint auto city,6.9634568,79.8960963,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4512991834,Colonial Motors,6.9698238,79.8844994,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4527480555,Colonial Motors,6.970133,79.8845422,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4544109407,Wasana Traders,7.0345953,79.8986123,car,,,,,,,,Colombo-Negombo Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4553219089,,6.8469088,79.9968286,car_repair,,,,,,,,Malapalla Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4605305241,Charlton Motors,7.2682686,80.5804818,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4615656890,,6.3116321,81.300737,car_parts,,,,,,,24/7,Thissa - Kataragama Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4700425189,Honda,9.2241462,80.7700283,motorcycle,,,,,,,,Mankulam-Mullaitivu Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4711117490,,6.8432623,79.866721,car,,,,,,,,Galle Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4711173089,,6.0236288,80.7977078,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4747058361,General Auto Works,6.9191254,79.8618212,car_repair,,,,,,,,T.B. Jaya Mawatha,Union Place,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4772203099,Mazna Motors,6.838981,79.8843923,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4772203102,Izumi Auto (Pvt) Ltd,6.8380854,79.8846934,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4774206321,Izumi Auto (Pvt) Ltd.,6.8362431,79.8846975,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4838111494,Ramanayake Enterprises,7.3297092,80.3042236,motorcycle,,,,,,,,Polgahawela-Kegalle Road,Polgahawela,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4853489837,Stafford Motor's Service centre,6.9233733,79.8678975,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4860376030,,6.203191,80.3357475,car_repair,,,Hasitha Akalanka,,,0777781548,24/7,"Main Street, Udugama, Galle",,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4874632025,,6.7073228,79.9507447,car_repair,,,,,,,,Panadura-Rathnapura,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4885454569,Car Repair/Maintinance,6.9406664,80.7757518,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4885454570,Pradeep Motors,6.9424104,80.7772806,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4885454572,Gunadasa Auto Repair & Maintinance,6.9432997,80.7773986,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4899267519,Danushka Auto Engineering,7.8813681,80.647565,car_repair,,,,,,,,,Dambulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4899675059,Kamal Motors,7.8728944,80.6499876,car_repair,,,,,,,,Kurunegala - Dambulla Road,Dambulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4936567973,Indika Repair Centre,6.0161105,80.7172489,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4945115106,Senok Automobile,6.9499011,79.8780618,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4948615323,Abey Garage,7.6885949,80.6483025,car_repair,,,,,,,,Jaffna - Kandy Road,Arangala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4965144604,Toyota Lanka (Accident Repair),6.9854905,79.8886804,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4965168169,Svea Motor Works,7.7832633,80.6601354,car_repair,,,,,,,,Jaffna - Kandy Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4966143971,Sinhaputhra Vehicle Yard,7.8012906,80.6831089,car,,,,,,,,Kalundewa Road,Dambulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4976944867,Drive Green,6.9633338,79.8707094,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4982740788,Chamika Auto Service,6.0637609,80.5541814,car_repair,,,,,,,,,Miriswatta,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4983927925,JKS Nippon Pvt Ltd,7.0738986,80.0172149,car_repair,,,,,,033 2 234224,,Colombo - Kandy Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4985126630,Unit Motors,6.077783,80.5646657,car_parts,,,,,,,,Matara - Kamburupitiya Road,Kamburupitiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4985172175,Chamika Auto World,6.0640221,80.5541806,car_repair,,,,,,,,Kadduwa - Kamburupitiya Road,Miriswatta,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4986254152,Darshana Auto Electrical & Scan Canter,7.6016887,80.62953,car_repair,,,,,,,,Jaffna - Kandy Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5002543696,C.I.Motors,7.331524,80.296478,car_parts,,,,,,0375876154,,Ambepussa-Kurunegala Road,polgahawela,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5030194317,Jinendra motores,7.534928,80.9009177,car_repair,,,,,,,,Naula - Elahera - Pallegama - Hettipola Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5032278922,,6.8193163,80.9760521,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5050663622,,7.2899868,80.721269,,car_rental,,,,,,,Kandy - Mahiyanganaya- Padiyathalawa Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5052560524,,7.0680665,80.1409263,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5130149921,Oil Mart,6.908335,79.9446079,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5176096390,Ankumbura Udaha handiya 3wheel Park,7.4395361,80.5699315,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5176101080,Ankumbura Bomaluwa Asala 3wheel Park,7.4394063,80.5712521,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5188223522,,6.9234822,79.85175,car_parts,,,,,,,,Justice Akbar Mawatha,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5192693921,,6.9244179,79.8521399,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5193005797,Sandagiri Battery Works,6.9855034,79.9340561,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5197830435,Nadeeka Motors,7.4416227,80.5681299,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5197834511,Sanka Motors,7.4382767,80.5721661,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5213912527,Car parking,6.9236048,79.8513744,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5217461822,,6.9168976,79.8605879,motorcycle,,,,,,,,Hyde Park Corner,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5232731884,Wasantha Motors,6.9038326,79.9502371,car_repair,,,,,,,,To Sewana Pedesa (Narrow),Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5234547573,Autotechnica,7.2542247,80.3827507,car_repair,,,Sanjeewa Fernando,,,,,,Molagoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5305982324,,6.9083239,79.9409448,car_repair,,,,,,0779133328,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5342769762,Frudenburg PVT Ltd,6.9488263,79.8780553,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5382183621,,6.870499,79.8777193,car,,,,,https://www.facebook.com/classiccarsale/,0772955669,"Sa-Th 09:00-18:00; Fr 09:00-12:00, 14:00-18:00",Dutugemunu Street,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5392379321,,6.1229644,81.0302729,,car_rental,,Kelum Maduranga,,,0777450454,,Main Street,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5494718609,Tata motor,9.6603762,80.0540148,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5578292931,C.S Car Sales,6.9919311,79.9414775,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5580598522,Tata Motors,8.6016628,81.2176622,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5584394126,Honda,9.6681057,80.0155013,motorcycle,,Honda,,Q9584,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5596123827,Gunadasa & Company,6.9733228,80.7660583,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5635308121,Sesara Digital,7.2719078,80.609844,car_parts,,,Sooriyampola Family,,https://www.facebook.com/sesaradigital/,0777854855,24/7,Angampitiya Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5640096629,Mawanella Motors,7.2515928,80.4500535,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5676643085,Kavinda Auto Service,5.9724915,80.6059638,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5930483985,"Bro, Kumara",7.6766638,80.3706011,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5983496471,Toyota Lanka Pvt,7.4407791,80.3400768,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6048546685,Mr Paint,6.9230685,79.8576512,car_repair,,,Me. Gunathilake,,https://mrpaint.com/,+9411230503,Mo-Sa 08:00-18:00,Vauxhall Street,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6048547085,Baba Batiks,7.4861579,80.6225107,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6083948486,,7.0096963,79.9950612,car_repair,,,,,,,,Weboda Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6183808086,,6.1300161,80.1028214,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6250940585,Alma tours,7.2285202,79.8408008,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6271115589,,8.499269,80.5122691,car_repair,,,ධර්මෙ,,,0718569836,Mo-Su 09:00-18:00,Jaffna-Kandy Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6296619688,Sri Lanka Ts Tours,7.2264603,79.8408438,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6314321186,Rent motorbike,7.9502081,80.7511115,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6326741086,Rent Motorbike,6.9714799,80.7668244,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6330869987,,6.8741478,81.0464569,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6335611944,Sameera Auto Traders,6.8829921,79.89864,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6344273898,S.N.D. Auto Service,6.8733523,79.9373555,car_repair,,,,,,+94 71 4554411,,Pannipitiya Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6351568704,Autodrome,6.9198653,79.8589362,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6373864226,,7.2835504,80.6647364,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6373864487,,7.2835379,80.6647458,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6394803454,Nikoba Auto Trading (Pvt) Ltd,6.8842325,79.8676966,car,,,,,https://www.nikoba.com,+94 777 273858,,Havelock Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6398187985,,6.1759569,80.1726049,car_parts,,,,,,0779586038,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6400746585,Shane tours - scooter rent,7.2296628,79.8411215,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6464257909,Priyantha Motors,6.88728,79.9323638,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6467962409,Riyasakwala,6.8976639,79.9225531,car,,,,,https://www.riyasakwala.lk/,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6491551397,Randeniya Car Accessories,6.9054253,79.9475255,car_parts,,"Hyundai Eon, Hyundai Grand i10, Suzuki Alto K10",Randeniya Car Accessories,,,"+94719790750,+94716296294",Mo-Su 09:00-21:00,Muwanhelawatte 2nd Lane,Thalahena,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6517442249,KTM,6.9010809,79.9202289,motorcycle,,KTM,,Q215657,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6562564562,U-Sri Engineers & Lorry Body Builders,6.8599716,79.9142108,car_repair,,,,,,,,Old Kottawa Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6595934885,,6.0899065,80.2136964,car_repair,,,,,,,,Baddegama Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615707644,Sumith Garage,6.7577056,79.8990649,car_repair,,,dilshan,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615719505,New Smart Service Center,6.974806,79.8764931,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615733788,Auto Hafeel,6.754217,79.8995201,car_repair,,,dilshan,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615733818,Auto Car Lanka,6.7517883,79.9080846,car,,,dilshan,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615733819,Saman Auto Service,6.7521141,79.9085433,car_repair,,,dilshan,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615744995,Mahesh Motors,6.8462641,79.91668,car_repair,,,,,,,,,Maharagama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615745057,Luck Mithuro Organization,6.8424532,79.9183283,car_repair,,,,,,,,,Maharagama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615745063,Hi- Tec Auto Engineers,6.842604,79.9167612,car_repair,,,,,,,,Katuwawela Gardens,Maharagama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6615789493,STD Enterprises,6.8038963,79.9213895,car_parts,,,Asanka,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6626945342,SIXT,6.9051569,79.9044601,,car_rental,SIXT,,Q705664,,,,Parliment Rd,Jayawardenapura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6626945358,Udara Motors,6.9034999,79.905725,car_parts,,,,,,,,Perakumba Mawatha,Jayawardenapura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6626945360,Parts Kade,6.9031378,79.9042239,car_parts,,,,,,,,Flower Rd,Jayawardenapura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6626945362,Kaluarachchi Enterprises (Pvt) Ltd,6.9026435,79.9056447,car,,,,,,,,Ethulkotte West,Jayawardenapura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6626986791,Ref Engineers,6.8976724,79.9061145,car_repair,,,,,,,,maln road athul kotte,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6626986809,Lovers Collection,6.8960034,79.9057425,car,,,,,,,,Kotte Road,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6626986840,Top Level Performance International,6.892396,79.904427,car_parts,,,,,,,,Kotte Road,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6630965171,Leo's Paw Engineering,6.8889114,79.9009537,car_repair,,,,,,,,,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6630965172,Lakshan Enterprises (Pvt) Ltd,6.8885632,79.8994881,car,,,,,,,,Epitamulla Road,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6630965179,Laksiri Setasho JI,6.8879351,79.9002773,car,,Motor Vehicle,,,,,,4th Lane,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6631008143,Dragon performance,6.8839408,79.8960285,car_parts,,,,,,,,"Samarakoon Gardens, Anandabalika Mw",Sri Jayawadhanapura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6631008152,Ravindu Motor Dealers,6.8800623,79.8950007,car,,,Niroshnai,,,,,Pagoda Road,Sri Jayawardenepura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6631008170,Sunwin Motor Traders,6.8765784,79.8925739,car,,,,,,,,,Nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6631008173,Toyota Genuine Parts,6.8762743,79.8923625,car_repair,,Toyota,,Q53268,,,,EthulKotte,Jayawardhanapura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6631008178,Dunlop,6.8759713,79.8907379,car_repair,,,,,,,,,Jayawardhanapura Kotte,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632922950,Sehandu Motors,6.8819423,79.8993467,car_repair,,,,,,,,Sri Nagavihara Road,nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632922978,Magic Auto Touch Car Repaire,6.8781339,79.9002161,car_repair,,,,,,,,Kotte Rd,nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632922980,Riyoki Auto Parts,6.8775916,79.9002091,car_parts,,,,,,,,Kotte Road,nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632965095,Car Xchange,6.8748412,79.895572,car,,,,,,,,Ethul Kotte-Mirihana -Kohuwala Rd,Nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632965097,MA car leasing,6.8763701,79.8950975,car,,,,,,,,,Nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632965111,Chathuranga Motors,6.8736361,79.8937524,car,,,,,,,,Alapaladeniya Rd,Kodikaragoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632965125,Janith Car Audio,6.8699259,79.8974063,car_parts,,,,,,,,Old Kesbawa Road,Nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6632965131,Gimsara Motors,6.874315,79.8974063,car,,,,,,,,Stanley Thilakarathne Mawatha,Nugegoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6657191988,,8.4536944,81.267818,car_parts,,,,,,,,Naduteevu,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6657192093,Moto Sales Muttur,8.4485071,81.267448,motorcycle,,,,,,,,Trincomalee-Batticaloa Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6679842132,Royal Way Car Sale,5.9539405,80.5345536,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6690492585,,6.7302797,81.0367418,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6738360254,Prestige Automobile (Pvt) Ltd.,6.8981028,79.8769103,car,,,,,https://www.bmwpreowned.lk/,+94 11 2055388,,Elvitigala Mawatha,Colombo 05,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6777632515,Yokohama,6.916885,79.8591149,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6813552974,Ravindu Auto Parts,6.88383,79.8997227,car_parts,,,,,,+94 71 2662904;+94 11 2856066,,Pagoda Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6822468890,Renault Service Center,6.8892157,79.8809266,car_repair,,Renault,,Q6686,,+94 11 2369023,Mo-Su 07:30-17:00,Nawala Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6853934582,,7.8072134,80.6101014,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6862734500,Inchon Traders,8.0311827,79.830156,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6862751301,Yamaha,8.030723,79.8312027,motorcycle,,Yamaha,,Q158888,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6865473435,Sujan Garage,8.0207566,79.8336272,car_repair,,,,,,+94 76 3027185;+94 72 3736303,,Colombo Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6873040348,Automac Motors,6.8815306,79.8965567,car,,,,,,+94 11 2822434,,Pagoda Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6919548196,Shaan Motors,6.866964,79.959028,motorcycle,,Honda,,Q9584,,,,Hokandara Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7005952381,Sterling After Care,6.8944013,79.8772754,car_repair,,,,,,,,Sri Vijaya Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7010840185,Rent bike,6.1378657,80.0997024,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7021112088,Neotech Motors,6.9026649,79.9125342,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7022845594,R.D.S. Motor Engineers,6.8825403,79.9146871,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7023133887,,6.892548,79.8793373,,car_rental,,,,,,,Nawala Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7059190886,,5.9623045,80.4021918,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7079268938,Saranga Enterprises,6.8738316,79.9369879,car,,,,,,+94 11 2073396,,Pannipitiya Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7079885828,LAL Car Sale,6.8815817,80.085859,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7153889796,Schokman & Samerawickreme Vehicle Auction Facility,6.88216,79.9305217,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7157909186,Rent moto,7.2248734,79.842817,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7159960078,Super Power Battery Store,6.8807522,79.8997287,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7197734085,,6.8745347,81.0484215,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7265238276,Lucky Trading,6.8460398,79.9487047,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7273505715,Royanaa Motor Traders,7.2580132,79.8562727,car,,,,,,+94 77 3851165,Mo-Su 09:00-18:00,Chilaw Road,Kochchikade,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7305995085,,8.5820998,81.2279069,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7324383754,Auto Miraj,6.8747445,79.9329407,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7324384294,Thiwanka Motors,6.8741335,79.9334582,car_repair,,,,,,+94 75 9793322,,Temple Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7659995347,Lositha Battery Centre,6.8712433,79.9388801,car_parts,,,,,,+94 71 5454225,,Pannipitiya Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7701332621,Jugene,8.6831679,81.1922934,motorcycle,,Honda,,Q9584,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7825447872,Bavarian Motor Solutions,6.8932815,79.9267415,car_parts,,,,,,+94 77 7510464,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8004100340,Tharaka Cushions,7.3070861,80.6350166,car_repair,,,,,,,,Katugasthota Road,Kandy,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8076136096,Trinco Automobile (PVT) Ltd,8.5993112,81.1939238,car,,,,,,+94 026 2225299,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8120381858,,6.8793689,79.9195945,car,,suzuki;audi;volkswagen;bmw,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8128207819,Toyota Lanka Service - Maharagama,6.8541152,79.9142683,car,,Toyota,,Q53268,,,,High-level Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8342302577,Easy Cabs and Rent a Car,7.2786945,80.6808766,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8380640539,Duminda Auto Electronics,7.281341,80.6829274,car_repair,,,,,https://dumindaautoelectronics.com/,+94 77 679 3769,,Kundasale New Town,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8407070506,Indra Traders,6.6868536,80.3961954,car,,,,,https://www.indratraders.lk/,+94 45 223 0965,Mo-Fr 09:00-17:00,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8411118979,,9.6602794,80.163683,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8413541943,Kosala Motors,7.2791295,80.6779172,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8415418897,Suranjith Motors,7.2812275,80.668614,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8415418899,Kandy Rent A Car,7.283171,80.6653303,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8415418900,Sameera Rent A Car,7.28358,80.6643734,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8418237924,Sunrise Car Service Station,7.2851372,80.6621446,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8418237939,Silva Motors,7.2856289,80.6614428,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8496299002,Meewatura Motors,7.2468638,80.5918167,car_repair,,,,,https://meewathuramotors.business.site/,+94812388643,Mo-Sa 09:00-17:00,Meewathura Road,Peradeniya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8581487475,A.D.N Auto Engineering,7.2811628,80.6846193,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8594031635,Truck Body & Repair Shop,7.2776486,80.6832256,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8594031658,Kundasale Auto Service,7.2809798,80.6950269,car_repair,,,,,,+94812420130,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8604827216,Singhe Motors Three Wheeler,7.2813901,80.6704623,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8610608494,Ideal World of Cars,6.9202411,79.8586831,car,,,,,,,,Union Place,Colombo 2,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8614906553,,7.2805682,80.6944102,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8620153491,Motor Hub,6.8756121,79.9351736,car_parts,,,,,,+94 76 0220149,,"New Shopping Complex, Madiwela Road",,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8676062861,Nuwan Gas & Oil Mart,7.279068,80.6787737,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8690520686,,7.2796727,80.6744988,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8737701243,Silencer Works,7.2473321,80.5917323,car_repair,,,Meewathura Motors,,,+94812388643,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8825472450,E L Mortors,7.0589273,79.8958837,car_repair,,,Eranda Lakshan,,,+94712932929,24/7,Colombo - Negombo Road,Ja- Ela,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/8948827704,Gihan Automart & Auto Repair,7.2904939,80.7092832,car_repair,,,,,,+94761425906,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9125589454,Janaka Radiator Engineering Company,6.7896849,79.9561458,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9130868576,Kathriarachchi Motors,6.8053041,79.9215423,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9130991089,Goldway Motors,6.7928137,79.9461733,car_repair,,,Mr.Kumara Chandrathissa,,,,Mo-Su 08:30-18:00,Colombo - Horana Road,Kesbewa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9131010190,Batteries + Bulbs,6.7907108,79.9534,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9132969823,Kathriarachchi Motors,6.7998162,79.924792,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9139644223,Sumith Motors Garage,6.2567175,80.0554995,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9277975946,KN Motors,7.2064642,80.6693771,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9318146019,Plus One Automobile Engineering,7.3291499,80.629418,car_repair,,,,,,+94775405668,Mo-Su 08:30-18:00,Kahalla Road,Katugastota,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9378887420,,6.6097924,79.9519063,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9399150940,RANDIMA Enterprises,7.9878419,80.2673792,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9399150942,Sahira motors,7.9905647,80.2685833,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9399150967,Inshaf Motors,7.9914646,80.2685457,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9399687106,Rohan Auto AC,8.0117977,80.2704042,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9399745752,Singhe Motors,8.0392346,80.2797059,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9399745774,MTV Motors,8.0414901,80.2812106,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9399745860,Lakmal Motors,7.9945692,80.2696158,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400452473,Balasooriya Motors,8.007826,80.1060724,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400611593,Dissanayake Vehicles Service Center,7.9766437,80.3217499,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400769322,Chandana Motors & Service Center,7.9397573,80.3308185,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400769324,Wijesooriya Enterprises,7.9291783,80.2925881,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400769350,Thiyasha Motors,7.9115904,80.2424431,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400843367,Samantha Motors & Autor Service,7.9030646,80.2456002,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400843377,Tvs Lanka Pvt Ltd,7.918368,80.2399594,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9400906559,Tvs Lanka (Pvt) Ltd.,7.9330531,80.2432218,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9410805078,Pesanna auto plaint & tinkering,8.0129983,80.3187173,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9410852644,Vimukthi Motors,8.0469595,80.3610149,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9411086587,Ravindra Auto Workshop,8.0763865,80.3303285,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9411086588,Sanjeewa Auto Engineers,8.0755551,80.330065,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9411086589,Gamuno Auto Engineers,8.0748855,80.3295936,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9411086591,Rohana Paint Shop,8.0791507,80.3271127,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9411088022,Bandara Motors,8.0449098,80.2878787,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9455746242,Audi Colombo Showroom,6.8955105,79.8893993,car,,Audi,,Q23317,https://www.audi.lk/,+94 11 7890000,,Nawala Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9491269918,Auto AC Shop,7.2807134,80.6940798,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9515426923,Universal Motors,7.2794329,80.6773407,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9703416566,Power Tyre & Battery Service,6.8650415,79.9422549,car_repair,,,,,,+94 77 6096600;+94 71 2753837,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9724393456,,5.9723567,80.4240176,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9737068315,,6.8874581,79.8724168,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9779260559,kuna jana car rent,8.754105,80.4742817,,car_rental,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9787157215,DP Motors,6.895657,79.9234034,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9862799904,Kalawewa Auto Traders,8.0237374,80.5285527,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/9862799908,RNS Motors,8.0238649,80.5289808,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1006225819,,8.0791505,80.3271295,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1006237822,,8.0763992,80.3303152,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1006240774,,8.0755586,80.330091,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1006240781,,8.0748853,80.3296106,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1019023475,,7.9914739,80.2685147,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1019084334,,8.0392703,80.2797057,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1019189302,,8.0078208,80.1060504,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1019249719,,7.9330701,80.243186,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1020347612,,8.0469536,80.3610412,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1034241243,Heshan Auto Ministry,6.7095487,79.9042452,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1060165774,Toyota,6.987525,79.8894582,car,,Toyota,,Q53268,,,,Colombo - Negombo Road,Wattala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1077211584,Kamburupitiya Motors,6.0784525,80.565272,car_repair,,,,,,,,Matara - Kamburupitiya Road,Kamburupitiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1077873963,Sunil Motors,6.0787045,80.5650806,car_parts,,,,,,,,Matara - Kamburupitiya Road,Kamburupitiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1077894749,Unit Motors,6.0777901,80.5646569,car_parts,,,,,,,,Matara - Kamburupitiya Road,Kamburupitiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1077978139,Susil Motors,7.7039274,80.6537722,car_repair,,,,,,,,Jaffna - Kandy Road,Naula,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1078731565,,6.8523866,80.2622079,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1083572555,lakshan motors,7.2978709,81.6808126,car_repair,,,ajith premasiri,,,0776328082,,Deegha Gamini Mawatha,අම්පාර,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1090913961,Royal enterprices,6.8728292,79.861498,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1151930566,Imali Motors,6.1147317,80.1211086,car_repair,,,,,,+94777196586,,Colombo-Galle Road,Hikkaduwa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1160966985,PitStop,5.9453902,80.5277682,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1161229162,K.N Motors,5.9388073,80.5194153,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1171931324,M.H.M.Motors,6.8767348,79.8696229,car,,,,,,,,Havelock Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1171931332,,6.8792612,79.869264,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1185533512,Kandy Empire,7.2926806,80.6492978,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1200905866,,6.990742,80.2172851,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1210244493,Joseph Motors,7.7696325,81.6137309,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1235563815,Berna Motors,6.8454133,79.9375319,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1287761975,Hybrid Tech,7.2495949,80.4603086,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1287764070,Auto city,7.2493127,80.4576763,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1316244870,,7.0973449,80.8620145,car_repair,,,SLTB,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1391569428,,6.857617,80.0922183,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1409184612,car rental,7.5450017,79.8117955,,car_rental,,,,,,,Colombo-Chilaw Road,chilaw,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1414198415,,7.3327336,80.0284618,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1463446449,Chandana Auto Care,6.1075379,80.6488671,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1463881339,T.S.P Car Sale,6.0827524,80.6485339,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/149555783,Gamini Motors,6.4182587,80.0042478,car_repair,,TUC-TUC,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1546722984,D&D Auto Parts,6.927179,79.9146006,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/155095590,,6.41969,80.002606,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/1569243554,,6.1166818,81.0752103,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/222604099,,7.7266685,81.686222,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/223252858,,7.7226455,81.6982566,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/223386977,,7.7265463,81.6874439,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/223500055,,7.7316181,81.6889786,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/223716585,TVS Batticaloa -Paveen motors,7.7207653,81.7042268,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/230093134,,7.7319782,81.689723,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/231056014,,7.7296016,81.6877976,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/231664596,,7.7294014,81.6839997,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/247414276,,7.9183969,80.2399492,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/252621677,,7.9116041,80.2424165,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/288283294,,6.5235947,79.9794731,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/288581595,Indra Trades,5.9423817,80.5065111,car,,,,,,,,Colombo -Matara Road,Walgama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/354208235,Werasewa Gerage,6.7571071,81.2364678,car_repair,,All vehicals,werasewa,,,,"08:30-12:30,15:30-20:00",,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/360481726,Radiator Repair Center,6.8456757,79.9370991,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/367187650,Rathna Garage,6.7168606,80.0658058,car_repair,,,,,,,,Sri Ariyawilasa Road,Horana,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/369103104,Sanara Motors,7.3315834,80.2964958,car_repair,,,,,,,08:00-17:30,Ambepussa- Kurunegala Road,polgahawela,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/373559275,,6.9848916,81.0640012,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/376494620,,7.0934527,80.0384978,car_parts,,,,,,,,Colombo - Kandy Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/377410445,Baghya Moters,7.1027409,80.0415206,motorcycle,,,,,,,,Colombo road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/377945391,Dissanayake Garage,7.068236,79.8874371,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/378081694,Kalindu Auto Repair Pvt. Ltd,7.087231,80.0310528,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/378082058,Yann Lanka Auto Treaders,7.1035991,79.8839252,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/378083089,Kalindu Automobile Pvt. Ltd,7.0877732,80.0314214,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/378115684,Asanka Motors,7.1071768,79.8837059,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/378120913,MAC Moters,7.0809574,80.027097,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/379296594,,7.0683627,79.8989851,car_repair,office,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/379296596,,7.0682841,79.8990716,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/379341121,,7.068138,79.8989806,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/384129115,,7.092563,79.9908765,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/392037519,Theepan,8.7519681,80.4995701,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/393536176,Micro Showroom Thalahena,6.9087948,79.9442797,car,,,Micro Cars (Pvt) Ltd,,,,,New Kandy Road,Thalahena,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/397326838,Car Sales,7.2234294,81.8240547,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/403228452,Satoshi Trading,6.904535,79.9616456,car_repair,,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/403228455,Chaminda Motors,6.9039485,79.9603971,car_parts,,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/403328961,G S Auto Parts,6.9080636,79.8987898,car_parts,,,,,,,,Sri Jayawardenapura Mawatha,Rajagiriya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/404365974,Malsha service center,7.1032987,79.8842536,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/404365985,Toyota Lanka,7.1031277,79.8842999,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/404556258,Bopitiya Auto Enterprises,7.0947069,79.8872033,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/404669955,Mahinda Moters,7.1058132,79.8826098,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/405441181,S D Moters,7.0959012,79.8867053,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/411234335,,7.068446,79.8991645,car_repair,office,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/411283964,,7.0589753,79.8962516,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/411551313,Ace Auto Parts,7.1185912,79.916534,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/413243975,Nanda Motors,7.090032,80.003748,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/414706122,Elite Vehicle Center,6.89661,79.9595791,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/415667107,,6.9087917,79.9691513,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/416885768,,7.1218633,79.878617,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/416885835,,7.1218942,79.8787401,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/417448063,Service Station,7.0861173,79.9104422,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/422145805,,7.1152441,80.0546266,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/422145810,,7.1150718,80.054815,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/426846822,,7.0644767,79.8989349,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/428124538,FormulaWorld Collision Repair Center,7.1244966,79.8788154,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/429900097,,7.0680018,79.8989398,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/450991569,Gowry motors,7.7697587,81.6180883,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/451993236,S.K.Raj motors,7.753026,81.6368757,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/484593786,Ariyananda Motors,6.2260658,80.1164834,motorcycle,,,,,,,,,Ambalangoda,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/490827508,Yamaha store,7.7785199,81.5995123,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/497482013,LOLC Auto Smart Car Sale,6.9042916,79.9518952,car,,,,,,,,New Kandy Road,Malabe,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/510066833,Sun Lanka Auto Traders (Pvt) Ltd,7.4823621,80.3530007,car_parts,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/525279177,Prestige Automobile,6.8961068,79.9225676,car,,BMW,,Q26678,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/525279181,Hyundai,6.896619,79.9231219,car,,Hyundai,,Q55931,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/530719408,AMW Showroom,6.9098597,79.8783622,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/530720163,Yamaha,6.9100865,79.8778527,motorcycle,,Yamaha,,Q158888,https://www.yamaha.lk/,,,Baseline Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/535531864,,6.2712368,80.1386871,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/536318716,,6.0498412,80.2101643,car,,Honda;Mazda;Suzuki;Toyota,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/536642020,David Pieris Motor Company Limited,6.0497051,80.2102585,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/540031521,Goreys Garage,7.2638583,80.6154575,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/540481227,Lalith Service Centre,6.0490682,80.2099982,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/553964506,AMW,8.3203725,80.3877341,car,,Maserati,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/557838098,Toyota Galle Branch,6.0487306,80.2104029,car,,Toyota,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/564213981,Piyasena Service Station,6.0714178,80.2374406,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/572229399,,9.6751336,80.0086597,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/572229402,,9.6749867,80.0081712,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/577887997,,6.8226137,79.878336,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/578009896,,9.6683792,80.0170428,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/581534120,,9.6617873,80.0354291,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/609233689,Meewatura Motor Works,7.246832,80.5916797,car_repair,,,,,,+94812388643,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/691531446,Club Sha Lanka,7.2398015,79.8419128,motorcycle,car_rental,,,,,+94 777488746,,,Negombo,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/736939928,Dilshan Motors,6.0953812,80.4765385,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/757492370,,8.0449096,80.2878938,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/757492435,,8.0415169,80.281181,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/757780482,,8.011803,80.2704288,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/758908678,,7.9030721,80.2456098,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/793933196,Browns Show Room,7.2930847,81.6856978,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/819705346,Singthi Motors & Service Center,6.2587006,80.0379087,car_repair,,,,,,+94 915 618 207,,Galle Road,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/891666941,,7.9905529,80.2686116,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/894373037,,7.994573,80.2696049,motorcycle,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/897801238,,7.2776354,80.6833037,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/897975427,Omega Motors,7.20188,80.5988344,car_parts,,,,,,+94 812 312512,,Kandy - Gampola Road,Gelioya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/898356382,Duminda Auto Electronics,7.2813958,80.6828532,car_repair,,,,,https://dumindaautoelectronics.com/,+94776793769,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/907651082,,7.9291777,80.2925953,car,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/908133821,,7.9397597,80.3307788,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/909525584,,7.9766301,80.3217547,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/910753680,,8.0130148,80.3187373,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/913029390,,7.0734287,79.8924581,car_repair,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+way/988546642,Dodanduwa Group (Battery Shop),6.1007571,80.1285941,car_repair,,,,,,+94765256157,,Colombo-Galle Road,Dodanduwa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API

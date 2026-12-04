@@ -289,6 +289,37 @@ def resolve_name(a):
     return cands[pick - 1]["url"]
 
 
+ENRICH_STEPS = {   # name -> script in datasets/market_context/scripts (free public APIs: no key, no Tavily credits, safe to repeat)
+    "osm": "30_fetch_osm_overpass.py", "worldbank": "40_fetch_worldbank_extra.py", "comtrade": "50_fetch_comtrade_2025.py",
+}
+
+
+def enrich_cmd(a):
+    """`python -m mi enrich [osm,worldbank,comtrade]`: refresh the market-context tables from free public APIs, rebuild every track's combined view
+    from the committed shards, and regenerate CATALOG.md. Works on any device (needs only internet); one failing API never stops the others."""
+    import subprocess
+    root = Path(a.out).parent                                   # .../datasets
+    scripts = root / "market_context" / "scripts"
+    want = [x.strip() for x in (a.target or ",".join(ENRICH_STEPS)).split(",") if x.strip()]
+    bad = [w for w in want if w not in ENRICH_STEPS]
+    if bad:
+        print(f"error: unknown step(s) {', '.join(bad)}; choose from {', '.join(ENRICH_STEPS)}", file=sys.stderr)
+        return 2
+    failed = []
+    for name in want:
+        print(f"== enrich: {name}", flush=True)
+        r = subprocess.run([sys.executable, str(scripts / ENRICH_STEPS[name])], cwd=str(scripts.parent))
+        if r.returncode:
+            failed.append(name)
+            print(f"!! {name} failed (exit {r.returncode}); the others continue. Re-run later: python -m mi enrich {name}", flush=True)
+    for t in tracks.TRACKS.values():
+        if (root / Path(t.out).name / "sources").exists():
+            subprocess.run([sys.executable, "-m", "mi", "combine", "--track", t.name], cwd=str(root.parent))
+    print("catalog:", write_catalog(root))
+    print("enrich finished" + (f"; FAILED: {', '.join(failed)}" if failed else ": all steps ok"))
+    return 1 if failed else 0
+
+
 def main(argv=None):
     try:
         return _main(argv)
@@ -307,7 +338,7 @@ def _main(argv=None):
     load_env()
     ap = argparse.ArgumentParser(prog="mi")
     ap.add_argument("cmd", choices=["baseline", "monitor", "report", "audit", "schedule", "specs", "prices", "qa", "publish", "check", "fetch-files",
-                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog", "combine", "seed-resellers"])
+                                     "sources", "enable", "disable", "add", "add-url", "probe", "run", "status", "go", "catalog", "combine", "seed-resellers", "enrich"])
     ap.add_argument("target", nargs="?", help="enable/disable: source id | add: URL or company name | add-url: URL")
     ap.add_argument("--name", help="add: display name")
     ap.add_argument("--track", default=tracks.DEFAULT, help="which pipeline: " + " | ".join(tracks.TRACKS) + " (each has its own list, database and datasets folder)")
@@ -334,6 +365,8 @@ def _main(argv=None):
         a.db, a.out, a.inbox, a.kind = a.db or str(paths["db"]), a.out or str(paths["out"]), a.inbox or str(paths["inbox"]), a.kind or a.tr.kind
         if a.cmd in ("sources", "enable", "disable", "status"):
             return registry_cmd(a)
+        if a.cmd == "enrich":
+            return enrich_cmd(a)
         if a.cmd == "seed-resellers":
             return seed_cmd(a)
         if a.cmd == "go":

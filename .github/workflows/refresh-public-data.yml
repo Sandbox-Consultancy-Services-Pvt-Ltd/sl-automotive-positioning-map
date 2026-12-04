@@ -1,0 +1,50 @@
+name: Refresh public data
+
+# Runs the free-API part of the data pipeline (OpenStreetMap, World Bank, UN Comtrade) on GitHub's servers, so it does not depend on anyone's laptop.
+# Trigger it by hand (Actions tab -> Refresh public data -> Run workflow) or let the monthly schedule do it. It never pushes to main:
+# it opens a pull request with the new rows for a person to review (CATALOG.md is git-ignored: run `python -m mi catalog` after pulling).
+# What it does NOT do: the website scraping (python -m mi go), which must run on a device the sites accept; see market_intel/docs/GUIDE.md section "Run it anywhere".
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Comma list of steps (osm, worldbank, comtrade); empty = all"
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 3 1 * *"      # 03:00 UTC on the 1st of every month
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r market_intel/requirements.txt
+      - name: Fetch public data and rebuild the catalog
+        working-directory: market_intel
+        env:
+          PYTHONPATH: src
+        run: python -m mi enrich ${{ github.event.inputs.steps }}
+      - name: Open a pull request with the changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain market_intel/datasets)" ]; then echo "No new data."; exit 0; fi
+          BR="data-refresh-$(date -u +%Y%m%d)"
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add market_intel/datasets
+          git commit -m "Refresh public data ($(date -u +%F)): OSM, World Bank, Comtrade"
+          git push origin "$BR"
+          gh pr create --base main --head "$BR" --title "Refresh public data ($(date -u +%F))" \
+            --body "Automated run of \`python -m mi enrich\`. Review the new rows in datasets/market_context. After merging, run \`python -m mi catalog\` locally to refresh CATALOG.md."

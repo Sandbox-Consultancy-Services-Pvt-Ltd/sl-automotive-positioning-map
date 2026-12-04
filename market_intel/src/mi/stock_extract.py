@@ -21,6 +21,9 @@ from mi.dealer_extract import norm_district
 STOCK_PARSERS_VERSION = 1
 
 CONDITIONS = {"brand new": "new", "new": "new", "reconditioned": "reconditioned", "recondition": "reconditioned", "used": "used"}
+# ad categories whose ad pages are worth opening (cars and commercial vehicles; motorbikes, land, jobs ... are skipped to save the per-run detail budget)
+DETAIL_REV = 2               # 2: reads 'Fuel:' and 'Body:' labels (earlier ad pages were read without them)
+DETAIL_CATEGORIES = {"cars", "vans", "lorries & trucks", "buses", "heavy duty", "three wheelers"}
 FUELS = {"petrol": "Petrol", "diesel": "Diesel", "hybrid": "Hybrid", "electric": "Electric", "cng": "CNG", "lpg": "LPG", "other fuel type": "Other"}
 GEARS = {"automatic": "Automatic", "auto": "Automatic", "manual": "Manual", "tiptronic": "Tiptronic", "cvt": "Automatic", "other transmission": "Other"}
 BODIES = ("Hatchback", "Saloon", "Sedan", "SUV", "Station Wagon", "Coupe", "Convertible", "Mini Van", "Van", "Pickup", "Double Cab", "Crew Cab",
@@ -60,6 +63,7 @@ class StockRecord(BaseModel):
     ad_url: str
     source_url: str
     detail_fetched: bool = False
+    detail_rev: int = 0          # parser revision that read the ad page; older ads are re-read once when the parser improves
     flags: list[str] = Field(default_factory=list)
 
 
@@ -166,8 +170,8 @@ def parse_ikman_shop(html: str, dealer_key: str, url: str) -> list[StockRecord]:
     return out
 
 
-_DETAIL_KEYS = {"brand": "brand", "model": "model", "trim / edition": "trim", "year": "year", "fuel type": "fuel", "transmission": "transmission",
-                "body type": "body_type", "condition": "condition", "mileage": "mileage_km", "engine": "engine_cc"}
+_DETAIL_KEYS = {"brand": "brand", "model": "model", "trim / edition": "trim", "year": "year", "fuel type": "fuel", "fuel": "fuel", "transmission": "transmission",
+                "body type": "body_type", "body": "body_type", "condition": "condition", "mileage": "mileage_km", "engine": "engine_cc"}
 
 
 def parse_ikman_ad(html: str) -> dict:

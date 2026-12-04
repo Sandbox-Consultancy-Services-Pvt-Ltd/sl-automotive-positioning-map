@@ -48,6 +48,54 @@ def health(r) -> str:
     return "ok"
 
 
+CONTEXT_WHAT = {
+    "osm_charging_stations.csv": "EV charging stations in Sri Lanka with coordinates, operator and sockets (OpenStreetMap, ODbL; scripts/30_fetch_osm_overpass.py)",
+    "osm_car_dealers.csv": "car showrooms, garages, parts and rental points with coordinates (OpenStreetMap, ODbL; scripts/30_fetch_osm_overpass.py)",
+    "worldbank_indicators.csv": "macro indicators for Sri Lanka by year (World Bank API; scripts/40_fetch_worldbank_extra.py adds vehicle-demand indicators)",
+    "comtrade_sl_trade_clean.csv": "UN Comtrade vehicle / tyre / battery trade by HS code and partner country (scripts/50_fetch_comtrade_2025.py adds 2025; 2018 is not reported)",
+    "dmt_new_registrations_by_class_fuel_2019_2023.csv": "new registrations by vehicle class and fuel, 2019-2023 (DCS Abstract)",
+    "registrations_by_brand_press_2025_2026.csv": "registrations by brand/model as reported in the press, 2025-2026",
+    "registrations_monthly_press_2025_2026.csv": "monthly registration totals as reported in the press",
+    "vehicle_stock_by_type_2019_2023.csv": "vehicles in use by type, 2019-2023",
+    "company_financials.csv": "financial metrics of the listed distributors by fiscal year",
+    "slacma_members.csv": "SLACMA component-maker members",
+}
+
+
+def _context_section(root: Path) -> list:
+    base = root / "market_context"
+    files = sorted(list((base / "processed").glob("*.csv")) + list((base / "curated").glob("*.csv")))
+    if not files:
+        return []
+    out = ["## market_context - Sri Lanka market context (not produced by `mi`)", "",
+           "Sector-level tables beside the dealer catalog. Refreshed by the scripts in `datasets/market_context/scripts/` and by hand; see its [README](market_context/README.md). "
+           "Columns that are empty in every row are flagged.", "", "| file | rows | years | empty columns | what it holds |", "|---|---|---|---|---|"]
+    for f in files:
+        rows = _read(f)
+        if f.name.startswith("cleaning_log") or f.name.startswith("dataset_"):
+            kind = "documentation of how the other files were cleaned / sourced"
+        else:
+            kind = CONTEXT_WHAT.get(f.name) or ("columns: " + ", ".join(list(rows[0])[:6]) if rows else "")
+        yc = next((c for c in ("year", "fiscal_year", "period") if rows and c in rows[0]), None)
+        ys = sorted({r[yc][:4] for r in rows if r.get(yc)}) if yc else []
+        empty = [c for c in (rows[0] if rows else []) if not any((r.get(c) or "").strip() for r in rows)]
+        out.append(f"| `{f.parent.name}/{f.name}` | {len(rows)} | {ys[0] + '-' + ys[-1] if ys else ''} | {', '.join(empty)} | {kind} |")
+    return out + [""]
+
+
+def _stock_section(root: Path) -> list:
+    out = []
+    for f in sorted((root / "resellers" / "sources").glob("*/dealer_stock.csv")):
+        rows = _read(f)
+        fill = lambda c: sum(1 for r in rows if (r.get(c) or "").strip())
+        if rows:
+            out.append(f"| {f.parent.name} | {len(rows)} | {len({r['dealer_key'] for r in rows})} | {fill('brand')} | {fill('model')} | {fill('price_lkr')} | {fill('fuel')} | {fill('year')} |")
+    if not out:
+        return []
+    return ["### Dealer stock (committed per source, not in `combined/`)", "",
+            "| source | ads | dealers | with brand | with model | with price | with fuel | with year |", "|---|---|---|---|---|---|---|---|"] + out + [""]
+
+
 def build_catalog(root: Path) -> str:
     root = Path(root)
     out = ["# Data catalog", "",
@@ -73,6 +121,9 @@ def build_catalog(root: Path) -> str:
                 out.append(f"| {r['source_id']} | {r['name']} | {r['kind']} | {r['country'] or '-'} | {r['brands_found'].replace(';', ', ') or '-'} | "
                            f"{r['pages']} | {r['files']} | {r['vehicles']} | {r.get('dealers') or 0} | {r.get('ads') or 0} | {r['spec_rows']} | {r['price_rows']} | {health(r)} |")
             out.append("")
+        if t.name == "resellers":
+            out += _stock_section(root)
+    out += _context_section(root)
     return "\n".join(out).rstrip() + "\n"
 
 

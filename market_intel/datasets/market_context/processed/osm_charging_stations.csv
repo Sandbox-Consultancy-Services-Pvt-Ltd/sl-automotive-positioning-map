@@ -1,0 +1,68 @@
+osm_id,name,lat,lon,operator,network,brand,capacity,socket:type2,socket:ccs,socket:chademo,socket:type2_combo,fee,opening_hours,authentication:app,addr:city,addr:district,collected_at,source
+node/11105632281,,6.9659094,80.7719679,,,,,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/11180738152,,6.9173173,79.8491782,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/12618001001,,6.9118544,79.8546807,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13031797276,,7.28605,80.629016,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13288788784,,6.0636811,80.221872,Keells karapitiya,,Volt charge,30kw,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545238309,Ather Grid Charging station,6.3370335,80.84465,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259587,Ather Grid Charging station,6.71902,80.0701643,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259588,Ather Grid Charging station,6.7094419,79.9197087,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259589,Ather Grid Charging station,6.9119894,79.8562287,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259590,Ather Grid Charging station,6.9222389,79.8701065,Ather Energy,,Ather Grid,,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259591,Ather Grid Charging station,6.9624599,79.8813552,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259592,Ather Grid Charging station,7.0110267,79.9661285,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259593,Ather Grid Charging station,6.9486051,80.2136844,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259594,Ather Grid Charging station,7.4909363,80.3582238,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/13545259595,Ather Grid Charging station,9.6604576,80.0384487,Ather Energy,,Ather Grid,3.3,,,,,yes,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14214779671,,5.937326,80.5239912,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14219894379,,5.9485054,80.5454655,,,,2,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14247249490,,6.0372912,80.2260788,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14275442080,,6.9293055,79.861099,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14294823660,,6.0228903,80.795805,,,,2,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/14317122563,,6.0370204,80.2299569,,,,2,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3690351891,EV Fast Charging Station,6.9140602,79.8798506,Electro Automotives (Pvt) Ltd.,,,,,,,,,,,Borella,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3937774343,Spark EV Electric Car Rapid Charging Point,6.0424186,80.1952782,Spark EV,,,,,,,,,,,Galle,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3937787392,Spark EV Electric Car Rapid Charging Point,6.8502921,79.8687708,Spark EV,,,,,,,,,,,Dehiwala,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3937827483,,6.7159531,80.3847264,RTS Fuel Station,,,2,,,,,,,,Hidellana,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3937888785,ChergeNET Fast Charger,6.9300934,79.860671,,,,,,,,,,,,Maradana,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3944969223,Fast Charging Station,6.8386991,79.9788587,Green Frontiers Network,,,,,,,,,,,Kottawa,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3945003127,EV Fast Charging Station,6.8527987,80.0365969,Solar Life Technologies PVT,,,,,,yes,,,,,Godagama,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3960828206,EV Fast Charging Station,6.9067709,79.922185,Green Frontiers PVT Ltd,,,,,,,,,,,Battaramulla,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3960838257,EV Charging Station,7.4366932,79.8310123,Car Master,,,,,,,,,,,Koswadiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/3960886457,EV Charging Station,6.0679014,80.2279291,Wasana Traders,,,,,,,,,,,Karapitiya,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4177457017,Laugfs EV charging Station,6.8856012,79.8658748,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4352148389,,6.051799,80.257893,Ev point,,,2,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451137191,,6.116168,81.090572,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451138991,,7.440822,79.83046,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451141690,,7.324522,80.661639,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451141691,,7.236388,80.207732,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451141692,,6.644586,80.700684,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451141693,,8.317655,80.394296,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451143990,,7.271065,80.604554,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451143991,,7.251764,80.436932,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451143992,,6.819951,79.880093,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451143993,,6.7953356,79.8870813,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451144490,,7.26341,80.547569,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451144491,,6.93971,80.162552,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451147390,,7.256406,79.856001,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451147391,,7.1868334,79.8596192,,,,1,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451147392,,7.0695901,79.8940275,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451148789,,7.256316,80.408035,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451148889,,6.334674,80.858805,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451148890,Car Charging Station,6.992015,79.938903,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451148891,,6.9634939,79.8961639,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451148989,,5.956712,80.531975,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451149089,,7.033748,79.898717,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451149090,,6.9273135,79.8623562,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451149091,,6.711624,79.904326,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451149289,,6.924473,79.914092,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4451149389,,6.839546,79.972626,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4459877593,,7.0206572,79.9727142,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4459877594,,6.9025727,79.91314,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4459877793,,6.441273,81.301605,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4459877794,,7.0023574,79.9543025,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4620113896,,6.9508958,79.8778209,Electricity board,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/4864195121,,7.491836,80.348557,,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/5572310212,,6.8448785,79.9408109,Ceylon Electricity Board,,,,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/6660314507,,6.4683738,80.0792885,Genso,,,3,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
+node/7106447647,,6.4695595,80.0767802,,,Genso,3,,,,,,,,,,2026-12-04,OpenStreetMap (ODbL) via Overpass API
